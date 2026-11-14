@@ -1,14 +1,15 @@
-# Panduan CI/CD & Deploy Kanarau: Frontend Vercel + Backend Tencent VPS
+# Panduan CI/CD & Deploy Kanarau: Frontend Vercel + Backend VPS Ubuntu (Nginx + SSL)
 
 Arsitektur ini memisahkan beban kerja secara cerdas dan efisien:
 - **Frontend (Web):** Dihosting di **Vercel** pada subdomain `https://kanarau.pdfumi.com` (100% Gratis Selamanya).
-- **Backend (API):** Berjalan di **VPS Tencent / SumoPod Rp90rb** pada subdomain `https://api-kanarau.pdfumi.com` (Dibatasi RAM 384 MB).
-- **Database (PostgreSQL):** Dibuat dan dijalankan **100% otomatis** oleh Docker Compose (Dibatasi RAM 150 MB).
+- **Backend (API):** Berjalan di **VPS Ubuntu 43.134.26.73** pada subdomain `https://api-kanarau.pdfumi.com` via Docker Compose (Port host 8085).
+- **Database (PostgreSQL):** Dibuat dan dijalankan **100% otomatis** oleh Docker Compose (Volume `kanarau_pg`).
+- **Reverse Proxy & SSL:** Dikelola oleh **Host Nginx** & **Certbot Let's Encrypt** langsung di VPS.
 
 Dengan konfigurasi ini:
-- **Tidak perlu beli domain baru.** Cukup memanfaatkan domain `pdfumi.com` yang sudah Anda miliki.
-- **Sertifikat SSL Gratis:** Menggunakan format satu tingkat (`kanarau.pdfumi.com` dan `api-kanarau.pdfumi.com`) sehingga tercover 100% oleh sertifikat SSL gratis Cloudflare.
-- **Zero-touch CI/CD:** Setiap kali Anda melakukan `git push origin main`, frontend otomatis ter-deploy ke Vercel dan backend otomatis ter-deploy ke VPS Tencent.
+- **Tidak perlu beli domain baru.** Memanfaatkan domain `pdfumi.com` yang sudah Anda miliki.
+- **Sertifikat SSL Resmi:** Terpasang langsung via Let's Encrypt / Certbot (`api-kanarau.pdfumi.com`).
+- **Zero-touch CI/CD:** Setiap kali Anda melakukan `git push origin main`, frontend otomatis ter-deploy ke Vercel dan backend otomatis ter-deploy ke VPS.
 
 ---
 
@@ -28,7 +29,7 @@ Dengan konfigurasi ini:
 Setelah deploy selesai:
 1. Buka project Kanarau di Vercel -> Tab **Settings** -> **Domains**.
 2. Masukkan domain: `kanarau.pdfumi.com` -> Klik **Add**.
-3. Vercel akan memberikan petunjuk CNAME (biasanya `cname.vercel-dns.com`).
+3. Vercel akan memberikan petunjuk CNAME (biasanya `45b17a9a95780257.vercel-dns-017.com` atau `cname.vercel-dns.com`).
 
 ---
 
@@ -36,81 +37,104 @@ Setelah deploy selesai:
 
 Buka browser: **GitHub Repo Kanarau** -> Tab **Settings** -> **Secrets and variables** -> **Actions** -> Klik **New repository secret**.
 
-Tambahkan secret berikut (gunakan SSH Key yang sama dengan Pdfumi):
+Tambahkan secret berikut:
 
 | Nama Secret | Nilai yang Dimasukkan |
 |---|---|
-| `VPS_HOST` | IP Public VPS Tencent Anda (contoh: `123.45.67.89`) |
-| `VPS_USER` | `root` |
-| `VPS_SSH_KEY` | Salin seluruh isi file private key `~/.ssh/github_deploy` |
+| `VPS_HOST` | `43.134.26.73` |
+| `VPS_USER` | `ubuntu` |
+| `VPS_SSH_KEY` | Salin seluruh isi file private key SSH Anda |
 | `VPS_PORT` | `22` |
 | `KANARAU_PROD_ENV` | Salin seluruh isi konfigurasi environment di bawah ini: |
 
 Contoh isi secret `KANARAU_PROD_ENV`:
 ```env
+# Port aplikasi backend
 SERVER_PORT=8085
-DB_PASSWORD=PasswordKuatKanarau123!
+
+# Password Database PostgreSQL
+DB_PASSWORD=GantiPasswordKuatKanarau123!
+
+# JWT Secret untuk autentikasi login (minimal 32 karakter acak)
 JWT_SECRET=rahasia-jwt-kanarau-production-minimal-256-bit-key-harus-panjang-dan-acak-12345
+JWT_EXPIRATION_MS=86400000
+
+# CORS Origins (domain frontend Vercel dan custom subdomain Anda)
 KANARAU_CORS_ORIGINS=https://kanarau.pdfumi.com,https://kanarau.vercel.app,https://*.vercel.app
 ```
 
 ---
 
-## Bagian 3: Konfigurasi Subdomain API di Caddyfile VPS
+## Bagian 3: Konfigurasi Subdomain API di Nginx + SSL Host VPS
 
-Agar backend Kanarau bisa diakses publik dengan HTTPS otomatis melalui domain Anda:
+Aplikasi backend berjalan di container Docker pada port **8085**. Host Nginx menangani routing domain publik dan SSL HTTPS:
 
-1. Buka file Caddyfile di folder Pdfumi VPS:
+1. Buat file konfigurasi Nginx untuk subdomain `api-kanarau.pdfumi.com`:
    ```bash
-   nano /opt/pdfumi/deploy/Caddyfile
+   sudo nano /etc/nginx/sites-available/api-kanarau.pdfumi.com
    ```
-2. Tambahkan blok ini di bagian paling bawah:
-   ```caddy
-   api-kanarau.pdfumi.com {
-       encode zstd gzip
 
-       reverse_proxy 172.17.0.1:8085 {
-           transport http {
-               response_header_timeout 60s
-           }
+2. Isi dengan konfigurasi reverse proxy:
+   ```nginx
+   server {
+       listen 80;
+       listen [::]:80;
+       server_name api-kanarau.pdfumi.com;
+
+       location / {
+           proxy_pass http://127.0.0.1:8085;
+           proxy_set_header Host $host;
+           proxy_set_header X-Real-IP $remote_addr;
+           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+           proxy_set_header X-Forwarded-Proto $scheme;
+
+           proxy_read_timeout 120s;
+           proxy_send_timeout 120s;
        }
    }
    ```
-3. Reload Caddy:
+
+3. Aktifkan konfigurasi (symlink) dan uji sintaks:
    ```bash
-   cd /opt/pdfumi
-   docker compose -f docker-compose.prod.yml exec caddy caddy reload --config /etc/caddy/Caddyfile
+   sudo ln -sfn /etc/nginx/sites-available/api-kanarau.pdfumi.com /etc/nginx/sites-enabled/
+   sudo nginx -t
+   sudo systemctl reload nginx
+   ```
+
+4. Pasang SSL otomatis menggunakan Certbot:
+   ```bash
+   sudo certbot --nginx -d api-kanarau.pdfumi.com --non-interactive --agree-tos -m admin@pdfumi.com --redirect
    ```
 
 ---
 
 ## Bagian 4: Pengaturan DNS di Cloudflare
 
-Buka dashboard DNS Cloudflare untuk domain `pdfumi.com`, tambahkan 2 record berikut:
+Buka dashboard DNS Cloudflare untuk domain `pdfumi.com`, pastikan record berikut ada:
 
 1. **Frontend Kanarau (Vercel):**
    - **Type:** `CNAME`
    - **Name:** `kanarau`
-   - **Target:** `cname.vercel-dns.com`
-   - **Proxy:** DNS only (Awan Abu-abu) atau Proxied
+   - **Target:** `45b17a9a95780257.vercel-dns-017.com`
+   - **Proxy:** DNS only (Awan Abu-abu)
 
-2. **Backend API Kanarau (VPS Tencent):**
+2. **Backend API Kanarau (VPS Ubuntu):**
    - **Type:** `A`
    - **Name:** `api-kanarau`
-   - **IPv4 address:** `IP_VPS_ANDA`
-   - **Proxy:** ON (Awan Oranye)
+   - **IPv4 address:** `43.134.26.73`
+   - **Proxy:** DNS only (Awan Abu-abu)
 
 ---
 
-## Cara Melakukan Deploy Selanjutnya (Sepenuhnya Otomatis)
+## Cara Melakukan Deploy Manual / Update
 
-Ketika Anda melakukan perubahan kode di Kanarau (baik frontend maupun backend), Anda cukup menjalankan:
+Jika melakukan deploy manual langsung di VPS:
 
 ```bash
-git add .
-git commit -m "Update fitur kanarau"
-git push origin main
+cd /var/www/kanarau
+git pull origin main
+docker compose -f docker-compose.prod.yml up -d --build
 ```
 
 - **Frontend:** Otomatis di-build dan di-publish oleh **Vercel** ke `https://kanarau.pdfumi.com`.
-- **Backend & Database:** Otomatis di-build, di-provisioning, dan di-restart di **VPS Tencent** oleh **GitHub Actions** di `https://api-kanarau.pdfumi.com`.
+- **Backend & Database:** Otomatis berjalan di **VPS Ubuntu** di `https://api-kanarau.pdfumi.com`.
