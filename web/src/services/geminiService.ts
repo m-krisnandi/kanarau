@@ -1,10 +1,6 @@
 import { useLanguageStore } from '@/stores/languageStore';
 import { useCourseStore } from '@/stores/courseStore';
-const GEMINI_API_KEY =
-  (typeof import.meta !== 'undefined' &&
-    import.meta.env &&
-    import.meta.env.VITE_GEMINI_API_KEY) ||
-  '';
+import { apiFetch } from '@/services/api';
 
 // Priority order with seamless automatic fallback to prevent 503 "high demand" errors
 const FALLBACK_MODELS = [
@@ -302,13 +298,11 @@ Do not use emojis.`;
   // Try each model sequentially if Google returns 503 (high demand) or 429
   for (const model of FALLBACK_MODELS) {
     try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-      const response = await fetch(endpoint, {
+      // The backend proxy adds the Gemini key server-side; the key never reaches the browser.
+      const response = await apiFetch('/ai/generate', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
         body: JSON.stringify({
+          model,
           system_instruction: {
             parts: [{ text: chosenSystemInstruction }],
           },
@@ -318,13 +312,17 @@ Do not use emojis.`;
 
       if (!response.ok) {
         const errJson = await response.json().catch(() => ({}));
-        const msg = errJson?.error?.message || `Error ${response.status}`;
+        const msg = errJson?.error || `Error ${response.status}`;
         lastErrorMsg = msg;
+        // Login, configuration and quota problems are the same for every model: stop retrying.
+        if (response.status === 401 || response.status === 400 || (response.status === 503 && /dikonfigurasi/.test(msg)) || /Terlalu banyak/.test(msg)) {
+          break;
+        }
         console.warn(`Model ${model} returned error: ${msg}. Attempting next model...`);
         continue;
       }
 
-      const data = await response.json();
+      const data = (await response.json())?.data;
       const candidate = data.candidates?.[0];
       const text = candidate?.content?.parts?.[0]?.text;
 

@@ -44,6 +44,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
       JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
       KANARAU_CORS_ORIGINS: ${KANARAU_CORS_ORIGINS:-https://*.vercel.app}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     deploy:
       resources:
         limits:

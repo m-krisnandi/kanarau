@@ -113,6 +113,17 @@ if (typeof window !== 'undefined') {
   window.addEventListener('online', () => void flushPendingStudyData());
 }
 
+/** Authenticated fetch that returns the raw Response (for callers that inspect status codes themselves). */
+export async function apiFetch(endpoint: string, options: RequestInit = {}): Promise<Response> {
+  const token = getToken();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...((options.headers as Record<string, string>) ?? {}),
+  };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  return fetch(`${BASE_URL}${endpoint}`, { ...options, headers });
+}
+
 async function request<T>(
   endpoint: string,
   options: RequestInit = {}
@@ -429,6 +440,19 @@ export const leaderboardApi = {
 };
 
 // ─── Courses & Multi-Language Tracks ──────────────────────────────────
+export interface CourseDictionaryEntry {
+  id: number;
+  deck_id: number;
+  level_code: string;
+  target_text: string;
+  reading?: string | null;
+  item_type: string;
+  meaning: string;
+  notes?: string | null;
+  example_sentence?: string | null;
+  example_meaning?: string | null;
+}
+
 export const courseApi = {
   getTracks(lang: string = 'en') {
     return request<ApiResponse<CourseTrackDto[]>>(`/courses/tracks?lang=${encodeURIComponent(lang)}`);
@@ -445,6 +469,12 @@ export const courseApi = {
 
   getCards(trackCode: string, deckId: number | string, lang: string = 'en') {
     return request<ApiResponse<CourseCardDto[]>>(`/courses/${trackCode}/decks/${deckId}/cards?lang=${encodeURIComponent(lang)}`);
+  },
+
+  search(trackCode: string, q: string, lang: string = 'en', level?: string, limit = 60) {
+    const params = new URLSearchParams({ q, lang, limit: String(limit) });
+    if (level) params.set('level', level);
+    return request<ApiResponse<CourseDictionaryEntry[]>>(`/courses/${trackCode}/search?${params.toString()}`);
   },
 
   switchCourse(payload: SwitchCoursePayload) {

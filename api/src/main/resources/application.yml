@@ -23,6 +23,9 @@ kanarau:
     exam-date: ${JLPT_EXAM_DATE:}
     exam-level: ${JLPT_EXAM_LEVEL:N2}
     timezone: ${JLPT_TIMEZONE:Asia/Jakarta}
+  ai:
+    # Server-side only; never expose this to the frontend bundle
+    gemini-api-key: ${GEMINI_API_KEY:}
   jwt:
     secret: ${JWT_SECRET:kanarau-dev-secret-key-that-is-at-least-256-bits-long-for-hs256-signing}
     expiration-ms: 31536000000  # 365 days (1 year persistent session for dev)
