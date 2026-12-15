@@ -210,6 +210,27 @@ export function parseChoukaiDialogue(rawScript: string, baseSpeed: number = 1.0)
   return turns;
 }
 
+const AUDIO_SPEED_KEY = 'kanarau.audioSpeed';
+export const AUDIO_SPEED_OPTIONS = [0.8, 1.0, 1.2] as const;
+
+/** User-chosen base speed for word/sentence playback (settings drawer). */
+export function getPreferredAudioSpeed(): number {
+  try {
+    const v = parseFloat(localStorage.getItem(AUDIO_SPEED_KEY) || '');
+    return Number.isFinite(v) && v >= 0.5 && v <= 2 ? v : 1.0;
+  } catch {
+    return 1.0;
+  }
+}
+
+export function setPreferredAudioSpeed(speed: number): void {
+  try {
+    localStorage.setItem(AUDIO_SPEED_KEY, String(speed));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 let activeAudio: HTMLAudioElement | null = null;
 let isPlaybackCancelled = false;
 let interTurnTimeout: any = null;
@@ -629,13 +650,13 @@ export function playNaturalJapaneseVoice(
   isFullDialogue: boolean = false,
   voiceTypeParam?: 'female' | 'child' | 'male'
 ): void {
-  let speed = 1.0;
+  let speed = getPreferredAudioSpeed();
   let voiceType: 'female' | 'child' | 'male' = 'female';
 
   if (typeof speedOrVoice === 'string') {
     voiceType = speedOrVoice;
   } else {
-    speed = speedOrVoice;
+    speed = speedOrVoice * getPreferredAudioSpeed();
     if (voiceTypeParam) {
       voiceType = voiceTypeParam;
     }
@@ -977,6 +998,8 @@ export function playUniversalAudio(
     playNaturalJapaneseVoice(cleanText, undefined, onEnd, speed);
     return;
   }
+
+  speed = speed * getPreferredAudioSpeed();
 
   // 1. Primary: Use high-fidelity Neural Studio TTS from backend (/api/v1/tts)
   try {

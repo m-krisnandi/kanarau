@@ -10,14 +10,8 @@ import type { JLPTLevel } from '@/types';
 import { TanyaAiModal } from './TanyaAiModal';
 import {
   X,
-  Home,
   MessageCircleQuestion,
-  ArrowUpCircle,
-  ArrowDownCircle,
-  Bell,
   AlertTriangle,
-  UserCheck,
-  Settings,
   LogOut,
   LogIn,
   ChevronRight,
@@ -25,13 +19,18 @@ import {
   ExternalLink,
   RefreshCw,
   Send,
-  Lock,
   Sun,
   Moon,
   Link2,
   Unlink,
   ShieldCheck,
 } from 'lucide-react';
+import {
+  AUDIO_SPEED_OPTIONS,
+  getPreferredAudioSpeed,
+  playUniversalAudio,
+  setPreferredAudioSpeed,
+} from '@/utils/audioPlayer';
 import { CourseGlyph } from './CourseGlyph';
 import { formatCourseLevel } from '@/utils/courseLevel';
 
@@ -40,7 +39,7 @@ interface SettingsDrawerProps {
   onClose: () => void;
 }
 
-type SubModalType = 'discord' | 'notif' | 'bug' | 'profile' | 'study_settings' | null;
+type SubModalType = 'discord' | 'bug' | 'profile' | null;
 
 export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
@@ -91,15 +90,20 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
   // Bug Report State
   const [bugCategory, setBugCategory] = useState('qna');
   const [bugDesc, setBugDesc] = useState('');
+  // Base playback speed for words and sentences (persisted in localStorage)
+  const [audioSpeed, setAudioSpeed] = useState<number>(() => getPreferredAudioSpeed());
 
-  // Notification State
-  const [notifMorning, setNotifMorning] = useState('07:00');
-  const [notifEvening, setNotifEvening] = useState('20:00');
-  const [notifActive, setNotifActive] = useState(true);
-
-  // Study Settings State
-  const [defaultSpeed, setDefaultSpeed] = useState('1.15x');
-  const [autoRuby, setAutoRuby] = useState(true);
+  // Escape closes the open sheet first, then the drawer
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (activeSubModal) setActiveSubModal(null);
+      else onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, activeSubModal, onClose]);
 
   if (!isOpen) return null;
 
@@ -237,16 +241,6 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
     }
   };
 
-  const handleSaveNotif = (e: React.FormEvent) => {
-    e.preventDefault();
-    triggerToast(language === 'my' ? 'နေ့စဉ် သတိပေးချက် အချိန်ဇယားကို ပြင်ဆင်ပြီးပါပြီ!' : language === 'en' ? 'Daily reminder schedule updated!' : 'Jadwal pengingat harian berhasil diperbarui!');
-    setActiveSubModal(null);
-  };
-
-  const handleTestNotification = () => {
-    const goalLabel = activeTrack === 'JA' ? `JLPT ${currentLevel}` : levelLabel;
-    triggerToast(language === 'my' ? `လေ့လာမှု သတိပေးချက်- ${goalLabel} ပန်းတိုင် (~၁၅ မိနစ်) စတင်လေ့လာရန် အသင့်ဖြစ်ပါပြီ!` : language === 'en' ? `Study Reminder: ${goalLabel} Target (~15 mins) is ready!` : `Pengingat Sesi: Target Sesi Belajar ${goalLabel} (~15 mnt) siap dipelajari!`);
-  };
 
   const handleSubmitBug = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -264,52 +258,90 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
     setActiveSubModal(null);
   };
 
-  const handleSaveStudySettings = (e: React.FormEvent) => {
-    e.preventDefault();
-    triggerToast(t.settings.studySaved);
-    setActiveSubModal(null);
+  const L = (id: string, en: string, my: string) => (language === 'my' ? my : language === 'en' ? en : id);
+
+  const courseName = (() => {
+    switch (targetLanguage) {
+      case 'id':
+        return L('Bahasa Indonesia', 'Indonesian', 'အင်ဒိုနီးရှားဘာသာ');
+      case 'my':
+        return L('Bahasa Myanmar', 'Burmese', 'မြန်မာဘာသာ');
+      case 'en':
+        return L('Bahasa Inggris', 'English', 'အင်္ဂလိပ်ဘာသာ');
+      default:
+        return L('Bahasa Jepang', 'Japanese', 'ဂျပန်ဘာသာ');
+    }
+  })();
+  const explanationName = LANGUAGE_OPTIONS.find((o) => o.code === language)?.nativeName ?? '';
+  const displayName = user?.name || (user?.email ? user.email.split('@')[0] : L('Tamu', 'Guest', 'ဧည့်သည်'));
+  const initial = (user?.name || user?.email || '?').charAt(0).toUpperCase();
+
+  const AUDIO_SAMPLE: Record<string, string> = {
+    ja: 'こんにちは',
+    id: 'Selamat pagi',
+    my: 'မင်္ဂလာပါ',
+    en: 'Good morning',
   };
+
+  const handleSpeedChange = (speed: number) => {
+    setAudioSpeed(speed);
+    setPreferredAudioSpeed(speed);
+    playUniversalAudio(AUDIO_SAMPLE[targetLanguage] ?? 'こんにちは', targetLanguage);
+  };
+
+  const openSwitcher = () => {
+    onClose();
+    setModalOpen(true);
+  };
+
+  const rowCls =
+    'w-full flex items-center gap-3 py-3 text-left border-b border-line dark:border-[#2D2A23] last:border-b-0 group cursor-pointer';
+  const rowIconCls = 'w-4 h-4 shrink-0 text-muted dark:text-[#A8A091] group-hover:text-ink dark:group-hover:text-[#F1ECE2] transition-colors';
+  const rowTitleCls = 'block text-sm font-semibold text-ink dark:text-[#F1ECE2]';
+  const rowSubCls = 'block text-xs text-muted dark:text-[#A8A091] truncate';
 
   return (
     <>
-      {/* Toast Notification Banner */}
+      {/* Toast */}
       {toastMsg && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-70 bg-stone-900/90 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center space-x-2 animate-slide-down">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div
+          role="status"
+          className="fixed top-5 left-1/2 -translate-x-1/2 z-70 max-w-[90vw] bg-ink text-paper dark:bg-[#F1ECE2] dark:text-[#12110E] text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 animate-slide-down"
+        >
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 dark:text-emerald-700 shrink-0" />
           <span>{toastMsg}</span>
         </div>
       )}
 
       {/* Backdrop */}
-      <div
-        onClick={onClose}
-        className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs transition-opacity animate-fade-in"
-      />
+      <div onClick={onClose} className="fixed inset-0 z-40 bg-black/40 animate-fade-in" />
 
-      {/* Drawer Panel */}
-      <aside className="fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-white dark:bg-[#1B1915] shadow-2xl flex flex-col border-l border-[#E4DBCC] dark:border-[#26231D] animate-slide-left">
-        {/* Drawer Header */}
-        <div className="p-4 border-b border-[#E4DBCC] dark:border-[#26231D] flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <span className="font-display text-xl font-semibold tracking-tight text-ink dark:text-[#F1ECE2]">
-              kanarau<span className="text-amber-500">.</span>
-            </span>
-            <span className="text-xs font-semibold text-muted dark:text-[#A8A091]">
-              {activeTrack === 'JA' ? `JLPT ${currentLevel}` : levelLabel}
-            </span>
-          </div>
+      {/* Drawer */}
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label={L('Menu & pengaturan', 'Menu & settings', 'မီနူးနှင့် ဆက်တင်များ')}
+        className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-paper dark:bg-[#12110E] flex flex-col border-l border-line dark:border-[#2D2A23] shadow-2xl animate-slide-left"
+      >
+        {/* Header */}
+        <div className="px-5 h-14 flex items-center justify-between shrink-0">
+          <span className="font-display text-xl font-semibold tracking-tight text-ink dark:text-[#F1ECE2]">
+            kanarau<span className="text-amber-500">.</span>
+          </span>
           <button
+            type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#F5F0E7] dark:bg-slate-800 text-[#78716C] dark:text-slate-300 hover:text-[#1E1B18] dark:hover:text-slate-100 flex items-center justify-center transition-colors cursor-pointer"
+            aria-label={L('Tutup', 'Close', 'ပိတ်ရန်')}
+            className="w-9 h-9 -mr-2 rounded-full text-muted dark:text-[#A8A091] hover:text-ink dark:hover:text-[#F1ECE2] hover:bg-line/50 dark:hover:bg-[#2D2A23] flex items-center justify-center transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Drawer Content */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-5 text-sm">
-          {/* User Profile Card */}
-          <div
+        <div className="flex-1 overflow-y-auto px-5 pb-6">
+          {/* Account */}
+          <button
+            type="button"
             onClick={() => {
               if (user) {
                 setActiveSubModal('profile');
@@ -318,930 +350,604 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 navigate('/login');
               }
             }}
-            className="card-washi rounded-2xl p-3 border border-[#E4DBCC] dark:border-[#26231D] bg-gradient-to-br from-[#F5F0E7] via-white to-indigo-50/20 dark:from-[#12110E] dark:via-[#1B1915] dark:to-indigo-950/30 flex items-center justify-between cursor-pointer hover:border-indigo-200 transition-all group"
+            className="w-full flex items-center gap-3 py-4 text-left group cursor-pointer"
           >
-            <div className="flex items-center space-x-2.5">
-              <div className="w-10 h-10 rounded-full bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shadow-xs">
-                {user?.name ? user.name.charAt(0).toUpperCase() : (user?.email ? user.email.charAt(0).toUpperCase() : 'U')}
-              </div>
-              <div>
-                <div className="flex items-center space-x-1.5">
-                  <p className="font-bold text-xs text-[#1E1B18] dark:text-slate-100">
-                    {user?.name || (user?.email ? user.email.split('@')[0] : (language === 'my' ? 'ဧည့်သည်' : language === 'en' ? 'Guest' : 'Tamu'))}
-                  </p>
-                  {user?.role === 'ADMIN' && (
-                    <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-                      ADMIN
-                    </span>
-                  )}
-                </div>
-                <p className="text-[10px] text-[#78716C] dark:text-slate-400 truncate max-w-[150px]">
-                  {user?.email || (language === 'my' ? 'အကောင့်မဝင်ရသေးပါ' : language === 'en' ? 'Not logged in' : 'Belum masuk')}
-                </p>
-              </div>
-            </div>
-            {user ? (
-              <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 dark:bg-indigo-950 dark:text-indigo-300 px-2 py-0.5 rounded-md border border-indigo-200 dark:border-indigo-800 group-hover:bg-indigo-100 transition-colors">
-                Edit
-              </span>
-            ) : (
-              <span className="text-[10px] font-bold text-white bg-indigo-600 px-2.5 py-1 rounded-md shadow-2xs group-hover:bg-indigo-700 transition-colors">
-                {language === 'my' ? 'ဝင်ရန်' : language === 'en' ? 'Login' : 'Masuk'}
-              </span>
-            )}
-          </div>
-
-          {/* Multi-Language Learning Track Switcher Card */}
-          <div
-            onClick={() => {
-              onClose();
-              setModalOpen(true);
-            }}
-            className="card-washi rounded-2xl p-3 flex items-center justify-between cursor-pointer hover:border-[#CFC3AF] transition-colors group"
-          >
-            <div className="flex items-center space-x-2.5">
-              <CourseGlyph track={activeTrack} size="md" />
-              <div>
-                <div className="flex items-center space-x-1.5">
-                  <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
-                    {language === 'my' ? 'လေ့လာမှု ပရိုဂရမ်' : language === 'en' ? 'Learning Track' : 'Program Belajar'}
-                  </span>
-                  <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-                    {levelLabel}
-                  </span>
-                </div>
-                <p className="text-[10px] text-stone-500 dark:text-slate-400">
-                  {targetLanguage === 'id'
-                    ? 'Bahasa Indonesia (BIPA)'
-                    : targetLanguage === 'my'
-                    ? 'Burmese (Myanmar)'
-                    : targetLanguage === 'en'
-                    ? 'English (TOEIC/IELTS)'
-                    : 'Japanese (JLPT N5-N1)'}
-                </p>
-              </div>
-            </div>
-            <ChevronRight className="w-4 h-4 text-indigo-500 group-hover:translate-x-0.5 transition-transform" />
-          </div>
-
-          {/* Quick Access Menu */}
-          <div className="space-y-1">
-            <span className="text-[10px] font-bold text-[#A8A29E] dark:text-slate-500 uppercase tracking-wider block px-1">
-              {t.settings.quickAccess}
+            <span className="w-11 h-11 rounded-full bg-ink text-paper dark:bg-[#F1ECE2] dark:text-[#12110E] font-display text-lg font-semibold flex items-center justify-center shrink-0">
+              {initial}
             </span>
+            <span className="flex-1 min-w-0">
+              <span className="flex items-center gap-2">
+                <span className="text-base font-semibold text-ink dark:text-[#F1ECE2] truncate">{displayName}</span>
+                {user?.role === 'ADMIN' && (
+                  <span className="text-[10px] font-bold tracking-wide px-1.5 py-px rounded border border-line dark:border-[#2D2A23] text-muted dark:text-[#A8A091]">
+                    ADMIN
+                  </span>
+                )}
+              </span>
+              <span className="block text-xs text-muted dark:text-[#A8A091] truncate">
+                {user?.email || L('Belum masuk', 'Not signed in', 'အကောင့်မဝင်ရသေးပါ')}
+              </span>
+            </span>
+            <span className="text-xs font-semibold text-ink dark:text-[#F1ECE2] underline underline-offset-4 decoration-line dark:decoration-[#2D2A23] group-hover:decoration-amber-500 shrink-0">
+              {user ? L('Profil', 'Profile', 'ပရိုဖိုင်') : L('Masuk', 'Sign in', 'ဝင်ရန်')}
+            </span>
+          </button>
 
-            <button
-              onClick={() => {
-                onClose();
-                navigate('/');
-              }}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
-            >
-              <div className="flex items-center space-x-2.5">
-                <Home className="w-4 h-4 text-stone-500 dark:text-slate-400 group-hover:text-indigo-600" />
-                <span>{t.settings.homeMenu}</span>
-              </div>
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+          {/* Course */}
+          <section className="pt-5 border-t border-line dark:border-[#2D2A23]">
+            <p className="eyebrow mb-3">{L('Kursus', 'Course', 'သင်တန်း')}</p>
+            <button type="button" onClick={openSwitcher} className="w-full flex items-center gap-3 text-left group cursor-pointer">
+              <CourseGlyph track={activeTrack} size="lg" />
+              <span className="flex-1 min-w-0">
+                <span className="block font-display text-lg font-semibold leading-tight text-ink dark:text-[#F1ECE2]">
+                  {courseName}
+                </span>
+                <span className="block text-xs text-muted dark:text-[#A8A091] truncate">
+                  {(activeTrack === 'JA' ? `JLPT ${activeLevel || currentLevel}` : levelLabel)} · {L('penjelasan', 'explained in', 'ရှင်းလင်းချက်')} {explanationName}
+                </span>
+              </span>
+              <span className="text-xs font-semibold text-ink dark:text-[#F1ECE2] underline underline-offset-4 decoration-line dark:decoration-[#2D2A23] group-hover:decoration-amber-500 shrink-0">
+                {L('Ganti', 'Change', 'ပြောင်းရန်')}
+              </span>
             </button>
 
+            {activeTrack === 'JA' && (
+              <div className="mt-4">
+                <span className="block text-xs text-muted dark:text-[#A8A091] mb-1">{t.settings.changeLevelTitle}</span>
+                <Segmented
+                  label={t.settings.changeLevelTitle}
+                  options={(['N5', 'N4', 'N3', 'N2', 'N1'] as const).map((lvl) => ({ value: lvl, label: lvl }))}
+                  value={(activeLevel || currentLevel) as string}
+                  onChange={(lvl) => handleSelectLevel(lvl as JLPTLevel)}
+                />
+              </div>
+            )}
+          </section>
+
+          {/* Preferences */}
+          <section className="mt-7 pt-5 border-t border-line dark:border-[#2D2A23] space-y-5">
+            <p className="eyebrow">{L('Preferensi', 'Preferences', 'စိတ်ကြိုက်ရွေးချယ်မှု')}</p>
+
+            <div>
+              <span className="block text-xs text-muted dark:text-[#A8A091] mb-1">
+                {L('Bahasa aplikasi & penjelasan', 'App & explanation language', 'အက်ပ်နှင့် ရှင်းလင်းချက် ဘာသာ')}
+              </span>
+              <Segmented
+                label={t.settings.languageSection}
+                options={LANGUAGE_OPTIONS.map((opt) => ({
+                  value: opt.code,
+                  label: opt.nativeName,
+                  disabled: opt.code === targetLanguage,
+                  title:
+                    opt.code === targetLanguage
+                      ? L('Ini bahasa yang sedang Anda pelajari', 'This is the language you are learning', 'သင်ယူနေသော ဘာသာစကားဖြစ်၍ ရွေးမရပါ')
+                      : undefined,
+                }))}
+                value={language}
+                onChange={(code) => {
+                  const opt = LANGUAGE_OPTIONS.find((o) => o.code === code);
+                  if (!opt) return;
+                  setLanguage(opt.code);
+                }}
+              />
+            </div>
+
+            <div>
+              <span className="block text-xs text-muted dark:text-[#A8A091] mb-1">{t.settings.themeTitle}</span>
+              <Segmented
+                label={t.settings.themeTitle}
+                options={[
+                  { value: 'light', label: t.settings.themeLight, icon: <Sun className="w-3.5 h-3.5" /> },
+                  { value: 'dark', label: t.settings.themeDark, icon: <Moon className="w-3.5 h-3.5" /> },
+                ]}
+                value={theme}
+                onChange={(v) => setTheme(v as 'light' | 'dark')}
+              />
+            </div>
+
+            <div>
+              <span className="block text-xs text-muted dark:text-[#A8A091] mb-1">
+                {L('Kecepatan suara', 'Audio speed', 'အသံ အမြန်နှုန်း')}
+              </span>
+              <Segmented
+                label={L('Kecepatan suara', 'Audio speed', 'အသံ အမြန်နှုန်း')}
+                options={AUDIO_SPEED_OPTIONS.map((s) => ({
+                  value: String(s),
+                  label: s === 0.8 ? L('Pelan', 'Slow', 'နှေး') : s === 1 ? L('Normal', 'Normal', 'ပုံမှန်') : L('Cepat', 'Fast', 'မြန်'),
+                }))}
+                value={String(audioSpeed)}
+                onChange={(v) => handleSpeedChange(Number(v))}
+              />
+            </div>
+          </section>
+
+          {/* More */}
+          <section className="mt-7 pt-5 border-t border-line dark:border-[#2D2A23]">
+            <p className="eyebrow mb-1">{L('Lainnya', 'More', 'အခြား')}</p>
+
             <button
+              type="button"
               onClick={() => {
                 onClose();
                 setTanyaAiOpen(true);
               }}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 transition-colors text-xs font-semibold text-indigo-700 dark:text-indigo-300 group cursor-pointer"
+              className={rowCls}
             >
-              <div className="flex items-center space-x-2.5">
-                <MessageCircleQuestion className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <span>{t.settings.tanyaAiMenu}</span>
-              </div>
-              <ChevronRight className="w-3.5 h-3.5 text-indigo-400" />
-            </button>
-          </div>
-
-          {/* Menu Navigasi Utama */}
-          <div className="space-y-1">
-            <span className="text-[10px] font-bold text-[#A8A29E] dark:text-slate-500 uppercase tracking-wider block px-1">
-              {t.settings.menuFeatures}
-            </span>
-
-            {/* Hubungkan Discord */}
-            <button
-              onClick={() => setActiveSubModal('discord')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
-            >
-              <div className="flex items-center space-x-2.5">
-                <div className="w-6 h-6 rounded-md bg-[#5865F2] flex items-center justify-center text-white">
-                  <svg className="w-3.5 h-3.5 fill-white" viewBox="0 0 24 24">
-                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
-                  </svg>
-                </div>
-                <div>
-                  <span className="block text-xs font-semibold">{t.settings.discordIntegration}</span>
-                  <span className="block text-[10px] text-stone-400 dark:text-slate-500">
-                    {isDiscordLinked ? t.settings.discordLinked(user?.discord_username || '') : t.settings.discordUnlinked}
-                  </span>
-                </div>
-              </div>
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+              <MessageCircleQuestion className={rowIconCls} />
+              <span className="flex-1 min-w-0">
+                <span className={rowTitleCls}>{t.settings.tanyaAiMenu}</span>
+                <span className={rowSubCls}>
+                  {L('Tanya tata bahasa, arti, atau contoh kalimat', 'Ask about grammar, meanings or examples', 'သဒ္ဒါ၊ အဓိပ္ပာယ် သို့မဟုတ် ဥပမာ မေးရန်')}
+                </span>
+              </span>
+              <ChevronRight className="w-4 h-4 text-muted dark:text-[#A8A091] shrink-0" />
             </button>
 
-            {/* Notifikasi Harian */}
-            <button
-              onClick={() => setActiveSubModal('notif')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
-            >
-              <div className="flex items-center space-x-2.5">
-                <Bell className="w-4 h-4 text-stone-500 dark:text-slate-400 group-hover:text-indigo-600" />
-                <div>
-                  <span className="block text-xs font-semibold">{t.settings.notifications}</span>
-                  <span className="block text-[10px] text-stone-400 dark:text-slate-500">{t.settings.notificationsDesc}</span>
-                </div>
-              </div>
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+            <button type="button" onClick={() => setActiveSubModal('discord')} className={rowCls}>
+              <DiscordMark className={rowIconCls} />
+              <span className="flex-1 min-w-0">
+                <span className={rowTitleCls}>{L('Pengingat via Discord', 'Discord reminders', 'Discord သတိပေးချက်')}</span>
+                <span className={rowSubCls}>
+                  {isDiscordLinked ? t.settings.discordLinked(user?.discord_username || '') : t.settings.discordUnlinked}
+                </span>
+              </span>
+              {isDiscordLinked && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />}
+              <ChevronRight className="w-4 h-4 text-muted dark:text-[#A8A091] shrink-0" />
             </button>
 
-            {/* Pengaturan Belajar */}
-            <button
-              onClick={() => setActiveSubModal('study_settings')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
-            >
-              <div className="flex items-center space-x-2.5">
-                <Settings className="w-4 h-4 text-stone-500 dark:text-slate-400 group-hover:text-indigo-600" />
-                <div>
-                  <span className="block text-xs font-semibold">{t.settings.studySettings}</span>
-                  <span className="block text-[10px] text-stone-400 dark:text-slate-500">{activeTrack === 'JA' ? t.settings.studySettingsDesc : t.settings.studySettingsDescCourse}</span>
-                </div>
-              </div>
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+            <button type="button" onClick={() => setActiveSubModal('bug')} className={rowCls}>
+              <AlertTriangle className={rowIconCls} />
+              <span className="flex-1 min-w-0">
+                <span className={rowTitleCls}>{t.settings.reportBug}</span>
+                <span className={rowSubCls}>{t.settings.reportBugDesc}</span>
+              </span>
+              <ChevronRight className="w-4 h-4 text-muted dark:text-[#A8A091] shrink-0" />
             </button>
 
-            {/* Lapor Bug / Masukan */}
-            <button
-              onClick={() => setActiveSubModal('bug')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
-            >
-              <div className="flex items-center space-x-2.5">
-                <AlertTriangle className="w-4 h-4 text-amber-500" />
-                <div>
-                  <span className="block text-xs font-semibold">{t.settings.reportBug}</span>
-                  <span className="block text-[10px] text-stone-400 dark:text-slate-500">{t.settings.reportBugDesc}</span>
-                </div>
-              </div>
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-            </button>
-            {/* Dashboard Admin (Only visible if role === 'ADMIN') */}
             {user?.role === 'ADMIN' && (
               <button
+                type="button"
                 onClick={() => {
                   navigate('/admin');
                   onClose();
                 }}
-                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
+                className={rowCls}
               >
-                <div className="flex items-center space-x-2.5">
-                  <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                  <div>
-                    <div className="flex items-center space-x-1.5">
-                      <span className="block text-xs font-semibold">{t.settings.adminDashboard}</span>
-                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-                        Admin
-                      </span>
-                    </div>
-                    <span className="block text-[10px] text-stone-400 dark:text-slate-500">
-                      {t.settings.adminDashboardDesc}
-                    </span>
-                  </div>
-                </div>
-                <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                <ShieldCheck className={rowIconCls} />
+                <span className="flex-1 min-w-0">
+                  <span className={rowTitleCls}>{t.settings.adminDashboard}</span>
+                  <span className={rowSubCls}>{t.settings.adminDashboardDesc}</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-muted dark:text-[#A8A091] shrink-0" />
               </button>
             )}
-          </div>
-
-          {/* Language Switcher Section */}
-          <div className="space-y-2 pt-2 border-t border-[#E4DBCC] dark:border-[#26231D]">
-            <span className="text-[10px] font-bold text-[#A8A29E] dark:text-slate-500 uppercase tracking-wider block px-1">
-              {t.settings.languageSection}
-            </span>
-
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-stone-100 dark:bg-[#12110E] rounded-xl">
-              {LANGUAGE_OPTIONS.map((opt) => {
-                // The explanation language cannot be the language currently being learned.
-                const isTargetLanguage = opt.code === targetLanguage;
-                return (
-                <button
-                  type="button"
-                  key={opt.code}
-                  disabled={isTargetLanguage}
-                  title={
-                    isTargetLanguage
-                      ? language === 'my'
-                        ? 'သင်ယူနေသော ဘာသာစကားဖြစ်၍ ရွေးမရပါ'
-                        : language === 'en'
-                        ? 'This is the language you are learning'
-                        : 'Ini bahasa yang sedang Anda pelajari'
-                      : undefined
-                  }
-                  onClick={() => {
-                    setLanguage(opt.code);
-                    triggerToast(language === 'my' ? `ဘာသာစကား- ${opt.nativeName}` : language === 'en' ? `Language: ${opt.name}` : `Bahasa: ${opt.name}`);
-                  }}
-                  className={`py-2.5 px-2 rounded-xl font-bold text-xs transition-all flex items-center justify-center text-center disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer ${
-                    language === opt.code
-                      ? 'bg-white dark:bg-[#1B1915] text-indigo-700 dark:text-indigo-300 shadow-xs border border-indigo-100 dark:border-indigo-900'
-                      : 'text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-slate-200 hover:bg-stone-200/50 dark:hover:bg-slate-800/50'
-                  }`}
-                >
-                  <span className="text-xs font-bold truncate">{opt.nativeName}</span>
-                </button>
-                );
-              })}
-            </div>
-            <p className="text-[10px] text-[#A8A29E] dark:text-slate-500 px-1">
-              {t.settings.languageDesc}
-            </p>
-          </div>
-
-          {/* Level Switcher Section */}
-          <div className="space-y-2.5 pt-2 border-t border-[#E4DBCC] dark:border-[#26231D]">
-            <div className="flex items-center justify-between px-1">
-              <span className="text-[10px] font-bold text-[#A8A29E] dark:text-slate-500 uppercase tracking-wider block">
-                {activeTrack === 'JA' ? t.settings.changeLevelTitle : t.settings.changeCourseLevelTitle}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  setModalOpen(true);
-                }}
-                className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-              >
-                {language === 'my' ? 'အဆင့် အားလုံးကြည့်ရန်' : language === 'en' ? 'View All' : 'Ubah Program'}
-              </button>
-            </div>
-
-            {activeTrack === 'JA' ? (
-              <>
-                <div className="grid grid-cols-5 gap-1.5 p-1 bg-stone-100 dark:bg-[#12110E] rounded-xl">
-                  {(['N5', 'N4', 'N3', 'N2', 'N1'] as const).map((lvl) => {
-                    const isActive = (activeLevel || currentLevel) === lvl;
-                    return (
-                      <button
-                        key={lvl}
-                        type="button"
-                        onClick={() => handleSelectLevel(lvl)}
-                        className={`py-2 px-1 rounded-lg font-bold text-xs transition-all flex flex-col items-center justify-center cursor-pointer ${
-                          isActive
-                            ? "bg-indigo-600 text-white shadow-xs"
-                            : "text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-slate-200 hover:bg-stone-200/60 dark:hover:bg-slate-800"
-                        }`}
-                      >
-                        <span className="text-xs font-black">{lvl}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="card-washi rounded-xl p-3 border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/40 dark:bg-indigo-950/20 flex items-center justify-between">
-                  <div className="flex items-center space-x-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shadow-2xs">
-                      {activeLevel || currentLevel}
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-xs text-indigo-950 dark:text-indigo-200">
-                        {t.settings.levelActiveLabel((activeLevel || currentLevel) as JLPTLevel)}
-                      </h4>
-                      <p className="text-[11px] text-indigo-700 dark:text-indigo-300">
-                        {currentLevel === 'N5' ? t.settings.levelDescN5 :
-                         currentLevel === 'N4' ? t.settings.levelDescN4 :
-                         currentLevel === 'N3' ? t.settings.levelDescN3 :
-                         currentLevel === 'N2' ? t.settings.levelDescN2 :
-                         t.settings.levelDescN1}
-                      </p>
-                    </div>
-                  </div>
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                </div>
-              </>
-            ) : (
-              <div
-                onClick={() => {
-                  onClose();
-                  setModalOpen(true);
-                }}
-                className="card-washi rounded-xl p-3 border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 flex items-center justify-between cursor-pointer hover:border-indigo-300 transition-colors"
-              >
-                <div className="flex items-center space-x-2.5">
-                  <CourseGlyph track={activeTrack} size="md" />
-                  <div>
-                    <h4 className="font-bold text-xs text-indigo-950 dark:text-indigo-200">
-                      {levelLabel}
-                    </h4>
-                    <p className="text-[11px] text-indigo-700 dark:text-indigo-300">
-                      {language === 'my' ? 'ပရိုဂရမ် သို့မဟုတ် အဆင့် ပြောင်းရန် နှိပ်ပါ' : language === 'en' ? 'Click to switch level or track' : 'Klik untuk mengubah level / program'}
-                    </p>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-              </div>
-            )}
-          </div>
+          </section>
         </div>
 
-        {/* Drawer Footer */}
-        <div className="p-4 border-t border-[#E4DBCC] dark:border-[#26231D] space-y-2 bg-[#F5F0E7]/60 dark:bg-[#12110E]/60">
+        {/* Footer */}
+        <div className="px-5 py-4 border-t border-line dark:border-[#2D2A23] flex items-center justify-between gap-3 shrink-0">
           {user ? (
             <button
+              type="button"
               onClick={handleLogout}
-              className="w-full py-2.5 px-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 text-xs font-bold flex items-center justify-center space-x-1.5 transition-colors cursor-pointer"
+              className="flex items-center gap-2 text-sm font-semibold text-rose-700 dark:text-rose-400 hover:underline underline-offset-4 cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span>{t.settings.logout}</span>
             </button>
           ) : (
             <button
+              type="button"
               onClick={() => {
                 onClose();
                 navigate('/login');
               }}
-              className="w-full py-2.5 px-3 rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-400 hover:bg-indigo-100 text-xs font-bold flex items-center justify-center space-x-1.5 transition-colors cursor-pointer"
+              className={`${primaryBtn} w-auto px-4`}
             >
               <LogIn className="w-4 h-4" />
-              <span>{language === 'my' ? 'အကောင့်ဝင်ရန် (Login)' : language === 'en' ? 'Log In / Register' : 'Masuk / Daftar (Login)'}</span>
+              <span>{L('Masuk / Daftar', 'Sign in / Register', 'ဝင်ရန် / စာရင်းသွင်းရန်')}</span>
             </button>
           )}
-
-          <p className="text-[11px] text-center text-muted dark:text-[#847C6E]">
-            Kanarau · v1.1
-          </p>
+          <span className="text-[11px] text-muted dark:text-[#847C6E]">Kanarau · v1.1</span>
         </div>
       </aside>
 
-      {/* 1. DISCORD MODAL */}
+      {/* Discord */}
       {activeSubModal === 'discord' && (
-        <div
-          onClick={(e) => { if (e.target === e.currentTarget) setActiveSubModal(null); }}
-          className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in notranslate"
+        <SubSheet
+          title={t.settings.discordIntegration}
+          subtitle={t.settings.discordSubtitle}
           lang={language}
-          translate="no"
+          closeLabel={L('Tutup', 'Close', 'ပိတ်ရန်')}
+          onClose={() => setActiveSubModal(null)}
         >
-          <div className="bg-white dark:bg-[#1B1915] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E4DBCC] dark:border-[#26231D] animate-slide-up max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#26231D] pb-3">
-              <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 rounded-lg bg-[#5865F2] flex items-center justify-center text-white shadow-2xs">
-                  <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
-                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-bold text-sm text-[#1E1B18] dark:text-slate-100">{t.settings.discordIntegration}</h3>
-                  <p className="text-[11px] text-[#78716C] dark:text-slate-400">{t.settings.discordSubtitle}</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveSubModal(null)}
-                className="p-1 rounded-full text-stone-400 hover:text-stone-700 dark:hover:text-slate-200 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+          {discordFeedback && (
+            <p
+              role="status"
+              className={`text-xs font-medium flex items-start gap-2 ${
+                discordFeedback.type === 'success' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'
+              }`}
+            >
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>{discordFeedback.message}</span>
+            </p>
+          )}
 
-            {/* Feedback Alert Banner */}
-            {discordFeedback && (
-              <div
-                className={`p-3 rounded-xl text-xs font-medium flex items-center space-x-2 animate-fade-in ${
-                  discordFeedback.type === 'success'
-                    ? 'bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
-                    : 'bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
-                }`}
-              >
-                <CheckCircle2
-                  className={`w-4 h-4 shrink-0 ${
-                    discordFeedback.type === 'success' ? 'text-emerald-600' : 'text-rose-600'
-                  }`}
-                />
-                <span className="flex-1">{discordFeedback.message}</span>
-              </div>
+          <dl className="text-xs divide-y divide-line dark:divide-[#2D2A23] border-y border-line dark:border-[#2D2A23]">
+            <div className="flex items-center justify-between py-2.5">
+              <dt className="text-muted dark:text-[#A8A091]">{t.settings.connectionStatus}</dt>
+              <dd className="flex items-center gap-1.5 font-semibold text-ink dark:text-[#F1ECE2]">
+                <span className={`w-1.5 h-1.5 rounded-full ${isDiscordLinked ? 'bg-emerald-500' : 'bg-line dark:bg-[#2D2A23]'}`} />
+                {isDiscordLinked ? `${t.settings.onlineLinked} · ${user?.discord_username}` : t.settings.notLinked}
+              </dd>
+            </div>
+            {isDiscordLinked && (
+              <>
+                <div className="flex items-center justify-between gap-3 py-2.5">
+                  <dt className="text-muted dark:text-[#A8A091]">{t.settings.communityRoleLabel}</dt>
+                  <dd className="font-semibold text-ink dark:text-[#F1ECE2] text-right">
+                    {activeTrack === 'JA'
+                      ? `JLPT ${currentLevel} ${currentLevel === 'N1' ? 'Master' : 'Challenger'}`
+                      : `${levelLabel} Learner`}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 py-2.5">
+                  <dt className="text-muted dark:text-[#A8A091]">{t.settings.sessionNotifLabel}</dt>
+                  <dd className="font-semibold text-ink dark:text-[#F1ECE2] text-right">
+                    {user?.discord_notifications_enabled
+                      ? L('07:00 & 20:00', '07:00 & 20:00', '၀၇:၀၀ နှင့် ၂၀:၀၀')
+                      : L('Nonaktif', 'Off', 'ပိတ်ထားသည်')}
+                  </dd>
+                </div>
+              </>
             )}
+          </dl>
+          {!isDiscordLinked && <p className={hintCls}>{t.settings.discordModalIntro}</p>}
 
-            {/* Status Card */}
-            <div className="p-3 bg-[#5865F2]/10 rounded-xl border border-[#5865F2]/20 space-y-1.5 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-[#5865F2] uppercase tracking-wider block">
-                  {t.settings.connectionStatus}
-                </span>
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    isDiscordLinked
-                      ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
-                      : 'bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-400'
-                  }`}
-                >
-                  {isDiscordLinked ? t.settings.onlineLinked : t.settings.notLinked}
-                </span>
-              </div>
-
-              {isDiscordLinked ? (
-                <>
-                  <p className="font-bold text-sm text-[#1E1B18] dark:text-slate-100">{user?.discord_username}</p>
-                  <p className="text-[11px] text-[#57534E] dark:text-slate-300">
-                    {t.settings.communityRoleLabel}{' '}
-                    <span className="font-bold text-[#5865F2]">
-                      {activeTrack === 'JA'
-                        ? `JLPT ${currentLevel} ${currentLevel === 'N1' ? 'Master' : 'Challenger'}`
-                        : `${levelLabel} Learner`}
-                    </span>
-                  </p>
-                  <p className="text-[11px] text-[#57534E] dark:text-slate-300">
-                    {t.settings.sessionNotifLabel}{' '}
-                    <span className="font-bold text-emerald-700 dark:text-emerald-400">
-                      {user?.discord_notifications_enabled ? (language === 'my' ? 'ဖွင့်ထားသည် (နံနက် ၀၇:၀၀ နှင့် ည ၂၀:၀၀)' : language === 'en' ? 'Active (Morning 07:00 & Night 20:00)' : 'Aktif (Pagi 07:00 & Malam 20:00)') : (language === 'my' ? 'ပိတ်ထားသည်' : language === 'en' ? 'Disabled' : 'Nonaktif')}
-                    </span>
-                  </p>
-                </>
-              ) : (
-                <p className="text-[11px] text-[#57534E] dark:text-slate-300 leading-relaxed pt-0.5">
-                  {t.settings.discordModalIntro}
-                </p>
-              )}
-            </div>
-
-            {/* Configuration Form */}
-            <form onSubmit={handleSaveDiscord} className="space-y-3 text-xs">
-              <div>
-                <label className="font-bold text-stone-700 dark:text-slate-300 block mb-1">
-                  {t.settings.discordTagLabel} <span className="text-rose-500">*</span>
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-stone-400 font-bold text-xs">@</span>
-                  <input
-                    type="text"
-                    required
-                    value={discordInputUser}
-                    onChange={(e) => setDiscordInputUser(e.target.value)}
-                    placeholder={t.settings.discordTagPlaceholder}
-                    className="w-full pl-7 pr-3 py-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-hidden focus:border-[#5865F2] text-[#1E1B18] dark:text-slate-100"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="font-bold text-stone-700 dark:text-slate-300">
-                    {t.settings.discordWebhookLabel}
-                  </label>
-                  <a
-                    href="https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[10px] text-[#5865F2] hover:underline flex items-center space-x-0.5"
-                  >
-                    <span>{t.settings.discordGuide}</span>
-                    <ExternalLink className="w-2.5 h-2.5" />
-                  </a>
-                </div>
+          <form onSubmit={handleSaveDiscord} className="space-y-4">
+            <div>
+              <label htmlFor="discord-user" className={labelCls}>
+                {t.settings.discordTagLabel}
+              </label>
+              <div className="relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm">@</span>
                 <input
-                  type="url"
-                  value={discordInputWebhook}
-                  onChange={(e) => setDiscordInputWebhook(e.target.value)}
-                  placeholder="https://discord.com/api/webhooks/..."
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs text-[#1E1B18] dark:text-slate-100 focus:outline-hidden focus:border-[#5865F2]"
-                />
-                <p className="text-[10px] text-stone-400 dark:text-slate-500 mt-1">
-                  {t.settings.discordWebhookNote}
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between p-3 bg-stone-50 dark:bg-[#12110E] rounded-xl border border-stone-200 dark:border-slate-700">
-                <div>
-                  <span className="font-bold text-[#1E1B18] dark:text-slate-100 block">{t.settings.sendReminders}</span>
-                  <span className="text-[10px] text-stone-500 dark:text-slate-400">{t.settings.morningNightSchedule}</span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={discordInputNotif}
-                  onChange={(e) => setDiscordInputNotif(e.target.checked)}
-                  className="w-4 h-4 accent-[#5865F2] cursor-pointer"
-                />
-              </div>
-
-              <div className="pt-2 border-t border-[#E4DBCC] dark:border-[#26231D] space-y-2">
-                <button
-                  type="submit"
-                  disabled={discordLoading}
-                  className="w-full py-2.5 bg-[#5865F2] hover:bg-[#4752C4] disabled:opacity-50 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5 transition-all cursor-pointer active:scale-98 shadow-sm"
-                >
-                  <Link2 className="w-3.5 h-3.5" />
-                  <span>{discordLoading ? t.common.loading : t.settings.saveDiscord}</span>
-                </button>
-
-                {/* Test Notification Button */}
-                <button
-                  type="button"
-                  disabled={discordTesting}
-                  onClick={handleTestDiscordNotification}
-                  className="w-full py-2 px-3 bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 text-stone-700 dark:text-slate-300 font-semibold rounded-xl flex items-center justify-center space-x-1.5 transition-colors cursor-pointer text-xs active:scale-98"
-                >
-                  <RefreshCw className={`w-3.5 h-3.5 ${discordTesting ? 'animate-spin' : ''}`} />
-                  <span>{discordTesting ? t.common.loading : t.settings.testDiscord}</span>
-                </button>
-
-                {isDiscordLinked && (
-                  <button
-                    type="button"
-                    disabled={discordLoading}
-                    onClick={handleDisconnectDiscord}
-                    className="w-full py-2 px-3 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 font-semibold rounded-xl flex items-center justify-center space-x-1.5 transition-colors cursor-pointer active:scale-98"
-                  >
-                    <Unlink className="w-3.5 h-3.5" />
-                    <span>{t.settings.disconnectDiscord}</span>
-                  </button>
-                )}
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* 2. NOTIFIKASI HARIAN MODAL */}
-      {activeSubModal === 'notif' && (
-        <div onClick={(e) => { if (e.target === e.currentTarget) setActiveSubModal(null); }} className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
-          <form
-            onSubmit={handleSaveNotif}
-            className="bg-white dark:bg-[#1B1915] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E4DBCC] dark:border-[#26231D] animate-slide-up"
-          >
-            <div className="flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#26231D] pb-3">
-              <div className="flex items-center space-x-2">
-                <Bell className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <h3 className="font-bold text-sm text-[#1E1B18] dark:text-slate-100">{t.settings.reminderSchedule}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveSubModal(null)}
-                className="p-1 rounded-full text-stone-400 hover:text-stone-700 dark:hover:text-slate-200 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between p-3 bg-stone-50 dark:bg-[#12110E] rounded-xl border border-stone-200 dark:border-slate-700">
-                <span className="font-bold text-[#1E1B18] dark:text-slate-100">{t.settings.dailyReminderStatus}</span>
-                <input
-                  type="checkbox"
-                  checked={notifActive}
-                  onChange={(e) => setNotifActive(e.target.checked)}
-                  className="w-4 h-4 accent-indigo-600 cursor-pointer"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-stone-700 dark:text-slate-300 block mb-1">
-                  {t.settings.morningTime}
-                </label>
-                <input
-                  type="time"
-                  value={notifMorning}
-                  onChange={(e) => setNotifMorning(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-[#1E1B18] dark:text-slate-100"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-stone-700 dark:text-slate-300 block mb-1">
-                  {t.settings.eveningTime}
-                </label>
-                <input
-                  type="time"
-                  value={notifEvening}
-                  onChange={(e) => setNotifEvening(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-[#1E1B18] dark:text-slate-100"
-                />
-              </div>
-
-              {/* Test Button */}
-              <button
-                type="button"
-                onClick={handleTestNotification}
-                className="w-full py-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5 transition-colors cursor-pointer"
-              >
-                <Bell className="w-3.5 h-3.5" />
-                <span>{t.settings.testBanner}</span>
-              </button>
-            </div>
-
-            <div className="pt-2 border-t border-[#E4DBCC] dark:border-[#26231D] flex gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveSubModal(null)}
-                className="flex-1 py-2.5 bg-stone-100 dark:bg-slate-800 text-stone-700 dark:text-slate-300 font-bold rounded-xl text-xs cursor-pointer"
-              >{t.common.cancel}</button>
-              <button
-                type="submit"
-                className="flex-1 py-2.5 bg-indigo-600 text-white font-bold rounded-xl text-xs cursor-pointer active:scale-98"
-              >
-                {t.settings.saveSchedule}
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
-
-      {/* 3. LAPOR BUG MODAL */}
-      {activeSubModal === 'bug' && (
-        <div onClick={(e) => { if (e.target === e.currentTarget) setActiveSubModal(null); }} className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
-          <form
-            onSubmit={handleSubmitBug}
-            className="bg-white dark:bg-[#1B1915] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E4DBCC] dark:border-[#26231D] animate-slide-up"
-          >
-            <div className="flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#26231D] pb-3">
-              <div className="flex items-center space-x-2">
-                <AlertTriangle className="w-4 h-4 text-amber-500" />
-                <h3 className="font-bold text-sm text-[#1E1B18] dark:text-slate-100">{t.settings.reportBug}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveSubModal(null)}
-                className="p-1 rounded-full text-stone-400 hover:text-stone-700 dark:hover:text-slate-200 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="font-bold text-stone-700 dark:text-slate-300 block mb-1">{t.settings.issueCategory}</label>
-                <select
-                  value={bugCategory}
-                  onChange={(e) => setBugCategory(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs font-medium cursor-pointer text-[#1E1B18] dark:text-slate-100"
-                >
-                  <option value="qna">{t.settings.bugCategories.qna}</option>
-                  <option value="audio">{t.settings.bugCategories.audio}</option>
-                  <option value="layout">{t.settings.bugCategories.layout}</option>
-                  <option value="feature">{t.settings.bugCategories.feature}</option>
-                  <option value="other">{t.settings.bugCategories.other}</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="font-bold text-stone-700 dark:text-slate-300 block mb-1">{t.settings.detailedDesc}</label>
-                <textarea
-                  required
-                  rows={4}
-                  value={bugDesc}
-                  onChange={(e) => setBugDesc(e.target.value)}
-                  placeholder={t.settings.bugDescPlaceholder}
-                  className="w-full p-3 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs leading-relaxed focus:outline-hidden focus:border-indigo-400 text-[#1E1B18] dark:text-slate-100"
-                />
-              </div>
-            </div>
-
-            <div className="pt-2 border-t border-[#E4DBCC] dark:border-[#26231D] flex gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveSubModal(null)}
-                className="flex-1 py-2.5 bg-stone-100 dark:bg-slate-800 text-stone-700 dark:text-slate-300 font-bold rounded-xl text-xs cursor-pointer"
-              >{t.common.cancel}</button>
-              <button
-                type="submit"
-                className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1 cursor-pointer active:scale-98"
-              >
-                <Send className="w-3 h-3" />
-                <span>{t.settings.sendReport}</span>
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
-
-      {/* 4. PENGATURAN AKUN & GANTI PASSWORD MODAL */}
-      {activeSubModal === 'profile' && (
-        <div onClick={(e) => { if (e.target === e.currentTarget) setActiveSubModal(null); }} className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
-          <div className="bg-white dark:bg-[#1B1915] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E4DBCC] dark:border-[#26231D] animate-slide-up max-h-[90vh] overflow-y-auto">
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#26231D] pb-3">
-              <h3 className="font-bold text-base text-[#1E1B18] dark:text-slate-100">{t.settings.drawerTitle}</h3>
-              <button
-                type="button"
-                onClick={() => setActiveSubModal(null)}
-                className="p-1 rounded-full text-stone-400 hover:text-stone-700 dark:hover:text-slate-200 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Section 1: Tampilan (Light / Dark) */}
-            <div className="space-y-1.5 text-xs">
-              <span className="font-bold text-stone-600 dark:text-slate-300 block">{t.settings.themeTitle}</span>
-              <div className="grid grid-cols-2 p-1 bg-stone-100 dark:bg-[#12110E] rounded-xl gap-1">
-                <button
-                  type="button"
-                  onClick={() => setTheme('light')}
-                  className={`py-2 px-3 rounded-lg font-bold text-xs transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
-                    theme === 'light'
-                      ? 'bg-white dark:bg-[#1B1915] text-stone-900 dark:text-slate-100 shadow-xs'
-                      : 'text-stone-500 hover:text-stone-800 dark:text-slate-400'
-                  }`}
-                >
-                  <Sun className="w-3.5 h-3.5" />
-                  <span>{t.settings.themeLight}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setTheme('dark')}
-                  className={`py-2 px-3 rounded-lg font-bold text-xs transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
-                    theme === 'dark'
-                      ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'text-stone-500 hover:text-stone-800 dark:text-slate-400'
-                  }`}
-                >
-                  <Moon className="w-3.5 h-3.5" />
-                  <span>{t.settings.themeDark}</span>
-                </button>
-              </div>
-              <p className="text-[11px] text-stone-400 dark:text-slate-500">
-                {t.settings.themeDesc}
-              </p>
-            </div>
-
-            {/* Section 2: Nama Tampilan & Email */}
-            <form onSubmit={handleSaveProfile} className="space-y-3 pt-2 border-t border-[#E4DBCC] dark:border-[#26231D] text-xs">
-              <p className="text-[11px] text-stone-400 dark:text-slate-500">
-                {t.settings.namePublicNote}
-              </p>
-
-              <div>
-                <label className="font-bold text-stone-600 dark:text-slate-300 block mb-1">{t.settings.displayName}</label>
-                <input
+                  id="discord-user"
                   type="text"
                   required
-                  value={profileName}
-                  onChange={(e) => setProfileName(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-hidden focus:border-indigo-500 text-[#1E1B18] dark:text-slate-100"
+                  value={discordInputUser}
+                  onChange={(e) => setDiscordInputUser(e.target.value)}
+                  placeholder={t.settings.discordTagPlaceholder}
+                  className={`${inputCls} pl-7`}
                 />
-              </div>
-
-              <div>
-                <label className="font-bold text-stone-600 dark:text-slate-300 block mb-1">{t.settings.email}</label>
-                <input
-                  type="email"
-                  disabled
-                  value={user?.email || ''}
-                  className="w-full p-2.5 bg-stone-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-xl text-xs text-stone-500 dark:text-slate-400 cursor-not-allowed"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition-all cursor-pointer active:scale-98 shadow-sm"
-              >
-                {(t.settings as any).saveName || "Simpan nama"}
-              </button>
-            </form>
-
-            {/* Section 3: Ganti Password */}
-            <form onSubmit={handleChangePassword} className="space-y-3 pt-3 border-t border-[#E4DBCC] dark:border-[#26231D] text-xs">
-              <div className="flex items-center space-x-1.5 font-bold text-sm text-[#1E1B18] dark:text-slate-100">
-                <Lock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <span>{t.settings.changePassword}</span>
-              </div>
-
-              {passwordError && (
-                <div className="p-2.5 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs rounded-xl">
-                  {passwordError}
-                </div>
-              )}
-
-              {passwordSuccess && (
-                <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs rounded-xl flex items-center space-x-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>{passwordSuccess}</span>
-                </div>
-              )}
-
-              <div>
-                <label className="font-bold text-stone-600 dark:text-slate-300 block mb-1">{t.settings.newPassword}</label>
-                <input
-                  type="password"
-                  required
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder={t.settings.passwordMinPlaceholder}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs focus:outline-hidden focus:border-indigo-500 text-[#1E1B18] dark:text-slate-100"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-stone-600 dark:text-slate-300 block mb-1">{t.settings.confirmPassword}</label>
-                <input
-                  type="password"
-                  required
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder={t.settings.passwordConfirmPlaceholder}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs focus:outline-hidden focus:border-indigo-500 text-[#1E1B18] dark:text-slate-100"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={passwordLoading}
-                className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold rounded-xl text-xs transition-all cursor-pointer active:scale-98 shadow-sm"
-              >
-                {passwordLoading ? t.settings.savingPassword : t.settings.changePasswordBtn}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* 5. PENGATURAN BELAJAR MODAL */}
-      {activeSubModal === 'study_settings' && (
-        <div onClick={(e) => { if (e.target === e.currentTarget) setActiveSubModal(null); }} className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
-          <form
-            onSubmit={handleSaveStudySettings}
-            className="bg-white dark:bg-[#1B1915] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E4DBCC] dark:border-[#26231D] animate-slide-up"
-          >
-            <div className="flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#26231D] pb-3">
-              <div className="flex items-center space-x-2">
-                <Settings className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <h3 className="font-bold text-sm text-[#1E1B18] dark:text-slate-100">{(t.settings as any).studySettingsModalTitle || t.settings.studySettings || "Pengaturan Belajar"}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveSubModal(null)}
-                className="p-1 rounded-full text-stone-400 hover:text-stone-700 dark:hover:text-slate-200 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="font-bold text-stone-700 dark:text-slate-300 block mb-1">{t.settings.audioSpeed}</label>
-                <div className="grid grid-cols-3 gap-2">
-                  {['1.0x', '1.15x', '1.25x'].map((spd) => (
-                    <button
-                      type="button"
-                      key={spd}
-                      onClick={() => setDefaultSpeed(spd)}
-                      className={`py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
-                        defaultSpeed === spd
-                          ? 'bg-indigo-600 text-white border-indigo-600'
-                          : 'bg-stone-50 dark:bg-[#12110E] border-stone-200 dark:border-slate-700 text-stone-700 dark:text-slate-300'
-                      }`}
-                    >
-                      {spd}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {activeTrack === 'JA' && (
-              <div className="flex items-center justify-between p-3 bg-stone-50 dark:bg-[#12110E] rounded-xl border border-stone-200 dark:border-slate-700">
-                <div>
-                  <span className="font-bold text-[#1E1B18] dark:text-slate-100 block">{t.settings.furiganaTitle}</span>
-                  <span className="text-[10px] text-stone-500 dark:text-slate-400">{t.settings.furiganaDesc}</span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={autoRuby}
-                  onChange={(e) => setAutoRuby(e.target.checked)}
-                  className="w-4 h-4 accent-indigo-600 cursor-pointer"
-                />
-              </div>
-              )}
-
-              <div className="p-3 bg-amber-50/70 dark:bg-amber-950/40 rounded-xl border border-amber-200/80 dark:border-amber-800/60">
-                <span className="font-bold text-amber-950 dark:text-amber-200 block text-[11px]">{t.settings.curriculumFormat}</span>
-                <p className="text-[11px] text-amber-900 dark:text-amber-300 mt-0.5">
-                  {t.settings.curriculumDesc}
-                </p>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-[#E4DBCC] dark:border-[#26231D] flex gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveSubModal(null)}
-                className="flex-1 py-2.5 bg-stone-100 dark:bg-slate-800 text-stone-700 dark:text-slate-300 font-bold rounded-xl text-xs cursor-pointer"
-              >{t.common.cancel}</button>
-              <button
-                type="submit"
-                className="flex-1 py-2.5 bg-indigo-600 text-white font-bold rounded-xl text-xs cursor-pointer active:scale-98"
-              >
-                {t.settings.saveSettings}
+            <div>
+              <div className="flex items-baseline justify-between mb-1.5">
+                <label htmlFor="discord-webhook" className={`${labelCls} mb-0`}>
+                  {t.settings.discordWebhookLabel}
+                </label>
+                <a
+                  href="https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs text-muted dark:text-[#A8A091] hover:text-ink dark:hover:text-[#F1ECE2] underline underline-offset-2 inline-flex items-center gap-0.5"
+                >
+                  {t.settings.discordGuide}
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+              <input
+                id="discord-webhook"
+                type="url"
+                value={discordInputWebhook}
+                onChange={(e) => setDiscordInputWebhook(e.target.value)}
+                placeholder="https://discord.com/api/webhooks/…"
+                className={inputCls}
+              />
+              <p className={`${hintCls} mt-1.5`}>{t.settings.discordWebhookNote}</p>
+            </div>
+
+            <Toggle
+              checked={discordInputNotif}
+              onChange={setDiscordInputNotif}
+              label={t.settings.sendReminders}
+              description={t.settings.morningNightSchedule}
+            />
+
+            <div className="space-y-2 pt-1">
+              <button type="submit" disabled={discordLoading} className={primaryBtn}>
+                <Link2 className="w-4 h-4" />
+                <span>{discordLoading ? t.common.loading : t.settings.saveDiscord}</span>
               </button>
+              <button type="button" disabled={discordTesting} onClick={handleTestDiscordNotification} className={secondaryBtn}>
+                <RefreshCw className={`w-4 h-4 ${discordTesting ? 'animate-spin' : ''}`} />
+                <span>{discordTesting ? t.common.loading : t.settings.testDiscord}</span>
+              </button>
+              {isDiscordLinked && (
+                <button
+                  type="button"
+                  disabled={discordLoading}
+                  onClick={handleDisconnectDiscord}
+                  className="w-full py-2 text-sm font-semibold text-rose-700 dark:text-rose-400 hover:underline underline-offset-4 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                >
+                  <Unlink className="w-4 h-4" />
+                  <span>{t.settings.disconnectDiscord}</span>
+                </button>
+              )}
             </div>
           </form>
-        </div>
+        </SubSheet>
       )}
 
-      {/* Tanya AI Sensei Modal */}
+      {/* Report a problem */}
+      {activeSubModal === 'bug' && (
+        <SubSheet
+          title={t.settings.reportBug}
+          subtitle={t.settings.reportBugDesc}
+          lang={language}
+          closeLabel={L('Tutup', 'Close', 'ပိတ်ရန်')}
+          onClose={() => setActiveSubModal(null)}
+        >
+          <form onSubmit={handleSubmitBug} className="space-y-4">
+            <div>
+              <label htmlFor="bug-category" className={labelCls}>
+                {t.settings.issueCategory}
+              </label>
+              <select
+                id="bug-category"
+                value={bugCategory}
+                onChange={(e) => setBugCategory(e.target.value)}
+                className={`${inputCls} cursor-pointer`}
+              >
+                <option value="qna">{t.settings.bugCategories.qna}</option>
+                <option value="audio">{t.settings.bugCategories.audio}</option>
+                <option value="layout">{t.settings.bugCategories.layout}</option>
+                <option value="feature">{t.settings.bugCategories.feature}</option>
+                <option value="other">{t.settings.bugCategories.other}</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="bug-desc" className={labelCls}>
+                {t.settings.detailedDesc}
+              </label>
+              <textarea
+                id="bug-desc"
+                required
+                rows={5}
+                value={bugDesc}
+                onChange={(e) => setBugDesc(e.target.value)}
+                placeholder={t.settings.bugDescPlaceholder}
+                className={`${inputCls} leading-relaxed resize-y`}
+              />
+            </div>
+            <button type="submit" className={primaryBtn}>
+              <Send className="w-4 h-4" />
+              <span>{t.settings.sendReport}</span>
+            </button>
+          </form>
+        </SubSheet>
+      )}
+
+      {/* Profile & password */}
+      {activeSubModal === 'profile' && (
+        <SubSheet
+          title={L('Profil', 'Profile', 'ပရိုဖိုင်')}
+          subtitle={user?.email}
+          lang={language}
+          closeLabel={L('Tutup', 'Close', 'ပိတ်ရန်')}
+          onClose={() => setActiveSubModal(null)}
+        >
+          <form onSubmit={handleSaveProfile} className="space-y-3">
+            <div>
+              <label htmlFor="profile-name" className={labelCls}>
+                {t.settings.displayName}
+              </label>
+              <input
+                id="profile-name"
+                type="text"
+                required
+                value={profileName}
+                onChange={(e) => setProfileName(e.target.value)}
+                className={inputCls}
+              />
+              <p className={`${hintCls} mt-1.5`}>{t.settings.namePublicNote}</p>
+            </div>
+            <button type="submit" className={primaryBtn}>
+              {(t.settings as { saveName?: string }).saveName || L('Simpan nama', 'Save name', 'အမည် သိမ်းရန်')}
+            </button>
+          </form>
+
+          <form onSubmit={handleChangePassword} className="space-y-3 pt-5 border-t border-line dark:border-[#2D2A23]">
+            <p className="eyebrow">{t.settings.changePassword}</p>
+
+            {passwordError && (
+              <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-400">
+                {passwordError}
+              </p>
+            )}
+            {passwordSuccess && (
+              <p role="status" className="text-xs font-medium text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>{passwordSuccess}</span>
+              </p>
+            )}
+
+            <div>
+              <label htmlFor="new-password" className={labelCls}>
+                {t.settings.newPassword}
+              </label>
+              <input
+                id="new-password"
+                type="password"
+                autoComplete="new-password"
+                required
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder={t.settings.passwordMinPlaceholder}
+                className={inputCls}
+              />
+            </div>
+            <div>
+              <label htmlFor="confirm-password" className={labelCls}>
+                {t.settings.confirmPassword}
+              </label>
+              <input
+                id="confirm-password"
+                type="password"
+                autoComplete="new-password"
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder={t.settings.passwordConfirmPlaceholder}
+                className={inputCls}
+              />
+            </div>
+            <button type="submit" disabled={passwordLoading} className={secondaryBtn}>
+              {passwordLoading ? t.settings.savingPassword : t.settings.changePasswordBtn}
+            </button>
+          </form>
+        </SubSheet>
+      )}
+
       <TanyaAiModal isOpen={tanyaAiOpen} onClose={() => setTanyaAiOpen(false)} />
     </>
   );
 };
+
+/* ---------- small building blocks (module scope so inputs keep focus) ---------- */
+
+const inputCls =
+  'w-full px-3 py-2.5 rounded-lg border border-line dark:border-[#2D2A23] bg-paper dark:bg-[#12110E] text-sm text-ink dark:text-[#F1ECE2] placeholder:text-muted/70 focus:outline-hidden focus:border-ink dark:focus:border-[#A8A091] transition-colors';
+const labelCls = 'block text-xs font-semibold text-ink dark:text-[#F1ECE2] mb-1.5';
+const hintCls = 'text-xs leading-relaxed text-muted dark:text-[#A8A091]';
+const primaryBtn =
+  'w-full py-2.5 rounded-lg bg-ink text-paper dark:bg-[#F1ECE2] dark:text-[#12110E] text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer flex items-center justify-center gap-1.5';
+const secondaryBtn =
+  'w-full py-2.5 rounded-lg border border-line dark:border-[#2D2A23] text-sm font-semibold text-ink dark:text-[#F1ECE2] hover:bg-paper dark:hover:bg-[#12110E] disabled:opacity-50 transition-colors cursor-pointer flex items-center justify-center gap-1.5';
+
+interface SegmentedOption {
+  value: string;
+  label: string;
+  icon?: React.ReactNode;
+  disabled?: boolean;
+  title?: string;
+}
+
+/** Underline tabs used for every single-choice preference in the drawer. */
+const Segmented: React.FC<{
+  label: string;
+  options: SegmentedOption[];
+  value: string;
+  onChange: (value: string) => void;
+}> = ({ label, options, value, onChange }) => (
+  <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-x-5 border-b border-line dark:border-[#2D2A23]">
+    {options.map((opt) => {
+      const active = opt.value === value;
+      return (
+        <button
+          key={opt.value}
+          type="button"
+          role="radio"
+          aria-checked={active}
+          disabled={opt.disabled}
+          title={opt.title}
+          onClick={() => onChange(opt.value)}
+          className={`relative -mb-px py-2 flex items-center gap-1.5 text-sm font-semibold transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${
+            active
+              ? 'text-ink dark:text-[#F1ECE2]'
+              : 'text-muted dark:text-[#A8A091] hover:text-ink dark:hover:text-[#F1ECE2]'
+          }`}
+        >
+          {opt.icon}
+          <span>{opt.label}</span>
+          <span
+            aria-hidden="true"
+            className={`absolute left-0 right-0 bottom-0 h-0.5 rounded-full transition-colors ${active ? 'bg-amber-500' : 'bg-transparent'}`}
+          />
+        </button>
+      );
+    })}
+  </div>
+);
+
+const Toggle: React.FC<{
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  label: string;
+  description?: string;
+}> = ({ checked, onChange, label, description }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={checked}
+    onClick={() => onChange(!checked)}
+    className="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
+  >
+    <span>
+      <span className="block text-sm font-semibold text-ink dark:text-[#F1ECE2]">{label}</span>
+      {description && <span className="block text-xs text-muted dark:text-[#A8A091]">{description}</span>}
+    </span>
+    <span
+      aria-hidden="true"
+      className={`relative w-9 h-5 rounded-full shrink-0 transition-colors ${
+        checked ? 'bg-ink dark:bg-[#F1ECE2]' : 'bg-line dark:bg-[#2D2A23]'
+      }`}
+    >
+      <span
+        className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-surface shadow-xs transition-transform ${
+          checked ? 'translate-x-4 dark:bg-[#12110E]' : 'dark:bg-[#A8A091]'
+        }`}
+      />
+    </span>
+  </button>
+);
+
+/** Bottom sheet on phones, centred dialog from sm up. */
+const SubSheet: React.FC<{
+  title: string;
+  subtitle?: string;
+  lang: string;
+  closeLabel: string;
+  onClose: () => void;
+  children: React.ReactNode;
+}> = ({ title, subtitle, lang, closeLabel, onClose, children }) => (
+  <div
+    onClick={(e) => {
+      if (e.target === e.currentTarget) onClose();
+    }}
+    className="fixed inset-0 z-60 flex items-end sm:items-center justify-center sm:p-4 bg-black/45 animate-fade-in notranslate"
+    lang={lang}
+    translate="no"
+  >
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="w-full sm:max-w-sm max-h-[90vh] overflow-y-auto bg-surface dark:bg-[#1B1915] rounded-t-2xl sm:rounded-2xl border border-line dark:border-[#2D2A23] shadow-2xl animate-slide-up"
+    >
+      <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
+        <div className="min-w-0">
+          <h3 className="font-display text-xl font-semibold leading-tight text-ink dark:text-[#F1ECE2]">{title}</h3>
+          {subtitle && <p className="text-xs text-muted dark:text-[#A8A091] mt-0.5 truncate">{subtitle}</p>}
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={closeLabel}
+          className="w-8 h-8 -mr-1.5 rounded-full text-muted dark:text-[#A8A091] hover:text-ink dark:hover:text-[#F1ECE2] flex items-center justify-center cursor-pointer shrink-0"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+      <div className="px-5 pb-6 space-y-5">{children}</div>
+    </div>
+  </div>
+);
+
+const DiscordMark: React.FC<{ className?: string }> = ({ className }) => (
+  <svg className={`${className ?? ''} fill-current`} viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+  </svg>
+);
