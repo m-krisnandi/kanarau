@@ -251,6 +251,10 @@ html[lang="my"] :where(.text-xs, .text-sm, .text-\[10px\], .text-\[11px\], .text
   line-height: 1.7;
 }
 
+html[lang="my"] :where(.font-display, .font-mincho) {
+  line-height: 1.4;
+}
+
 html[lang="my"] .eyebrow {
   letter-spacing: 0;
   text-transform: none;
