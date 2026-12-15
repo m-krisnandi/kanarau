@@ -314,8 +314,11 @@ export const CourseSwitcherModal: React.FC = () => {
     }
   };
 
-  const isMyanmarLang = selectedMyLang === 'my';
-  const isEnLang = selectedMyLang === 'en';
+  // Panel copy stays in the current interface language while choosing; the new
+  // explanation language only takes effect after saving (otherwise every label
+  // flips language the moment a radio is tapped).
+  const isMyanmarLang = currentLanguage === 'my';
+  const isEnLang = currentLanguage === 'en';
   const pick = (id: string, en: string, my: string) => (isMyanmarLang ? my : isEnLang ? en : id);
   // English is being rebuilt as TOEIC / IELTS prep; keep it open only for people already enrolled
   const isComingSoon = (target: TargetOption) => target.code === 'en' && activeTrack !== 'EN';
@@ -350,7 +353,7 @@ export const CourseSwitcherModal: React.FC = () => {
         aria-labelledby="course-switcher-title"
         className="relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto bg-paper dark:bg-[#1B1915] rounded-t-3xl sm:rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] flex flex-col animate-slide-up"
       >
-        <div className="sticky top-0 z-20 flex items-start justify-between gap-3 px-5 pt-5 pb-3 bg-paper dark:bg-[#1B1915]">
+        <div className="sticky top-0 z-20 flex items-start justify-between gap-3 px-5 pt-5 pb-3 mb-3 bg-paper dark:bg-[#1B1915] border-b border-[#E4DBCC] dark:border-[#2D2A23]">
           <div>
             <h2 id="course-switcher-title" className="font-display text-2xl font-medium text-ink dark:text-[#F1ECE2] leading-tight">
               {pick('Kursus & bahasa', 'Course & language', 'သင်တန်းနှင့် ဘာသာစကား')}
@@ -370,6 +373,37 @@ export const CourseSwitcherModal: React.FC = () => {
         </div>
 
         <div className="px-5 pb-5 space-y-6 flex-1">
+          <section>
+            <h3 className="eyebrow mb-2">{pick('Dijelaskan dalam', 'Explained in', 'ရှင်းပြမည့် ဘာသာ')}</h3>
+            <div className="grid grid-cols-3 gap-2" role="radiogroup">
+              {MY_LANG_OPTIONS.map((opt) => {
+                const isSelected = selectedMyLang === opt.code;
+                return (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => {
+                      setSelectedMyLang(opt.code);
+                      if (opt.code === selectedTarget) {
+                        const fallback = TARGET_COURSES.find((c) => c.code !== opt.code && !isComingSoon(c));
+                        if (fallback) handleSelectTarget(fallback);
+                      }
+                    }}
+                    className={`h-11 px-2 rounded-xl border text-sm font-semibold truncate transition-colors ${
+                      isSelected
+                        ? 'border-indigo-700 bg-indigo-50 text-indigo-800 dark:border-indigo-300 dark:bg-indigo-950/50 dark:text-indigo-200'
+                        : 'border-[#E4DBCC] dark:border-[#2D2A23] text-ink dark:text-[#F1ECE2] hover:border-[#CFC3AF]'
+                    }`}
+                  >
+                    {opt.nativeName}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
           <section>
             <h3 className="eyebrow mb-2">{pick('Saya ingin belajar', 'I want to learn', 'လေ့လာလိုသော ဘာသာ')}</h3>
             <div className="space-y-2">
@@ -419,31 +453,6 @@ export const CourseSwitcherModal: React.FC = () => {
                       <span className="block text-sm font-semibold text-ink dark:text-[#F1ECE2]">{levelTitle}</span>
                       <span className="block text-xs text-muted dark:text-[#A8A091] truncate">{levelDesc}</span>
                     </span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          <section>
-            <h3 className="eyebrow mb-2">{pick('Dijelaskan dalam', 'Explained in', 'ရှင်းပြမည့် ဘာသာ')}</h3>
-            <div className="grid grid-cols-3 gap-2" role="radiogroup">
-              {MY_LANG_OPTIONS.map((opt) => {
-                const isSelected = selectedMyLang === opt.code;
-                return (
-                  <button
-                    key={opt.code}
-                    type="button"
-                    role="radio"
-                    aria-checked={isSelected}
-                    onClick={() => setSelectedMyLang(opt.code)}
-                    className={`h-11 px-2 rounded-xl border text-sm font-semibold truncate transition-colors ${
-                      isSelected
-                        ? 'border-indigo-700 bg-indigo-50 text-indigo-800 dark:border-indigo-300 dark:bg-indigo-950/50 dark:text-indigo-200'
-                        : 'border-[#E4DBCC] dark:border-[#2D2A23] text-ink dark:text-[#F1ECE2] hover:border-[#CFC3AF]'
-                    }`}
-                  >
-                    {opt.nativeName}
                   </button>
                 );
               })}

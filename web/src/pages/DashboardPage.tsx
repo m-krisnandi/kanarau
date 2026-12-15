@@ -80,6 +80,7 @@ export const DashboardPage: React.FC = () => {
             deck_id: cd.id,
             deck_name: cd.title || cd.title_target,
             name: cd.title || cd.title_target,
+            title_target: cd.title_target,
             day_number: cd.day_number,
             jlpt_level: activeLevel,
             total_kotoba: cd.item_count,
@@ -388,6 +389,9 @@ export const DashboardPage: React.FC = () => {
   const deckProgress = Math.min(100, Math.round(activeDeck?.progress_percent || 0));
   const dayProgress = isJapanese ? Math.round((cycleInfo.completedCount / 4) * 100) : cycleInfo.isDayFullyComplete ? 100 : deckProgress;
   const deckTitle: string = activeDeck?.deck_name || activeDeck?.name || '';
+  // Lesson title written in the language being learned (seed data appends a gloss in brackets)
+  const rawTargetTitle: string = (activeDeck?.title_target || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+  const targetTitle = !isJapanese && rawTargetTitle && rawTargetTitle !== deckTitle ? rawTargetTitle : '';
   const minutes = Math.max(5, Math.round((cycleInfo.targetWordsCount || 10) * 0.6));
 
   const quickLaunchLabel = useMemo(() => {
@@ -528,11 +532,11 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <>
-      <div className="pt-5 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] max-w-md mx-auto w-full space-y-8">
+      <div className="pt-5 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] lg:pb-16 max-w-md md:max-w-2xl lg:max-w-none mx-auto w-full space-y-8 lg:space-y-0 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-10 lg:items-start lg:pt-10">
         {/* Greeting */}
-        <header className="animate-rise">
+        <header className="animate-rise lg:col-span-2">
           <p className="eyebrow">{dateLabel}</p>
-          <h1 className="font-display text-[2rem] leading-[1.1] font-medium text-ink dark:text-[#F1ECE2] mt-1.5">
+          <h1 className="font-display text-[2rem] lg:text-[2.75rem] leading-[1.1] font-medium text-ink dark:text-[#F1ECE2] mt-1.5">
             {greetingWord}, <span className="marker">{firstName}</span>.
           </h1>
           <p className="text-sm text-muted dark:text-[#A8A091] mt-2">
@@ -563,7 +567,19 @@ export const DashboardPage: React.FC = () => {
             <span className="text-xs font-semibold tabular-nums text-muted dark:text-[#A8A091]">{dayProgress}%</span>
           </div>
 
-          <h2 id="today-title" className="font-display text-[1.625rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-2">
+          {targetTitle && !cycleInfo.isDayFullyComplete && (
+            <p lang={targetLanguage} className="font-display text-[1.875rem] leading-snug font-medium text-ink dark:text-[#F1ECE2] mt-2">
+              {targetTitle}
+            </p>
+          )}
+          <h2
+            id="today-title"
+            className={
+              targetTitle && !cycleInfo.isDayFullyComplete
+                ? 'text-[15px] font-semibold text-ink/80 dark:text-[#D9D2C5] mt-1'
+                : 'font-display text-[1.625rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-2'
+            }
+          >
             {cycleInfo.isDayFullyComplete
               ? pick(`Hari ${day} selesai.`, `Day ${day} done.`, `နေ့ ${day} ပြီးပါပြီ။`)
               : isJapanese
@@ -632,6 +648,7 @@ export const DashboardPage: React.FC = () => {
           </button>
         </section>
 
+        <div className="space-y-8">
         {/* Secondary actions as a quiet list */}
         <section className="animate-rise [animation-delay:120ms]">
           <ul className="border-y border-[#E4DBCC] dark:border-[#2D2A23] divide-y divide-[#E4DBCC] dark:divide-[#2D2A23]">
@@ -694,6 +711,7 @@ export const DashboardPage: React.FC = () => {
             {pick('akurasi', 'accuracy', 'တိကျမှု')}
           </p>
         </section>
+      </div>
       </div>
 
       <TanyaAiModal isOpen={aiModalOpen} onClose={() => setAiModalOpen(false)} />

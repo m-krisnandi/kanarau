@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useReviewStore } from '@/stores/reviewStore';
 import { Menu, Flame, ChevronDown, Check, ArrowLeftRight } from 'lucide-react';
 import { useAuthStore } from '@/stores/authStore';
 import { useTranslation } from '@/stores/languageStore';
@@ -35,6 +36,8 @@ const STREAK_TITLE: Record<Language, (n: number) => string> = {
 
 export const Navbar: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const pendingCount = useReviewStore((state) => state.pendingCount);
   const user = useAuthStore((state) => state.user);
   const currentLevel = (useAuthStore((state) => state.currentLevel) || user?.current_level || 'N2') as JLPTLevel;
   const setLevel = useAuthStore((state) => state.setLevel);
@@ -81,7 +84,7 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-30 glass-nav border-b border-[#E4DBCC] dark:border-[#2D2A23] pt-[env(safe-area-inset-top,0px)]">
-        <div className="max-w-md mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+        <div className="max-w-md md:max-w-2xl lg:max-w-5xl mx-auto px-3 sm:px-4 lg:px-8 h-14 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -148,6 +151,31 @@ export const Navbar: React.FC = () => {
               )}
             </div>
           </div>
+
+          {/* Desktop: primary navigation lives in the header instead of a bottom tab bar */}
+          <nav className="hidden lg:flex items-center gap-1 mx-auto" aria-label="Main">
+            {[
+              { to: '/', label: t.nav.belajar, active: location.pathname === '/' || location.pathname.startsWith('/belajar') },
+              { to: '/review', label: t.nav.review, active: location.pathname.startsWith('/review'), badge: pendingCount },
+              { to: '/jisho', label: t.nav.jisho, active: location.pathname.startsWith('/jisho') },
+              { to: '/progress', label: t.nav.statistik, active: location.pathname.startsWith('/progress') },
+            ].map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                aria-current={item.active ? 'page' : undefined}
+                className={`relative px-3 h-14 flex items-center gap-1.5 text-sm transition-colors ${
+                  item.active ? 'text-ink dark:text-[#F1ECE2] font-semibold' : 'text-muted dark:text-[#A8A091] hover:text-ink dark:hover:text-[#F1ECE2] font-medium'
+                }`}
+              >
+                {item.label}
+                {item.badge ? (
+                  <span className="bg-rose-600 text-white text-[10px] font-bold px-1.5 rounded-full tabular-nums">{item.badge}</span>
+                ) : null}
+                <span className={`absolute bottom-0 left-3 right-3 h-[3px] rounded-t-full bg-amber-400 ${item.active ? 'opacity-100' : 'opacity-0'}`} />
+              </NavLink>
+            ))}
+          </nav>
 
           <div className="flex items-center gap-1 shrink-0">
             <span

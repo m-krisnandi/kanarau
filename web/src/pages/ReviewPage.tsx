@@ -618,7 +618,7 @@ export const ReviewPage: React.FC = () => {
 
   // --- OVERVIEW SCREEN ---
   return (
-    <div className="space-y-7 pt-4 pb-24 max-w-md mx-auto">
+    <div className="space-y-7 pt-4 pb-24 max-w-md md:max-w-2xl mx-auto">
       <header>
         <p className="eyebrow">{t.review.subtitle}</p>
         <h1 className="font-display text-[2rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-1">{t.review.title}</h1>

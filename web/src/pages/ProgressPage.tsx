@@ -198,7 +198,7 @@ const JlptProgressView: React.FC = () => {
   const levels: JLPTLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
   return (
-    <div className="space-y-7 pb-24 max-w-md mx-auto">
+    <div className="space-y-7 pb-24 max-w-md md:max-w-2xl mx-auto">
       <header className="pt-4">
         <p className="eyebrow">JLPT {currentLevel}</p>
         <h1 className="font-display text-[2rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-1">{t.progress.title}</h1>

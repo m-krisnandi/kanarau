@@ -108,7 +108,7 @@ export const CourseDictionaryView: React.FC = () => {
   }, [results, level]);
 
   return (
-    <div className="pb-24 max-w-md mx-auto">
+    <div className="pb-24 max-w-md md:max-w-2xl mx-auto">
       <header className="pt-4 pb-4">
         <p className="eyebrow">{courseName}</p>
         <h1 className="font-display text-[2rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-1">{copy.title}</h1>

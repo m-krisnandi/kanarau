@@ -366,7 +366,7 @@ export const BelajarPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6 pt-4 pb-24 max-w-md mx-auto">
+    <div className="space-y-6 pt-4 pb-24 max-w-md md:max-w-2xl mx-auto">
       <header>
         <p className="eyebrow">{activeTrack === 'JA' ? 'JLPT' : trackTitle}</p>
         <div className="flex items-baseline justify-between gap-3 mt-1">

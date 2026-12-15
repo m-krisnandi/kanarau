@@ -126,7 +126,7 @@ export const CourseProgressView: React.FC = () => {
   ];
 
   return (
-    <div className="pt-4 pb-24 space-y-7">
+    <div className="pt-4 pb-24 space-y-7 max-w-md md:max-w-2xl mx-auto">
       <header>
         <p className="eyebrow">
           {trackName} · {formatCourseLevel(activeTrack, activeLevel, language)}

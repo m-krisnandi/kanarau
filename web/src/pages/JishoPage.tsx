@@ -124,7 +124,7 @@ const JlptDictionaryView: React.FC = () => {
   const remainingCount = filteredResults.length - visibleCount;
 
   return (
-    <div className="space-y-4 pt-4 pb-24 max-w-md mx-auto">
+    <div className="space-y-4 pt-4 pb-24 max-w-md md:max-w-2xl mx-auto">
       <header>
         <p className="eyebrow">JLPT N5 – N1</p>
         <h1 className="font-display text-[2rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-1">{t.jisho.title}</h1>

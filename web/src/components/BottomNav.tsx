@@ -28,8 +28,8 @@ export const BottomNav: React.FC = () => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-[#E4DBCC] dark:border-[#2D2A23] pb-[env(safe-area-inset-bottom,0px)]">
-      <div className="max-w-md mx-auto grid grid-cols-4 px-2">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-[#E4DBCC] dark:border-[#2D2A23] pb-[env(safe-area-inset-bottom,0px)]">
+      <div className="max-w-md md:max-w-2xl mx-auto grid grid-cols-4 px-2">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = item.isActive;
