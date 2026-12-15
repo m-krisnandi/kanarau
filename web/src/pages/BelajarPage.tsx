@@ -499,7 +499,7 @@ export const BelajarPage: React.FC = () => {
               </p>
             </div>
           </div>
-          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-600 text-white">
+          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-600 text-white whitespace-nowrap shrink-0">
             {decks.length} {language === 'my' ? 'ခု' : language === 'en' ? 'Decks' : 'Deck'}
           </span>
         </div>
@@ -597,7 +597,7 @@ export const BelajarPage: React.FC = () => {
                       onClick={() => toggleWeek(wg.weekNum)}
                       className={`card-washi rounded-2xl p-3.5 border cursor-pointer flex flex-col space-y-1.5 shadow-2xs transition-colors ${
                         wg.isActive
-                          ? "border-indigo-200/90 bg-indigo-50/30 hover:border-indigo-300"
+                          ? "border-indigo-200/90 bg-indigo-50/30 hover:border-indigo-300 dark:bg-indigo-950/40 dark:border-indigo-800/50"
                           : "border-[#EFEAE2] hover:border-stone-300"
                       }`}
                     >
@@ -606,8 +606,8 @@ export const BelajarPage: React.FC = () => {
                           <span
                             className={`w-5 h-5 rounded-md flex items-center justify-center ${
                               wg.isActive
-                                ? "bg-indigo-100 text-indigo-700"
-                                : "bg-stone-100 text-stone-700"
+                                ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300"
+                                : "bg-stone-100 text-stone-700 dark:bg-slate-800/60 dark:text-slate-200"
                             }`}
                           >
                             {isOpen ? (
@@ -623,10 +623,10 @@ export const BelajarPage: React.FC = () => {
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                             wg.isCompleted
-                              ? "text-emerald-700 bg-emerald-50 border-emerald-100"
+                              ? "text-emerald-700 bg-emerald-50 border-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300"
                               : wg.isActive
-                              ? "text-indigo-700 bg-indigo-50 border-indigo-200"
-                              : "text-stone-600 bg-stone-50 border-stone-200"
+                              ? "text-indigo-700 bg-indigo-50 border-indigo-200 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300"
+                              : "text-stone-600 bg-stone-50 border-stone-200 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-200"
                           }`}
                         >
                           {wg.isCompleted
