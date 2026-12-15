@@ -429,12 +429,12 @@ export const ReviewPage: React.FC = () => {
           <span className="text-xs font-bold text-[#78716C]">
             {currentIndex + 1} / {queue.length}
           </span>
-          <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100">
+          <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
              {t.common.spacedReview}
           </span>
         </div>
 
-        <div className="w-full bg-[#EFEAE2] h-1.5 rounded-full overflow-hidden">
+        <div className="w-full bg-[#EFEAE2] h-1.5 rounded-full overflow-hidden dark:bg-slate-800/60">
           <div
             className="bg-indigo-600 h-full transition-all duration-300 rounded-full"
             style={{ width: `${progressPercent}%` }}
@@ -473,9 +473,9 @@ export const ReviewPage: React.FC = () => {
                 onClick={() => handleSelectChoice(choice)}
                 className={`w-full p-4 rounded-xl text-left font-medium text-xs sm:text-sm transition-all border flex items-center justify-between cursor-pointer ${
                   isCorrectAnswer
-                    ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold shadow-xs'
+                    ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold shadow-xs dark:bg-emerald-950/40 dark:text-emerald-300'
                     : isWrongSelected
-                    ? 'bg-rose-50 border-rose-400 text-rose-900 shadow-xs'
+                    ? 'bg-rose-50 border-rose-400 text-rose-900 shadow-xs dark:bg-rose-950/40 dark:text-rose-300'
                     : 'card-washi card-washi-hover text-[#292524] hover:bg-[#FAF8F5]'
                 }`}
               >
@@ -493,7 +493,7 @@ export const ReviewPage: React.FC = () => {
             {currentCard?.kotoba && (
               <button
                 onClick={() => setActiveKotoba(currentCard.kotoba)}
-                className="w-full py-2.5 bg-indigo-50/80 hover:bg-indigo-100/80 text-indigo-800 font-bold rounded-xl border border-indigo-200/80 transition-colors text-xs flex items-center justify-center space-x-1.5 cursor-pointer shadow-2xs"
+                className="w-full py-2.5 bg-indigo-50/80 hover:bg-indigo-100/80 text-indigo-800 font-bold rounded-xl border border-indigo-200/80 transition-colors text-xs flex items-center justify-center space-x-1.5 cursor-pointer shadow-2xs dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300"
               >
                 <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
                 <span>{t.review.openDetail}</span>
@@ -591,7 +591,7 @@ export const ReviewPage: React.FC = () => {
             </span>
             <span className="text-indigo-700 font-extrabold">{userLvl.totalXp} EXP</span>
           </div>
-          <div className="w-full bg-[#EFEAE2] h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-[#EFEAE2] h-2 rounded-full overflow-hidden dark:bg-slate-800/60">
             <div
               className="bg-gradient-to-r from-indigo-500 to-purple-600 h-full rounded-full transition-all duration-500"
               style={{ width: `${userLvl.progressPercent}%` }}
@@ -627,7 +627,7 @@ export const ReviewPage: React.FC = () => {
       </div>
 
       <div className="card-washi rounded-2xl p-5 sm:p-6 border border-[#EFEAE2] text-center space-y-4 shadow-xs">
-        <div className="w-14 h-14 bg-indigo-50 text-indigo-700 rounded-2xl mx-auto flex items-center justify-center border border-indigo-100">
+        <div className="w-14 h-14 bg-indigo-50 text-indigo-700 rounded-2xl mx-auto flex items-center justify-center border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
           <RotateCcw className="w-7 h-7" />
         </div>
 
@@ -720,13 +720,13 @@ export const ReviewPage: React.FC = () => {
       </div>
 
       {weakWords.length > 0 && (
-        <div className="card-washi rounded-2xl p-4 border border-rose-100 bg-rose-50/30 space-y-3">
+        <div className="card-washi rounded-2xl p-4 border border-rose-100 bg-rose-50/30 space-y-3 dark:bg-rose-950/40 dark:border-rose-800/50">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-xs font-bold text-rose-900">{t.ai.weakLabel(currentLevel)}</h2>
               <p className="text-[10px] text-rose-700/80">{t.ai.weakDesc}</p>
             </div>
-            <span className="text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">{weakWords.length}</span>
+            <span className="text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full dark:bg-rose-950/40 dark:text-rose-300">{weakWords.length}</span>
           </div>
 
           <button

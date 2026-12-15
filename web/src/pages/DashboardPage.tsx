@@ -505,13 +505,7 @@ export const DashboardPage: React.FC = () => {
                   {t.dashboard.countdown(countdownDays)}
                 </span>
               </div>
-            ) : (
-              <div className="text-right shrink-0">
-                <span className="text-[9px] sm:text-[10px] font-bold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800/60 px-2 sm:px-2.5 py-0.5 rounded-lg border border-indigo-200 block shadow-2xs">
-                  {levelLabel}
-                </span>
-              </div>
-            )}
+            ) : null}
           </div>
 
           <div className="mt-1.5 flex items-baseline justify-between">
@@ -545,39 +539,6 @@ export const DashboardPage: React.FC = () => {
           onOpenAi={() => setAiModalOpen(true)}
           onOpenCourseModal={() => setModalOpen(true)}
         />
-
-        {/* Tanya AI Card */}
-        <div
-          onClick={() => setAiModalOpen(true)}
-          className="card-washi rounded-2xl px-3 py-2 sm:py-2.5 border border-indigo-100/90 dark:border-indigo-900/50 bg-gradient-to-r from-indigo-50/70 via-white to-amber-50/30 dark:from-[#151D2E] dark:via-[#151D2E] dark:to-purple-950/20 cursor-pointer flex items-center justify-between shadow-2xs hover:border-indigo-300 dark:hover:border-indigo-500 transition-all group active:scale-98"
-        >
-          <div className="flex items-center space-x-2.5 min-w-0">
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white flex items-center justify-center shadow-xs shrink-0">
-              <Sparkles className="w-3.5 h-3.5 fill-white" />
-            </div>
-            <div className="min-w-0">
-              <h4 className="font-bold text-xs sm:text-sm text-[#1E1B18] dark:text-slate-100 font-mincho leading-tight">
-                {activeTrack === 'JA'
-                  ? t.dashboard.tanyaAiTitle
-                  : language === 'my'
-                  ? 'AI ဆရာကို မေးမြန်းပါ'
-                  : language === 'en'
-                  ? 'Ask AI Tutor'
-                  : 'Tanya AI'}
-              </h4>
-              <p className="text-[10px] sm:text-[11px] text-[#78716C] dark:text-slate-400 truncate mt-0.5">
-                {activeTrack === 'JA'
-                  ? t.dashboard.tanyaAiDesc
-                  : language === 'my'
-                  ? 'စကားပြောဆိုမှု၊ သဒ္ဒါနှင့် အသုံးအနှုန်းများကို AI ဆရာအား မေးမြန်းပါ'
-                  : language === 'en'
-                  ? 'Ask AI tutor about grammar, vocabulary and conversation.'
-                  : 'Tanyakan tata bahasa, percakapan, dan kosakata ke AI.'}
-              </p>
-            </div>
-          </div>
-          <ChevronRight className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform shrink-0 ml-2" />
-        </div>
 
         {/* Pola 2 Sesi Harian & 4 Pilar Ujian (Exclusively for Japanese JLPT track) */}
         {activeTrack === 'JA' && (

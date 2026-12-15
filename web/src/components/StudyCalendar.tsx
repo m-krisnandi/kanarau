@@ -2,6 +2,7 @@ import React from 'react';
 import type { MonthlyCalendar } from '@/types';
 import { ChevronLeft, ChevronRight, Flame, Calendar as CalendarIcon, Clock, Award } from 'lucide-react';
 import { useTranslation } from '@/stores/languageStore';
+import { useAuthStore } from '@/stores/authStore';
 
 interface Props {
   calendar: MonthlyCalendar | null;
@@ -23,6 +24,13 @@ export const StudyCalendar: React.FC<Props> = ({
   onNextMonth,
 }) => {
   const { t, language } = useTranslation();
+  // Days before the account existed are not "missed" — a new learner should not open the app to a wall of failures.
+  const createdAt = useAuthStore((state) => state.user?.created_at);
+  const startYMD = (() => {
+    const d = createdAt ? new Date(createdAt) : null;
+    if (!d || Number.isNaN(d.getTime())) return '';
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  })();
   const monthNames = t.calendar.monthNames;
 
   const studiedDays = calendar?.days.filter((d) => d.studied).length || 0;
@@ -119,7 +127,7 @@ export const StudyCalendar: React.FC<Props> = ({
             (dayYear === todayYear && dayMonth < todayMonth) ||
             (dayYear === todayYear && dayMonth === todayMonth && dayNum < todayDate);
 
-          const isMissed = !day.studied && isPast;
+          const isMissed = !day.studied && isPast && (!startYMD || day.date >= startYMD);
 
           return (
             <div

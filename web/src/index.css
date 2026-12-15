@@ -44,13 +44,14 @@
 
 /* Glass & Card styles */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.85);
+  /* Near-opaque so scrolled content never reads through the navigation */
+  background: rgba(253, 251, 248, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
 
 html.dark .glass-nav {
-  background: rgba(11, 15, 25, 0.9);
+  background: rgba(11, 15, 25, 0.96);
   border-bottom-color: #1E293B !important;
 }
 

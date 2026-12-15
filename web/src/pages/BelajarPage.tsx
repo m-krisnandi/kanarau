@@ -311,8 +311,8 @@ export const BelajarPage: React.FC = () => {
           isLocked
             ? 'bg-[#F7F5F0]/60 border-[#E5DFD5] opacity-75'
             : isToday
-            ? 'bg-white border-indigo-200 ring-1 ring-indigo-200/50 shadow-xs hover:border-indigo-300'
-            : 'bg-white border-[#EFEAE2] hover:border-amber-300'
+            ? 'bg-white border-indigo-200 ring-1 ring-indigo-200/50 shadow-xs hover:border-indigo-300 dark:bg-[#151D2E] dark:border-indigo-800/50'
+            : 'bg-white border-[#EFEAE2] hover:border-amber-300 dark:bg-[#151D2E] dark:border-[#232F46]'
         }`}
       >
         <div className="flex items-start justify-between">
@@ -322,8 +322,8 @@ export const BelajarPage: React.FC = () => {
                 isLocked
                   ? 'bg-[#EAE4D9] text-[#8C827A]'
                   : isToday
-                  ? 'bg-indigo-50 text-indigo-600 border border-indigo-100'
-                  : 'bg-amber-50 text-amber-700 border border-amber-100'
+                  ? 'bg-indigo-50 text-indigo-600 border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300'
+                  : 'bg-amber-50 text-amber-700 border border-amber-100 dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300'
               }`}
             >
               {isLocked ? (
@@ -339,7 +339,7 @@ export const BelajarPage: React.FC = () => {
                   {deck.name}
                 </h3>
                 {isToday && (
-                  <span className="text-[9px] font-extrabold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-sm border border-indigo-100">
+                  <span className="text-[9px] font-extrabold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-sm border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
                     {t.belajar.todayBadge}
                   </span>
                 )}
@@ -374,7 +374,7 @@ export const BelajarPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-2.5 w-full bg-[#EFEAE2] h-1 rounded-full overflow-hidden">
+        <div className="mt-2.5 w-full bg-[#EFEAE2] h-1 rounded-full overflow-hidden dark:bg-slate-800/60">
           <div
             className={`h-full rounded-full transition-all ${
               isToday
@@ -507,7 +507,7 @@ export const BelajarPage: React.FC = () => {
 
       {/* Locked Alert Banner */}
       {lockedAlert && (
-        <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start space-x-2 animate-fade-in shadow-2xs">
+        <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start space-x-2 animate-fade-in shadow-2xs dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
           <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <div className="flex-1">
             <p className="font-semibold">{lockedAlert}</p>
@@ -558,7 +558,7 @@ export const BelajarPage: React.FC = () => {
                        const firstDeck = standardDecks.find((d) => d.day_number === currentTodayDay) || standardDecks[0];
                        if (firstDeck) navigate(`/study-session/${firstDeck.id}?mode=diagnostic`);
                      }}
-                     className="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-1 rounded-lg cursor-pointer"
+                     className="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-1 rounded-lg cursor-pointer dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300"
                    >
                      {t.studySession.diagnosticMode}
                    </button>
@@ -567,7 +567,7 @@ export const BelajarPage: React.FC = () => {
                        const firstDeck = standardDecks.find((d) => d.day_number === currentTodayDay) || standardDecks[0];
                        if (firstDeck) navigate(`/study-session/${firstDeck.id}?mode=exam`);
                      }}
-                     className="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-1 rounded-lg cursor-pointer"
+                     className="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-1 rounded-lg cursor-pointer dark:bg-rose-950/40 dark:border-rose-800/50 dark:text-rose-300"
                    >
                      {t.studySession.examMode}
                    </button>
@@ -643,7 +643,7 @@ export const BelajarPage: React.FC = () => {
                         </span>
                       </div>
 
-                      <div className="w-full bg-[#EFEAE2] h-1 rounded-full overflow-hidden">
+                      <div className="w-full bg-[#EFEAE2] h-1 rounded-full overflow-hidden dark:bg-slate-800/60">
                         <div
                           className={`h-full rounded-full transition-all ${
                             wg.isCompleted
@@ -683,8 +683,8 @@ export const BelajarPage: React.FC = () => {
       {/* Preview Kotoba Modal for a Deck */}
       {activeDeckModal && (
         <div onClick={(e) => { if (e.target === e.currentTarget) setActiveDeckModal(null); }} className="fixed inset-0 z-50 overflow-hidden flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 backdrop-blur-[2px]">
-          <div onClick={(e) => e.stopPropagation()} className="bg-[#FAF8F5] rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden border border-[#EFEAE2] shadow-2xl animate-slide-up">
-            <div className="p-4 border-b border-[#EFEAE2] flex items-center justify-between bg-white">
+          <div onClick={(e) => e.stopPropagation()} className="bg-[#FAF8F5] rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden border border-[#EFEAE2] shadow-2xl animate-slide-up dark:bg-slate-800/60">
+            <div className="p-4 border-b border-[#EFEAE2] flex items-center justify-between bg-white dark:bg-[#151D2E] dark:border-[#232F46]">
               <div>
                 <h3 className="font-bold text-base font-mincho text-[#1E1B18]">
                   {activeDeckModal.name}
@@ -706,7 +706,7 @@ export const BelajarPage: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setActiveDeckModal(null)}
-                  className="w-8 h-8 rounded-full bg-[#EFEAE2]/60 hover:bg-[#E2DDD5] text-[#57534E] flex items-center justify-center text-xs font-bold cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#EFEAE2]/60 hover:bg-[#E2DDD5] text-[#57534E] flex items-center justify-center text-xs font-bold cursor-pointer dark:bg-slate-800/60"
                 >
                   ✕
                 </button>

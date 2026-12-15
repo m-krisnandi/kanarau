@@ -364,16 +364,16 @@ export const CourseSwitcherModal: React.FC = () => {
           {/* Step 1: My Language (Native / Interface) */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+              <span className="text-[13px] font-bold text-stone-800 dark:text-slate-200 flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5" />
                 {isMyanmarLang
-                  ? '၁။ ကျွန်ုပ်၏ မိခင်ဘာသာစကား (My Language)'
+                  ? '၁။ ကျွန်ုပ်၏ မိခင်ဘာသာစကား'
                   : isEnLang
-                  ? '1. My Native / Explanation Language'
-                  : '1. Bahasa Saya (Bahasa Pengantar & Penjelasan)'}
+                  ? '1. Explanation language'
+                  : '1. Bahasa pengantar'}
               </span>
               <span className="text-[11px] text-stone-400 dark:text-slate-500">
-                {isMyanmarLang ? 'ရှင်းလင်းချက်များ ထွက်ပေါ်မည့် ဘာသာစကား' : 'Penjelasan materi & AI'}
+                {isMyanmarLang ? 'ရှင်းလင်းချက်များ ထွက်ပေါ်မည့် ဘာသာစကား' : isEnLang ? 'Used for explanations & AI' : 'Untuk penjelasan & AI'}
               </span>
             </div>
 
@@ -407,16 +407,16 @@ export const CourseSwitcherModal: React.FC = () => {
           {/* Step 2: Target Learning Language */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <span className="text-[13px] font-bold text-stone-800 dark:text-slate-200 flex items-center gap-1.5">
                 <GraduationCap className="w-3.5 h-3.5" />
                 {isMyanmarLang
-                  ? '၂။ ကျွန်ုပ် သင်ယူလိုသော ဘာသာစကား (I Want to Learn)'
+                  ? '၂။ ကျွန်ုပ် သင်ယူလိုသော ဘာသာစကား'
                   : isEnLang
-                  ? '2. Target Language to Master'
-                  : '2. Saya Ingin Belajar (Target Bahasa)'}
+                  ? '2. I want to learn'
+                  : '2. Saya ingin belajar'}
               </span>
               <span className="text-[11px] text-stone-400 dark:text-slate-500">
-                {isMyanmarLang ? 'လေ့လာလိုသည့် ဘာသာစကား' : 'Materi yang akan dipelajari'}
+                {isMyanmarLang ? 'လေ့လာလိုသည့် ဘာသာစကား' : isEnLang ? 'What you will study' : 'Materi yang dipelajari'}
               </span>
             </div>
 
@@ -456,8 +456,8 @@ export const CourseSwitcherModal: React.FC = () => {
                       <p className="font-extrabold text-xs text-stone-900 dark:text-white leading-tight">
                         {targetTitle}
                       </p>
-                      <p className="text-[10px] text-stone-400 dark:text-slate-400 font-mono mt-0.5">
-                        Track: {target.trackCode}
+                      <p className="text-[11px] text-stone-500 dark:text-slate-400 mt-0.5">
+                        {isMyanmarLang ? `အဆင့် ${target.levels.length} ဆင့်` : isEnLang ? `${target.levels.length} levels` : `${target.levels.length} level`}
                       </p>
                     </div>
                   </button>
@@ -469,13 +469,13 @@ export const CourseSwitcherModal: React.FC = () => {
           {/* Step 3: Choose Level */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+              <span className="text-[13px] font-bold text-stone-800 dark:text-slate-200 flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5" />
                 {isMyanmarLang
-                  ? '၃။ စတင်မည့် အဆင့် / Level ရွေးချယ်ပါ'
+                  ? '၃။ စတင်မည့် အဆင့် ရွေးချယ်ပါ'
                   : isEnLang
-                  ? '3. Select Proficiency Level'
-                  : '3. Pilih Tingkat Kemahiran / Level'}
+                  ? '3. Choose your level'
+                  : '3. Pilih level'}
               </span>
             </div>
 

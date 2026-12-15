@@ -523,14 +523,14 @@ const JlptProgressView: React.FC = () => {
           </div>
 
           {/* Level Filter Pills */}
-          <div className="flex items-center bg-[#EFEAE2]/60 p-0.5 rounded-lg border border-[#E5DFD5]">
+          <div className="flex items-center bg-[#EFEAE2]/60 p-0.5 rounded-lg border border-[#E5DFD5] dark:bg-slate-800/60">
             {levels.map((lvl) => (
               <button
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
                 className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-colors cursor-pointer ${
                   selectedLevel === lvl
-                    ? 'bg-white text-indigo-700 shadow-2xs'
+                    ? 'bg-white text-indigo-700 shadow-2xs dark:bg-[#151D2E] dark:text-indigo-300'
                     : 'text-[#78716C] hover:text-[#1E1B18]'
                 }`}
               >
@@ -577,7 +577,7 @@ const JlptProgressView: React.FC = () => {
                   </div>
 
                   {/* Multi-segment SRS Progress Bar */}
-                  <div className="w-full bg-[#EFEAE2] h-1.5 rounded-full overflow-hidden flex">
+                  <div className="w-full bg-[#EFEAE2] h-1.5 rounded-full overflow-hidden flex dark:bg-slate-800/60">
                     <div
                       className="bg-emerald-500 h-full transition-all"
                       style={{ width: `${masteredPct}%` }}
@@ -597,13 +597,13 @@ const JlptProgressView: React.FC = () => {
 
                   {/* SRS Breakdown Badges */}
                   <div className="flex items-center space-x-2 text-[10px]">
-                    <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100 font-medium">
+                    <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100 font-medium dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
                       {mastered} {t.progress.masteredTag}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-100 font-medium">
+                    <span className="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-100 font-medium dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
                       {reviewing} {t.progress.reviewingTag}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100 font-medium">
+                    <span className="px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100 font-medium dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
                       {learning} {t.progress.learningTag}
                     </span>
                   </div>

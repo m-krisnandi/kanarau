@@ -47,36 +47,32 @@ export const LandingPage: React.FC = () => {
       <header className="sticky top-0 z-40 backdrop-blur-md bg-warm-50/90 dark:bg-[#0B0F19]/90 border-b border-warm-200/80 dark:border-[#1E293B] px-4 py-3">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           {/* Brand */}
-          <div className="flex items-center space-x-2.5">
-            <span className="text-2xl font-extrabold font-jp tracking-tight text-indigo-700 dark:text-indigo-400">
+          <div className="flex items-center space-x-2.5 shrink-0">
+            <span className="text-2xl font-extrabold font-jp tracking-tight text-indigo-700 dark:text-indigo-400 whitespace-nowrap">
               仮習う
             </span>
-            <div className="flex items-center space-x-1.5">
-              <span className="font-extrabold text-sm text-stone-900 dark:text-white tracking-tight">
-                Kanarau
-              </span>
-              <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-                N5 - N1
-              </span>
-            </div>
+            <span className="hidden sm:inline font-extrabold text-sm text-stone-900 dark:text-white tracking-tight">
+              Kanarau
+            </span>
           </div>
 
           {/* Right Controls: Language Selector + Theme Toggle + Login / Register */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-1.5 sm:space-x-3 min-w-0">
             {/* Language Selector Pills */}
             <div className="flex items-center bg-stone-100 dark:bg-[#1E293B] p-0.5 rounded-xl border border-stone-200 dark:border-[#232F46]">
               {LANGUAGE_OPTIONS.map((opt) => (
                 <button
                   key={opt.code}
                   onClick={() => setLanguage(opt.code)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                     language === opt.code
                       ? 'bg-white dark:bg-[#0B0F19] text-indigo-700 dark:text-indigo-400 shadow-2xs'
                       : 'text-stone-500 dark:text-zinc-400 hover:text-stone-800 dark:hover:text-zinc-200'
                   }`}
                   title={opt.name}
                 >
-                  {opt.nativeName}
+                  <span className="sm:hidden">{opt.code.toUpperCase()}</span>
+                  <span className="hidden sm:inline">{opt.nativeName}</span>
                 </button>
               ))}
             </div>
@@ -93,7 +89,7 @@ export const LandingPage: React.FC = () => {
             {/* Auth Action Buttons */}
             <button
               onClick={() => navigate('/login')}
-              className="px-3 py-1.5 rounded-xl text-xs font-bold text-stone-700 dark:text-zinc-200 hover:bg-stone-200/70 dark:hover:bg-[#1E293B] transition-colors cursor-pointer"
+              className="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap text-stone-700 dark:text-zinc-200 hover:bg-stone-200/70 dark:hover:bg-[#1E293B] transition-colors cursor-pointer"
             >
               {t.landing.loginBtn}
             </button>

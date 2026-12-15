@@ -419,7 +419,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
         {myEntry && (
           <div className="p-3.5 sm:p-4 bg-linear-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white border-t border-indigo-800/60 shadow-inner flex items-center justify-between">
             <div className="flex items-center space-x-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center font-extrabold text-sm border border-white/20">
+              <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center font-extrabold text-sm border border-white/20 dark:bg-[#151D2E]">
                 #{myEntry.rank}
               </div>
               <div className="min-w-0">

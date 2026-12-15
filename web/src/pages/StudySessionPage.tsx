@@ -647,7 +647,7 @@ export const StudySessionPage: React.FC = () => {
 
           {/* Celebration Banner Card */}
           <div className="card-washi rounded-2xl p-5 text-center space-y-2 border border-[#EFEAE2] shadow-xs">
-            <div className="w-13 h-13 mx-auto rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 shadow-2xs">
+            <div className="w-13 h-13 mx-auto rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 shadow-2xs dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
               <Award className="w-7 h-7" />
             </div>
             <h2 className="text-lg font-bold font-mincho text-[#1E1B18]">{t.studySession.sessionFinished}</h2>
@@ -659,7 +659,7 @@ export const StudySessionPage: React.FC = () => {
               <span className="text-3xl font-extrabold text-emerald-600 font-mincho">
                  {sessionAccuracy}%
               </span>
-              <span className="text-xs font-bold text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200 flex items-center space-x-1">
+              <span className="text-xs font-bold text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200 flex items-center space-x-1 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
                 <Zap className="w-3.5 h-3.5 text-indigo-600 fill-indigo-600" />
                  <span>+{earnedXp} {t.common.exp}</span>
               </span>
@@ -760,12 +760,12 @@ export const StudySessionPage: React.FC = () => {
 
                     <div className="flex items-center space-x-2 shrink-0">
                       {hadMistake ? (
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200/80">
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200/80 dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
                           <Check className="w-3 h-3 text-amber-600" />
                           <span>{t.studySession.masteredAfterRetry(seconds)}</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200/60">
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200/60 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
                           <Check className="w-3 h-3 text-emerald-600" />
                           <span>{t.studySession.correctWithTime(seconds)}</span>
                         </span>
@@ -885,7 +885,7 @@ export const StudySessionPage: React.FC = () => {
 
           {/* Progress percent & deck tag */}
           <div className="text-right flex flex-col items-end">
-            <div className="w-20 bg-[#EFEAE2] h-1.5 rounded-full overflow-hidden mb-1">
+            <div className="w-20 bg-[#EFEAE2] h-1.5 rounded-full overflow-hidden mb-1 dark:bg-slate-800/60">
               <div
                 className="bg-amber-500 h-full rounded-full transition-all duration-300"
                 style={{ width: `${currentPercent}%` }}
@@ -913,7 +913,7 @@ export const StudySessionPage: React.FC = () => {
 
         {/* Resumed session toast banner */}
         {resumedToast && (
-          <div className="bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-medium px-3 py-1.5 rounded-xl flex items-center justify-between animate-fade-in shadow-2xs">
+          <div className="bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-medium px-3 py-1.5 rounded-xl flex items-center justify-between animate-fade-in shadow-2xs dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
             <div className="flex items-center space-x-1.5">
               <RotateCcw className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               <span>{resumedToast}</span>
@@ -928,10 +928,10 @@ export const StudySessionPage: React.FC = () => {
         )}
 
         {/* Main Question Container Card */}
-        <div className="card-washi rounded-2xl p-6 sm:p-7 text-center relative border border-[#EFEAE2] shadow-xs space-y-3 bg-white">
+        <div className="card-washi rounded-2xl p-6 sm:p-7 text-center relative border border-[#EFEAE2] shadow-xs space-y-3 bg-white dark:bg-[#151D2E] dark:border-[#232F46]">
           {/* Top Tag / Pill */}
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-rose-700 bg-rose-50/90 px-2.5 py-0.5 rounded-full border border-rose-200/60 shadow-2xs">
+            <span className="text-[10px] font-bold text-rose-700 bg-rose-50/90 px-2.5 py-0.5 rounded-full border border-rose-200/60 shadow-2xs dark:bg-rose-950/40 dark:border-rose-800/50 dark:text-rose-300">
               {track !== 'JA' ? t.studySession.newItemBadge : t.studySession.newKotobaBadge}
             </span>
 
@@ -973,7 +973,7 @@ export const StudySessionPage: React.FC = () => {
            {!isExamMode && <div className="flex items-center justify-center space-x-2">
             <button
               onClick={() => setShowHint(!showHint)}
-              className="inline-flex items-center space-x-1.5 text-xs font-semibold text-amber-800 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 px-3 py-1 rounded-full border border-amber-200 transition-colors shadow-2xs cursor-pointer"
+              className="inline-flex items-center space-x-1.5 text-xs font-semibold text-amber-800 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 px-3 py-1 rounded-full border border-amber-200 transition-colors shadow-2xs cursor-pointer dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300"
             >
               <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
               <span>{t.studySession.hint}</span>
@@ -981,7 +981,7 @@ export const StudySessionPage: React.FC = () => {
 
             <button
               onClick={handleAskAiAboutCurrent}
-              className="inline-flex items-center space-x-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full border border-indigo-200 transition-colors shadow-2xs cursor-pointer"
+              className="inline-flex items-center space-x-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full border border-indigo-200 transition-colors shadow-2xs cursor-pointer dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300"
             >
               <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
               <span>{t.studySession.askAi}</span>
@@ -999,7 +999,7 @@ export const StudySessionPage: React.FC = () => {
 
               {/* Primary Clue: Meaning for reading quiz, or Reading for meaning quiz */}
               {hintDetails.primaryClue?.value && (
-                <div className="bg-amber-100/70 rounded-xl p-2.5 border border-amber-200/80">
+                <div className="bg-amber-100/70 rounded-xl p-2.5 border border-amber-200/80 dark:bg-amber-950/40 dark:border-amber-800/50">
                   <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wide block mb-0.5">
                     {hintDetails.primaryClue.label}
                   </span>
@@ -1021,7 +1021,7 @@ export const StudySessionPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => playUniversalAudio(hintDetails.exampleSentence || '', targetLanguage, 1.0)}
-                      className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-amber-100/90 hover:bg-amber-200 text-amber-900 text-[10px] font-bold transition-all active:scale-95 cursor-pointer border border-amber-300/80 shadow-2xs"
+                      className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-amber-100/90 hover:bg-amber-200 text-amber-900 text-[10px] font-bold transition-all active:scale-95 cursor-pointer border border-amber-300/80 shadow-2xs dark:bg-amber-950/40 dark:text-amber-300"
                       title="Dengarkan Contoh Kalimat / Listen Natural Audio"
                     >
                       <Volume2 className="w-3 h-3 text-amber-700 shrink-0" />
@@ -1053,13 +1053,13 @@ export const StudySessionPage: React.FC = () => {
               {(hintDetails.partOfSpeech || (hintDetails.kanjiClues && hintDetails.kanjiClues.length > 0)) && (
                 <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[10px]">
                   {hintDetails.partOfSpeech && (
-                    <div className="flex items-center space-x-1 text-amber-900 bg-amber-100/70 px-2 py-0.5 rounded-md border border-amber-200/70">
+                    <div className="flex items-center space-x-1 text-amber-900 bg-amber-100/70 px-2 py-0.5 rounded-md border border-amber-200/70 dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
                       <span className="font-bold text-amber-800">{t.studySession.hintPartOfSpeech}:</span>
                       <span>{hintDetails.partOfSpeech}</span>
                     </div>
                   )}
                   {hintDetails.kanjiClues && hintDetails.kanjiClues.length > 0 && (
-                    <div className="flex items-center space-x-1 text-amber-900 bg-amber-100/70 px-2 py-0.5 rounded-md border border-amber-200/70">
+                    <div className="flex items-center space-x-1 text-amber-900 bg-amber-100/70 px-2 py-0.5 rounded-md border border-amber-200/70 dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
                       <span className="font-bold text-amber-800">{t.studySession.hintKanjiClue}:</span>
                       <span>
                         {hintDetails.kanjiClues.map((kc) => `${kc.char}${kc.meaning ? ` (${kc.meaning})` : ''}`).join(', ')}
@@ -1100,12 +1100,12 @@ export const StudySessionPage: React.FC = () => {
                 onClick={() => handleSelectChoice(choice)}
                 className={`w-full py-3.5 px-4 rounded-2xl text-left font-medium text-sm transition-all border flex items-center justify-between active:scale-[0.99] cursor-pointer ${
                   isHighlightedCorrect
-                    ? 'border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold shadow-xs'
+                    ? 'border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold shadow-xs dark:bg-emerald-950/40 dark:text-emerald-300'
                     : isWrongSelected
-                    ? 'border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold shadow-xs'
+                    ? 'border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold shadow-xs dark:bg-rose-950/40 dark:text-rose-300'
                     : isAnswered
-                    ? 'bg-white/60 border-[#EFEAE2] text-[#A8A29E] opacity-60'
-                    : 'bg-white hover:bg-[#FAF8F5] border-[#EFEAE2] text-[#1E1B18] shadow-2xs'
+                    ? 'bg-white/60 border-[#EFEAE2] text-[#A8A29E] opacity-60 dark:bg-[#151D2E] dark:border-[#232F46]'
+                    : 'bg-white hover:bg-[#FAF8F5] border-[#EFEAE2] text-[#1E1B18] shadow-2xs dark:bg-[#151D2E] dark:border-[#232F46] dark:text-slate-100'
                 }`}
               >
                 <div className="flex items-center space-x-3.5">
@@ -1135,13 +1135,13 @@ export const StudySessionPage: React.FC = () => {
 
                 {/* Right Badge Icon */}
                 {isHighlightedCorrect && (
-                  <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                  <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold dark:bg-emerald-950/40 dark:text-emerald-300">
                     <Check className="w-3.5 h-3.5" />
                     <span className="text-[10px]">{t.studySession.correctBadge}</span>
                   </div>
                 )}
                 {isWrongSelected && (
-                  <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">
+                  <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold dark:bg-rose-950/40 dark:text-rose-300">
                     <X className="w-3.5 h-3.5" />
                     <span className="text-[10px]">{t.studySession.yourPickBadge}</span>
                   </div>
@@ -1153,7 +1153,7 @@ export const StudySessionPage: React.FC = () => {
 
         {/* Detailed Correction Callout when Wrong */}
         {isAnswered && !isLastAnswerCorrect && currentCard && (
-          <div className="p-3.5 bg-rose-50/80 border border-rose-200/90 rounded-2xl space-y-2 animate-fade-in shadow-2xs">
+          <div className="p-3.5 bg-rose-50/80 border border-rose-200/90 rounded-2xl space-y-2 animate-fade-in shadow-2xs dark:bg-rose-950/40 dark:border-rose-800/50">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2 text-rose-800">
                 <AlertCircle className="w-4 h-4 shrink-0" />
@@ -1181,14 +1181,14 @@ export const StudySessionPage: React.FC = () => {
                       setSelectedKotobaForDetail(k);
                     }
                   }}
-                  className="inline-flex items-center space-x-1 text-[10px] font-bold text-stone-700 bg-white hover:bg-stone-50 px-2 py-0.5 rounded-full border border-stone-200 shadow-2xs transition-colors cursor-pointer"
+                  className="inline-flex items-center space-x-1 text-[10px] font-bold text-stone-700 bg-white hover:bg-stone-50 px-2 py-0.5 rounded-full border border-stone-200 shadow-2xs transition-colors cursor-pointer dark:bg-[#151D2E] dark:border-slate-700 dark:text-slate-200"
                 >
                   <BookOpen className="w-3 h-3 text-stone-600" />
                   <span>{t.studySession.detailAndConjugation}</span>
                 </button>
                 <button
                   onClick={handleAskAiWhyWrong}
-                  className="inline-flex items-center space-x-1 text-[10px] font-bold text-indigo-700 bg-white hover:bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200 shadow-2xs transition-colors cursor-pointer"
+                  className="inline-flex items-center space-x-1 text-[10px] font-bold text-indigo-700 bg-white hover:bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200 shadow-2xs transition-colors cursor-pointer dark:bg-[#151D2E] dark:border-indigo-800/50 dark:text-indigo-300"
                 >
                   <Sparkles className="w-3 h-3 text-indigo-600" />
                   <span>{t.studySession.askAi}</span>
@@ -1199,7 +1199,7 @@ export const StudySessionPage: React.FC = () => {
             <div className="text-xs text-rose-950 space-y-1">
               <p>
                 {t.studySession.correctAnswerLabel}{' '}
-                <span className="font-bold font-jp text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded-md border border-emerald-200">
+                <span className="font-bold font-jp text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded-md border border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
                   {currentCard.correct_answer}
                 </span>
               </p>
@@ -1207,7 +1207,7 @@ export const StudySessionPage: React.FC = () => {
                 {t.studySession.meaningLabel} <span className="font-semibold">{currentCard.kotoba.meaning}</span>
               </p>
                {hintDetails?.partOfSpeech && (
-                 <p className="text-[11px] text-[#78716C] bg-white/70 p-2 rounded-xl border border-rose-100 flex items-center space-x-1">
+                 <p className="text-[11px] text-[#78716C] bg-white/70 p-2 rounded-xl border border-rose-100 flex items-center space-x-1 dark:bg-[#151D2E] dark:border-rose-800/50">
                    <span className="font-bold text-[#57534E]">{t.studySession.hintPartOfSpeech}:</span>
                    <span>{hintDetails.partOfSpeech}</span>
                  </p>
@@ -1219,7 +1219,7 @@ export const StudySessionPage: React.FC = () => {
 
       {/* Sticky Bottom Feedback Bar */}
       {isAnswered && (
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EFEAE2] shadow-lg animate-slide-up">
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EFEAE2] shadow-lg animate-slide-up dark:bg-[#151D2E] dark:border-[#232F46]">
           <div className="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
             <div>
               {isLastAnswerCorrect ? (

@@ -471,7 +471,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 <Settings className="w-4 h-4 text-stone-500 dark:text-slate-400 group-hover:text-indigo-600" />
                 <div>
                   <span className="block text-xs font-semibold">{t.settings.studySettings}</span>
-                  <span className="block text-[10px] text-stone-400 dark:text-slate-500">{t.settings.studySettingsDesc}</span>
+                  <span className="block text-[10px] text-stone-400 dark:text-slate-500">{activeTrack === 'JA' ? t.settings.studySettingsDesc : t.settings.studySettingsDescCourse}</span>
                 </div>
               </div>
               <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
@@ -567,7 +567,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
           <div className="space-y-2.5 pt-2 border-t border-[#EFEAE2] dark:border-[#1E293B]">
             <div className="flex items-center justify-between px-1">
               <span className="text-[10px] font-bold text-[#A8A29E] dark:text-slate-500 uppercase tracking-wider block">
-                {t.settings.changeLevelTitle}
+                {activeTrack === 'JA' ? t.settings.changeLevelTitle : t.settings.changeCourseLevelTitle}
               </span>
               <button
                 type="button"
@@ -1203,6 +1203,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 </div>
               </div>
 
+              {activeTrack === 'JA' && (
               <div className="flex items-center justify-between p-3 bg-stone-50 dark:bg-[#0B0F19] rounded-xl border border-stone-200 dark:border-slate-700">
                 <div>
                   <span className="font-bold text-[#1E1B18] dark:text-slate-100 block">{t.settings.furiganaTitle}</span>
@@ -1215,6 +1216,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   className="w-4 h-4 accent-indigo-600 cursor-pointer"
                 />
               </div>
+              )}
 
               <div className="p-3 bg-amber-50/70 dark:bg-amber-950/40 rounded-xl border border-amber-200/80 dark:border-amber-800/60">
                 <span className="font-bold text-amber-950 dark:text-amber-200 block text-[11px]">{t.settings.curriculumFormat}</span>
