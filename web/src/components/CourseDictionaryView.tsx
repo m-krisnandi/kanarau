@@ -114,7 +114,7 @@ export const CourseDictionaryView: React.FC = () => {
         <p className="text-[13px] text-[#78716C] dark:text-slate-400 mt-1">{copy.subtitle(courseName)}</p>
       </header>
 
-      <div className="sticky top-14 z-10 -mx-4 px-4 pt-1 pb-3 bg-[#FAF8F5]/95 dark:bg-[#0B0F19]/95 backdrop-blur-sm">
+      <div className="sticky top-14 z-10 -mx-3 px-3 sm:-mx-4 sm:px-4 pt-1 pb-3 bg-[#FAF8F5]/95 dark:bg-[#0B0F19]/95 backdrop-blur-sm">
         <label className="relative block">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A8A29E] dark:text-slate-500" />
           <input
