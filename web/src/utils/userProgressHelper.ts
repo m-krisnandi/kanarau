@@ -699,7 +699,36 @@ export function getTrackUserXp(
   const localLearned = getTrackLocalTotalCardsLearned(userKey, normalizedTrack);
   const apiCards = stats?.total_cards_learned || 0;
   const cards = Math.max(apiCards, localLearned);
-  return cards * 10;
+  return Math.max(cards * 10, getCachedTrackXp(userKey, normalizedTrack));
+}
+
+/**
+ * Non-Japanese tracks keep XP in user_track_stats on the server, which is only
+ * returned by session submit and the leaderboard. Cache the last known value so
+ * every screen (dashboard, results, leaderboard) shows the same number.
+ */
+function trackXpKey(userKey: string, track: string) {
+  return `kanarau_track_xp_${userKey}_${(track || 'JA').trim().toUpperCase()}`;
+}
+
+export function getCachedTrackXp(userKey: string, track: string): number {
+  try {
+    const v = Number(localStorage.getItem(trackXpKey(userKey, track)));
+    return Number.isFinite(v) && v > 0 ? v : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function cacheTrackXp(userKey: string, track: string, xp: number): void {
+  if (!Number.isFinite(xp) || xp <= 0) return;
+  try {
+    const key = trackXpKey(userKey, track);
+    const prev = Number(localStorage.getItem(key)) || 0;
+    localStorage.setItem(key, String(Math.max(prev, Math.round(xp))));
+  } catch {
+    /* storage unavailable */
+  }
 }
 
 export function mergeOverallStats(stats: OverallStats | null, userKey: string): OverallStats {

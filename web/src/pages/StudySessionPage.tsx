@@ -19,12 +19,10 @@ import {
   ArrowLeft,
   Check,
   X,
-  Zap,
   Lightbulb,
   MessageCircleQuestion,
   ChevronRight,
   AlertCircle,
-  Award,
   BookOpen,
   Trophy,
   RotateCcw,
@@ -38,6 +36,8 @@ import {
   getActiveStudySession,
   saveActiveStudySession,
   clearActiveStudySession,
+  cacheTrackXp,
+  getTrackUserXp,
 } from '@/utils/userProgressHelper';
 import { formatCourseLevel } from '@/utils/courseLevel';
 
@@ -330,9 +330,27 @@ export const StudySessionPage: React.FC = () => {
   const finishSession = useCallback(async (sessionAnswers: QuizAnswer[] = answers) => {
     setIsFinished(true);
     const totalUniqueCards = initialCards.length > 0 ? initialCards.length : (cards.length > 0 ? cards.length : 15);
-    const accuracy = 100;
-    const xpGained = totalUniqueCards * 10 + 20;
-    setSessionAccuracy(100);
+    const effectiveAnswers = answersRef.current.length > 0
+      ? answersRef.current
+      : (sessionAnswers.length > 0 ? sessionAnswers : answers);
+
+    // Score each word by its FIRST attempt. Retries exist so the learner ends on a
+    // correct answer, but a word missed once is not "known" and must be reviewed sooner.
+    const firstAttempts: QuizAnswer[] = [];
+    const seenKotobas = new Set<number | string>();
+    for (const ans of effectiveAnswers) {
+      if (ans.kotoba_id == null || seenKotobas.has(ans.kotoba_id)) continue;
+      seenKotobas.add(ans.kotoba_id);
+      firstAttempts.push(ans);
+    }
+    const scoredCount = firstAttempts.length || totalUniqueCards;
+    const correctFirstTry = firstAttempts.length > 0
+      ? firstAttempts.filter((a) => a.is_correct).length
+      : totalUniqueCards;
+    const accuracy = Math.round((correctFirstTry / Math.max(1, scoredCount)) * 100);
+    // Completion bonus + full points for first-try answers, half for words fixed on retry.
+    const xpGained = correctFirstTry * 10 + (scoredCount - correctFirstTry) * 5 + 20;
+    setSessionAccuracy(accuracy);
     setEarnedXp(xpGained);
 
     // Clear in-progress active session now that session is completed
@@ -353,34 +371,17 @@ export const StudySessionPage: React.FC = () => {
       });
     }
 
-    const effectiveAnswers = answersRef.current.length > 0
-      ? answersRef.current
-      : (sessionAnswers.length > 0 ? sessionAnswers : answers);
     const totalTimeMs = effectiveAnswers.reduce((sum, a) => sum + (a.response_time_ms || 3000), 0);
     const numericDeckId = (deckId && !isNaN(Number(deckId))) ? Number(deckId) : 1;
 
-    // Submit the latest answer per unique word so retries update SRS correctly.
-    const uniqueKotobaAnswers: QuizAnswer[] = [];
-    const seenKotobas = new Set<number | string>();
-    for (let i = effectiveAnswers.length - 1; i >= 0; i--) {
-      const ans = effectiveAnswers[i]!;
-      if (ans.kotoba_id && !seenKotobas.has(ans.kotoba_id)) {
-        seenKotobas.add(ans.kotoba_id);
-        uniqueKotobaAnswers.unshift({
-          ...ans,
-          is_correct: true,
-        });
-      }
-    }
-
-    const finalAnswers = uniqueKotobaAnswers.length > 0 ? uniqueKotobaAnswers : effectiveAnswers;
+    const finalAnswers = firstAttempts.length > 0 ? firstAttempts : effectiveAnswers;
 
     const result: SessionResult = {
       deck_id: numericDeckId,
       track_code: track,
       total_cards: totalUniqueCards,
-      correct_count: totalUniqueCards,
-      accuracy_percent: 100,
+      correct_count: correctFirstTry,
+      accuracy_percent: accuracy,
       total_time_ms: totalTimeMs,
       xp_gained: xpGained,
       answers: finalAnswers,
@@ -394,7 +395,7 @@ export const StudySessionPage: React.FC = () => {
         uKey,
         numericDeckId,
         totalUniqueCards,
-        totalUniqueCards,
+        correctFirstTry,
         totalTimeMs,
         deckTotalCards || totalUniqueCards,
         track
@@ -407,6 +408,7 @@ export const StudySessionPage: React.FC = () => {
       const resTotalXp = (submitRes?.data as any)?.total_xp;
       if (typeof resTotalXp === 'number') {
         setTotalXpAfterSession(resTotalXp);
+        if (track !== 'JA') cacheTrackXp(getUserKey(useAuthStore.getState().user), track, resTotalXp);
       } else {
         setTotalXpAfterSession(xpGained);
       }
@@ -625,90 +627,105 @@ export const StudySessionPage: React.FC = () => {
   // --- RESULTS SCREEN ---
   if (isFinished) {
     const displayCards = initialCards.length > 0 ? initialCards : cards.slice(0, 15);
-    const effectiveXp = (track === 'JA')
-      ? Math.max(user?.total_xp ?? 0, totalXpAfterSession ?? 0, earnedXp)
-      : Math.max(totalXpAfterSession ?? 0, earnedXp);
+    // Same source as the dashboard and leaderboard, so the number matches everywhere.
+    const effectiveXp = Math.max(getTrackUserXp(user, track), totalXpAfterSession ?? 0, earnedXp);
 
     return (
       <>
-        <div className="space-y-5 pb-24 max-w-md mx-auto animate-fade-in pt-1">
+        <div className="pb-24 max-w-md md:max-w-2xl mx-auto animate-fade-in pt-1">
           {/* Header */}
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between h-10">
             <button
               onClick={() => navigate('/belajar')}
-              className="flex items-center space-x-1.5 text-xs font-bold text-[#57534E] hover:text-[#1E1B18] cursor-pointer"
+              className="flex items-center gap-1.5 text-sm font-semibold text-muted dark:text-[#A8A091] hover:text-ink dark:hover:text-[#F1ECE2] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span className="font-mincho">{t.common.back}</span>
+              <span>{t.common.back}</span>
             </button>
-            <span className="text-xs font-bold text-[#1E1B18] font-mincho">{t.studySession.resultsTitle}</span>
+            <span className="eyebrow">{t.studySession.resultsTitle}</span>
             <div className="w-12" />
           </div>
 
-          {/* Celebration Banner Card */}
-          <div className="card-washi rounded-2xl p-5 text-center space-y-2 border border-[#E4DBCC] shadow-xs">
-            <div className="w-13 h-13 mx-auto rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 shadow-2xs dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
-              <Award className="w-7 h-7" />
-            </div>
-            <h2 className="text-lg font-bold font-mincho text-[#1E1B18]">{t.studySession.sessionFinished}</h2>
-            <p className="text-xs text-[#78716C]">
-              {t.studySession.retentionTip}
-            </p>
+          {/* Score */}
+          {(() => {
+            const userLvl = calculateUserLevel(effectiveXp, language);
+            const missed = retryKotobaIds.size;
+            const scoreTone =
+              sessionAccuracy >= 80
+                ? 'text-emerald-700 dark:text-emerald-400'
+                : sessionAccuracy >= 50
+                ? 'text-amber-700 dark:text-amber-400'
+                : 'text-rose-700 dark:text-rose-400';
+            const firstTryLabel =
+              language === 'my'
+                ? 'ပထမအကြိမ်တွင် မှန်ကန်မှု'
+                : language === 'en'
+                ? 'correct on the first try'
+                : 'benar di percobaan pertama';
+            const missedLabel =
+              missed === 0
+                ? language === 'my'
+                  ? 'အမှားမရှိပါ။ ကောင်းလိုက်တာ!'
+                  : language === 'en'
+                  ? 'No mistakes. Nicely done.'
+                  : 'Tanpa salah. Mantap.'
+                : language === 'my'
+                ? `စကားလုံး ${missed} လုံးကို ပြန်လည်လေ့ကျင့်ခန်းတွင် အရင်ပြပါမည်။`
+                : language === 'en'
+                ? `${missed} word${missed > 1 ? 's' : ''} you missed will come back sooner in review.`
+                : `${missed} kata yang sempat salah akan muncul lebih cepat di sesi ulang.`;
+            return (
+              <section className="pt-6 pb-6 border-b border-line dark:border-[#2D2A23]">
+                <h1 className="font-display text-2xl font-semibold text-ink dark:text-[#F1ECE2]">
+                  {t.studySession.sessionFinished}
+                </h1>
+                <div className="mt-4 flex items-end gap-4">
+                  <span className={`font-display text-6xl font-semibold leading-none tabular-nums ${scoreTone}`}>
+                    {sessionAccuracy}%
+                  </span>
+                  <span className="pb-1 text-sm text-muted dark:text-[#A8A091] leading-snug">{firstTryLabel}</span>
+                </div>
+                <p className="mt-3 text-sm text-ink/80 dark:text-[#F1ECE2]/80">{missedLabel}</p>
 
-            <div className="flex items-center justify-center space-x-3 pt-1">
-              <span className="text-3xl font-extrabold text-emerald-600 font-mincho">
-                 {sessionAccuracy}%
-              </span>
-              <span className="text-xs font-bold text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200 flex items-center space-x-1 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
-                <Zap className="w-3.5 h-3.5 text-indigo-600 fill-indigo-600" />
-                 <span>+{earnedXp} {t.common.exp}</span>
-              </span>
-            </div>
-
-            {/* User Level & XP Bar */}
-            {(() => {
-              const userLvl = calculateUserLevel(effectiveXp, language);
-              return (
-                <div className="bg-stone-50/80 dark:bg-slate-900/60 rounded-xl p-3 border border-stone-200/80 dark:border-slate-800 text-left space-y-1.5 mt-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-400">
-                      Lv. {userLvl.level} · {userLvl.title}
+                <div className="mt-5">
+                  <div className="flex items-baseline justify-between text-sm">
+                    <span className="font-semibold text-ink dark:text-[#F1ECE2]">
+                      Lv. {userLvl.level} <span className="font-normal text-muted dark:text-[#A8A091]">· {userLvl.title}</span>
                     </span>
-                    <span className="text-[10px] text-stone-500 dark:text-slate-400 font-sans font-bold">
-                      {userLvl.totalXp} EXP
+                    <span className="font-semibold text-ink dark:text-[#F1ECE2] tabular-nums">
+                      <span className="marker">+{earnedXp} {t.common.exp}</span>
                     </span>
                   </div>
-                  <div className="w-full bg-stone-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                  <div className="mt-2 h-1.5 rounded-full bg-[#ECE4D6] dark:bg-[#26231D] overflow-hidden">
                     <div
-                      className="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full transition-all duration-500"
+                      className="h-full rounded-full bg-amber-400 transition-[width] duration-700"
                       style={{ width: `${userLvl.progressPercent}%` }}
                     />
                   </div>
-                  <div className="flex justify-between text-[9px] text-stone-400 dark:text-slate-500">
-                    <span>{t.leaderboard.levelProgress}</span>
-                    <span>{userLvl.xpInCurrentLevel} / {userLvl.xpNeededForNext} EXP ({userLvl.progressPercent}%)</span>
+                  <div className="mt-1.5 flex justify-between text-[11px] text-muted dark:text-[#847C6E] tabular-nums">
+                    <span>{userLvl.totalXp} {t.common.exp}</span>
+                    <span>
+                      {userLvl.xpInCurrentLevel} / {userLvl.xpNeededForNext} · {t.leaderboard.levelProgress}
+                    </span>
                   </div>
                 </div>
-              );
-            })()}
 
-            {/* Quick Leaderboard Button */}
-            <button
-              onClick={() => setLeaderboardOpen(true)}
-              className="w-full mt-2 py-2 px-3 bg-amber-50 hover:bg-amber-100 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200 border border-amber-200 dark:border-amber-800/60 rounded-xl text-xs font-bold flex items-center justify-center space-x-1.5 transition-all cursor-pointer shadow-2xs"
-            >
-              <Trophy className="w-4 h-4 text-amber-600 fill-amber-500" />
-              <span>{t.studySession.viewLeaderboard}</span>
-            </button>
-          </div>
+                <button
+                  type="button"
+                  onClick={() => setLeaderboardOpen(true)}
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink dark:text-[#F1ECE2] underline underline-offset-4 decoration-line dark:decoration-[#2D2A23] hover:decoration-amber-500 cursor-pointer"
+                >
+                  <Trophy className="w-4 h-4 text-amber-600" />
+                  {t.studySession.viewLeaderboard}
+                </button>
+              </section>
+            );
+          })()}
 
-          {/* Breakdown List */}
-          <div className="space-y-2">
-            <p className="text-[11px] font-bold text-[#A8A29E] uppercase tracking-wider px-1">
-              {t.studySession.answerBreakdown(displayCards.length)}
-            </p>
-
-            <div className="space-y-1.5">
+          {/* Breakdown */}
+          <section className="pt-6">
+            <p className="eyebrow mb-1">{t.studySession.answerBreakdown(displayCards.length)}</p>
+            <ul>
               {displayCards.map((card, idx) => {
                 const rawKotoba = card.kotoba;
                 const kotoba = rawKotoba ? localizeKotoba(rawKotoba, language) : null;
@@ -718,71 +735,67 @@ export const StudySessionPage: React.FC = () => {
                 const seconds = ((lastAnswerForCard?.response_time_ms || 3500) / 1000).toFixed(1);
 
                 return (
-                  <div
-                    key={card.id || idx}
-                    onClick={() => {
-                      if (!kotoba) return;
-                      if (track !== 'JA' || (kotoba as any)?.isCourseItem) {
-                        setSelectedCourseItemForDetail({
-                          id: kotoba.id,
-                          target_text: (kotoba as any).target_text || kotoba.kanji,
-                          romanization: (kotoba as any).romanization || kotoba.hiragana,
-                          meaning: kotoba.meaning,
-                          notes: kotoba.notes,
-                          example_target: kotoba.example_sentence,
-                          example_meaning: kotoba.example_sentence_meaning,
-                          item_type: (kotoba as any).item_type || kotoba.part_of_speech,
-                          track_code: track,
-                          level_code: activeLevel,
-                        });
-                      } else {
-                        setSelectedKotobaForDetail(kotoba);
-                      }
-                    }}
-                    className="card-washi card-washi-hover rounded-xl p-3 flex items-center justify-between border border-[#E4DBCC] cursor-pointer transition-all hover:border-indigo-300 dark:hover:border-indigo-700 group active:scale-[0.99]"
-                    title={t.studySession.detailAndConjugation}
-                  >
-                    <div className="space-y-0.5 pr-2 min-w-0">
-                      <div className="flex items-center space-x-2">
-                        <span className="font-jp font-bold text-[#1E1B18] text-sm">
-                          {kotoba?.kanji || kotoba?.hiragana || card.correct_answer}
-                        </span>
-                        {kotoba?.kanji && (
-                          <span className="text-[10px] text-indigo-600 font-jp">
-                            {kotoba.hiragana}
+                  <li key={card.id || idx} className="border-b border-line dark:border-[#2D2A23] last:border-b-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!kotoba) return;
+                        if (track !== 'JA' || (kotoba as any)?.isCourseItem) {
+                          setSelectedCourseItemForDetail({
+                            id: kotoba.id,
+                            target_text: (kotoba as any).target_text || kotoba.kanji,
+                            romanization: (kotoba as any).romanization || kotoba.hiragana,
+                            meaning: kotoba.meaning,
+                            notes: kotoba.notes,
+                            example_target: kotoba.example_sentence,
+                            example_meaning: kotoba.example_sentence_meaning,
+                            item_type: (kotoba as any).item_type || kotoba.part_of_speech,
+                            track_code: track,
+                            level_code: activeLevel,
+                          });
+                        } else {
+                          setSelectedKotobaForDetail(kotoba);
+                        }
+                      }}
+                      className="w-full flex items-center gap-3 py-3 text-left group cursor-pointer"
+                      title={t.studySession.detailAndConjugation}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${hadMistake ? 'bg-amber-500' : 'bg-emerald-500'}`}
+                      />
+                      <span className="flex-1 min-w-0">
+                        <span className="flex flex-wrap items-baseline gap-x-2 leading-relaxed">
+                          <span className="font-jp font-semibold text-base text-ink dark:text-[#F1ECE2]">
+                            {kotoba?.kanji || kotoba?.hiragana || card.correct_answer}
                           </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-[#78716C] line-clamp-1">
-                        {kotoba?.meaning || card.correct_answer}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center space-x-2 shrink-0">
-                      {hadMistake ? (
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200/80 dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
-                          <Check className="w-3 h-3 text-amber-600" />
-                          <span>{t.studySession.masteredAfterRetry(seconds)}</span>
+                          {kotoba?.kanji && (
+                            <span className="text-xs text-muted dark:text-[#A8A091] font-jp truncate">{kotoba.hiragana}</span>
+                          )}
                         </span>
-                      ) : (
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200/60 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
-                          <Check className="w-3 h-3 text-emerald-600" />
-                          <span>{t.studySession.correctWithTime(seconds)}</span>
+                        <span className="block mt-0.5 text-xs text-muted dark:text-[#A8A091] truncate">
+                          {kotoba?.meaning || card.correct_answer}
                         </span>
-                      )}
-                      <ChevronRight className="w-4 h-4 text-stone-300 group-hover:text-indigo-600 transition-colors" />
-                    </div>
-                  </div>
+                      </span>
+                      <span
+                        className={`text-xs font-semibold shrink-0 tabular-nums ${
+                          hadMistake ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'
+                        }`}
+                      >
+                        {hadMistake ? t.studySession.masteredAfterRetry(seconds) : t.studySession.correctWithTime(seconds)}
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-muted/60 group-hover:text-ink dark:group-hover:text-[#F1ECE2] transition-colors shrink-0" />
+                    </button>
+                  </li>
                 );
               })}
-            </div>
-          </div>
+            </ul>
+          </section>
 
-          {/* Action Button */}
-          <div className="pt-2">
+          <div className="pt-6">
             <button
               onClick={() => navigate('/belajar')}
-              className="w-full py-3.5 bg-[#1E1B18] hover:bg-black text-white font-bold rounded-xl shadow-md transition-all active:scale-[0.99] text-xs cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-ink text-paper dark:bg-[#F1ECE2] dark:text-[#12110E] font-semibold text-sm hover:opacity-90 transition-opacity cursor-pointer"
             >
               {t.studySession.backToDeckList}
             </button>

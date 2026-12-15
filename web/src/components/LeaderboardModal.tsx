@@ -12,7 +12,9 @@ import {
   getTrackUserXp,
   getUserKey,
   computeTrackLocalStreak,
+  cacheTrackXp,
 } from '@/utils/userProgressHelper';
+import { formatCourseLevel } from '@/utils/courseLevel';
 
 interface LeaderboardModalProps {
   isOpen: boolean;
@@ -30,6 +32,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
   const { t, language } = useTranslation();
   const user = useAuthStore((state) => state.user);
   const activeTrack = useCourseStore((state) => state.activeTrack);
+  const activeLevel = useCourseStore((state) => state.activeLevel);
   const [selectedTrack, setSelectedTrack] = useState<TrackCode>(activeTrack || 'JA');
   const [data, setData] = useState<LeaderboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -51,6 +54,10 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
         const res = await leaderboardApi.getLeaderboard(selectedTrack);
         if (isMounted && res?.data) {
           setData(res.data);
+          const mine = res.data.current_user_entry?.total_xp;
+          if (selectedTrack !== 'JA' && typeof mine === 'number') {
+            cacheTrackXp(getUserKey(useAuthStore.getState().user), selectedTrack, mine);
+          }
         }
       } catch (err) {
         console.error('Failed to load leaderboard', err);
@@ -181,7 +188,11 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
         gamification_level: myLevelInfo.level,
         level_title: myLevelInfo.title,
         streak: myTrackStreak,
-        jlpt_level: selectedTrack === 'JA' ? (user?.current_level || rawMyEntry?.jlpt_level || 'N2') : `${selectedTrack} A1`,
+        jlpt_level: selectedTrack === 'JA'
+          ? (user?.current_level || rawMyEntry?.jlpt_level || 'N2')
+          : selectedTrack === activeTrack
+            ? formatCourseLevel(selectedTrack, activeLevel, language)
+            : (rawMyEntry?.jlpt_level || ''),
         is_current_user: true,
       }
     : null;

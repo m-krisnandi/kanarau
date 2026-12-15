@@ -11,17 +11,19 @@ export interface UserLevelInfo {
   progressPercent: number;
 }
 
+// Titles are course-neutral: the same XP ladder is used for Japanese, Indonesian,
+// Burmese and English learners, so nothing here may name a single script or exam.
 const LEVEL_TITLES: Record<number, Record<Language, string>> = {
   1: { id: 'Pemula', en: 'Beginner', my: 'အစပြုသူ' },
-  2: { id: 'Pejuang Kana', en: 'Kana Fighter', my: 'ခါနတိုက်ခိုက်ရေးသမား' },
-  3: { id: 'Penjelajah Kanji', en: 'Kanji Explorer', my: 'ခန်ဂျီစူးစမ်းသူ' },
-  4: { id: 'Ahli Kosakata', en: 'Vocab Scholar', my: 'စကားလုံးပညာရှင်' },
-  5: { id: 'Pendekar JLPT', en: 'JLPT Warrior', my: 'JLPT သူရဲကောင်း' },
-  6: { id: 'Pakar Tatabahasa', en: 'Grammar Sage', my: 'သဒ္ဒါကျွမ်းကျင်သူ' },
-  7: { id: 'Penguasa Dokkai', en: 'Reading Ace', my: 'စာဖတ်အထူးကျွမ်းကျင်သူ' },
-  8: { id: 'Jawara Choukai', en: 'Listening Champ', my: 'နားထောင်ခြင်းချန်ပီယံ' },
-  9: { id: 'Master JLPT', en: 'JLPT Master', my: 'JLPT ဆရာသခင်' },
-  10: { id: 'Sensei Legendaris', en: 'Legendary Sensei', my: 'ဒဏ္ဍာရီဆန်သောဆရာ' },
+  2: { id: 'Pendatang Baru', en: 'Newcomer', my: 'လူသစ်' },
+  3: { id: 'Penjelajah Kata', en: 'Word Explorer', my: 'စကားလုံး စူးစမ်းသူ' },
+  4: { id: 'Pengumpul Kosakata', en: 'Vocab Collector', my: 'ဝေါဟာရ စုဆောင်းသူ' },
+  5: { id: 'Pelajar Tekun', en: 'Steady Learner', my: 'ကြိုးစားသော သင်ယူသူ' },
+  6: { id: 'Pakar Tata Bahasa', en: 'Grammar Sage', my: 'သဒ္ဒါကျွမ်းကျင်သူ' },
+  7: { id: 'Pembaca Mahir', en: 'Skilled Reader', my: 'စာဖတ် ကျွမ်းကျင်သူ' },
+  8: { id: 'Pendengar Tajam', en: 'Sharp Listener', my: 'နားထောင် ကျွမ်းကျင်သူ' },
+  9: { id: 'Siap Ujian', en: 'Exam Ready', my: 'စာမေးပွဲ အသင့်' },
+  10: { id: 'Guru Bahasa', en: 'Language Master', my: 'ဘာသာစကား ဆရာ' },
 };
 
 /**
@@ -71,7 +73,7 @@ export function calculateUserLevel(totalXp: number = 0, lang: Language = 'en'): 
   const progressPercent = Math.min(100, Math.round((xpInCurrentLevel / xpNeededForNext) * 100));
 
   const cappedKey = Math.min(level, 10);
-  const title = LEVEL_TITLES[cappedKey]?.[lang] || LEVEL_TITLES[10]?.[lang] || 'Sensei';
+  const title = LEVEL_TITLES[cappedKey]?.[lang] || LEVEL_TITLES[10]?.[lang] || 'Master';
 
   return {
     level,
