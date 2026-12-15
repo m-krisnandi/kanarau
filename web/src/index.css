@@ -13,6 +13,14 @@
   --font-sans: 'Plus Jakarta Sans', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
   --font-display: 'Newsreader', 'Shippori Mincho', 'Noto Sans Myanmar', Georgia, serif;
 
+  /* Type scale: nothing in the UI is smaller than 12px; small text gets generous leading. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+
   --color-white: #FFFDF9;
 
   --color-paper: #F4EFE6;
@@ -237,9 +245,10 @@ html.dark .marker {
 
 /* Small-caps eyebrow label */
 .eyebrow {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
@@ -247,7 +256,7 @@ html.dark .eyebrow {
   color: #A39A8B;
 }
 /* Burmese stacks vowels above and below the line; small Tailwind text sizes set line-heights too tight for it */
-html[lang="my"] :where(.text-xs, .text-sm, .text-\[10px\], .text-\[11px\], .text-\[13px\], .text-\[15px\]) {
+html[lang="my"] :where(.text-xs, .text-sm, .text-\[12px\], .text-\[13px\], .text-\[15px\]) {
   line-height: 1.7;
 }
 
@@ -586,4 +595,13 @@ button:active:not(:disabled), [role="button"]:active:not(:disabled) {
 
 .card-washi-hover:active {
   transform: scale(0.985);
+}
+
+/* iOS Safari zooms the page when a focused field is under 16px; keep form text at 16px on phones. */
+@media (max-width: 639px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }

@@ -614,7 +614,7 @@ export const DashboardPage: React.FC = () => {
                       className="w-full flex items-center gap-3 px-1 py-2 rounded-lg text-left hover:bg-[#F5F0E7] dark:hover:bg-[#26231D] transition-colors"
                     >
                       <span
-                        className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                        className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                           step.done
                             ? 'bg-emerald-600 text-white'
                             : isCurrent
@@ -682,7 +682,7 @@ export const DashboardPage: React.FC = () => {
           <div className="grid grid-cols-7 gap-1.5 mt-3">
             {weekDays.map((d) => (
               <div key={d.dateYMD} className="flex flex-col items-center gap-1.5">
-                <span className={`text-[10px] font-semibold ${d.isToday ? 'text-ink dark:text-[#F1ECE2]' : 'text-muted dark:text-[#847C6E]'}`}>{d.label}</span>
+                <span className={`text-[12px] font-semibold ${d.isToday ? 'text-ink dark:text-[#F1ECE2]' : 'text-muted dark:text-[#847C6E]'}`}>{d.label}</span>
                 <span
                   className={`w-full aspect-square max-w-10 rounded-lg flex items-center justify-center text-xs font-semibold tabular-nums ${
                     d.hasStudied

@@ -171,7 +171,7 @@ export const Navbar: React.FC = () => {
               >
                 {item.label}
                 {item.badge ? (
-                  <span className="bg-rose-600 text-white text-[10px] font-bold px-1.5 rounded-full tabular-nums">{item.badge}</span>
+                  <span className="bg-rose-600 text-white text-[12px] font-bold px-1.5 rounded-full tabular-nums">{item.badge}</span>
                 ) : null}
                 <span className={`absolute bottom-0 left-3 right-3 h-[3px] rounded-t-full bg-amber-400 ${item.active ? 'opacity-100' : 'opacity-0'}`} />
               </NavLink>

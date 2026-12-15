@@ -219,11 +219,11 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
             <div>
               <h2 className="text-base font-bold font-mincho text-stone-900 dark:text-white flex items-center space-x-1.5">
                 <span>{t.leaderboard.title}</span>
-                <span className="text-[10px] font-sans font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+                <span className="text-[12px] font-sans font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
                   Top 30
                 </span>
               </h2>
-              <p className="text-[11px] text-stone-500 dark:text-slate-400">
+              <p className="text-xs text-stone-500 dark:text-slate-400">
                 {t.leaderboard.subtitle}
               </p>
             </div>
@@ -287,17 +287,17 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                           {top2.display_name.slice(0, 2).toUpperCase()}
                         </div>
                       </div>
-                      <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-slate-500 text-white font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900">
+                      <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-slate-500 text-white font-bold text-[12px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900">
                         2
                       </span>
                     </div>
                     <span className="text-xs font-bold text-stone-900 dark:text-white truncate max-w-[85px] text-center">
                       {top2.display_name}
                     </span>
-                    <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">
+                    <span className="text-[12px] font-bold text-indigo-600 dark:text-indigo-400">
                       Lv. {calculateUserLevel(top2.total_xp, language).level}
                     </span>
-                    <span className="text-[10px] text-stone-500 dark:text-slate-400 font-sans">
+                    <span className="text-[12px] text-stone-500 dark:text-slate-400 font-sans">
                       {top2.total_xp} XP
                     </span>
                     <div className="w-full h-18 bg-linear-to-t from-slate-300/40 to-slate-200/20 dark:from-slate-800 dark:to-slate-900/40 rounded-t-xl mt-2 flex items-center justify-center border-t border-slate-300 dark:border-slate-700">
@@ -323,10 +323,10 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                     <span className="text-xs sm:text-sm font-extrabold text-stone-900 dark:text-white truncate max-w-[100px] text-center">
                       {top1.display_name}
                     </span>
-                    <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-400">
+                    <span className="text-xs font-bold text-indigo-700 dark:text-indigo-400">
                       Lv. {calculateUserLevel(top1.total_xp, language).level} · {calculateUserLevel(top1.total_xp, language).title}
                     </span>
-                    <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 font-sans">
+                    <span className="text-xs font-bold text-amber-600 dark:text-amber-400 font-sans">
                       {top1.total_xp} XP
                     </span>
                     <div className="w-full h-24 bg-linear-to-t from-amber-200/60 via-amber-100/40 to-transparent dark:from-amber-950/60 dark:to-slate-900/40 rounded-t-2xl mt-2 flex items-center justify-center border-t-2 border-amber-400">
@@ -344,17 +344,17 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                           {top3.display_name.slice(0, 2).toUpperCase()}
                         </div>
                       </div>
-                      <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-amber-700 text-white font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900">
+                      <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-amber-700 text-white font-bold text-[12px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900">
                         3
                       </span>
                     </div>
                     <span className="text-xs font-bold text-stone-900 dark:text-white truncate max-w-[85px] text-center">
                       {top3.display_name}
                     </span>
-                    <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">
+                    <span className="text-[12px] font-bold text-indigo-600 dark:text-indigo-400">
                       Lv. {calculateUserLevel(top3.total_xp, language).level}
                     </span>
-                    <span className="text-[10px] text-stone-500 dark:text-slate-400 font-sans">
+                    <span className="text-[12px] text-stone-500 dark:text-slate-400 font-sans">
                       {top3.total_xp} XP
                     </span>
                     <div className="w-full h-14 bg-linear-to-t from-amber-700/30 to-amber-700/10 dark:from-amber-950/40 dark:to-slate-900/40 rounded-t-xl mt-2 flex items-center justify-center border-t border-amber-700/40">
@@ -391,12 +391,12 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                                 {item.display_name}
                               </span>
                               {item.is_current_user && (
-                                <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-600 text-white shrink-0">
+                                <span className="text-[12px] font-bold px-1.5 py-0.2 rounded bg-indigo-600 text-white shrink-0">
                                   You
                                 </span>
                               )}
                             </div>
-                            <p className="text-[10px] text-stone-500 dark:text-slate-400 truncate">
+                            <p className="text-[12px] text-stone-500 dark:text-slate-400 truncate">
                               Lv. {lvlInfo.level} • {lvlInfo.title}
                             </p>
                           </div>
@@ -404,7 +404,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
 
                         <div className="flex items-center space-x-3 shrink-0">
                           {item.streak > 0 && (
-                            <div className="flex items-center text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                            <div className="flex items-center text-[12px] font-bold text-amber-600 dark:text-amber-400">
                               <Flame className="w-3.5 h-3.5 fill-amber-500 text-amber-500 mr-0.5" />
                               <span>{item.streak}d</span>
                             </div>
@@ -413,7 +413,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                             <span className="text-xs font-extrabold text-indigo-700 dark:text-indigo-400 font-sans">
                               {item.total_xp}
                             </span>
-                            <span className="text-[9px] text-stone-400 dark:text-slate-500 ml-0.5">
+                            <span className="text-[12px] text-stone-400 dark:text-slate-500 ml-0.5">
                               XP
                             </span>
                           </div>
@@ -439,7 +439,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                   <span>{t.leaderboard.yourRank}</span>
                   <MessageCircleQuestion className="w-3 h-3 text-amber-300" />
                 </span>
-                <p className="text-[11px] text-indigo-200 font-sans font-medium">
+                <p className="text-xs text-indigo-200 font-sans font-medium">
                   Lv. {calculateUserLevel(myEntry.total_xp, language).level} • {calculateUserLevel(myEntry.total_xp, language).title}
                 </p>
               </div>
@@ -450,7 +450,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                 <Zap className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
                 <span>{myEntry.total_xp} EXP</span>
               </div>
-              <p className="text-[9px] text-indigo-300">
+              <p className="text-[12px] text-indigo-300">
                 {t.leaderboard.competePrompt}
               </p>
             </div>

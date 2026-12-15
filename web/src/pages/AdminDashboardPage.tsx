@@ -258,19 +258,19 @@ export const AdminDashboardPage: React.FC = () => {
     switch (status) {
       case 'PENDING':
         return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
+          <span className="text-[12px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
             {t.admin.feedbackTab.statusPending}
           </span>
         );
       case 'REVIEWED':
         return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800">
+          <span className="text-[12px] font-bold px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800">
             {t.admin.feedbackTab.statusReviewed}
           </span>
         );
       case 'RESOLVED':
         return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+          <span className="text-[12px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
             {t.admin.feedbackTab.statusResolved}
           </span>
         );
@@ -399,7 +399,7 @@ export const AdminDashboardPage: React.FC = () => {
           <div>
             <h1 className="text-lg font-bold font-mincho text-stone-900 dark:text-white flex items-center space-x-2">
               <span>{t.admin.title}</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-200 dark:border-indigo-800">
+              <span className="text-[12px] font-mono px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-200 dark:border-indigo-800">
                 PRO-MASTER
               </span>
             </h1>
@@ -465,56 +465,56 @@ export const AdminDashboardPage: React.FC = () => {
           {/* Key Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div className="p-3.5 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs">
-              <span className="text-[11px] font-semibold text-stone-400 dark:text-zinc-500 block">
+              <span className="text-xs font-semibold text-stone-400 dark:text-zinc-500 block">
                 {t.admin.kpi.totalUsers}
               </span>
               <div className="flex items-baseline space-x-1.5 mt-1">
                 <span className="text-xl font-extrabold text-stone-900 dark:text-white">
                   {overview.totalUsers}
                 </span>
-                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                <span className="text-[12px] text-emerald-600 dark:text-emerald-400 font-semibold">
                   {overview.activeLearners} aktif
                 </span>
               </div>
             </div>
 
             <div className="p-3.5 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs">
-              <span className="text-[11px] font-semibold text-stone-400 dark:text-zinc-500 block">
+              <span className="text-xs font-semibold text-stone-400 dark:text-zinc-500 block">
                 {t.admin.kpi.studySessions}
               </span>
               <div className="flex items-baseline space-x-1.5 mt-1">
                 <span className="text-xl font-extrabold text-stone-900 dark:text-white">
                   {overview.totalStudySessions}
                 </span>
-                <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold">
+                <span className="text-[12px] text-indigo-600 dark:text-indigo-400 font-semibold">
                   sesi
                 </span>
               </div>
             </div>
 
             <div className="p-3.5 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs">
-              <span className="text-[11px] font-semibold text-stone-400 dark:text-zinc-500 block">
+              <span className="text-xs font-semibold text-stone-400 dark:text-zinc-500 block">
                 {(t.admin.kpi as any).cardsStudiedTitle || 'Kartu Dipelajari'}
               </span>
               <div className="flex items-baseline space-x-1.5 mt-1">
                 <span className="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">
                   {overview.totalCardsStudied}
                 </span>
-                <span className="text-[10px] text-stone-500 dark:text-zinc-400 font-semibold">
+                <span className="text-[12px] text-stone-500 dark:text-zinc-400 font-semibold">
                   kartu
                 </span>
               </div>
             </div>
 
             <div className="p-3.5 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs">
-              <span className="text-[11px] font-semibold text-stone-400 dark:text-zinc-500 block">
+              <span className="text-xs font-semibold text-stone-400 dark:text-zinc-500 block">
                 {t.admin.kpi.masteredWords}
               </span>
               <div className="flex items-baseline space-x-1.5 mt-1">
                 <span className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">
                   {overview.totalMasteredWords}
                 </span>
-                <span className="text-[10px] text-emerald-600/80 dark:text-emerald-400/80 font-semibold">
+                <span className="text-[12px] text-emerald-600/80 dark:text-emerald-400/80 font-semibold">
                   kata
                 </span>
               </div>
@@ -530,7 +530,7 @@ export const AdminDashboardPage: React.FC = () => {
                   {t.admin.levelDistribution}
                 </h3>
               </div>
-              <span className="text-[10px] text-stone-400 dark:text-zinc-500 hidden sm:inline">
+              <span className="text-[12px] text-stone-400 dark:text-zinc-500 hidden sm:inline">
                 {(t.admin as any).charts?.barClickHint || 'Klik bar untuk memfilter daftar pengguna'}
               </span>
             </div>
@@ -561,7 +561,7 @@ export const AdminDashboardPage: React.FC = () => {
                       <span className="text-xs font-extrabold text-stone-900 dark:text-white leading-none">
                         {count}
                       </span>
-                      <span className={`text-[9px] font-semibold px-1 py-0.2 rounded mt-0.5 border ${colors.badge}`}>
+                      <span className={`text-[12px] font-semibold px-1 py-0.2 rounded mt-1 border ${colors.badge}`}>
                         {percentage}%
                       </span>
                     </div>
@@ -593,14 +593,14 @@ export const AdminDashboardPage: React.FC = () => {
                   <h3 className="text-xs font-bold text-stone-900 dark:text-white font-mincho">
                     {(t.admin as any).charts?.weeklyActivityTitle || 'Tren Aktivitas Belajar 7 Hari Terakhir'}
                   </h3>
-                  <p className="text-[10px] text-stone-400 dark:text-zinc-500">
+                  <p className="text-[12px] text-stone-400 dark:text-zinc-500">
                     {(t.admin as any).charts?.weeklyActivitySubtitle || 'Volume kartu yang dipelajari dan frekuensi sesi per hari'}
                   </p>
                 </div>
               </div>
 
               {/* Summary Pills */}
-              <div className="flex items-center space-x-2 text-[10px]">
+              <div className="flex items-center space-x-2 text-[12px]">
                 <div className="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-semibold border border-indigo-200/70 dark:border-indigo-800">
                   Avg: {avgDailyCards} krt/hr
                 </div>
@@ -717,7 +717,7 @@ export const AdminDashboardPage: React.FC = () => {
               </svg>
 
               {/* X-Axis Labels */}
-              <div className="flex justify-between px-3 pt-1 text-[10px] text-stone-500 dark:text-zinc-400 font-semibold">
+              <div className="flex justify-between px-3 pt-1 text-[12px] text-stone-500 dark:text-zinc-400 font-semibold">
                 {weeklyData.map((d, idx) => (
                   <div
                     key={idx}
@@ -728,7 +728,7 @@ export const AdminDashboardPage: React.FC = () => {
                     onMouseLeave={() => setHoveredDayIndex(null)}
                   >
                     <span className="block font-medium">{d.dayLabel}</span>
-                    <span className="block text-[9px] opacity-70">{d.date}</span>
+                    <span className="block text-[12px] opacity-70">{d.date}</span>
                   </div>
                 ))}
               </div>
@@ -776,7 +776,7 @@ export const AdminDashboardPage: React.FC = () => {
                     <span className="text-2xl font-extrabold text-stone-900 dark:text-white leading-none">
                       {globalAccuracy}%
                     </span>
-                    <span className="text-[10px] text-stone-400 dark:text-zinc-500 font-semibold mt-1">
+                    <span className="text-[12px] text-stone-400 dark:text-zinc-500 font-semibold mt-1">
                       {(t.admin as any).charts?.correctQuiz || "Kuis Benar"}
                     </span>
                   </div>
@@ -784,7 +784,7 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
 
               {/* Mini Health Badges */}
-              <div className="grid grid-cols-2 gap-2 text-center text-[10px] pt-1 border-t border-stone-100 dark:border-[#2D2A23]">
+              <div className="grid grid-cols-2 gap-2 text-center text-[12px] pt-1 border-t border-stone-100 dark:border-[#2D2A23]">
                 <div className="p-1.5 bg-stone-50 dark:bg-[#1E1C17] rounded-lg">
                   <span className="text-stone-400 dark:text-zinc-500 block">{(t.admin as any).charts?.activeLearners || "Pembelajar Aktif"}</span>
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">
@@ -871,7 +871,7 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-[10px] text-stone-400 dark:text-zinc-500 leading-relaxed pt-1 border-t border-stone-100 dark:border-[#2D2A23]">
+              <p className="text-[12px] text-stone-400 dark:text-zinc-500 leading-relaxed pt-1 border-t border-stone-100 dark:border-[#2D2A23]">
                 {(t.admin as any).charts?.srsRetentionNote || "Perhitungan retensi interval otomatis berdasarkan model SM-2 spaced repetition seluruh pembelajar."}
               </p>
             </div>
@@ -891,7 +891,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <h4 className="font-bold text-xs text-stone-900 dark:text-white group-hover:text-indigo-600 transition-colors">
                     {t.admin.quickActions.manageUsersTitle}
                   </h4>
-                  <p className="text-[11px] text-stone-500 dark:text-zinc-400">
+                  <p className="text-xs text-stone-500 dark:text-zinc-400">
                     {t.admin.quickActions.manageUsersDesc}
                   </p>
                 </div>
@@ -911,7 +911,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <h4 className="font-bold text-xs text-stone-900 dark:text-white group-hover:text-amber-600 transition-colors">
                     {t.admin.quickActions.reviewFeedbackTitle}
                   </h4>
-                  <p className="text-[11px] text-stone-500 dark:text-zinc-400">
+                  <p className="text-xs text-stone-500 dark:text-zinc-400">
                     {t.admin.quickActions.reviewFeedbackDesc(overview?.pendingFeedbacks ?? 0)}
                   </p>
                 </div>
@@ -994,16 +994,16 @@ export const AdminDashboardPage: React.FC = () => {
                           {u.displayName}
                         </span>
                         {u.role === 'ADMIN' && (
-                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center space-x-0.5">
+                          <span className="text-[12px] font-bold px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center space-x-0.5">
                             <ShieldCheck className="w-2.5 h-2.5" />
                             <span>ADMIN</span>
                           </span>
                         )}
-                        <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-stone-100 dark:bg-[#12110E] text-stone-700 dark:text-zinc-300">
+                        <span className="text-[12px] font-bold px-1.5 py-0.2 rounded bg-stone-100 dark:bg-[#12110E] text-stone-700 dark:text-zinc-300">
                           {u.currentLevel}
                         </span>
                       </div>
-                      <p className="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">
+                      <p className="text-xs text-stone-500 dark:text-zinc-400 mt-1">
                         {u.email}
                       </p>
                     </div>
@@ -1012,7 +1012,7 @@ export const AdminDashboardPage: React.FC = () => {
                   {/* Stats Badges */}
                   <div className="flex items-center space-x-3 text-xs shrink-0 pl-13 sm:pl-0">
                     <div className="text-center">
-                      <span className="text-[10px] font-semibold text-stone-400 dark:text-zinc-500 block">
+                      <span className="text-[12px] font-semibold text-stone-400 dark:text-zinc-500 block">
                         {t.admin.usersTab.streak}
                       </span>
                       <span className="font-bold text-amber-600 dark:text-amber-400 flex items-center justify-center space-x-0.5">
@@ -1022,7 +1022,7 @@ export const AdminDashboardPage: React.FC = () => {
                     </div>
 
                     <div className="text-center">
-                      <span className="text-[10px] font-semibold text-stone-400 dark:text-zinc-500 block">
+                      <span className="text-[12px] font-semibold text-stone-400 dark:text-zinc-500 block">
                         {t.admin.usersTab.mastered}
                       </span>
                       <span className="font-bold text-emerald-600 dark:text-emerald-400">
@@ -1031,7 +1031,7 @@ export const AdminDashboardPage: React.FC = () => {
                     </div>
 
                     <div className="text-center">
-                      <span className="text-[10px] font-semibold text-stone-400 dark:text-zinc-500 block">
+                      <span className="text-[12px] font-semibold text-stone-400 dark:text-zinc-500 block">
                         {t.admin.usersTab.accuracy}
                       </span>
                       <span className="font-bold text-indigo-600 dark:text-indigo-400">
@@ -1109,13 +1109,13 @@ export const AdminDashboardPage: React.FC = () => {
                   {/* Header Row */}
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 dark:bg-[#26231D] text-stone-700 dark:text-zinc-300">
+                      <span className="text-[12px] font-bold px-2 py-0.5 rounded-md bg-stone-100 dark:bg-[#26231D] text-stone-700 dark:text-zinc-300">
                         {getCategoryLabel(f.category)}
                       </span>
                       {getStatusBadge(f.status)}
                     </div>
 
-                    <span className="text-[10px] text-stone-400 dark:text-zinc-500 flex items-center space-x-1">
+                    <span className="text-[12px] text-stone-400 dark:text-zinc-500 flex items-center space-x-1">
                       <Clock className="w-3 h-3" />
                       <span>{new Date(f.createdAt).toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span>
                     </span>
@@ -1127,19 +1127,19 @@ export const AdminDashboardPage: React.FC = () => {
                   </p>
 
                   {/* Footer Row: User Info & Actions */}
-                  <div className="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-[#2D2A23] text-[11px]">
+                  <div className="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-[#2D2A23] text-xs">
                     <div className="text-stone-500 dark:text-zinc-400">
                       <span className="font-semibold text-stone-700 dark:text-zinc-300">
                         {f.userName || (language === 'my' ? 'လေ့လာသူ' : language === 'en' ? 'Learner' : 'Pengguna')}
                       </span>
-                      {f.userEmail && <span className="ml-1 text-[10px] opacity-75">&lt;{f.userEmail}&gt;</span>}
+                      {f.userEmail && <span className="ml-1 text-[12px] opacity-75">&lt;{f.userEmail}&gt;</span>}
                     </div>
 
                     <div className="flex items-center space-x-1.5">
                       {f.status !== 'REVIEWED' && f.status !== 'RESOLVED' && (
                         <button
                           onClick={() => handleUpdateFeedbackStatus(f.id, 'REVIEWED')}
-                          className="px-2.5 py-1 bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900 font-semibold rounded-lg text-[10px] transition-colors cursor-pointer border border-sky-200 dark:border-sky-800"
+                          className="px-2.5 py-1 bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900 font-semibold rounded-lg text-[12px] transition-colors cursor-pointer border border-sky-200 dark:border-sky-800"
                         >
                           {t.admin.feedbackTab.reviewAction}
                         </button>
@@ -1147,7 +1147,7 @@ export const AdminDashboardPage: React.FC = () => {
                       {f.status !== 'RESOLVED' && (
                         <button
                           onClick={() => handleUpdateFeedbackStatus(f.id, 'RESOLVED')}
-                          className="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 font-semibold rounded-lg text-[10px] transition-colors cursor-pointer border border-emerald-200 dark:border-emerald-800"
+                          className="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 font-semibold rounded-lg text-[12px] transition-colors cursor-pointer border border-emerald-200 dark:border-emerald-800"
                         >
                           {t.admin.feedbackTab.resolveAction}
                         </button>
@@ -1192,12 +1192,12 @@ export const AdminDashboardPage: React.FC = () => {
                       {selectedUserDetail.userStats.displayName}
                     </h3>
                     {selectedUserDetail.userStats.role === 'ADMIN' && (
-                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                      <span className="text-[12px] font-bold px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
                         ADMIN
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-stone-500 dark:text-zinc-400">
+                  <p className="text-xs text-stone-500 dark:text-zinc-400">
                     {selectedUserDetail.userStats.email}
                   </p>
                 </div>
@@ -1216,11 +1216,11 @@ export const AdminDashboardPage: React.FC = () => {
               {/* Role & Admin Access Actions */}
               <div className="p-3 bg-stone-50 dark:bg-[#1E1C17] rounded-xl border border-stone-200/70 dark:border-[#2D2A23] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-stone-600 dark:text-zinc-300">
+                  <span className="text-xs font-bold text-stone-600 dark:text-zinc-300">
                     {(t.admin as any).addAdmin?.roleLabel || 'Hak Akses'}
                   </span>
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${
+                    className={`text-[12px] font-bold px-2 py-0.5 rounded-md border ${
                       selectedUserDetail.userStats.role === 'ADMIN'
                         ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
                         : 'bg-stone-100 dark:bg-[#26231D] text-stone-700 dark:text-zinc-400 border-stone-200 dark:border-[#2D2A23]'
@@ -1268,39 +1268,39 @@ export const AdminDashboardPage: React.FC = () => {
               {/* Top Stats Grid */}
               <div className="grid grid-cols-3 gap-2">
                 <div className="p-2.5 bg-stone-50 dark:bg-[#1E1C17] rounded-xl text-center border border-stone-200/70 dark:border-[#2D2A23]">
-                  <span className="text-[10px] text-stone-400 dark:text-zinc-500 block font-semibold">{t.admin.userDetail.level}</span>
+                  <span className="text-[12px] text-stone-400 dark:text-zinc-500 block font-semibold">{t.admin.userDetail.level}</span>
                   <span className="font-bold text-sm text-indigo-600 dark:text-indigo-400">{selectedUserDetail.userStats.currentLevel}</span>
                 </div>
                 <div className="p-2.5 bg-stone-50 dark:bg-[#1E1C17] rounded-xl text-center border border-stone-200/70 dark:border-[#2D2A23]">
-                  <span className="text-[10px] text-stone-400 dark:text-zinc-500 block font-semibold">{t.admin.userDetail.streak}</span>
+                  <span className="text-[12px] text-stone-400 dark:text-zinc-500 block font-semibold">{t.admin.userDetail.streak}</span>
                   <span className="font-bold text-sm text-amber-600 dark:text-amber-400">{t.admin.userDetail.streakDays(selectedUserDetail.userStats.streak)}</span>
                 </div>
                 <div className="p-2.5 bg-stone-50 dark:bg-[#1E1C17] rounded-xl text-center border border-stone-200/70 dark:border-[#2D2A23]">
-                  <span className="text-[10px] text-stone-400 dark:text-zinc-500 block font-semibold">{t.admin.userDetail.accuracy}</span>
+                  <span className="text-[12px] text-stone-400 dark:text-zinc-500 block font-semibold">{t.admin.userDetail.accuracy}</span>
                   <span className="font-bold text-sm text-emerald-600 dark:text-emerald-400">{selectedUserDetail.userStats.accuracyRate}%</span>
                 </div>
               </div>
 
               {/* SRS Mastery Breakdown */}
               <div className="p-3 bg-stone-50 dark:bg-[#1E1C17] rounded-xl border border-stone-200/70 dark:border-[#2D2A23] space-y-2">
-                <span className="text-[11px] font-bold text-stone-600 dark:text-zinc-300 block">
+                <span className="text-xs font-bold text-stone-600 dark:text-zinc-300 block">
                   {t.admin.userDetail.srsTitle}
                 </span>
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="p-2 bg-white dark:bg-[#26231D] rounded-lg">
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block">{t.admin.userDetail.mastered}</span>
+                    <span className="text-[12px] text-emerald-600 dark:text-emerald-400 font-bold block">{t.admin.userDetail.mastered}</span>
                     <span className="text-sm font-extrabold text-stone-800 dark:text-white">
                       {selectedUserDetail.statusBreakdown.MASTERED ?? 0}
                     </span>
                   </div>
                   <div className="p-2 bg-white dark:bg-[#26231D] rounded-lg">
-                    <span className="text-[10px] text-sky-600 dark:text-sky-400 font-bold block">{t.admin.userDetail.review}</span>
+                    <span className="text-[12px] text-sky-600 dark:text-sky-400 font-bold block">{t.admin.userDetail.review}</span>
                     <span className="text-sm font-extrabold text-stone-800 dark:text-white">
                       {selectedUserDetail.statusBreakdown.REVIEW ?? 0}
                     </span>
                   </div>
                   <div className="p-2 bg-white dark:bg-[#26231D] rounded-lg">
-                    <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold block">{t.admin.userDetail.learning}</span>
+                    <span className="text-[12px] text-amber-600 dark:text-amber-400 font-bold block">{t.admin.userDetail.learning}</span>
                     <span className="text-sm font-extrabold text-stone-800 dark:text-white">
                       {selectedUserDetail.statusBreakdown.LEARNING ?? 0}
                     </span>
@@ -1310,7 +1310,7 @@ export const AdminDashboardPage: React.FC = () => {
 
               {/* Recent Sessions */}
               <div className="space-y-2">
-                <span className="text-[11px] font-bold text-stone-600 dark:text-zinc-300 block">
+                <span className="text-xs font-bold text-stone-600 dark:text-zinc-300 block">
                   {t.admin.userDetail.recentSessions}
                 </span>
                 {selectedUserDetail.recentSessions.length === 0 ? (
@@ -1326,7 +1326,7 @@ export const AdminDashboardPage: React.FC = () => {
                           <span className="font-bold text-stone-800 dark:text-white block">
                             {t.admin.userDetail.deckPrefix}{s.deckId}
                           </span>
-                          <span className="text-[10px] text-stone-400 dark:text-zinc-500">
+                          <span className="text-[12px] text-stone-400 dark:text-zinc-500">
                             {new Date(s.startedAt).toLocaleDateString(language === 'my' ? 'my-MM' : language === 'en' ? 'en-US' : 'id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
@@ -1334,7 +1334,7 @@ export const AdminDashboardPage: React.FC = () => {
                           <span className="font-bold text-indigo-600 dark:text-indigo-400 block">
                             {t.admin.userDetail.correctSummary(s.cardsCorrect, s.cardsStudied)}
                           </span>
-                          <span className="text-[10px] text-stone-400 dark:text-zinc-500">
+                          <span className="text-[12px] text-stone-400 dark:text-zinc-500">
                             {s.cardsStudied > 0 ? Math.round((s.cardsCorrect / s.cardsStudied) * 100) : 0}%
                           </span>
                         </div>

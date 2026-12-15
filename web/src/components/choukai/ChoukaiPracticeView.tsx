@@ -474,11 +474,11 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                 <h2 className="text-sm font-bold font-mincho text-[#1E1B18]">
                   {t.modules.choukai.title}
                 </h2>
-                <span className="text-[10px] font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full border border-violet-100">
+                <span className="text-[12px] font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full border border-violet-100">
                   {t.modules.choukai.completedSummary(completedCount, levelQuestions.length, correctCount)}
                 </span>
               </div>
-              <p className="text-[11px] text-[#78716C] leading-relaxed mt-0.5">
+              <p className="text-xs text-[#78716C] leading-relaxed mt-1">
                 {t.modules.choukai.desc(currentLevel)}
               </p>
             </div>
@@ -532,7 +532,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                 {/* Locked Alert Banner */}
         {lockedAlert && (
           <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start space-x-2 animate-fade-in shadow-2xs">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
             <div className="flex-1">
               <p className="font-semibold">{lockedAlert}</p>
             </div>
@@ -576,7 +576,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                     <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                       {item.dayNumber && (
                         <span
-                          className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+                          className={`text-[12px] font-extrabold px-2 py-0.5 rounded-full border ${
                             isLocked
                               ? 'text-stone-500 bg-stone-100 border-stone-200'
                               : 'text-violet-700 bg-violet-50 border-violet-200'
@@ -585,17 +585,17 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                           DAY {item.dayNumber}
                         </span>
                       )}
-                      <span className="text-[10px] font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full border border-violet-100">
+                      <span className="text-[12px] font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full border border-violet-100">
                         {item.typeLabel}
                       </span>
-                      <span className="text-[11px] text-[#A8A29E] flex items-center space-x-1">
+                      <span className="text-xs text-[#A8A29E] flex items-center space-x-1">
                         <Radio className="w-3 h-3 text-violet-500" />
                         <span>{t.modules.choukai.nativeAudio}</span>
                       </span>
 
                       {/* Locked Badge */}
                       {isLocked && (
-                        <span className="text-[10px] font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full border border-stone-300 inline-flex items-center space-x-1">
+                        <span className="text-[12px] font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full border border-stone-300 inline-flex items-center space-x-1">
                           <Lock className="w-3 h-3" />
                           <span>{t.modules.choukai.lockedBadge((item.dayNumber || 1) - 1)}</span>
                         </span>
@@ -603,7 +603,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
 
                       {/* Today Target Badge */}
                       {isToday && (
-                        <span className="text-[10px] font-bold text-violet-700 bg-violet-100/70 px-2 py-0.5 rounded-full border border-violet-300 inline-flex items-center space-x-1 animate-pulse">
+                        <span className="text-[12px] font-bold text-violet-700 bg-violet-100/70 px-2 py-0.5 rounded-full border border-violet-300 inline-flex items-center space-x-1 animate-pulse">
                           <span>{t.modules.choukai.todayTargetBadge}</span>
                         </span>
                       )}
@@ -611,7 +611,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                       {/* Completed Badge */}
                       {record && (
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border inline-flex items-center space-x-1 ${
+                          className={`text-[12px] font-bold px-2 py-0.5 rounded-full border inline-flex items-center space-x-1 ${
                             record.isCorrect
                               ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
                               : 'text-amber-700 bg-amber-50 border-amber-200'
@@ -690,7 +690,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
         {/* Audio Player Card */}
         <div className="card-washi rounded-2xl p-6 border border-violet-100/90 bg-gradient-to-br from-violet-50/50 via-white to-indigo-50/20 text-center space-y-4 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-violet-700 bg-violet-50 px-2.5 py-0.5 rounded-full border border-violet-100">
+            <span className="text-[12px] font-bold text-violet-700 bg-violet-50 px-2.5 py-0.5 rounded-full border border-violet-100">
               {activeQuestion.typeLabel}
             </span>
 
@@ -707,7 +707,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                     setAudioSpeed(spd.val);
                     setChoukaiPlaybackSpeed(spd.val);
                   }}
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition-all ${
+                  className={`px-2 py-0.5 rounded-full text-[12px] font-bold transition-all ${
                     audioSpeed === spd.val
                       ? 'bg-violet-600 text-white shadow-2xs'
                       : 'text-stone-500 hover:text-stone-900'
@@ -731,7 +731,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                 title={t.modules.choukai.rewindTitle}
               >
                 <RotateCcw className="w-4 h-4 text-violet-600 group-hover:scale-110 transition-transform" />
-                <span className="text-[9px] font-extrabold text-stone-600 -mt-0.5">-5s</span>
+                <span className="text-[12px] font-extrabold text-stone-600 -mt-0.5">-5s</span>
               </button>
 
               {/* Big Central Play/Pause Button */}
@@ -760,7 +760,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                 title={t.modules.choukai.forwardTitle}
               >
                 <RotateCw className="w-4 h-4 text-violet-600 group-hover:scale-110 transition-transform" />
-                <span className="text-[9px] font-extrabold text-stone-600 -mt-0.5">+5s</span>
+                <span className="text-[12px] font-extrabold text-stone-600 -mt-0.5">+5s</span>
               </button>
             </div>
 
@@ -776,14 +776,14 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
               </p>
             )}
 
-            <p className="text-[11px] text-[#78716C] max-w-md mx-auto">
+            <p className="text-xs text-[#78716C] max-w-md mx-auto">
               {activeQuestion.situation}
             </p>
           </div>
 
           {/* Interactive Progress Slider & Scrubber */}
           <div className="bg-white/90 dark:bg-stone-800/80 p-3 rounded-xl border border-stone-200/80 dark:border-stone-700 shadow-2xs space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-mono font-bold text-stone-600 dark:text-stone-300 px-0.5">
+            <div className="flex items-center justify-between text-xs font-mono font-bold text-stone-600 dark:text-stone-300 px-0.5">
               <span className="flex items-center space-x-1">
                 <Radio className="w-3 h-3 text-violet-600 animate-pulse" />
                 <span>{formatAudioTime(audioCurrentTime)}</span>
@@ -792,7 +792,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                 <button
                   type="button"
                   onClick={handleRestartAudio}
-                  className="text-[10px] font-bold text-violet-600 hover:text-violet-800 bg-violet-50 hover:bg-violet-100 px-1.5 py-0.5 rounded border border-violet-200 transition-colors cursor-pointer"
+                  className="text-[12px] font-bold text-violet-600 hover:text-violet-800 bg-violet-50 hover:bg-violet-100 px-1.5 py-0.5 rounded border border-violet-200 transition-colors cursor-pointer"
                   title={t.modules.choukai.restartTitle}
                 >
                   {language === 'en' ? 'Replay' : language === 'my' ? 'ပြန်ဖွင့်' : 'Ulang'}
@@ -827,7 +827,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
               />
             </div>
 
-            <div className="flex items-center justify-between text-[10px] text-stone-500 dark:text-stone-400 px-0.5">
+            <div className="flex items-center justify-between text-[12px] text-stone-500 dark:text-stone-400 px-0.5">
               <span>{t.modules.choukai.sliderHint}</span>
               <span className="font-semibold text-violet-700 dark:text-violet-400">
                 {audioDuration > 0
@@ -839,10 +839,10 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
 
           {/* Prompt Question */}
           <div className="p-3 bg-white rounded-xl border border-[#E4DBCC] text-left">
-            <span className="text-[10px] font-bold text-[#A8A29E] uppercase tracking-wider block">
+            <span className="text-[12px] font-bold text-[#A8A29E] uppercase tracking-wider block">
               {t.modules.choukai.promptLabel}
             </span>
-            <p className="font-jp font-bold text-sm text-[#1E1B18] mt-0.5 whitespace-pre-line">
+            <p className="font-jp font-bold text-sm text-[#1E1B18] mt-1 whitespace-pre-line">
               {activeQuestion.questionPrompt}
             </p>
           </div>
@@ -850,7 +850,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
 
         {/* Multiple Choice Options */}
         <div className="space-y-2.5">
-          <span className="text-[11px] font-bold text-[#78716C] px-1">
+          <span className="text-xs font-bold text-[#78716C] px-1">
             {t.modules.choukai.chooseAnswer}
           </span>
 
@@ -939,7 +939,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
             {/* Transcript Drawer */}
             {showScript && (
               <div className="p-3.5 bg-stone-50 dark:bg-[#12110E] rounded-xl border border-stone-200 dark:border-slate-800 text-xs space-y-2 animate-fade-in">
-                <span className="font-bold text-[#1E1B18] dark:text-slate-100 block uppercase tracking-wider text-[10px]">
+                <span className="font-bold text-[#1E1B18] dark:text-slate-100 block uppercase tracking-wider text-[12px]">
                   {t.modules.choukai.transcriptTitle}
                 </span>
                 <div className="space-y-1.5 pl-0.5">
@@ -961,7 +961,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                         <div className="flex items-start space-x-2">
                           {tag && (
                             <span
-                              className={`text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0 border ${
+                              className={`text-[12px] font-bold px-2 py-0.5 rounded-md shrink-0 border ${
                                 tag.includes('女') || tag.includes('母') || tag.includes('姉') || tag.includes('娘')
                                   ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900'
                                   : tag.includes('男') || tag.includes('父') || tag.includes('兄') || tag.includes('田中') || tag.includes('部')
@@ -982,7 +982,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                 </div>
 
                 <div className="pt-2 border-t border-stone-200 dark:border-slate-800">
-                  <span className="font-bold text-[#78716C] dark:text-slate-400 block uppercase tracking-wider text-[10px]">
+                  <span className="font-bold text-[#78716C] dark:text-slate-400 block uppercase tracking-wider text-[12px]">
                     {t.modules.choukai.translationTitle}
                   </span>
                   <p className="text-[#57534E] dark:text-slate-300 leading-relaxed whitespace-pre-line pl-1 pt-1">
@@ -994,7 +994,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
 
             {/* Key Explanation */}
             <div className="space-y-1">
-              <span className="text-[11px] font-bold text-violet-900 bg-violet-50 px-2 py-0.5 rounded-md border border-violet-100 inline-block">
+              <span className="text-xs font-bold text-violet-900 bg-violet-50 px-2 py-0.5 rounded-md border border-violet-100 inline-block">
                 {t.modules.choukai.understandingKey}
               </span>
               <p className="text-xs text-[#44403C] leading-relaxed pl-1">
@@ -1008,7 +1008,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                 <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
                 <span>{t.modules.choukai.examPoints}</span>
               </div>
-              <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
+              <ul className="list-disc pl-4 space-y-0.5 text-xs">
                 {activeQuestion.keyPoints.map((pt, i) => (
                   <li key={i}>{pt}</li>
                 ))}

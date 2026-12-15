@@ -26,6 +26,10 @@ kanarau:
   ai:
     # Server-side only; never expose this to the frontend bundle
     gemini-api-key: ${GEMINI_API_KEY:}
+    # Optional OpenAI-compatible fallback used when Gemini is overloaded or fails
+    fallback-base-url: ${AI_FALLBACK_BASE_URL:https://router.ariaseta.com/v1}
+    fallback-api-key: ${AI_FALLBACK_API_KEY:}
+    fallback-model: ${AI_FALLBACK_MODEL:deepseek-v4.1-flash-1017}
   jwt:
     secret: ${JWT_SECRET:kanarau-dev-secret-key-that-is-at-least-256-bits-long-for-hs256-signing}
     expiration-ms: 31536000000  # 365 days (1 year persistent session for dev)

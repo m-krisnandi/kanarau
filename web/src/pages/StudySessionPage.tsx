@@ -702,7 +702,7 @@ export const StudySessionPage: React.FC = () => {
                       style={{ width: `${userLvl.progressPercent}%` }}
                     />
                   </div>
-                  <div className="mt-1.5 flex justify-between text-[11px] text-muted dark:text-[#847C6E] tabular-nums">
+                  <div className="mt-1.5 flex justify-between text-xs text-muted dark:text-[#847C6E] tabular-nums">
                     <span>{userLvl.totalXp} {t.common.exp}</span>
                     <span>
                       {userLvl.xpInCurrentLevel} / {userLvl.xpNeededForNext} · {t.leaderboard.levelProgress}
@@ -773,7 +773,7 @@ export const StudySessionPage: React.FC = () => {
                             <span className="text-xs text-muted dark:text-[#A8A091] font-jp truncate">{kotoba.hiragana}</span>
                           )}
                         </span>
-                        <span className="block mt-0.5 text-xs text-muted dark:text-[#A8A091] truncate">
+                        <span className="block mt-1 text-xs text-muted dark:text-[#A8A091] truncate">
                           {kotoba?.meaning || card.correct_answer}
                         </span>
                       </span>
@@ -909,16 +909,16 @@ export const StudySessionPage: React.FC = () => {
                 <button
                   onClick={handleRestartSession}
                   title={t.studySession.restart}
-                  className="text-[9px] text-[#A8A29E] hover:text-stone-700 underline cursor-pointer"
+                  className="text-[12px] text-[#A8A29E] hover:text-stone-700 underline cursor-pointer"
                 >
                   {t.studySession.restart}
                 </button>
               )}
-              <span className="text-[10px] font-bold text-[#1E1B18] leading-none">
+              <span className="text-[12px] font-bold text-[#1E1B18] leading-none">
                 {currentPercent}%
               </span>
             </div>
-            <span className="text-[9px] text-[#A8A29E] uppercase leading-tight font-medium">
+            <span className="text-[12px] text-[#A8A29E] uppercase leading-tight font-medium">
               {activeDeckTitle}
             </span>
           </div>
@@ -926,7 +926,7 @@ export const StudySessionPage: React.FC = () => {
 
         {/* Resumed session toast banner */}
         {resumedToast && (
-          <div className="bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-medium px-3 py-1.5 rounded-xl flex items-center justify-between animate-fade-in shadow-2xs dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
+          <div className="bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium px-3 py-1.5 rounded-xl flex items-center justify-between animate-fade-in shadow-2xs dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
             <div className="flex items-center space-x-1.5">
               <RotateCcw className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               <span>{resumedToast}</span>
@@ -1013,7 +1013,7 @@ export const StudySessionPage: React.FC = () => {
               {/* Primary Clue: Meaning for reading quiz, or Reading for meaning quiz */}
               {hintDetails.primaryClue?.value && (
                 <div className="rounded-lg bg-amber-100/60 dark:bg-amber-950/30 px-3 py-2">
-                  <span className="text-[11px] font-semibold text-amber-800 dark:text-amber-300 block mb-0.5">
+                  <span className="text-xs font-semibold text-amber-800 dark:text-amber-300 block mb-0.5">
                     {hintDetails.primaryClue.label}
                   </span>
                   <span className="font-semibold text-ink dark:text-[#F1ECE2] text-sm leading-snug block">
@@ -1025,7 +1025,7 @@ export const StudySessionPage: React.FC = () => {
               {/* Context: Example Sentence & Translation */}
               {hintDetails.exampleSentence && (
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-semibold text-muted dark:text-[#A8A091] flex items-center justify-between">
+                  <div className="text-xs font-semibold text-muted dark:text-[#A8A091] flex items-center justify-between">
                     <div className="flex items-center space-x-1">
                       <BookOpen className="w-3 h-3 text-amber-600 shrink-0" />
                       <span>{t.studySession.hintExample}</span>
@@ -1034,7 +1034,7 @@ export const StudySessionPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => playUniversalAudio(hintDetails.exampleSentence || '', targetLanguage, 1.0)}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-line dark:border-[#2D2A23] text-ink dark:text-[#F1ECE2] text-[11px] font-semibold hover:bg-paper dark:hover:bg-[#12110E] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-line dark:border-[#2D2A23] text-ink dark:text-[#F1ECE2] text-xs font-semibold hover:bg-paper dark:hover:bg-[#12110E] transition-colors cursor-pointer"
                       title="Dengarkan Contoh Kalimat / Listen Natural Audio"
                     >
                       <Volume2 className="w-3 h-3 shrink-0" />
@@ -1046,7 +1046,7 @@ export const StudySessionPage: React.FC = () => {
                   </p>
                   {hintDetails.exampleTranslation && (
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[11px] text-[#57534E] dark:text-stone-300 leading-normal italic">
+                      <p className="text-xs text-[#57534E] dark:text-stone-300 leading-normal italic">
                         "{hintDetails.exampleTranslation}"
                       </p>
                       <button
@@ -1064,7 +1064,7 @@ export const StudySessionPage: React.FC = () => {
 
               {/* Tags: Part of speech and Kanji clues */}
               {(hintDetails.partOfSpeech || (hintDetails.kanjiClues && hintDetails.kanjiClues.length > 0)) && (
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[10px]">
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[12px]">
                   {hintDetails.partOfSpeech && (
                     <div className="flex items-center space-x-1 text-amber-900 bg-amber-100/70 px-2 py-0.5 rounded-md border border-amber-200/70 dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
                       <span className="font-bold text-amber-800">{t.studySession.hintPartOfSpeech}:</span>
@@ -1084,7 +1084,7 @@ export const StudySessionPage: React.FC = () => {
 
               {/* Extra Notes if any */}
               {hintDetails.notes && (
-                <p className="text-[11px] text-[#78716C] italic pt-1 border-t border-amber-200/40">
+                <p className="text-xs text-[#78716C] italic pt-1 border-t border-amber-200/40">
                   {hintDetails.notes}
                 </p>
               )}
@@ -1150,13 +1150,13 @@ export const StudySessionPage: React.FC = () => {
                 {isHighlightedCorrect && (
                   <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold dark:bg-emerald-950/40 dark:text-emerald-300">
                     <Check className="w-3.5 h-3.5" />
-                    <span className="text-[10px]">{t.studySession.correctBadge}</span>
+                    <span className="text-[12px]">{t.studySession.correctBadge}</span>
                   </div>
                 )}
                 {isWrongSelected && (
                   <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold dark:bg-rose-950/40 dark:text-rose-300">
                     <X className="w-3.5 h-3.5" />
-                    <span className="text-[10px]">{t.studySession.yourPickBadge}</span>
+                    <span className="text-[12px]">{t.studySession.yourPickBadge}</span>
                   </div>
                 )}
               </button>
@@ -1194,14 +1194,14 @@ export const StudySessionPage: React.FC = () => {
                       setSelectedKotobaForDetail(k);
                     }
                   }}
-                  className="inline-flex items-center space-x-1 text-[10px] font-bold text-stone-700 bg-white hover:bg-stone-50 px-2 py-0.5 rounded-full border border-stone-200 shadow-2xs transition-colors cursor-pointer dark:bg-[#1B1915] dark:border-slate-700 dark:text-slate-200"
+                  className="inline-flex items-center space-x-1 text-[12px] font-bold text-stone-700 bg-white hover:bg-stone-50 px-2 py-0.5 rounded-full border border-stone-200 shadow-2xs transition-colors cursor-pointer dark:bg-[#1B1915] dark:border-slate-700 dark:text-slate-200"
                 >
                   <BookOpen className="w-3 h-3 text-stone-600" />
                   <span>{t.studySession.detailAndConjugation}</span>
                 </button>
                 <button
                   onClick={handleAskAiWhyWrong}
-                  className="inline-flex items-center space-x-1 text-[10px] font-bold text-indigo-700 bg-white hover:bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200 shadow-2xs transition-colors cursor-pointer dark:bg-[#1B1915] dark:border-indigo-800/50 dark:text-indigo-300"
+                  className="inline-flex items-center space-x-1 text-[12px] font-bold text-indigo-700 bg-white hover:bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200 shadow-2xs transition-colors cursor-pointer dark:bg-[#1B1915] dark:border-indigo-800/50 dark:text-indigo-300"
                 >
                   <MessageCircleQuestion className="w-3 h-3 text-indigo-600" />
                   <span>{t.studySession.askAi}</span>
@@ -1216,11 +1216,11 @@ export const StudySessionPage: React.FC = () => {
                   {currentCard.correct_answer}
                 </span>
               </p>
-              <p className="text-[11px] text-[#57534E] leading-relaxed">
+              <p className="text-xs text-[#57534E] leading-relaxed">
                 {t.studySession.meaningLabel} <span className="font-semibold">{currentCard.kotoba.meaning}</span>
               </p>
                {hintDetails?.partOfSpeech && (
-                 <p className="text-[11px] text-[#78716C] bg-white/70 p-2 rounded-xl border border-rose-100 flex items-center space-x-1 dark:bg-[#1B1915] dark:border-rose-800/50">
+                 <p className="text-xs text-[#78716C] bg-white/70 p-2 rounded-xl border border-rose-100 flex items-center space-x-1 dark:bg-[#1B1915] dark:border-rose-800/50">
                    <span className="font-bold text-[#57534E]">{t.studySession.hintPartOfSpeech}:</span>
                    <span>{hintDetails.partOfSpeech}</span>
                  </p>

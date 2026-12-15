@@ -360,7 +360,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
               <span className="flex items-center gap-2">
                 <span className="text-base font-semibold text-ink dark:text-[#F1ECE2] truncate">{displayName}</span>
                 {user?.role === 'ADMIN' && (
-                  <span className="text-[10px] font-bold tracking-wide px-1.5 py-px rounded border border-line dark:border-[#2D2A23] text-muted dark:text-[#A8A091]">
+                  <span className="text-[12px] font-bold tracking-wide px-1.5 py-px rounded border border-line dark:border-[#2D2A23] text-muted dark:text-[#A8A091]">
                     ADMIN
                   </span>
                 )}
@@ -549,7 +549,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
               <span>{L('Masuk / Daftar', 'Sign in / Register', 'ဝင်ရန် / စာရင်းသွင်းရန်')}</span>
             </button>
           )}
-          <span className="text-[11px] text-muted dark:text-[#847C6E]">Kanarau · v1.1</span>
+          <span className="text-xs text-muted dark:text-[#847C6E]">Kanarau · v1.1</span>
         </div>
       </aside>
 
@@ -931,7 +931,7 @@ const SubSheet: React.FC<{
       <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
         <div className="min-w-0">
           <h3 className="font-display text-xl font-semibold leading-tight text-ink dark:text-[#F1ECE2]">{title}</h3>
-          {subtitle && <p className="text-xs text-muted dark:text-[#A8A091] mt-0.5 truncate">{subtitle}</p>}
+          {subtitle && <p className="text-xs text-muted dark:text-[#A8A091] mt-1 truncate">{subtitle}</p>}
         </div>
         <button
           type="button"

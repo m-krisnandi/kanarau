@@ -246,7 +246,7 @@ export const KanjiStrokeAnimator: React.FC<Props> = ({
             <span className="text-5xl font-bold font-jp text-stone-900 dark:text-white select-none mb-1">
               {character}
             </span>
-            <p className="text-[11px] text-stone-500 dark:text-zinc-400 mb-2">
+            <p className="text-xs text-stone-500 dark:text-zinc-400 mb-2">
               {t.kanjiDetail.strokeLoadFailed}
             </p>
             <button
@@ -349,7 +349,7 @@ export const KanjiStrokeAnimator: React.FC<Props> = ({
               {t.kanjiDetail.stepProgress(currentStep, totalStrokes)}
             </span>
             {currentStrokeType && (
-              <span className="text-[11px] text-stone-500 dark:text-zinc-400 truncate max-w-[180px]">
+              <span className="text-xs text-stone-500 dark:text-zinc-400 truncate max-w-[180px]">
                 {currentStrokeType}
               </span>
             )}
@@ -414,7 +414,7 @@ export const KanjiStrokeAnimator: React.FC<Props> = ({
               type="button"
               onClick={cycleSpeed}
               title={`${t.kanjiDetail.speed}: ${speed}x`}
-              className="px-2 py-1 text-[11px] font-semibold text-stone-700 dark:text-zinc-300 bg-stone-200/70 dark:bg-[#26231D] hover:bg-stone-300 dark:hover:bg-[#2A374F] rounded-md transition-colors cursor-pointer"
+              className="px-2 py-1 text-xs font-semibold text-stone-700 dark:text-zinc-300 bg-stone-200/70 dark:bg-[#26231D] hover:bg-stone-300 dark:hover:bg-[#2A374F] rounded-md transition-colors cursor-pointer"
             >
               {speed}x
             </button>
@@ -436,7 +436,7 @@ export const KanjiStrokeAnimator: React.FC<Props> = ({
 
           {/* Step-by-Step Breakdown Carousel / Cards */}
           <div className="pt-2">
-            <span className="text-[11px] font-bold text-stone-500 dark:text-zinc-400 uppercase tracking-wider block mb-1.5">
+            <span className="text-xs font-bold text-stone-500 dark:text-zinc-400 uppercase tracking-wider block mb-1.5">
               {t.kanjiDetail.strokeOrderBreakdown}
             </span>
             <div className="flex space-x-2 overflow-x-auto pb-1 scrollbar-thin">
@@ -494,7 +494,7 @@ export const KanjiStrokeAnimator: React.FC<Props> = ({
                     </div>
 
                     <span
-                      className={`text-[10px] font-bold mt-1 ${
+                      className={`text-[12px] font-bold mt-1 ${
                         isCurrent
                           ? 'text-indigo-600 dark:text-indigo-400'
                           : 'text-stone-500 dark:text-zinc-400'

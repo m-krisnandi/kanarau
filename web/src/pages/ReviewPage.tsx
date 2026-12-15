@@ -429,7 +429,7 @@ export const ReviewPage: React.FC = () => {
           <span className="text-xs font-bold text-[#78716C]">
             {currentIndex + 1} / {queue.length}
           </span>
-          <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
+          <span className="text-[12px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
              {t.common.spacedReview}
           </span>
         </div>
@@ -442,7 +442,7 @@ export const ReviewPage: React.FC = () => {
         </div>
 
         <div className="card-washi rounded-2xl p-8 text-center space-y-2 min-h-[170px] flex flex-col justify-center border border-[#E4DBCC] shadow-xs">
-          <span className="text-[10px] font-bold text-[#A8A29E] uppercase tracking-wider">
+          <span className="text-[12px] font-bold text-[#A8A29E] uppercase tracking-wider">
             {t.review.whatIsMeaning}
           </span>
           <h1 className="text-4xl sm:text-5xl font-bold font-jp text-[#1E1B18] tracking-wide select-none">
@@ -558,7 +558,7 @@ export const ReviewPage: React.FC = () => {
             <Zap className="w-5 h-5 fill-amber-500 text-amber-500 animate-pulse" />
             <span className="text-2xl font-black font-mincho">+{earnedXp} EXP</span>
           </div>
-          <p className="text-[11px] text-amber-800/80 font-medium mt-0.5">
+          <p className="text-xs text-amber-800/80 font-medium mt-1">
             {language === 'my'
               ? 'ပြန်လည်လေ့လာမှုမှ ရရှိသော EXP'
               : language === 'en'
@@ -571,11 +571,11 @@ export const ReviewPage: React.FC = () => {
         <div className="grid grid-cols-2 gap-3 max-w-xs mx-auto">
           <div className="card-washi rounded-2xl p-3.5 border border-[#E4DBCC]">
             <div className="text-2xl font-extrabold text-indigo-700 font-mincho">{accuracy}%</div>
-            <p className="text-[11px] text-[#78716C] mt-0.5">{t.review.accuracy}</p>
+            <p className="text-xs text-[#78716C] mt-1">{t.review.accuracy}</p>
           </div>
           <div className="card-washi rounded-2xl p-3.5 border border-[#E4DBCC]">
             <div className="text-2xl font-extrabold text-emerald-700 font-mincho">{correct}/{total}</div>
-            <p className="text-[11px] text-[#78716C] mt-0.5">
+            <p className="text-xs text-[#78716C] mt-1">
               {language === 'my' ? 'မှန်ကန်သော ကတ်' : language === 'en' ? 'Cards Correct' : 'Kartu Benar'}
             </p>
           </div>
@@ -597,7 +597,7 @@ export const ReviewPage: React.FC = () => {
               style={{ width: `${userLvl.progressPercent}%` }}
             />
           </div>
-          <p className="text-[10px] text-[#A8A29E] text-right font-medium">
+          <p className="text-[12px] text-[#A8A29E] text-right font-medium">
             {userLvl.progressPercent}% {language === 'my' ? 'နောက်အဆင့်သို့' : language === 'en' ? 'to next level' : 'menuju level berikutnya'}
           </p>
         </div>
@@ -694,7 +694,7 @@ export const ReviewPage: React.FC = () => {
         ].map((item) => (
           <div key={item.label} className="py-3 px-3 first:pl-0">
             <dt className="text-xs text-muted dark:text-[#A8A091]">{item.label}</dt>
-            <dd className={`font-display text-2xl font-medium tabular-nums mt-0.5 ${item.tone}`}>{item.value}</dd>
+            <dd className={`font-display text-2xl font-medium tabular-nums mt-1 ${item.tone}`}>{item.value}</dd>
           </div>
         ))}
       </dl>
@@ -706,7 +706,7 @@ export const ReviewPage: React.FC = () => {
               <h2 className="text-[15px] font-semibold text-ink dark:text-[#F1ECE2]">{t.ai.weakLabel(currentLevel)}</h2>
               <p className="text-xs text-muted dark:text-[#A8A091]">{t.ai.weakDesc}</p>
             </div>
-            <span className="text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full dark:bg-rose-950/40 dark:text-rose-300">{weakWords.length}</span>
+            <span className="text-[12px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full dark:bg-rose-950/40 dark:text-rose-300">{weakWords.length}</span>
           </div>
 
           <button
@@ -742,9 +742,9 @@ export const ReviewPage: React.FC = () => {
                 <div className="min-w-0 pr-2">
                   <div className="flex items-center space-x-2">
                     <span className="font-jp font-bold text-sm text-stone-900 dark:text-white">{mistake.kanji}</span>
-                    <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-jp">{mistake.hiragana}</span>
+                    <span className="text-[12px] text-indigo-600 dark:text-indigo-400 font-jp">{mistake.hiragana}</span>
                   </div>
-                  <p className="text-[10px] text-stone-500 dark:text-slate-400 truncate">
+                  <p className="text-[12px] text-stone-500 dark:text-slate-400 truncate">
                     {
                       localizeKotoba(
                         {
@@ -761,7 +761,7 @@ export const ReviewPage: React.FC = () => {
                   </p>
                 </div>
                 <div className="flex items-center space-x-2 shrink-0">
-                  <span className="text-[10px] font-bold text-rose-700 bg-rose-50 dark:bg-rose-950/60 px-1.5 py-0.5 rounded">×{mistake.count}</span>
+                  <span className="text-[12px] font-bold text-rose-700 bg-rose-50 dark:bg-rose-950/60 px-1.5 py-0.5 rounded">×{mistake.count}</span>
                   <ChevronRight className="w-3.5 h-3.5 text-stone-300 group-hover:text-rose-600 transition-colors" />
                 </div>
               </div>

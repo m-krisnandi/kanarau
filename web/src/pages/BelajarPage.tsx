@@ -323,7 +323,7 @@ export const BelajarPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <h3 className={`text-[15px] truncate ${isToday ? 'font-semibold' : 'font-medium'} text-ink dark:text-[#F1ECE2]`}>{deck.name}</h3>
               {isToday && (
-                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-200 text-ink dark:bg-amber-400/80 shrink-0">
+                <span className="text-[12px] font-semibold px-1.5 py-0.5 rounded bg-amber-200 text-ink dark:bg-amber-400/80 shrink-0">
                   {t.belajar.todayBadge}
                 </span>
               )}
@@ -332,7 +332,7 @@ export const BelajarPage: React.FC = () => {
               <div className="h-1 flex-1 max-w-28 rounded-full bg-[#ECE4D6] dark:bg-[#26231D] overflow-hidden">
                 <div className={`h-full rounded-full ${isDone ? 'bg-emerald-500' : 'bg-amber-400'}`} style={{ width: `${progress}%` }} />
               </div>
-              <span className="text-[11px] text-muted dark:text-[#A8A091] tabular-nums">
+              <span className="text-xs text-muted dark:text-[#A8A091] tabular-nums">
                 {pickL(`${deck.kotoba_count || 0} kata`, `${deck.kotoba_count || 0} words`, `${deck.kotoba_count || 0} လုံး`)} · {progress.toFixed(0)}%
               </span>
             </div>
@@ -403,7 +403,7 @@ export const BelajarPage: React.FC = () => {
       {/* Locked Alert Banner */}
       {lockedAlert && (
         <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start space-x-2 animate-fade-in shadow-2xs dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
-          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
           <div className="flex-1">
             <p className="font-semibold">{lockedAlert}</p>
           </div>
@@ -497,12 +497,12 @@ export const BelajarPage: React.FC = () => {
                           {`${t.common.week} ${wg.weekNum}`}
                           <span className="font-normal text-muted dark:text-[#A8A091]"> · {pickL('hari', 'days', 'နေ့')} {wg.startDay}–{wg.endDay}</span>
                         </span>
-                        <span className="block text-xs text-muted dark:text-[#A8A091] mt-0.5 tabular-nums">
+                        <span className="block text-xs text-muted dark:text-[#A8A091] mt-1 tabular-nums">
                           {activeTrack === 'JA' ? t.belajar.wordsMastered(wg.totalWords, wg.percent.toFixed(0)) : pickL(`${wg.totalWords} kata · ${wg.percent.toFixed(0)}% dikuasai`, `${wg.totalWords} words · ${wg.percent.toFixed(0)}% learned`, `စကားလုံး ${wg.totalWords} · ${wg.percent.toFixed(0)}%`)}
                         </span>
                       </span>
                       <span
-                        className={`text-[11px] font-semibold shrink-0 ${
+                        className={`text-xs font-semibold shrink-0 ${
                           wg.isCompleted ? 'text-emerald-700 dark:text-emerald-400' : wg.isActive ? 'text-ink dark:text-[#F1ECE2]' : 'text-muted dark:text-[#847C6E]'
                         }`}
                       >

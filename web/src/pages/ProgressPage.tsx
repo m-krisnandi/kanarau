@@ -218,7 +218,7 @@ const JlptProgressView: React.FC = () => {
               <span className="font-display text-[1.75rem] leading-none font-medium text-ink dark:text-[#F1ECE2] tabular-nums">{item.value}</span>
               {item.unit && <span className="text-sm text-muted dark:text-[#A8A091] ml-1.5">{item.unit}</span>}
             </dd>
-            <dd className="text-[11px] text-muted dark:text-[#847C6E] mt-1.5">{item.note}</dd>
+            <dd className="text-xs text-muted dark:text-[#847C6E] mt-1.5">{item.note}</dd>
           </div>
         ))}
       </dl>
@@ -238,7 +238,7 @@ const JlptProgressView: React.FC = () => {
         <div className="mt-2 h-1.5 rounded-full bg-[#ECE4D6] dark:bg-[#26231D] overflow-hidden">
           <div className="h-full rounded-full bg-amber-400 transition-[width] duration-500" style={{ width: `${userLvl.progressPercent}%` }} />
         </div>
-        <p className="text-[11px] text-muted dark:text-[#847C6E] mt-1.5 tabular-nums">
+        <p className="text-xs text-muted dark:text-[#847C6E] mt-1.5 tabular-nums">
           {userLvl.totalXp} XP ·{' '}
           {language === 'my'
             ? `အဆင့် ${userLvl.level + 1} သို့ ${userLvl.progressPercent}%`
@@ -253,14 +253,14 @@ const JlptProgressView: React.FC = () => {
         <div className="flex items-start justify-between">
           <div className="space-y-0.5">
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800/60 px-2 py-0.5 rounded-full border border-indigo-200">
+              <span className="text-[12px] font-bold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800/60 px-2 py-0.5 rounded-full border border-indigo-200">
                 JLPT {selectedLevel}
               </span>
               <h2 className="text-xs font-bold font-mincho text-[#1E1B18] dark:text-slate-100">
                 {(t.progress as any).sectionalReadinessTitle || 'Kesiapan 3 Seksi Ujian JLPT'}
               </h2>
             </div>
-            <p className="text-[11px] text-[#78716C] dark:text-slate-400">
+            <p className="text-xs text-[#78716C] dark:text-slate-400">
               {(t.progress as any).sectionalReadinessSub
                 ? (t.progress as any).sectionalReadinessSub(selectedLevel)
                 : `Target kelulusan ${selectedLevel}: Minimal 19/60 poin di tiap seksi`}
@@ -268,7 +268,7 @@ const JlptProgressView: React.FC = () => {
           </div>
 
           <span
-            className={`text-[10px] font-bold px-2 py-1 rounded-lg border flex items-center space-x-1 shrink-0 ${
+            className={`text-[12px] font-bold px-2 py-1 rounded-lg border flex items-center space-x-1 shrink-0 ${
               isOverallPassed
                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800'
                 : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800'
@@ -301,7 +301,7 @@ const JlptProgressView: React.FC = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <span
-                  className={`text-[9px] font-bold px-1.5 py-0.2 rounded border ${
+                  className={`text-[12px] font-bold px-1.5 py-0.2 rounded border ${
                     goiScore >= 19
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300'
                       : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300'
@@ -343,7 +343,7 @@ const JlptProgressView: React.FC = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <span
-                  className={`text-[9px] font-bold px-1.5 py-0.2 rounded border ${
+                  className={`text-[12px] font-bold px-1.5 py-0.2 rounded border ${
                     dokkaiScore >= 19
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300'
                       : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300'
@@ -384,7 +384,7 @@ const JlptProgressView: React.FC = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <span
-                  className={`text-[9px] font-bold px-1.5 py-0.2 rounded border ${
+                  className={`text-[12px] font-bold px-1.5 py-0.2 rounded border ${
                     choukaiScore >= 19
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300'
                       : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300'
@@ -416,7 +416,7 @@ const JlptProgressView: React.FC = () => {
         </div>
 
         {/* Footer Score Total & JLPT Rule Reminder */}
-        <div className="pt-2 border-t border-stone-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px]">
+        <div className="pt-2 border-t border-stone-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs">
           <div className="flex items-center space-x-2">
             <span className="text-stone-500 dark:text-slate-400">
               {(t.progress as any).projectedTotal || 'Estimasi Total Skor'}:
@@ -424,11 +424,11 @@ const JlptProgressView: React.FC = () => {
             <span className="font-extrabold text-stone-900 dark:text-white font-mono text-xs">
               {totalScore} / 180
             </span>
-            <span className="text-[10px] text-stone-400 dark:text-slate-500">
+            <span className="text-[12px] text-stone-400 dark:text-slate-500">
               (Target: {passingScore}/180)
             </span>
           </div>
-          <p className="text-[10px] text-stone-400 dark:text-slate-500 leading-tight">
+          <p className="text-[12px] text-stone-400 dark:text-slate-500 leading-tight">
             {(t.progress as any).passingTargetNote
               ? (t.progress as any).passingTargetNote(selectedLevel, passingScore)
               : `Standar kelulusan JLPT ${selectedLevel}: minimal ${passingScore}/180 poin & tidak ada seksi di bawah 19 poin.`}
@@ -474,7 +474,7 @@ const JlptProgressView: React.FC = () => {
             <h2 className="text-xs font-bold text-[#1E1B18] tracking-wider uppercase font-mincho">
               {t.progress.deckMastery}
             </h2>
-            <p className="text-[11px] text-[#78716C] mt-0.5">
+            <p className="text-xs text-[#78716C] mt-1">
               {t.progress.deckMasterySubtitle(selectedLevel)}
             </p>
           </div>
@@ -485,7 +485,7 @@ const JlptProgressView: React.FC = () => {
               <button
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
-                className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-colors cursor-pointer ${
+                className={`px-2 py-0.5 text-[12px] font-bold rounded-md transition-colors cursor-pointer ${
                   selectedLevel === lvl
                     ? 'bg-white text-indigo-700 shadow-2xs dark:bg-[#1B1915] dark:text-indigo-300'
                     : 'text-[#78716C] hover:text-[#1E1B18]'
@@ -521,7 +521,7 @@ const JlptProgressView: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
                       <span className="font-bold text-xs text-[#1E1B18] group-hover:text-indigo-600 transition-colors">{dp.deck_name}</span>
-                      <span className="text-[10px] text-[#78716C]">
+                      <span className="text-[12px] text-[#78716C]">
                         {t.progress.totalWordsTag(total)}
                       </span>
                     </div>
@@ -553,7 +553,7 @@ const JlptProgressView: React.FC = () => {
                   </div>
 
                   {/* SRS Breakdown Badges */}
-                  <div className="flex items-center space-x-2 text-[10px]">
+                  <div className="flex items-center space-x-2 text-[12px]">
                     <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100 font-medium dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
                       {mastered} {t.progress.masteredTag}
                     </span>
@@ -591,7 +591,7 @@ const JlptProgressView: React.FC = () => {
                     ? t.progress.deckWordsDetailTitle(selectedDeckForDetail.deck_name)
                     : `Rincian Kosakata - ${selectedDeckForDetail.deck_name}`}
                 </h3>
-                <p className="text-xs text-[#78716C] dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[#78716C] dark:text-slate-400 mt-1">
                   {t.progress.deckWordsDetailSub
                     ? t.progress.deckWordsDetailSub(deckKotobas.length, Math.round(selectedDeckForDetail.progress_percent || 0))
                     : `${deckKotobas.length} Kosakata · ${Math.round(selectedDeckForDetail.progress_percent || 0)}% Selesai`}
@@ -618,7 +618,7 @@ const JlptProgressView: React.FC = () => {
             </div>
 
             {/* Instruction Tip */}
-            <div className="px-4 py-2 bg-indigo-50/70 dark:bg-indigo-950/40 border-b border-indigo-100 dark:border-indigo-900/60 text-[11px] text-indigo-700 dark:text-indigo-300 flex items-center justify-between">
+            <div className="px-4 py-2 bg-indigo-50/70 dark:bg-indigo-950/40 border-b border-indigo-100 dark:border-indigo-900/60 text-xs text-indigo-700 dark:text-indigo-300 flex items-center justify-between">
               <span>{t.progress.clickForDetail || 'Klik kosakata untuk melihat detail lengkap & konjugasi'}</span>
             </div>
 
@@ -652,7 +652,7 @@ const JlptProgressView: React.FC = () => {
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-[#57534E] dark:text-slate-300 line-clamp-1 mt-0.5">{k.meaning}</p>
+                        <p className="text-xs text-[#57534E] dark:text-slate-300 line-clamp-1 mt-1">{k.meaning}</p>
                       </div>
                       <ChevronRight className="w-4 h-4 text-[#A8A29E] group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all shrink-0" />
                     </div>

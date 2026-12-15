@@ -293,11 +293,11 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
                 <h2 className="text-sm font-bold font-mincho text-[#1E1B18]">
                   {t.modules.bunpo.title}
                 </h2>
-                <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">
+                <span className="text-[12px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">
                   {t.modules.bunpo.target(currentLevel)}
                 </span>
               </div>
-              <p className="text-[11px] text-[#78716C] leading-relaxed mt-0.5">
+              <p className="text-xs text-[#78716C] leading-relaxed mt-1">
                 {t.modules.bunpo.desc}
               </p>
             </div>
@@ -307,7 +307,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
         {/* Locked Alert Banner */}
         {lockedAlert && (
           <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start space-x-2 animate-fade-in shadow-2xs">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
             <div className="flex-1">
               <p className="font-semibold">{lockedAlert}</p>
             </div>
@@ -358,7 +358,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
                       <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                         {unit.dayNumber && (
                           <span
-                            className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+                            className={`text-[12px] font-extrabold px-2 py-0.5 rounded-full border ${
                               isLocked
                                 ? 'bg-stone-100 text-stone-500 border-stone-200'
                                 : isToday
@@ -371,7 +371,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
                         )}
 
                         {isCompleted && (
-                          <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center space-x-1">
+                          <span className="text-[12px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center space-x-1">
                             <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                             <span>
                               {language === 'en'
@@ -384,7 +384,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
                         )}
 
                         {isToday && (
-                          <span className="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
+                          <span className="text-[12px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
                             {language === 'en'
                               ? "Today's Target"
                               : language === 'my'
@@ -394,7 +394,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
                         )}
 
                         {isLocked && (
-                          <span className="text-[10px] font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full border border-stone-200 flex items-center space-x-1">
+                          <span className="text-[12px] font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full border border-stone-200 flex items-center space-x-1">
                             <Lock className="w-3 h-3 text-stone-400" />
                             <span>
                               {language === 'en'
@@ -407,16 +407,16 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
                         )}
 
                         {isStarUnit ? (
-                          <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100/90 px-2 py-0.5 rounded-full flex items-center space-x-1">
+                          <span className="text-[12px] font-extrabold text-amber-800 bg-amber-100/90 px-2 py-0.5 rounded-full flex items-center space-x-1">
                             <Star className="w-3 h-3 text-amber-600 fill-amber-500" />
                             <span>{t.modules.bunpo.specialStar}</span>
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">
+                          <span className="text-[12px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">
                             {unit.theme}
                           </span>
                         )}
-                        <span className="text-[11px] text-[#A8A29E]">
+                        <span className="text-xs text-[#A8A29E]">
                           {t.modules.bunpo.questionsCount(unit.questionsCount)}
                         </span>
                       </div>
@@ -433,7 +433,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
                         {unit.patterns.map((p, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 bg-[#F5F0E7] border border-[#E4DBCC] rounded-md font-jp text-[11px] font-semibold text-[#44403C]"
+                            className="px-2 py-0.5 bg-[#F5F0E7] border border-[#E4DBCC] rounded-md font-jp text-xs font-semibold text-[#44403C]"
                           >
                             {localizePattern(p, language)}
                           </span>
@@ -491,7 +491,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
             <Zap className="w-5 h-5 fill-amber-500 text-amber-500 animate-pulse" />
             <span className="text-2xl font-black font-mincho">+{unitFinishedResult.earnedXp} EXP</span>
           </div>
-          <p className="text-[11px] text-amber-800/80 font-medium mt-0.5">
+          <p className="text-xs text-amber-800/80 font-medium mt-1">
             {language === 'my'
               ? 'သဒ္ဒါလေ့ကျင့်မှုမှ ရရှိသော EXP'
               : language === 'en'
@@ -504,7 +504,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
         <div className="grid grid-cols-2 gap-3 max-w-xs mx-auto">
           <div className="card-washi rounded-2xl p-3.5 border border-[#E4DBCC]">
             <div className="text-2xl font-extrabold text-indigo-700 font-mincho">{accuracy}%</div>
-            <p className="text-[11px] text-[#78716C] mt-0.5">
+            <p className="text-xs text-[#78716C] mt-1">
               {language === 'my' ? 'တိကျမှု' : language === 'en' ? 'Accuracy' : 'Akurasi'}
             </p>
           </div>
@@ -512,7 +512,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
             <div className="text-2xl font-extrabold text-emerald-700 font-mincho">
               {unitFinishedResult.correctCount}/{unitFinishedResult.totalCount}
             </div>
-            <p className="text-[11px] text-[#78716C] mt-0.5">
+            <p className="text-xs text-[#78716C] mt-1">
               {language === 'my' ? 'မှန်ကန်သော အဖြေ' : language === 'en' ? 'Questions Correct' : 'Soal Benar'}
             </p>
           </div>
@@ -534,7 +534,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
               style={{ width: `${userLvl.progressPercent}%` }}
             />
           </div>
-          <p className="text-[10px] text-[#A8A29E] text-right font-medium">
+          <p className="text-[12px] text-[#A8A29E] text-right font-medium">
             {userLvl.progressPercent}% {language === 'my' ? 'နောက်အဆင့်သို့' : language === 'en' ? 'to next level' : 'menuju level berikutnya'}
           </p>
         </div>
@@ -610,12 +610,12 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               {isStar ? (
-                <span className="text-[10px] font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 flex items-center space-x-1">
+                <span className="text-[12px] font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 flex items-center space-x-1">
                   <Star className="w-3 h-3 text-amber-600 fill-amber-500" />
                   <span>{t.modules.bunpo.orderStar}</span>
                 </span>
               ) : (
-                <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">
+                <span className="text-[12px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">
                   {localizePattern(currentQ.pattern, language)}
                 </span>
               )}
@@ -633,7 +633,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
 
           {/* Sentence Prompt */}
           <div className="py-2 text-left">
-            <p className="text-[11px] text-[#78716C] font-semibold mb-1">
+            <p className="text-xs text-[#78716C] font-semibold mb-1">
               {isStar
                 ? t.modules.bunpo.orderInstruction
                 : t.modules.bunpo.starInstruction}
@@ -649,7 +649,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
           <div className="space-y-3">
             {/* 4 Empty Slots */}
             <div className="card-washi rounded-2xl p-4 border border-[#E4DBCC] bg-[#F5F0E7] space-y-2">
-              <span className="text-[10px] font-bold text-[#A8A29E] uppercase tracking-wider block">
+              <span className="text-[12px] font-bold text-[#A8A29E] uppercase tracking-wider block">
                 {t.modules.bunpo.orderInstruction}
               </span>
 
@@ -672,7 +672,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
                           : 'bg-stone-100/60 border-dashed border-2 border-stone-300'
                       }`}
                     >
-                      <span className="text-[9px] font-bold text-[#A8A29E] flex items-center space-x-0.5">
+                      <span className="text-[12px] font-bold text-[#A8A29E] flex items-center space-x-0.5">
                         {isStarSlot && <Star className="w-3 h-3 text-amber-500 fill-amber-500 inline mr-0.5" />}
                          <span>{t.common.slot} {slotIdx + 1}</span>
                       </span>
@@ -773,13 +773,13 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
                   {isHighlightedCorrect && (
                     <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
                       <Check className="w-3.5 h-3.5" />
-                      <span className="text-[10px]">{t.studySession.correctBadge}</span>
+                      <span className="text-[12px]">{t.studySession.correctBadge}</span>
                     </div>
                   )}
                   {isWrongSelected && (
                     <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">
                       <X className="w-3.5 h-3.5" />
-                      <span className="text-[10px]">{t.studySession.yourPickBadge}</span>
+                      <span className="text-[12px]">{t.studySession.yourPickBadge}</span>
                     </div>
                   )}
                 </button>
@@ -821,7 +821,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
 
             {/* Full Assembled Japanese Sentence Callout */}
             <div className="p-3.5 bg-gradient-to-r from-indigo-50/80 to-purple-50/40 border-l-4 border-l-indigo-600 rounded-r-xl space-y-1">
-              <span className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider block">
+              <span className="text-[12px] font-bold text-indigo-700 uppercase tracking-wider block">
                 {t.modules.bunpo.fullSentenceLabel}
               </span>
               <p className="font-jp font-bold text-sm sm:text-base text-[#1E1B18] leading-relaxed">
@@ -834,7 +834,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
 
             {/* Connection Rule (Setsuzoku) */}
             <div className="space-y-1">
-              <span className="text-[11px] font-bold text-indigo-900 bg-indigo-50/80 px-2 py-0.5 rounded-md border border-indigo-100 inline-block">
+              <span className="text-xs font-bold text-indigo-900 bg-indigo-50/80 px-2 py-0.5 rounded-md border border-indigo-100 inline-block">
                 {t.modules.bunpo.formulaLabel}
               </span>
               <p className="text-xs text-[#44403C] font-semibold pl-1">
@@ -844,7 +844,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
 
             {/* Nuance & Reason */}
             <div className="space-y-1">
-              <span className="text-[11px] font-bold text-[#1E1B18] block">
+              <span className="text-xs font-bold text-[#1E1B18] block">
                 {t.modules.bunpo.keyExplanation}
               </span>
               <p className="text-xs text-[#57534E] leading-relaxed pl-1">
@@ -855,7 +855,7 @@ export const BunpoPracticeView: React.FC<BunpoPracticeViewProps> = ({ currentLev
             {/* Trap Notes */}
             {activeQ.trapNotes && (
               <div className="p-2.5 bg-amber-50/80 rounded-xl border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start space-x-2">
-                <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
                 <div>
                   <span className="font-bold block">{t.modules.bunpo.examTrap}</span>
                   <span>{activeQ.trapNotes}</span>

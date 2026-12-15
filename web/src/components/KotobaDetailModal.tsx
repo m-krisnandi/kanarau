@@ -215,7 +215,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
           return (
             <ruby key={idx} className="ruby-text">
               {match[1]}
-              <rt className="text-[10px] text-stone-500 dark:text-zinc-400 font-sans tracking-tight">{match[2]}</rt>
+              <rt className="text-[12px] text-stone-500 dark:text-zinc-400 font-sans tracking-tight">{match[2]}</rt>
             </ruby>
           );
         }
@@ -269,7 +269,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
         return (
           <ruby key={idx} className="ruby-text font-jp font-semibold">
             {part}
-            <rt className="text-[10px] text-stone-500 dark:text-zinc-400 font-sans tracking-tight">{sentenceFuriganaMap[part]}</rt>
+            <rt className="text-[12px] text-stone-500 dark:text-zinc-400 font-sans tracking-tight">{sentenceFuriganaMap[part]}</rt>
           </ruby>
         );
       }
@@ -294,10 +294,10 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
         {/* Top Minimal Bar */}
         <div className="px-5 pt-3.5 pb-2 flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#2D2A23]/70">
           <div className="flex items-center space-x-2">
-            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/70">
+            <span className="text-[12px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/70">
               JLPT {currentKotoba.jlpt_level}
             </span>
-            <span className="text-[11px] font-medium text-stone-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-stone-500 dark:text-zinc-400">
               {getLocalizedPartOfSpeech(conjugations.partOfSpeechLabel, language)}
             </span>
           </div>
@@ -331,7 +331,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
           {/* CATATAN Section */}
           {currentKotoba.notes && (
             <div className="space-y-1 pt-1">
-              <span className="text-[11px] font-bold text-stone-400 dark:text-zinc-400 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-stone-400 dark:text-zinc-400 uppercase tracking-wider block">
                 {t.kotobaDetail.notes}
               </span>
               <p className="text-sm text-stone-700 dark:text-zinc-200 leading-relaxed font-normal">
@@ -344,13 +344,13 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
           {currentKotoba.example_sentence && (
             <div className="space-y-1.5 pt-1">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-stone-400 dark:text-zinc-400 uppercase tracking-wider">
+                <span className="text-xs font-bold text-stone-400 dark:text-zinc-400 uppercase tracking-wider">
                   {t.kotobaDetail.exampleSentence}
                 </span>
                 <button
                   onClick={playSentenceAudio}
                   disabled={isPlayingSentence}
-                  className="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 flex items-center space-x-1 cursor-pointer transition-colors"
+                  className="text-xs font-bold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 flex items-center space-x-1 cursor-pointer transition-colors"
                 >
                   <Volume2 className={`w-3.5 h-3.5 ${isPlayingSentence ? 'animate-pulse text-sky-500' : ''}`} />
                   <span>{t.kotobaDetail.listenSentence}</span>
@@ -373,7 +373,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
           {/* KOTOBA RELEVAN Section */}
           {relevantItem && (
             <div className="space-y-1.5 pt-1">
-              <span className="text-[11px] font-bold text-stone-400 dark:text-zinc-400 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-stone-400 dark:text-zinc-400 uppercase tracking-wider block">
                 {t.kotobaDetail.relevantWords(getLocalizedRelationType(relevantItem.relationType, language))}
               </span>
 
@@ -412,7 +412,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
           {/* Kanji breakdown section */}
           {showKanjiBreakdown && kanjiChars.length > 0 && (
             <div className="space-y-1.5 pt-1 bg-stone-50 dark:bg-[#1E1C17] p-3 rounded-2xl border border-stone-200/80 dark:border-[#2D2A23]">
-              <span className="text-[11px] font-bold text-stone-400 dark:text-zinc-400 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-stone-400 dark:text-zinc-400 uppercase tracking-wider block">
                 {t.kotobaDetail.kanjiInWord}
               </span>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -427,7 +427,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
                   >
                     <Layers className="w-3.5 h-3.5 text-stone-400 dark:text-zinc-400" />
                     <span className="font-bold text-sm text-sky-600 dark:text-sky-400">{char}</span>
-                    <span className="text-[10px] text-stone-400 dark:text-zinc-400">{t.kotobaDetail.detail}</span>
+                    <span className="text-[12px] text-stone-400 dark:text-zinc-400">{t.kotobaDetail.detail}</span>
                   </button>
                 ))}
               </div>

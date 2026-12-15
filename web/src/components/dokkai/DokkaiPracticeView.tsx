@@ -657,11 +657,11 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                 <h2 className="text-sm font-bold font-mincho text-[#1E1B18]">
                   {t.modules.dokkai.title}
                 </h2>
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+                <span className="text-[12px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
                   {t.modules.dokkai.completedCount(completedCount, levelPassages.length)}
                 </span>
               </div>
-              <p className="text-[11px] text-[#78716C] leading-relaxed mt-0.5">
+              <p className="text-xs text-[#78716C] leading-relaxed mt-1">
                 {t.modules.dokkai.desc(currentLevel)}
               </p>
             </div>
@@ -715,7 +715,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
         {/* Locked Alert Banner */}
         {lockedAlert && (
           <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start space-x-2 animate-fade-in shadow-2xs">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
             <div className="flex-1">
               <p className="font-semibold">{lockedAlert}</p>
             </div>
@@ -760,7 +760,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                   <div className="space-y-1 pr-2 flex-1">
                     <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                       {passage.dayNumber && (
-                        <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+                        <span className={`text-[12px] font-extrabold px-2 py-0.5 rounded-full border ${
                           isLocked
                             ? 'bg-stone-100 text-stone-500 border-stone-200'
                             : isToday
@@ -773,7 +773,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
 
                       {/* Status Badges */}
                       {isCompleted ? (
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center space-x-1 ${
+                        <span className={`text-[12px] font-bold px-2 py-0.5 rounded-full flex items-center space-x-1 ${
                           accuracy >= 80
                             ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                             : 'bg-amber-100 text-amber-800 border border-amber-200'
@@ -782,20 +782,20 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                           <span>{t.modules.dokkai.scoreResult(record.correctCount, record.totalCount, accuracy)}</span>
                         </span>
                       ) : isToday ? (
-                        <span className="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
+                        <span className="text-[12px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
                           {language === 'en' ? "Today's Target" : language === 'my' ? 'ယနေ့ပန်းတိုင်' : 'Target Hari Ini'}
                         </span>
                       ) : isLocked ? (
-                        <span className="text-[10px] font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full border border-stone-200 flex items-center space-x-1">
+                        <span className="text-[12px] font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full border border-stone-200 flex items-center space-x-1">
                           <Lock className="w-3 h-3 text-stone-400" />
                           <span>{language === 'en' ? `Locked (DAY ${(passage.dayNumber || 1) - 1})` : language === 'my' ? `သော့ခတ်ထားဆဲ (DAY ${(passage.dayNumber || 1) - 1})` : `Terkunci (DAY ${(passage.dayNumber || 1) - 1})`}</span>
                         </span>
                       ) : null}
 
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+                      <span className="text-[12px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
                         {passage.categoryLabel}
                       </span>
-                      <span className="text-[11px] text-[#78716C] flex items-center space-x-1">
+                      <span className="text-xs text-[#78716C] flex items-center space-x-1">
                         <Clock className="w-3 h-3 text-stone-400" />
                         <span>{t.modules.dokkai.minutes(passage.estimatedMinutes)}</span>
                       </span>
@@ -810,7 +810,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                         {passage.sourceType} · {t.modules.dokkai.questions(passage.questions.length)}
                       </p>
                       {isCompleted && (
-                        <span className="text-[10px] text-stone-400">
+                        <span className="text-[12px] text-stone-400">
                           {t.modules.dokkai.completedIn(formatTimer(record.seconds))}
                         </span>
                       )}
@@ -880,7 +880,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
         <div className="card-washi rounded-2xl p-5 border border-[#E4DBCC] bg-white shadow-xs space-y-3">
           <div className="flex items-center justify-between border-b border-[#ECE4D6] pb-2.5">
             <div>
-              <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+              <span className="text-[12px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
                 {activePassage.categoryLabel}
               </span>
               <h2 className="text-sm font-bold font-jp text-[#1E1B18] mt-1">
@@ -900,15 +900,15 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
           {/* Vocabulary Help Drawer */}
           {showVocabHelp && (
             <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200 space-y-1.5 animate-fade-in text-xs">
-              <span className="font-bold text-amber-900 block text-[11px] uppercase tracking-wider">
+              <span className="font-bold text-amber-900 block text-xs uppercase tracking-wider">
                 {t.modules.dokkai.keyVocab}
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {activePassage.vocabularyHelp.map((v, i) => (
                   <div key={i} onClick={() => triggerWordLookup(v.word)} className="flex items-baseline space-x-1.5 bg-white/70 hover:bg-white p-1.5 rounded-lg border border-amber-100 hover:border-amber-300 transition-colors cursor-pointer" title={language === 'my' ? 'အဘိဓာန်ကြည့်ရန် နှိပ်ပါ' : language === 'en' ? 'Click to view dictionary' : 'Klik untuk lihat kamus'}>
                     <span className="font-jp font-bold text-[#1E1B18]">{v.word}</span>
-                    <span className="font-jp text-indigo-700 text-[11px]">({v.reading})</span>
-                    <span className="text-[#57534E] text-[11px] line-clamp-1">— {DOKKAI_VOCAB_TRANSLATIONS[v.word]?.[language] || v.meaning}</span>
+                    <span className="font-jp text-indigo-700 text-xs">({v.reading})</span>
+                    <span className="text-[#57534E] text-xs line-clamp-1">— {DOKKAI_VOCAB_TRANSLATIONS[v.word]?.[language] || v.meaning}</span>
                   </div>
                 ))}
               </div>
@@ -939,7 +939,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                   <button
                     key={spd.val}
                     onClick={() => handleSpeedChange(spd.val)}
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition-all ${
+                    className={`px-2 py-0.5 rounded-full text-[12px] font-bold transition-all ${
                       audioSpeed === spd.val
                         ? 'bg-emerald-600 text-white shadow-2xs'
                         : 'text-stone-500 hover:text-stone-900'
@@ -1005,7 +1005,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
 
             {/* Slider Scrubber */}
             <div className="space-y-1 pt-1">
-              <div className="flex items-center justify-between text-[11px] font-mono font-bold text-stone-600 px-0.5">
+              <div className="flex items-center justify-between text-xs font-mono font-bold text-stone-600 px-0.5">
                 <span className="flex items-center space-x-1">
                   <Radio className="w-3 h-3 text-emerald-600 animate-pulse" />
                   <span>{formatAudioTime(audioTime)}</span>
@@ -1014,7 +1014,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                   <button
                     type="button"
                     onClick={handleRestartDokkaiAudio}
-                    className="text-[10px] font-bold text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-200 transition-colors cursor-pointer"
+                    className="text-[12px] font-bold text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-200 transition-colors cursor-pointer"
                   >
                     {language === 'my' ? 'ပြန်စပါ' : language === 'en' ? 'Replay' : 'Ulang'}
                   </button>
@@ -1047,7 +1047,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                 />
               </div>
 
-              <p className="text-[10px] text-stone-500 text-center">
+              <p className="text-[12px] text-stone-500 text-center">
                 {language === 'my'
                   ? 'အသံကို ပြန်နားထောင်လိုသော နေရာသို့ ဆွဲရွှေ့ပါ'
                   : language === 'en'
@@ -1066,7 +1066,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
             >
               {activePassage.passageText}
             </div>
-            <p className="text-[10px] text-stone-500 italic px-1">
+            <p className="text-[12px] text-stone-500 italic px-1">
               {language === 'my'
                 ? 'အကြံပြုချက်- အဓိပ္ပာယ် ကြည့်ရှုရန် မည်သည့် ခန်းဂျီး / စာလုံးကိုမဆို ဖိ၍ မှတ်သားပါ (Block/Highlight)'
                 : language === 'en'
@@ -1110,7 +1110,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start space-x-2 flex-1">
-                    <span className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border border-emerald-100">
+                    <span className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center justify-center shrink-0 mt-1 border border-emerald-100">
                       {qIndex + 1}
                     </span>
                     <h4 className="font-bold text-sm font-jp text-[#1E1B18] leading-relaxed">
@@ -1120,7 +1120,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
 
                   <button
                     onClick={() => handleAskAiAboutQuestion(q, qIndex)}
-                    className="inline-flex items-center space-x-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-full border border-indigo-200 transition-colors shadow-2xs shrink-0"
+                    className="inline-flex items-center space-x-1 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-full border border-indigo-200 transition-colors shadow-2xs shrink-0"
                     title={language === 'my' ? 'AI ကိုမေးပါ - စာပိုဒ်အထောက်အထားနှင့် အဖြေသုံးသပ်ချက်' : language === 'en' ? 'Ask AI: Text evidence & answer analysis' : 'Tanya AI: Bukti kalimat teks dan analisis kunci jawaban'}
                   >
                     <MessageCircleQuestion className="w-3 h-3 text-indigo-600" />
@@ -1193,7 +1193,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                       </div>
                       <button
                         onClick={() => handleAskAiAboutQuestion(q, qIndex)}
-                        className="inline-flex items-center space-x-1 text-[10px] font-bold text-indigo-700 hover:text-indigo-900 underline transition-colors"
+                        className="inline-flex items-center space-x-1 text-[12px] font-bold text-indigo-700 hover:text-indigo-900 underline transition-colors"
                       >
                         <MessageCircleQuestion className="w-3 h-3 text-indigo-600" />
                         <span>{t.modules.dokkai.askAiQuestion}</span>
@@ -1221,17 +1221,17 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                   <h4 className="font-bold text-sm text-[#1E1B18] font-mincho">
                     {t.modules.dokkai.finishedTitle}
                   </h4>
-                  <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
+                  <span className="text-[12px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
                     {t.modules.dokkai.saved}
                   </span>
                   {correctCount > 0 && (
-                    <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 inline-flex items-center space-x-1">
+                    <span className="text-[12px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 inline-flex items-center space-x-1">
                       <Zap className="w-3 h-3 fill-amber-500 text-amber-500" />
                       <span>+{correctCount * 25} EXP</span>
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#57534E] mt-0.5">
+                <p className="text-xs text-[#57534E] mt-1">
                   {t.modules.dokkai.scoreResult(correctCount, activePassage.questions.length, accuracy)} · {t.modules.dokkai.completedIn(formatTimer(secondsElapsed))}
                 </p>
               </div>

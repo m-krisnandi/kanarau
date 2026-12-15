@@ -320,6 +320,7 @@ RULES:
   const contents = [...validHistory, currentTurn];
 
   let lastErrorMsg = '';
+  let lastStatus = 0;
 
   // Try each model sequentially if Google returns 503 (high demand) or 429
   for (const model of FALLBACK_MODELS) {
@@ -340,8 +341,15 @@ RULES:
         const errJson = await response.json().catch(() => ({}));
         const msg = errJson?.error || `Error ${response.status}`;
         lastErrorMsg = msg;
-        // Login, configuration and quota problems are the same for every model: stop retrying.
-        if (response.status === 401 || response.status === 400 || (response.status === 503 && /dikonfigurasi/.test(msg)) || /Terlalu banyak/.test(msg)) {
+        lastStatus = response.status;
+        // Login, configuration and quota problems are the same for every model, and once the
+        // server's own fallback provider has also failed another Gemini model won't help.
+        if (
+          response.status === 401 ||
+          response.status === 400 ||
+          (response.status === 503 && /dikonfigurasi|AI sedang/.test(msg)) ||
+          /Terlalu banyak/.test(msg)
+        ) {
           break;
         }
         console.warn(`Model ${model} returned error: ${msg}. Attempting next model...`);
@@ -416,5 +424,8 @@ RULES:
       ? 'The AI server is experiencing temporary high traffic. Please try again in a moment.'
       : 'Server AI sedang mengalami lonjakan trafik sementara. Silakan coba kembali dalam beberapa saat.';
 
-  throw new Error(lastErrorMsg || fallbackErrorMessage);
+  // Provider overload messages ("This model is currently experiencing high demand…") are
+  // English-only and unhelpful; show a localized "busy, try again" instead.
+  const isBusy = lastStatus === 0 || lastStatus === 429 || lastStatus >= 500;
+  throw new Error(isBusy && !/Terlalu banyak|dikonfigurasi/.test(lastErrorMsg) ? fallbackErrorMessage : lastErrorMsg || fallbackErrorMessage);
 }

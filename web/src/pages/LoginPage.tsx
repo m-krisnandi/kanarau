@@ -241,7 +241,7 @@ export const LoginPage: React.FC = () => {
                       setShowForgotModal(true);
                       clearError();
                     }}
-                    className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 transition-colors cursor-pointer"
+                    className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 transition-colors cursor-pointer"
                   >
                     {t.login.forgotPasswordLink}
                   </button>

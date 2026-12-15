@@ -116,10 +116,10 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
         {/* Top Minimal Bar */}
         <div className="px-5 pt-3.5 pb-2.5 flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#2D2A23]/70">
           <div className="flex items-center space-x-2">
-            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/70 flex items-center gap-1">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/70 flex items-center gap-1">
               <span>{item.level_code || 'BIPA'}</span>
             </span>
-            <span className="text-[11px] font-medium text-stone-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-stone-500 dark:text-zinc-400">
               {localizedType}
             </span>
           </div>
@@ -175,7 +175,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
           {/* Usage Notes */}
           {item.notes && (
             <div className="bg-stone-50/90 dark:bg-[#1F1D18] border border-stone-200/80 dark:border-[#2D2A23] rounded-2xl p-3.5 space-y-1">
-              <div className="text-[11px] font-bold text-stone-600 dark:text-slate-400">
+              <div className="text-xs font-bold text-stone-600 dark:text-slate-400">
                 {notesTitle}
               </div>
               <p className="text-xs text-stone-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
@@ -188,13 +188,13 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
           {item.example_target && (
             <div className="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-3.5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-indigo-900 dark:text-indigo-300">
+                <span className="text-xs font-bold text-indigo-900 dark:text-indigo-300">
                   {exampleTitle}
                 </span>
                 <button
                   onClick={handlePlayExample}
                   disabled={isPlayingExample}
-                  className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 p-1 rounded-md cursor-pointer transition-colors flex items-center gap-1 text-[11px] font-semibold"
+                  className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 p-1 rounded-md cursor-pointer transition-colors flex items-center gap-1 text-xs font-semibold"
                   title={listenSentenceLabel}
                 >
                   <Volume2 className={`w-3.5 h-3.5 ${isPlayingExample ? 'animate-pulse' : ''}`} />
@@ -231,7 +231,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
                       : 'Pola Susunan Kalimat (S-P-O vs S-O-V)'}
                   </h4>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">
+                <span className="text-[12px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">
                   {isMy ? 'အစီအစဉ် ပြောင်းပြန်' : isEn ? 'Inverted Order' : 'Urutan Terbalik'}
                 </span>
               </div>
@@ -240,13 +240,13 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {/* Indonesian SPO / SVO */}
                 <div className="p-2.5 rounded-xl bg-white dark:bg-[#1F1D18] border border-amber-100 dark:border-amber-900/50 space-y-1.5 shadow-2xs">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-stone-800 dark:text-stone-200">
+                  <div className="flex items-center justify-between text-xs font-bold text-stone-800 dark:text-stone-200">
                     <span>{isMy ? 'အင်ဒိုနီးရှား' : isEn ? 'Indonesian' : 'Bahasa Indonesia'}</span>
                     <span className="font-mono text-indigo-600 dark:text-indigo-400 font-extrabold">
                       {isMy ? 'S - V - O' : isEn ? 'S - V - O' : 'S - P - O'}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1 text-[10px] font-bold flex-wrap">
+                  <div className="flex items-center gap-1 text-[12px] font-bold flex-wrap">
                     <span className="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                       {isMy ? 'ကတ္တား (S)' : isEn ? 'Subject (S)' : 'Subjek (S)'}
                     </span>
@@ -259,7 +259,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
                       {isMy ? 'ကံ (O)' : isEn ? 'Object (O)' : 'Objek (O)'}
                     </span>
                   </div>
-                  <p className="text-[10px] text-stone-600 dark:text-zinc-400 leading-tight">
+                  <p className="text-[12px] text-stone-600 dark:text-zinc-400 leading-tight">
                     {isMy
                       ? 'အင်ဒိုနီးရှားတွင် ကြိယာ (Verb) သည် ကံ (Object) ၏ ရှေ့တွင် လာပါသည်။'
                       : isEn
@@ -270,11 +270,11 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
 
                 {/* Myanmar SOV */}
                 <div className="p-2.5 rounded-xl bg-white dark:bg-[#1F1D18] border border-amber-100 dark:border-amber-900/50 space-y-1.5 shadow-2xs">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-stone-800 dark:text-stone-200">
+                  <div className="flex items-center justify-between text-xs font-bold text-stone-800 dark:text-stone-200">
                     <span>{isMy ? 'မြန်မာ' : isEn ? 'Burmese' : 'Bahasa Myanmar'}</span>
                     <span className="font-mono text-amber-600 dark:text-amber-400 font-extrabold">S - O - V</span>
                   </div>
-                  <div className="flex items-center gap-1 text-[10px] font-bold flex-wrap">
+                  <div className="flex items-center gap-1 text-[12px] font-bold flex-wrap">
                     <span className="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                       {isMy ? 'ကတ္တား (S)' : isEn ? 'Subject (S)' : 'Subjek (S)'}
                     </span>
@@ -287,7 +287,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
                       {isMy ? 'ကြိယာ (V)' : isEn ? 'Verb (V)' : 'Predikat (V)'}
                     </span>
                   </div>
-                  <p className="text-[10px] text-stone-600 dark:text-zinc-400 leading-tight">
+                  <p className="text-[12px] text-stone-600 dark:text-zinc-400 leading-tight">
                     {isMy
                       ? 'မြန်မာဘာသာတွင် ကြိယာ (Verb) သည် ဝါကျ၏ အဆုံးသတ်တွင် အမြဲရှိပါသည်။'
                       : isEn
@@ -300,7 +300,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
               {/* Inversion Breakdown for Current Word / Example */}
               {item.example_target && (
                 <div className="p-2.5 rounded-xl bg-amber-100/60 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-900/60 space-y-1.5 text-xs">
-                  <div className="text-[11px] font-bold text-amber-950 dark:text-amber-200 flex items-center gap-1">
+                  <div className="text-xs font-bold text-amber-950 dark:text-amber-200 flex items-center gap-1">
                     <span>💡</span>
                     <span>
                       {isMy
@@ -310,7 +310,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
                         : 'Analisis Urutan Terbalik pada Kalimat ini:'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-stone-700 dark:text-stone-300 leading-relaxed">
+                  <p className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
                     {isMy ? (
                       <>
                         အင်ဒိုနီးရှားတွင် <strong className="text-stone-900 dark:text-white">"{item.example_target}"</strong> ဟု ပြောရာတွင် ကြိယာ (Verb) ကို အစပိုင်း/အလယ်တွင် ထားသော်လည်း၊ မြန်မာဘာသာ <strong className="text-stone-900 dark:text-white">"{item.example_meaning}"</strong> တွင်မူ ကြိယာကို အဆုံးသတ်တွင် ထားပါသည်။
@@ -329,7 +329,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
               )}
 
               {/* Grammatical Role Definitions */}
-              <div className="text-[10px] text-stone-600 dark:text-stone-400 space-y-1 pt-1 border-t border-amber-200/60 dark:border-amber-900/40">
+              <div className="text-[12px] text-stone-600 dark:text-stone-400 space-y-1 pt-1 border-t border-amber-200/60 dark:border-amber-900/40">
                 <div className="font-bold text-stone-700 dark:text-stone-300">
                   {isMy ? 'ဝါကျ အစိတ်အပိုင်းများ အဓိပ္ပာယ်သတ်မှတ်ချက်:' : isEn ? 'Grammar Role Legend:' : 'Keterangan Unsur Kalimat:'}
                 </div>
@@ -407,11 +407,11 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
                     {isEn ? 'Sentence Structure Contrast (S-O-V vs S-V-O)' : 'Perbedaan Struktur Kalimat (S-O-V vs S-P-O)'}
                   </h4>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">
+                <span className="text-[12px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">
                   {isEn ? 'Verb at End' : 'Kata Kerja di Akhir'}
                 </span>
               </div>
-              <p className="text-[11px] text-stone-700 dark:text-stone-300 leading-relaxed">
+              <p className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
                 {isEn
                   ? 'In Burmese, sentences follow S - O - V word order (Subject ➔ Object ➔ Verb). Unlike English or Indonesian, the main verb is placed at the end!'
                   : 'Dalam Bahasa Myanmar, kalimat menggunakan urutan S - O - V (Subjek ➔ Objek ➔ Predikat). Berbeda dengan Bahasa Indonesia (S-P-O), kata kerja selalu berada di akhir kalimat!'}

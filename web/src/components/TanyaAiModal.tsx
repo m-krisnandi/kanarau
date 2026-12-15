@@ -369,11 +369,11 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                 <h3 className="font-bold text-sm text-[#1E1B18] dark:text-slate-100 font-mincho">
                   {t.ai.title}
                 </h3>
-                <span className="text-[11px] font-semibold text-muted dark:text-[#A8A091]">
+                <span className="text-xs font-semibold text-muted dark:text-[#A8A091]">
                   {targetLanguage === 'ja' ? `JLPT ${currentLevel}` : levelLabel}
                 </span>
               </div>
-              <p className="text-[11px] text-[#78716C] dark:text-zinc-400">
+              <p className="text-xs text-[#78716C] dark:text-zinc-400">
                 {t.ai.subtitle}
               </p>
             </div>
@@ -394,7 +394,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
 
         {/* Dynamic Level & Weakness-based Suggestion Chips - Clean Flex Layout */}
         <div className="bg-[#F5F0E7] dark:bg-[#1B1915] px-3.5 py-2.5 border-b border-[#E4DBCC] dark:border-[#2D2A23] shrink-0 space-y-2">
-          <div className="flex items-center space-x-1.5 text-[10px] font-bold text-[#A8A29E] dark:text-zinc-400 uppercase tracking-wider">
+          <div className="flex items-center space-x-1.5 text-[12px] font-bold text-[#A8A29E] dark:text-zinc-400 uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
             <span>
               {targetLanguage === 'id'
@@ -424,7 +424,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                 key={i}
                 type="button"
                 onClick={() => handleSend(prompt)}
-                className="text-[11px] font-medium text-[#44403C] dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 bg-white dark:bg-[#26231D] hover:bg-indigo-50/50 dark:hover:bg-indigo-900/40 border border-[#E4DBCC] dark:border-[#34302A] hover:border-indigo-200 dark:hover:border-indigo-600 px-3 py-1 rounded-full text-left shadow-2xs transition-colors cursor-pointer"
+                className="text-xs font-medium text-[#44403C] dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 bg-white dark:bg-[#26231D] hover:bg-indigo-50/50 dark:hover:bg-indigo-900/40 border border-[#E4DBCC] dark:border-[#34302A] hover:border-indigo-200 dark:hover:border-indigo-600 px-3 py-1 rounded-full text-left shadow-2xs transition-colors cursor-pointer"
               >
                 {prompt}
               </button>
@@ -477,7 +477,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
 
                   {/* Actions for Assistant reply */}
                   {!isUser && (
-                    <div className="pt-2.5 mt-3 border-t border-[#ECE4D6] dark:border-[#34302A] flex items-center justify-between text-[11px] text-[#A8A29E] dark:text-zinc-400">
+                    <div className="pt-2.5 mt-3 border-t border-[#ECE4D6] dark:border-[#34302A] flex items-center justify-between text-xs text-[#A8A29E] dark:text-zinc-400">
                       <span>{msg.timestamp}</span>
                       <div className="flex items-center space-x-2">
                         {/* Audio speaker shown for Japanese or non-Japanese speech */}
@@ -521,7 +521,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                   )}
 
                   {isUser && (
-                    <span className="text-[9px] text-white/70 block text-right mt-1">
+                    <span className="text-[12px] text-white/70 block text-right mt-1">
                       {msg.timestamp}
                     </span>
                   )}

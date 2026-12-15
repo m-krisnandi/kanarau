@@ -21,7 +21,7 @@ interface CourseGlyphProps {
 }
 
 const SIZES = {
-  sm: 'w-5 h-5 text-[11px] rounded-[6px]',
+  sm: 'w-5 h-5 text-xs rounded-[6px]',
   md: 'w-8 h-8 text-[15px] rounded-lg',
   lg: 'w-11 h-11 text-xl rounded-xl',
 };

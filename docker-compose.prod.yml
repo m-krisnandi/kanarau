@@ -45,6 +45,9 @@ services:
       JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
       KANARAU_CORS_ORIGINS: ${KANARAU_CORS_ORIGINS:-https://*.vercel.app}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_FALLBACK_BASE_URL: ${AI_FALLBACK_BASE_URL:-https://router.ariaseta.com/v1}
+      AI_FALLBACK_API_KEY: ${AI_FALLBACK_API_KEY:-}
+      AI_FALLBACK_MODEL: ${AI_FALLBACK_MODEL:-deepseek-v4.1-flash-1017}
     deploy:
       resources:
         limits:

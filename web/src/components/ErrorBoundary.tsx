@@ -76,7 +76,7 @@ export class ErrorBoundary extends Component<Props, State> {
                   </div>
 
                   {this.state.error?.message && (
-                    <div className="p-2.5 bg-stone-50 dark:bg-slate-900 rounded-xl text-left border border-stone-200 dark:border-slate-800 text-[11px] font-mono text-stone-600 dark:text-slate-400 overflow-x-auto max-h-24">
+                    <div className="p-2.5 bg-stone-50 dark:bg-slate-900 rounded-xl text-left border border-stone-200 dark:border-slate-800 text-xs font-mono text-stone-600 dark:text-slate-400 overflow-x-auto max-h-24">
                       {this.state.error.message}
                     </div>
                   )}

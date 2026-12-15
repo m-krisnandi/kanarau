@@ -57,7 +57,7 @@ export const StudyCalendar: React.FC<Props> = ({
           <h3 className="font-display text-xl font-semibold text-ink dark:text-[#F1ECE2] leading-tight">
             {monthNames[currentMonth - 1]} {currentYear}
           </h3>
-          <p className="text-xs text-muted dark:text-[#A8A091] mt-0.5 tabular-nums">
+          <p className="text-xs text-muted dark:text-[#A8A091] mt-1 tabular-nums">
             {t.calendar.activeDaysChip(studiedDays)} · {t.calendar.totalTimeChip(hours, mins)}
             {streak !== undefined && streak > 0 && <> · {t.calendar.streakChip(streak)}</>}
             {countdownDays !== undefined && <> · {t.calendar.jlptCountdownChip(countdownDays)}</>}
@@ -74,7 +74,7 @@ export const StudyCalendar: React.FC<Props> = ({
       </div>
 
       {/* Weekday labels */}
-      <div className="grid grid-cols-7 mt-4 text-center text-[11px] font-semibold text-muted dark:text-[#847C6E] uppercase tracking-wide">
+      <div className="grid grid-cols-7 mt-4 text-center text-xs font-semibold text-muted dark:text-[#847C6E] uppercase tracking-wide">
         {t.calendar.daysShort.map((dayName, idx) => (
           <div key={idx} className="py-1">{dayName}</div>
         ))}
@@ -122,7 +122,7 @@ export const StudyCalendar: React.FC<Props> = ({
                 {dayNum}
               </span>
               {day.studied && day.study_time_minutes > 0 ? (
-                <span className="text-[10px] leading-none font-medium text-indigo-700 dark:text-indigo-300 tabular-nums">
+                <span className="text-[12px] leading-none font-medium text-indigo-700 dark:text-indigo-300 tabular-nums">
                   {t.calendar.minuteBadge(day.study_time_minutes)}
                 </span>
               ) : isMissed ? (

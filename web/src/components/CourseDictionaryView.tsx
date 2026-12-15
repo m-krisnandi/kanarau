@@ -192,7 +192,7 @@ export const CourseDictionaryView: React.FC = () => {
                             <span className="text-xs text-indigo-600 dark:text-indigo-400">{item.reading}</span>
                           )}
                         </span>
-                        <span className="block text-[14px] text-[#57534E] dark:text-slate-300 mt-0.5 leading-relaxed">{item.meaning}</span>
+                        <span className="block text-[14px] text-[#57534E] dark:text-slate-300 mt-1 leading-relaxed">{item.meaning}</span>
                       </button>
                       <div className="flex items-center gap-0.5 shrink-0 pt-0.5">
                         <button
@@ -215,7 +215,7 @@ export const CourseDictionaryView: React.FC = () => {
                       <div className="px-1 pb-3.5 -mt-1 space-y-1.5">
                         {item.example_sentence && (
                           <p className="text-[13px] leading-relaxed">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#A8A29E] dark:text-slate-500 mr-1.5">{copy.example}</span>
+                            <span className="text-xs font-bold uppercase tracking-wider text-[#A8A29E] dark:text-slate-500 mr-1.5">{copy.example}</span>
                             <span className="text-[#1E1B18] dark:text-slate-100">{item.example_sentence}</span>
                             {item.example_meaning && item.example_meaning !== item.example_sentence && (
                               <span className="block text-[#78716C] dark:text-slate-400">{item.example_meaning}</span>

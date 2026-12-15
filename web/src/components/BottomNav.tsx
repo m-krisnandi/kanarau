@@ -51,12 +51,12 @@ export const BottomNav: React.FC = () => {
               <span className="relative">
                 <Icon className="w-5 h-5" strokeWidth={active ? 2.25 : 1.75} />
                 {typeof item.badge === 'number' && item.badge > 0 && (
-                  <span className="absolute -top-1.5 -right-3 bg-rose-600 text-white text-[9px] font-bold px-1 rounded-full min-w-[16px] h-4 flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-1.5 -right-3 bg-rose-600 text-white text-[12px] font-bold px-1 rounded-full min-w-[16px] h-4 flex items-center justify-center tabular-nums">
                     {item.badge > 99 ? '99+' : item.badge}
                   </span>
                 )}
               </span>
-              <span className="text-[11px] leading-none">{item.label}</span>
+              <span className="text-xs leading-none">{item.label}</span>
             </NavLink>
           );
         })}

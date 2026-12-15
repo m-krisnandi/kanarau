@@ -266,12 +266,12 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
               {/* Cara Baca with Auto Play & Individual Audio Playback */}
               <div className="bg-stone-50 dark:bg-[#16140F] rounded-xl p-4 border border-[#E4DBCC] dark:border-[#2D2A23] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-stone-500 dark:text-zinc-400 uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-stone-500 dark:text-zinc-400 uppercase tracking-wider block">
                     {t.kanjiDetail.readings}
                   </span>
                   <button
                     onClick={playAllReadingsSequentially}
-                    className={`inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                       isAutoPlaying
                         ? 'bg-indigo-600 text-white shadow-xs'
                         : 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60'
@@ -359,7 +359,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
               {/* Radical / Bushu */}
               {kanji.radical && (
                 <div className="bg-emerald-50/40 dark:bg-emerald-950/20 rounded-xl p-4 border border-emerald-100/80 dark:border-emerald-900/40">
-                  <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider block mb-1">
+                  <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider block mb-1">
                     {t.kanjiDetail.radical}
                   </span>
                   <div className="flex items-center space-x-3">
@@ -368,7 +368,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
                     </span>
                     <div className="text-xs text-stone-700 dark:text-zinc-300">
                       <p className="font-medium text-stone-900 dark:text-white">{kanji.radical_meaning}</p>
-                      <p className="text-stone-500 dark:text-zinc-400 text-[11px]">{t.kanjiDetail.radicalDesc}</p>
+                      <p className="text-stone-500 dark:text-zinc-400 text-xs">{t.kanjiDetail.radicalDesc}</p>
                     </div>
                   </div>
                 </div>
@@ -376,7 +376,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
 
               {/* Kotoba in your curriculum */}
               <div>
-                <span className="text-[11px] font-bold text-stone-500 dark:text-zinc-400 uppercase tracking-wider block mb-2">
+                <span className="text-xs font-bold text-stone-500 dark:text-zinc-400 uppercase tracking-wider block mb-2">
                   {t.kanjiDetail.relatedKotoba(relatedKotobas.length)}
                 </span>
                 <div className="space-y-1.5">
@@ -405,7 +405,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
                           </div>
                           <p className="text-xs text-stone-600 dark:text-zinc-400 line-clamp-1">{k.meaning}</p>
                         </div>
-                        <span className="text-[10px] px-1.5 py-0.5 bg-stone-100 dark:bg-[#16140F] text-stone-600 dark:text-zinc-300 rounded">
+                        <span className="text-[12px] px-1.5 py-0.5 bg-stone-100 dark:bg-[#16140F] text-stone-600 dark:text-zinc-300 rounded">
                           {k.jlpt_level}
                         </span>
                       </div>
@@ -419,7 +419,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-stone-50 dark:bg-[#16140F] border-t border-[#E4DBCC] dark:border-[#2D2A23] text-center text-[10px] text-stone-400 dark:text-zinc-500">
+        <div className="p-3 bg-stone-50 dark:bg-[#16140F] border-t border-[#E4DBCC] dark:border-[#2D2A23] text-center text-[12px] text-stone-400 dark:text-zinc-500">
           {t.kanjiDetail.credits}
         </div>
       </div>

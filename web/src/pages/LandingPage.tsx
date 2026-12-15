@@ -278,7 +278,7 @@ export const LandingPage: React.FC = () => {
                       <h3 className="font-semibold text-lg">{course.name}</h3>
                       <span className="text-sm text-muted dark:text-[#A8A091]">{course.levels}</span>
                       {course.soon && (
-                        <span className="text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-200 text-ink dark:bg-amber-400/80">
+                        <span className="text-xs font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-200 text-ink dark:bg-amber-400/80">
                           {c.soon}
                         </span>
                       )}

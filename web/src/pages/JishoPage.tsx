@@ -250,11 +250,11 @@ const JlptDictionaryView: React.FC = () => {
 
                   <div className="flex items-center space-x-1.5 shrink-0">
                     {rawK.jlpt_level && (
-                      <span className="text-[9px] font-extrabold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-full border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
+                      <span className="text-[12px] font-extrabold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-full border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
                         {rawK.jlpt_level}
                       </span>
                     )}
-                    <span className="text-[10px] font-bold text-[#78716C] bg-[#F5F0E7] px-2 py-0.5 rounded-full border border-[#E4DBCC] dark:bg-slate-800/60">
+                    <span className="text-[12px] font-bold text-[#78716C] bg-[#F5F0E7] px-2 py-0.5 rounded-full border border-[#E4DBCC] dark:bg-slate-800/60">
                       {t.jisho.kotobaTab}
                     </span>
                   </div>
@@ -277,17 +277,17 @@ const JlptDictionaryView: React.FC = () => {
                       <h3 className="font-bold text-xs text-[#1E1B18] group-hover:text-emerald-800 transition-colors">
                         {k.meanings.join(', ')}
                       </h3>
-                      <p className="text-[11px] text-[#78716C] font-jp">
+                      <p className="text-xs text-[#78716C] font-jp">
                          {t.common.onReading} {k.on_readings.join(', ') || '-'} &bull; {t.common.kunReading} {k.kun_readings.join(', ') || '-'}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center space-x-1.5 shrink-0">
-                    <span className="text-[9px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-full border border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
+                    <span className="text-[12px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-full border border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
                       {kanjiLvl}
                     </span>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
+                    <span className="text-[12px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
                       {t.jisho.kanjiTab}
                     </span>
                   </div>

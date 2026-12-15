@@ -115,7 +115,7 @@ export const KanjiLookupPopover: React.FC<KanjiLookupPopoverProps> = ({
             {entry.reading}
           </span>
           {entry.romaji && (
-            <span className="text-[11px] text-stone-400 font-mono">
+            <span className="text-xs text-stone-400 font-mono">
               {entry.romaji}
             </span>
           )}
@@ -123,7 +123,7 @@ export const KanjiLookupPopover: React.FC<KanjiLookupPopoverProps> = ({
 
         {/* Kanji Readings Info if single kanji */}
         {entry.kanjiInfo && (
-          <div className="p-2.5 bg-stone-50 dark:bg-slate-900/60 rounded-xl border border-stone-200/80 dark:border-slate-800 text-[11px] space-y-1">
+          <div className="p-2.5 bg-stone-50 dark:bg-slate-900/60 rounded-xl border border-stone-200/80 dark:border-slate-800 text-xs space-y-1">
             <div className="flex items-center justify-between text-stone-600 dark:text-slate-300">
               <span>{language === "my" ? "ရေးဆွဲချက်-" : language === "en" ? "Strokes:" : "Goresan:"} <strong>{entry.kanjiInfo.strokes || '-'}</strong></span>
               {entry.kanjiInfo.radical && (
@@ -147,7 +147,7 @@ export const KanjiLookupPopover: React.FC<KanjiLookupPopoverProps> = ({
         <div className="space-y-1.5 py-0.5">
           {meanings.map((m, idx) => (
             <div key={idx} className="flex items-start space-x-2 text-xs sm:text-sm text-stone-800 dark:text-slate-200 leading-snug">
-              <span className="font-bold text-stone-400 shrink-0 text-xs mt-0.5">
+              <span className="font-bold text-stone-400 shrink-0 text-xs mt-1">
                 {idx + 1}.
               </span>
               <span className="font-medium">{m}</span>
@@ -157,7 +157,7 @@ export const KanjiLookupPopover: React.FC<KanjiLookupPopoverProps> = ({
 
         {/* Footer Bar */}
         <div className="pt-2 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between">
-          <span className="text-[10px] font-bold text-stone-400 italic">
+          <span className="text-[12px] font-bold text-stone-400 italic">
             Kanarau Jisho
           </span>
 
