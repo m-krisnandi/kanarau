@@ -7,6 +7,8 @@ import { KanjiDetailView } from '@/components/KanjiDetailView';
 import { useTranslation } from '@/stores/languageStore';
 import { useAuthStore } from '@/stores/authStore';
 import { localizeKotoba, localizeKanji } from '@/locales/vocabularyTranslations';
+import { useCourseStore } from '@/stores/courseStore';
+import { CourseDictionaryView } from '@/components/CourseDictionaryView';
 
 const KANJI_LEVEL_MAP: Record<string, JLPTLevel> = {
   '幼': 'N2', '屋': 'N2', '根': 'N2', '訂': 'N2', '正': 'N2',
@@ -31,7 +33,7 @@ function getKanjiLevel(kanji: Kanji): JLPTLevel {
 
 const PAGE_SIZE = 40;
 
-export const JishoPage: React.FC = () => {
+const JlptDictionaryView: React.FC = () => {
   const { t, language } = useTranslation();
   const currentGlobalLevel = useAuthStore((state) => (state.currentLevel || state.user?.current_level || 'N2') as JLPTLevel);
   const [selectedLevel, setSelectedLevel] = useState<JLPTLevel | 'all'>(currentGlobalLevel);
@@ -140,7 +142,7 @@ export const JishoPage: React.FC = () => {
               className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                 isSelected
                   ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-white text-stone-600 border border-stone-200 hover:border-indigo-300 hover:text-indigo-600'
+                  : 'bg-white text-stone-600 border border-stone-200 hover:border-indigo-300 hover:text-indigo-600 dark:bg-[#151D2E] dark:border-slate-700 dark:text-slate-200'
               }`}
             >
               {lvl === 'all' ? t.jisho.all : lvl}
@@ -156,7 +158,7 @@ export const JishoPage: React.FC = () => {
           value={query}
           onChange={(e) => handleSearch(e.target.value)}
           placeholder={t.jisho.placeholder}
-          className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#EFEAE2] rounded-xl text-sm focus:outline-hidden focus:border-indigo-500 shadow-xs placeholder:text-[#A8A29E] font-jp"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#EFEAE2] rounded-xl text-sm focus:outline-hidden focus:border-indigo-500 shadow-xs placeholder:text-[#A8A29E] font-jp dark:bg-[#151D2E] dark:border-[#232F46]"
         />
         <Search className="w-4 h-4 text-[#A8A29E] absolute left-3.5 top-3.5" />
         {loading && (
@@ -165,11 +167,11 @@ export const JishoPage: React.FC = () => {
       </div>
 
       {/* Type Filter Buttons (Semua / Kotoba / Kanji) */}
-      <div className="flex bg-[#EFEAE2] p-1 rounded-xl">
+      <div className="flex bg-[#EFEAE2] p-1 rounded-xl dark:bg-slate-800/60">
         <button
           onClick={() => setFilterType('all')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-            filterType === 'all' ? 'bg-white text-[#1E1B18] shadow-xs' : 'text-[#78716C] hover:text-[#1E1B18]'
+            filterType === 'all' ? 'bg-white text-[#1E1B18] shadow-xs dark:bg-[#151D2E] dark:text-slate-100' : 'text-[#78716C] hover:text-[#1E1B18]'
           }`}
         >
           {t.jisho.all}
@@ -177,7 +179,7 @@ export const JishoPage: React.FC = () => {
         <button
           onClick={() => setFilterType('kotoba')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-            filterType === 'kotoba' ? 'bg-white text-[#1E1B18] shadow-xs' : 'text-[#78716C] hover:text-[#1E1B18]'
+            filterType === 'kotoba' ? 'bg-white text-[#1E1B18] shadow-xs dark:bg-[#151D2E] dark:text-slate-100' : 'text-[#78716C] hover:text-[#1E1B18]'
           }`}
         >
           {t.jisho.kotobaTab}
@@ -185,7 +187,7 @@ export const JishoPage: React.FC = () => {
         <button
           onClick={() => setFilterType('kanji')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-            filterType === 'kanji' ? 'bg-white text-[#1E1B18] shadow-xs' : 'text-[#78716C] hover:text-[#1E1B18]'
+            filterType === 'kanji' ? 'bg-white text-[#1E1B18] shadow-xs dark:bg-[#151D2E] dark:text-slate-100' : 'text-[#78716C] hover:text-[#1E1B18]'
           }`}
         >
           {t.jisho.kanjiTab}
@@ -196,7 +198,7 @@ export const JishoPage: React.FC = () => {
       <div className="flex items-center justify-between text-xs text-[#78716C] px-1">
         <span>{t.jisho.resultsFound(filteredResults.length)}</span>
         {selectedLevel !== 'all' && (
-          <span className="font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">
+          <span className="font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
             JLPT {selectedLevel}
           </span>
         )}
@@ -205,13 +207,22 @@ export const JishoPage: React.FC = () => {
       {/* Results List */}
       <div className="space-y-2">
         {filteredResults.length === 0 ? (
-          <div className="text-center py-12 text-[#A8A29E] bg-white/50 rounded-2xl border border-dashed border-[#EFEAE2]">
+          <div className="text-center py-12 text-[#A8A29E] bg-white/50 rounded-2xl border border-dashed border-[#EFEAE2] dark:bg-[#151D2E] dark:border-[#232F46]">
             <p className="text-sm font-medium">{t.jisho.noResults}</p>
             <p className="text-xs mt-1 text-stone-400">
               {selectedLevel !== 'all'
                 ? t.jisho.noResultsLevelHint
                 : t.jisho.noResultsGeneralHint}
             </p>
+            {selectedLevel !== 'all' && query.trim() && (
+              <button
+                type="button"
+                onClick={() => setSelectedLevel('all')}
+                className="mt-3 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+              >
+                {t.jisho.searchAllLevels} →
+              </button>
+            )}
           </div>
         ) : (
           displayedResults.map((item, idx) => {
@@ -239,11 +250,11 @@ export const JishoPage: React.FC = () => {
 
                   <div className="flex items-center space-x-1.5 shrink-0">
                     {rawK.jlpt_level && (
-                      <span className="text-[9px] font-extrabold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-full border border-indigo-100">
+                      <span className="text-[9px] font-extrabold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-full border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
                         {rawK.jlpt_level}
                       </span>
                     )}
-                    <span className="text-[10px] font-bold text-[#78716C] bg-[#FAF8F5] px-2 py-0.5 rounded-full border border-[#EFEAE2]">
+                    <span className="text-[10px] font-bold text-[#78716C] bg-[#FAF8F5] px-2 py-0.5 rounded-full border border-[#EFEAE2] dark:bg-slate-800/60">
                       {t.jisho.kotobaTab}
                     </span>
                   </div>
@@ -259,7 +270,7 @@ export const JishoPage: React.FC = () => {
                   className="card-washi card-washi-hover rounded-xl p-3.5 cursor-pointer flex items-center justify-between group"
                 >
                   <div className="flex items-center space-x-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-emerald-50/80 border border-emerald-200/60 flex items-center justify-center font-jp font-bold text-2xl text-emerald-950 group-hover:scale-105 transition-transform">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-50/80 border border-emerald-200/60 flex items-center justify-center font-jp font-bold text-2xl text-emerald-950 group-hover:scale-105 transition-transform dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
                       {k.character}
                     </div>
                     <div className="space-y-0.5">
@@ -273,10 +284,10 @@ export const JishoPage: React.FC = () => {
                   </div>
 
                   <div className="flex items-center space-x-1.5 shrink-0">
-                    <span className="text-[9px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-full border border-emerald-200">
+                    <span className="text-[9px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-full border border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
                       {kanjiLvl}
                     </span>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300">
                       {t.jisho.kanjiTab}
                     </span>
                   </div>
@@ -292,7 +303,7 @@ export const JishoPage: React.FC = () => {
         <div className="pt-2 pb-4 text-center">
           <button
             onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-            className="w-full py-2.5 px-4 bg-white hover:bg-stone-50 active:bg-stone-100 border border-stone-200 text-stone-700 hover:text-indigo-600 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer flex items-center justify-center space-x-1.5"
+            className="w-full py-2.5 px-4 bg-white hover:bg-stone-50 active:bg-stone-100 border border-stone-200 text-stone-700 hover:text-indigo-600 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer flex items-center justify-center space-x-1.5 dark:bg-[#151D2E] dark:border-slate-700 dark:text-slate-200"
           >
             <span>
               {t.jisho.loadMore
@@ -328,4 +339,10 @@ export const JishoPage: React.FC = () => {
       )}
     </div>
   );
+};
+
+/** Japanese keeps the JLPT kanji/kotoba dictionary; other courses search their own course items. */
+export const JishoPage: React.FC = () => {
+  const activeTrack = useCourseStore((state) => state.activeTrack);
+  return activeTrack && activeTrack !== 'JA' ? <CourseDictionaryView /> : <JlptDictionaryView />;
 };

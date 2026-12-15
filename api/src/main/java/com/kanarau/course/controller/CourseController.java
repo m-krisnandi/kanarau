@@ -77,6 +77,17 @@ public class CourseController {
         return ResponseEntity.ok(ApiResponse.ok(cards));
     }
 
+    @GetMapping("/{trackCode}/search")
+    public ResponseEntity<ApiResponse<List<CourseDictionaryEntryDto>>> searchItems(
+            @PathVariable String trackCode,
+            @RequestParam(required = false, defaultValue = "") String q,
+            @RequestParam(required = false) String level,
+            @RequestParam(required = false, defaultValue = "en") String lang,
+            @RequestParam(required = false, defaultValue = "60") int limit
+    ) {
+        return ResponseEntity.ok(ApiResponse.ok(courseService.searchItems(trackCode, q, level, lang, limit)));
+    }
+
     @PutMapping("/switch")
     public ResponseEntity<ApiResponse<UserDto>> switchCourse(
             @Valid @RequestBody SwitchCourseRequest req,
