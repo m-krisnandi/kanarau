@@ -43,7 +43,7 @@ export const Navbar: React.FC = () => {
   const setLevel = useAuthStore((state) => state.setLevel);
   const { language, t } = useTranslation();
   const { activeTrack, activeLevel, setModalOpen } = useCourseStore();
-  const levelLabel = activeTrack === 'JA' ? `JLPT ${activeLevel || currentLevel}` : formatCourseLevel(activeTrack, activeLevel, language);
+  const levelLabel = activeTrack === 'JA' ? `JLPT ${currentLevel}` : formatCourseLevel(activeTrack, activeLevel, language);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [levelMenuOpen, setLevelMenuOpen] = useState(false);
   const [levelToast, setLevelToast] = useState<string | null>(null);
@@ -68,6 +68,7 @@ export const Navbar: React.FC = () => {
 
   const handleSelectLevel = (lvl: JLPTLevel) => {
     setLevel(lvl);
+    useCourseStore.setState({ activeLevel: lvl });
     setLevelToast(t.common.levelToast(lvl));
     setLevelMenuOpen(false);
     setTimeout(() => setLevelToast(null), 2500);
@@ -117,7 +118,7 @@ export const Navbar: React.FC = () => {
                   <div className="absolute left-0 mt-2 w-60 py-1 bg-surface dark:bg-[#1B1915] rounded-xl shadow-[0_12px_32px_-12px_rgba(31,28,23,0.35)] border border-[#E4DBCC] dark:border-[#2D2A23] z-50 animate-fade-in">
                     <p className="eyebrow px-3 pt-2 pb-1">{t.settings.selectLevelPrompt}</p>
                     {JLPT_LEVEL_OPTIONS.map((item) => {
-                      const isSelected = (activeLevel || currentLevel) === item.level;
+                      const isSelected = currentLevel === item.level;
                       return (
                         <button
                           key={item.level}

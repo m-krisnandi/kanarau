@@ -117,6 +117,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
 
   const handleSelectLevel = (lvl: JLPTLevel) => {
     setLevel(lvl);
+    useCourseStore.setState({ activeLevel: lvl });
     triggerToast(t.settings.levelSwitched(lvl));
   };
 
@@ -383,7 +384,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   {courseName}
                 </span>
                 <span className="block text-xs text-muted dark:text-[#A8A091] truncate">
-                  {(activeTrack === 'JA' ? `JLPT ${activeLevel || currentLevel}` : levelLabel)} · {L('penjelasan', 'explained in', 'ရှင်းလင်းချက်')} {explanationName}
+                  {(activeTrack === 'JA' ? `JLPT ${currentLevel}` : levelLabel)} · {L('penjelasan', 'explained in', 'ရှင်းလင်းချက်')} {explanationName}
                 </span>
               </span>
               <span className="text-xs font-semibold text-ink dark:text-[#F1ECE2] underline underline-offset-4 decoration-line dark:decoration-[#2D2A23] group-hover:decoration-amber-500 shrink-0">
@@ -397,7 +398,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 <Segmented
                   label={t.settings.changeLevelTitle}
                   options={(['N5', 'N4', 'N3', 'N2', 'N1'] as const).map((lvl) => ({ value: lvl, label: lvl }))}
-                  value={(activeLevel || currentLevel) as string}
+                  value={currentLevel}
                   onChange={(lvl) => handleSelectLevel(lvl as JLPTLevel)}
                 />
               </div>
