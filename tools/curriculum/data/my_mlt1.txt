@@ -1,0 +1,87 @@
+@track MY
+@level MLT-1
+@deck_base 2100
+# Myanmar 1 (Dasar): vowels, tone marks & finals, sentence particles, core verbs, family,
+# food, days of the week and places. Explanations are for Indonesian/English speakers.
+
+## သရ (Vokal) | Vokal Dasar | Basic Vowels | သရများ
+ALPHABET | အာ | aa | Vokal "a" panjang | Long vowel "a" | Ditulis di kanan konsonan: က + ာ = ကာ (ka). | Written to the right: က + ာ = ကာ (ka). | ကား | ka: (mobil) | car
+ALPHABET | အိ | i | Vokal "i" pendek | Short vowel "i" | Tanda bulat kecil di atas konsonan. | A small circle above the consonant. | မိဘ | mi-ba (orang tua) | parents
+ALPHABET | အီ | ii | Vokal "i" panjang | Long vowel "i" | Seperti ိ tetapi dengan ekor. | Like ိ but with a tail. | ဒီ | di (ini) | this
+ALPHABET | အု | u | Vokal "u" pendek | Short vowel "u" | Satu kait di bawah konsonan. | One hook below the consonant. | ဘုရား | hpa-ya: (pagoda / Buddha) | pagoda / the Buddha
+ALPHABET | အူ | uu | Vokal "u" panjang | Long vowel "u" | Dua kait di bawah konsonan. | Two hooks below the consonant. | ကူညီ | ku-nyi (membantu) | to help
+ALPHABET | အေ | e | Vokal "e" | Vowel "e" | Ditulis di KIRI konsonan, tetapi dibaca sesudahnya. | Written to the LEFT but pronounced after the consonant. | ရေ | ye (air) | water
+ALPHABET | အဲ | eh | Vokal "è" terbuka | Open vowel "eh" | Seperti "e" pada kata "bebek". | Like "e" in "bed". | ပဲ | peh: (kacang) | bean
+ALPHABET | အော | aw | Vokal "o" terbuka | Open vowel "aw" | Gabungan ေ + ာ di sekitar konsonan. | ေ + ာ around the consonant. | ဘောလုံး | baw-lon: (bola) | ball
+ALPHABET | အို | o | Vokal "o" | Vowel "o" | Gabungan ိ (atas) + ု (bawah). | ိ above + ု below. | မိုး | mo: (hujan) | rain
+
+## အသံနှင့် အသတ် (Nada & Huruf Mati) | Tanda Nada & Konsonan Akhir | Tone Marks & Final Consonants | အသံပြသင်္ကေတနှင့် အသတ်
+ALPHABET | အောက်မြစ် ( ့ ) | auk-myit | Tanda nada pendek-tertahan (creaky) | Creaky (short, tense) tone mark | Titik kecil di bawah kanan; suara dipotong pendek. | A dot at the lower right; the syllable is cut short. | မုန့် | moun (kue / jajanan) | snack / cake
+ALPHABET | ဝစ္စပေါက် ( း ) | wit-sa-pauk | Tanda nada tinggi dan berat | High, heavy tone mark | Dua titik di kanan suku kata. | Two dots after the syllable. | ငါး | nga: (ikan) | fish
+ALPHABET | အသတ် ( ် ) | a-that | Tanda "pembunuh" vokal; konsonan menjadi bunyi akhir | "Killer" mark: turns a consonant into a final sound | Konsonan yang diberi ် tidak dibaca dengan vokal "a". | A consonant with ် loses its inherent "a". | စာအုပ် | sa-ouk (buku) | book
+ALPHABET | သေးသေးတင် ( ံ ) | thay-thay-tin | Titik di atas yang memberi bunyi sengau "-an" | Dot above giving a nasal "-an" ending | Sama dengan akhiran မ် atau န်. | Equivalent to the finals မ် / န်. | သံ | than (suara / besi) | sound / iron
+ALPHABET | ရေးချ ( ါ ) | yay-cha | Bentuk tinggi tanda "aa" untuk huruf bulat | Tall "aa" used after round letters | Mencegah salah baca, misalnya ပ + ါ = ပါ. | Avoids misreading, e.g. ပ + ါ = ပါ. | ဒါ | da (ini / yang ini) | this one
+ALPHABET | ငသတ် ( င် ) | nga-that | Akhiran sengau "-in" | Nasal final "-in" | Bunyinya seperti "-ing" yang ditahan. | Sounds like a held "-ing". | အပြင် | a-pyin (luar) | outside
+ALPHABET | နသတ် ( န် ) | na-that | Akhiran sengau "-an" | Nasal final "-an" | Bunyi "n" di akhir sangat lemah. | The final "n" is very light. | ရန်ကုန် | yan-gon (Yangon) | Yangon
+ALPHABET | ကသတ် ( က် ) | ka-that | Akhiran "-et" yang terhenti (glottal stop) | Final "-et" ending in a glottal stop | Napas berhenti tiba-tiba di akhir suku kata. | The breath stops sharply at the end. | ကြက် | kyet (ayam) | chicken
+
+## ဝါကျအဆုံးသတ် (Partikel Kalimat) | Partikel Kalimat | Sentence Particles | ဝါကျအဆုံးသတ်ပစ္စည်းများ
+GRAMMAR | တယ် | teh / deh | Akhiran kalimat pernyataan (lisan, kala kini/umum) | Statement ending (spoken, present/general) | Kata kerja + တယ်: စားတယ် = makan. | Verb + တယ်: စားတယ် = eats. | ကျွန်တော် ထမင်းစားတယ်။ | Saya makan nasi. (kya-naw hta-min sa-deh) | I eat rice.
+GRAMMAR | ပါ | pa / ba | Partikel kesopanan; juga untuk perintah halus | Politeness particle; softens requests | Kata kerja + ပါ = "silakan ...". | Verb + ပါ = "please ...". | ထိုင်ပါ။ | Silakan duduk. (htaing-ba) | Please sit down.
+GRAMMAR | လား | la: | Penanda pertanyaan ya/tidak | Yes/no question marker | Diletakkan di akhir kalimat. | Placed at the end of the sentence. | ကော်ဖီ သောက်မလား။ | Mau minum kopi? (kaw-hpi thauk-ma-la:) | Would you like some coffee?
+GRAMMAR | လဲ | leh: | Penanda pertanyaan dengan kata tanya (apa, di mana, ...) | Question marker used with question words | Dipakai bersama ဘာ, ဘယ်, ဘယ်လို. | Used with ဘာ (what), ဘယ် (which/where). | ဒါ ဘာလဲ။ | Ini apa? (da ba-leh:) | What is this?
+GRAMMAR | မ...ဘူး | ma ... bu: | Pola kalimat negatif | Negative sentence pattern | မ di depan kata kerja, ဘူး di akhir. | မ before the verb, ဘူး at the end. | ကျွန်တော် အသားမစားဘူး။ | Saya tidak makan daging. (kya-naw a-tha: ma-sa:-bu:) | I don't eat meat.
+GRAMMAR | နော် | naw | Partikel penegas "ya?" / "oke?" | Tag particle "okay?" / "right?" | Membuat ucapan lebih ramah. | Makes speech friendlier. | မနက်ဖြန် တွေ့မယ်နော်။ | Sampai jumpa besok, ya. (ma-net-hpyan twe-meh-naw) | See you tomorrow, okay?
+GRAMMAR | ပြီ | pi / bi | Penanda "sudah" / perubahan keadaan | Marker for "already" / change of state | Kata kerja + ပြီ: sesuatu sudah terjadi. | Verb + ပြီ: something has happened. | ကျွန်တော် စားပြီးပြီ။ | Saya sudah makan. (kya-naw sa:-pi:-bi) | I have already eaten.
+GRAMMAR | ရဲ့ | yeh | Penanda kepemilikan ("milik") | Possessive marker ("'s") | Pemilik + ရဲ့ + benda. | Owner + ရဲ့ + thing. | ဒါ ကျွန်တော့်ရဲ့ စာအုပ်ပါ။ | Ini buku saya. (da kya-naw-yeh sa-ouk-pa) | This is my book.
+
+## အခြေခံကြိယာ (Kata Kerja Inti) | Kata Kerja Inti | Core Verbs | အခြေခံကြိယာများ
+VOCABULARY | အိပ်တယ် | eik-teh | Tidur | To sleep | Kata kerja selalu di akhir kalimat. | The verb always comes last. | ကျွန်တော် ဆယ်နာရီမှာ အိပ်တယ်။ | Saya tidur pukul sepuluh. | I go to bed at ten.
+VOCABULARY | ထတယ် | hta-deh | Bangun; berdiri | To get up; to stand up | "အိပ်ရာထ" = bangun tidur. | "အိပ်ရာထ" = get out of bed. | မနက် ခြောက်နာရီ ထတယ်။ | Saya bangun pukul enam pagi. | I get up at six in the morning.
+VOCABULARY | ထိုင်တယ် | htaing-deh | Duduk | To sit | "ထိုင်ပါ" = silakan duduk. | "ထိုင်ပါ" = please sit. | ဒီမှာ ထိုင်ပါ။ | Silakan duduk di sini. | Please sit here.
+VOCABULARY | ကြည့်တယ် | kyi-deh | Melihat; menonton | To look; to watch | "ရုပ်ရှင်ကြည့်" = menonton film. | "ရုပ်ရှင်ကြည့်" = watch a film. | ညနေ ရုပ်ရှင်ကြည့်မယ်။ | Sore ini saya akan menonton film. | I will watch a film this evening.
+VOCABULARY | ဖတ်တယ် | hpat-teh | Membaca | To read | "စာဖတ်" = membaca (buku). | "စာဖတ်" = to read (books). | သူ သတင်းစာ ဖတ်တယ်။ | Dia membaca koran. | He reads the newspaper.
+VOCABULARY | ရေးတယ် | yay-deh | Menulis | To write | "စာရေး" = menulis surat/tulisan. | "စာရေး" = to write. | နာမည် ရေးပါ။ | Tolong tulis nama Anda. | Please write your name.
+VOCABULARY | နားထောင်တယ် | na:-htaung-deh | Mendengarkan | To listen | Harfiahnya "mendirikan telinga". | Literally "to stand the ears". | သီချင်း နားထောင်တယ်။ | Saya mendengarkan lagu. | I listen to songs.
+VOCABULARY | ကြိုက်တယ် | kyaik-teh | Suka | To like | "မကြိုက်ဘူး" = tidak suka. | "မကြိုက်ဘူး" = don't like. | မြန်မာအစားအစာ ကြိုက်တယ်။ | Saya suka makanan Myanmar. | I like Myanmar food.
+
+## မိသားစု (Keluarga) | Keluarga | Family | မိသားစု
+VOCABULARY | အမေ | a-may | Ibu | Mother | Panggilan akrab: မေမေ (may-may). | Affectionate: မေမေ (may-may). | အမေ ထမင်းချက်နေတယ်။ | Ibu sedang memasak. | Mother is cooking.
+VOCABULARY | အဖေ | a-hpay | Ayah | Father | Panggilan akrab: ဖေဖေ (hpay-hpay). | Affectionate: ဖေဖေ (hpay-hpay). | အဖေ ရုံးသွားတယ်။ | Ayah pergi ke kantor. | Father goes to the office.
+VOCABULARY | အစ်ကို | a-ko | Kakak laki-laki | Older brother | Juga dipakai untuk menyapa pria yang sedikit lebih tua. | Also used to address a slightly older man. | အစ်ကို ရန်ကုန်မှာ နေတယ်။ | Kakak laki-laki tinggal di Yangon. | My older brother lives in Yangon.
+VOCABULARY | အစ်မ | a-ma | Kakak perempuan | Older sister | Juga untuk menyapa wanita yang sedikit lebih tua. | Also used to address a slightly older woman. | အစ်မ ဆရာမ လုပ်တယ်။ | Kakak perempuan bekerja sebagai guru. | My older sister works as a teacher.
+VOCABULARY | ညီ | nyi | Adik laki-laki (dari penutur laki-laki) | Younger brother (of a male speaker) | Penutur perempuan memakai မောင် (maung). | Female speakers use မောင် (maung). | ကျွန်တော့်ညီ ကျောင်းသားပါ။ | Adik laki-laki saya seorang pelajar. | My younger brother is a student.
+VOCABULARY | ညီမ | nyi-ma | Adik perempuan (dari penutur perempuan) | Younger sister (of a female speaker) | Penutur laki-laki memakai နှမ (hna-ma). | Male speakers use နှမ (hna-ma). | ကျွန်မ ညီမက အသက် ဆယ်နှစ်ပါ။ | Adik perempuan saya berumur sepuluh tahun. | My younger sister is ten years old.
+VOCABULARY | သား | tha: | Anak laki-laki | Son | သား juga berarti "daging" dalam kata majemuk (ကြက်သား). | Also "meat" in compounds (ကြက်သား = chicken meat). | သူ့သား ဆရာဝန်ပါ။ | Anak laki-lakinya seorang dokter. | His son is a doctor.
+VOCABULARY | သမီး | tha-mi: | Anak perempuan | Daughter | Orang tua sering memanggil anak perempuan "သမီး". | Parents often address girls as "သမီး". | သမီး ဘယ်သွားမလဲ။ | Nak, mau ke mana? | Where are you going, dear?
+VOCABULARY | မိသားစု | mi-tha:-zu | Keluarga | Family | မိ (ibu) + သား (anak) + စု (kumpulan). | Mother + child + group. | ကျွန်တော့်မိသားစုမှာ လူ ငါးယောက် ရှိတယ်။ | Keluarga saya ada lima orang. | There are five people in my family.
+
+## အစားအသောက် (Makanan & Minuman) | Makanan & Minuman | Food & Drinks | အစားအသောက်
+VOCABULARY | မုန့်ဟင်းခါး | moun-hin:-ga: | Mohinga, sup mi ikan khas Myanmar | Mohinga, Myanmar fish noodle soup | Sarapan nasional Myanmar. | Myanmar's national breakfast. | မနက်တိုင်း မုန့်ဟင်းခါး စားတယ်။ | Setiap pagi saya makan mohinga. | I eat mohinga every morning.
+VOCABULARY | ကော်ဖီ | kaw-hpi | Kopi | Coffee | Kata serapan dari bahasa Inggris. | A loanword from English. | ကော်ဖီ တစ်ခွက် ပေးပါ။ | Tolong beri saya secangkir kopi. | A cup of coffee, please.
+VOCABULARY | ကြက်သား | kyet-tha: | Daging ayam | Chicken (meat) | ကြက် (ayam) + သား (daging). | ကြက် (chicken) + သား (meat). | ကြက်သားဟင်း စားမယ်။ | Saya mau makan kari ayam. | I'll have the chicken curry.
+VOCABULARY | ငါး | nga: | Ikan | Fish | Sama bunyinya dengan angka 5 (ငါး). | Same as the number five. | ဒီငါး လတ်ဆတ်လား။ | Apakah ikan ini segar? | Is this fish fresh?
+VOCABULARY | ဟင်းသီးဟင်းရွက် | hin:-thi:-hin:-ywet | Sayur-sayuran | Vegetables | Harfiahnya "buah kari dan daun kari". | Literally "curry fruits and curry leaves". | ဟင်းသီးဟင်းရွက် များများ စားပါ။ | Makanlah banyak sayur. | Eat plenty of vegetables.
+VOCABULARY | စပ်တယ် | sat-teh | Pedas | Spicy | "မစပ်ပါနဲ့" = jangan pedas. | "မစပ်ပါနဲ့" = not spicy, please. | ဒီဟင်း အရမ်းစပ်တယ်။ | Kari ini sangat pedas. | This curry is very spicy.
+VOCABULARY | ချိုတယ် | cho-deh | Manis | Sweet | Teh susu Myanmar (လက်ဖက်ရည်) biasanya manis. | Myanmar milk tea is usually sweet. | ဒီမုန့် ချိုတယ်။ | Kue ini manis. | This snack is sweet.
+VOCABULARY | အရသာရှိတယ် | a-ya-tha shi-deh | Enak; lezat | Delicious | Harfiahnya "ada rasanya". | Literally "has flavour". | ဒီဟင်း အရမ်း အရသာရှိတယ်။ | Masakan ini enak sekali. | This dish is very tasty.
+
+## နေ့ရက်များ (Hari dalam Seminggu) | Hari dalam Seminggu | Days of the Week | ရက်သတ္တပတ်
+VOCABULARY | တနင်္လာ | ta-nin-la | Senin | Monday | Tambahkan နေ့ (nay) = hari Senin. | Add နေ့ (day): တနင်္လာနေ့. | ဒီနေ့ တနင်္လာနေ့ပါ။ | Hari ini hari Senin. | Today is Monday.
+VOCABULARY | အင်္ဂါ | in-ga | Selasa | Tuesday | Juga nama planet Mars. | Also the planet Mars. | အင်္ဂါနေ့ အစည်းအဝေး ရှိတယ်။ | Hari Selasa ada rapat. | There is a meeting on Tuesday.
+VOCABULARY | ဗုဒ္ဓဟူး | boke-da-hu: | Rabu | Wednesday | Hari kelahiran Rabu dibagi pagi dan sore dalam astrologi Myanmar. | In Myanmar astrology Wednesday is split into morning and afternoon. | ဗုဒ္ဓဟူးနေ့ ပြန်လာမယ်။ | Saya akan kembali hari Rabu. | I'll be back on Wednesday.
+VOCABULARY | ကြာသပတေး | kya-tha-ba-de: | Kamis | Thursday | Dari bahasa Pali "Brihaspati". | From Pali, Jupiter. | ကြာသပတေးနေ့ ဈေးသွားမယ်။ | Hari Kamis saya akan ke pasar. | I'll go to the market on Thursday.
+VOCABULARY | သောကြာ | thauk-kya | Jumat | Friday | Juga nama planet Venus. | Also the planet Venus. | သောကြာနေ့ ညနေ အားတယ်။ | Jumat sore saya senggang. | I'm free on Friday evening.
+VOCABULARY | စနေ | sa-nay | Sabtu | Saturday | Juga nama planet Saturnus. | Also the planet Saturn. | စနေနေ့ ကျောင်းပိတ်တယ်။ | Hari Sabtu sekolah libur. | School is closed on Saturday.
+VOCABULARY | တနင်္ဂနွေ | ta-nin-ga-nway | Minggu (hari) | Sunday | Hari libur umum. | Public day off. | တနင်္ဂနွေနေ့ ဘုရားသွားမယ်။ | Hari Minggu saya akan ke pagoda. | On Sunday I'll go to the pagoda.
+VOCABULARY | အပတ် | a-pat | Minggu (tujuh hari) | Week | "ဒီအပတ်" = minggu ini; "နောက်အပတ်" = minggu depan. | "ဒီအပတ်" = this week. | ဒီအပတ် အလုပ်များတယ်။ | Minggu ini saya sibuk. | I'm busy this week.
+
+## နေရာများ (Tempat di Kota) | Tempat di Kota | Places in Town | မြို့ထဲရှိနေရာများ
+VOCABULARY | အိမ် | ein | Rumah | House / home | "အိမ်ပြန်" = pulang ke rumah. | "အိမ်ပြန်" = go home. | ကျွန်တော် အိမ်ပြန်မယ်။ | Saya mau pulang. | I'm going home.
+VOCABULARY | ကျောင်း | kyaung: | Sekolah; juga biara | School; also monastery | ဘုန်းကြီးကျောင်း = biara. | ဘုန်းကြီးကျောင်း = monastery. | ကလေးတွေ ကျောင်းသွားကြတယ်။ | Anak-anak pergi ke sekolah. | The children go to school.
+VOCABULARY | ဆေးရုံ | hsay:-yon | Rumah sakit | Hospital | ဆေး (obat) + ရုံ (gedung). | ဆေး (medicine) + ရုံ (hall). | ဆေးရုံ ဘယ်မှာလဲ။ | Rumah sakit di mana? | Where is the hospital?
+VOCABULARY | ဘဏ် | ban | Bank | Bank | Kata serapan dari bahasa Inggris. | A loanword from English. | ဘဏ်က ဆယ်နာရီမှာ ဖွင့်တယ်။ | Bank buka pukul sepuluh. | The bank opens at ten.
+VOCABULARY | ရုံး | yone: | Kantor | Office | "ရုံးတက်" = masuk kantor. | "ရုံးတက်" = go to work at the office. | ရုံးက ကိုးနာရီမှာ စတယ်။ | Kantor mulai pukul sembilan. | The office starts at nine.
+VOCABULARY | လေဆိပ် | lay-zeik | Bandara | Airport | လေ (udara) + ဆိပ် (pelabuhan). | လေ (air) + ဆိပ် (port). | လေဆိပ်ကို တက္ကစီနဲ့ သွားမယ်။ | Saya ke bandara naik taksi. | I'll go to the airport by taxi.
+VOCABULARY | စားသောက်ဆိုင် | sa:-thauk-hsaing | Restoran; rumah makan | Restaurant | စား (makan) + သောက် (minum) + ဆိုင် (toko). | Eat + drink + shop. | ဒီနားမှာ စားသောက်ဆိုင် ရှိလား။ | Ada restoran di dekat sini? | Is there a restaurant nearby?
+VOCABULARY | ဘုရား | hpa-ya: | Pagoda; Buddha | Pagoda; the Buddha | Lepas alas kaki sebelum masuk pagoda. | Remove footwear before entering. | ရွှေတိဂုံဘုရား အရမ်းလှတယ်။ | Pagoda Shwedagon sangat indah. | The Shwedagon Pagoda is very beautiful.

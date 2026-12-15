@@ -57,48 +57,66 @@ const TARGET_COURSES: TargetOption[] = [
     levels: [
       {
         code: 'BIPA-1',
-        nameId: 'BIPA 1 (A1)',
-        nameEn: 'BIPA 1 (A1)',
-        nameMy: 'BIPA 1 (A1)',
-        descId: 'Pemula: Salam, Angka, Kosakata Esensial & Fonetik',
-        descEn: 'Beginner: Greetings, Numbers, Essential Vocab & Phonetics',
-        descMy: 'အခြေခံ- နှုတ်ဆက်ခြင်း၊ ဂဏန်းများနှင့် အခြေခံစကားလုံးများ',
+        nameId: 'BIPA 1',
+        nameEn: 'BIPA 1',
+        nameMy: 'BIPA 1',
+        descId: 'Pemula: salam, perkenalan diri & kebutuhan sehari-hari',
+        descEn: 'Beginner: greetings, self-introduction & daily needs',
+        descMy: 'အခြေခံ- နှုတ်ဆက်ခြင်း၊ မိမိကိုယ်ကို မိတ်ဆက်ခြင်းနှင့် နေ့စဉ်လိုအပ်ချက်များ',
       },
       {
         code: 'BIPA-2',
-        nameId: 'BIPA 2 (A2)',
-        nameEn: 'BIPA 2 (A2)',
-        nameMy: 'BIPA 2 (A2)',
-        descId: 'Dasar: Kehidupan Sehari-hari, Arah & Belanja',
-        descEn: 'Elementary: Daily Life, Directions & Shopping',
-        descMy: 'အခြေခံအဆင့်- နေ့စဉ်ဘဝ၊ လမ်းညွှန်ချက်များနှင့် ဈေးဝယ်ခြင်း',
+        nameId: 'BIPA 2',
+        nameEn: 'BIPA 2',
+        nameMy: 'BIPA 2',
+        descId: 'Dasar: rutinitas, belanja, arah & kesehatan',
+        descEn: 'Elementary: routines, shopping, directions & health',
+        descMy: 'အခြေခံအဆင့်- နေ့စဉ်ဘဝ၊ ဈေးဝယ်ခြင်း၊ လမ်းညွှန်နှင့် ကျန်းမာရေး',
       },
       {
         code: 'BIPA-3',
-        nameId: 'BIPA 3 (B1)',
-        nameEn: 'BIPA 3 (B1)',
-        nameMy: 'BIPA 3 (B1)',
-        descId: 'Menengah: Pola Kalimat & Imbuhan me-, ber-, di-',
-        descEn: 'Intermediate: Sentence Patterns & Affixes me-, ber-, di-',
-        descMy: 'အလယ်အလတ်- ဝါကျတည်ဆောက်ပုံနှင့် ရှေ့ဆက်စကားလုံးများ',
+        nameId: 'BIPA 3',
+        nameEn: 'BIPA 3',
+        nameMy: 'BIPA 3',
+        descId: 'Madya awal: pengalaman, pendapat & imbuhan ber-, me-, di-, ter-',
+        descEn: 'Lower-intermediate: experiences, opinions & affixes ber-, me-, di-, ter-',
+        descMy: 'အလယ်အလတ်အစ- အတွေ့အကြုံ၊ ထင်မြင်ချက်နှင့် ber-, me-, di-, ter- ရှေ့ဆက်များ',
       },
       {
         code: 'BIPA-4',
-        nameId: 'BIPA 4 (B2)',
-        nameEn: 'BIPA 4 (B2)',
-        nameMy: 'BIPA 4 (B2)',
-        descId: 'Menengah Atas: Percakapan Kerja, Sosial & Budaya',
-        descEn: 'Upper-Intermediate: Workplace, Social & Cultural Fluency',
-        descMy: 'အထက်တန်း- လုပ်ငန်းခွင်နှင့် လူမှုဆက်ဆံရေးစကားပြော',
+        nameId: 'BIPA 4',
+        nameEn: 'BIPA 4',
+        nameMy: 'BIPA 4',
+        descId: 'Madya: dunia kerja, layanan publik, berita & -kan, -i, ke-an, pe-an',
+        descEn: 'Intermediate: work, public services, news & -kan, -i, ke-an, pe-an',
+        descMy: 'အလယ်အလတ်- အလုပ်ခွင်၊ အများပြည်သူဝန်ဆောင်မှုနှင့် သတင်း',
       },
       {
         code: 'BIPA-5',
-        nameId: 'BIPA 5 (C1)',
-        nameEn: 'BIPA 5 (C1)',
-        nameMy: 'BIPA 5 (C1)',
-        descId: 'Mahir: Wacana Formal, Esai & Standar UKBI',
-        descEn: 'Advanced: Formal Discourse, Essays & UKBI Standard',
-        descMy: 'ကျွမ်းကျင်- တရားဝင်ရေးသားပြောဆိုမှုနှင့် UKBI စာမေးပွဲအဆင့်',
+        nameId: 'BIPA 5',
+        nameEn: 'BIPA 5',
+        nameMy: 'BIPA 5',
+        descId: 'Madya atas: isu sosial, argumentasi, surat resmi & idiom',
+        descEn: 'Upper-intermediate: social issues, argumentation, formal letters & idioms',
+        descMy: 'အလယ်အလတ်အထက်- လူမှုရေး၊ ဆင်ခြေပေးခြင်း၊ တရားဝင်စာနှင့် အသုံးအနှုန်းများ',
+      },
+      {
+        code: 'BIPA-6',
+        nameId: 'BIPA 6',
+        nameEn: 'BIPA 6',
+        nameMy: 'BIPA 6',
+        descId: 'Lanjut: bahasa akademik, presentasi, data & ejaan baku (EYD)',
+        descEn: 'Advanced: academic language, presentations, data & standard spelling (EYD)',
+        descMy: 'အဆင့်မြင့်- ပညာရပ်ဆိုင်ရာဘာသာစကား၊ တင်ပြချက်နှင့် စံစာလုံးပေါင်း',
+      },
+      {
+        code: 'BIPA-7',
+        nameId: 'BIPA 7',
+        nameEn: 'BIPA 7',
+        nameMy: 'BIPA 7',
+        descId: 'Mahir: peribahasa, sastra, retorika, bahasa hukum & kenegaraan',
+        descEn: 'Mastery: proverbs, literature, rhetoric, legal & state language',
+        descMy: 'ကျွမ်းကျင်- စကားပုံ၊ စာပေ၊ ဟောပြောနည်းနှင့် ဥပဒေဘာသာစကား',
       },
     ],
   },
@@ -112,7 +130,7 @@ const TARGET_COURSES: TargetOption[] = [
     levels: [
       {
         code: 'FOUNDATION',
-        nameId: 'Fondasi Huruf',
+        nameId: 'Fondasi Aksara',
         nameEn: 'Alphabet Foundation',
         nameMy: 'အက္ခရာအခြေခံ',
         descId: '33 Konsonan Akshara & Vokal Dasar',
@@ -121,37 +139,37 @@ const TARGET_COURSES: TargetOption[] = [
       },
       {
         code: 'MLT-1',
-        nameId: 'MLT 1 (Dasar)',
-        nameEn: 'MLT 1 (Elementary)',
-        nameMy: 'MLT 1 (အခြေခံ)',
-        descId: 'Aturan Nada, Medial Ya-Pin/Wa-Hswe & Kata Esensial',
-        descEn: 'Tone Rules, Medials Ya-Pin/Wa-Hswe & Everyday Words',
+        nameId: 'Myanmar 1 (Dasar)',
+        nameEn: 'Burmese 1 (Elementary)',
+        nameMy: 'အဆင့် ၁ (အခြေခံ)',
+        descId: 'Vokal & nada, partikel kalimat, kata kerja inti & kebutuhan harian',
+        descEn: 'Vowels & tones, sentence particles, core verbs & daily needs',
         descMy: 'အသံထွက်စည်းမျဉ်းများနှင့် နေ့စဉ်သုံးစကားလုံးများ',
       },
       {
         code: 'MLT-2',
-        nameId: 'MLT 2 (Menengah)',
-        nameEn: 'MLT 2 (Intermediate)',
-        nameMy: 'MLT 2 (အလယ်အလတ်)',
-        descId: 'Pola Kalimat SOV, Partikel Penghubung & Dialog',
+        nameId: 'Myanmar 2 (Pra-Menengah)',
+        nameEn: 'Burmese 2 (Pre-Intermediate)',
+        nameMy: 'အဆင့် ၂ (အလယ်အလတ်အစ)',
+        descId: 'Pola SOV, kala lampau & akan datang, kata hubung & dialog',
         descEn: 'SOV Sentence Patterns, Particles & Dialogues',
         descMy: 'ဝါကျတည်ဆောက်ပုံနှင့် လက်တွေ့စကားပြော',
       },
       {
         code: 'MLT-3',
-        nameId: 'MLT 3 (Lanjutan)',
-        nameEn: 'MLT 3 (Upper-Int)',
-        nameMy: 'MLT 3 (အဆင့်မြင့်)',
-        descId: 'Teks Bacaan Menengah & Percakapan Sosial',
-        descEn: 'Reading Comprehension & Social Interaction',
+        nameId: 'Myanmar 3 (Menengah)',
+        nameEn: 'Burmese 3 (Intermediate)',
+        nameMy: 'အဆင့် ၃ (အလယ်အလတ်)',
+        descId: 'Kerja, kesehatan, budaya, berita & ragam sopan',
+        descEn: 'Work, health, culture, news & polite register',
         descMy: 'စာဖတ်စွမ်းရည်နှင့် လူမှုဆက်ဆံရေး',
       },
       {
         code: 'MLT-4',
-        nameId: 'MLT 4 (Mahir)',
-        nameEn: 'MLT 4 (Advanced)',
-        nameMy: 'MLT 4 (ကျွမ်းကျင်)',
-        descId: 'Bahasa Tulis Baku, Formal & Sastra Myanmar',
+        nameId: 'Myanmar 4 (Mahir)',
+        nameEn: 'Burmese 4 (Advanced)',
+        nameMy: 'အဆင့် ၄ (ကျွမ်းကျင်)',
+        descId: 'Ragam tulis, bahasa resmi, idiom & sastra Myanmar',
         descEn: 'Literary Burmese & Advanced Proficiency',
         descMy: 'အဆင့်မြင့် စာပေဘာသာစကားနှင့် ရေးသားချက်များ',
       },
@@ -290,7 +308,11 @@ export const CourseSwitcherModal: React.FC = () => {
     setSelectedLevel(target.levels[0]?.code || 'N2');
   };
 
+  // Learning a language through itself makes every quiz answer repeat its prompt.
+  const isSameLanguage = selectedMyLang === selectedTarget;
+
   const handleApply = async () => {
+    if (isSameLanguage) return;
     setIsApplying(true);
     try {
       await switchCourse(selectedTarget, selectedMyLang, selectedTrack, selectedLevel);
@@ -401,13 +423,26 @@ export const CourseSwitcherModal: React.FC = () => {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {TARGET_COURSES.map((target) => {
                 const isSelected = selectedTarget === target.code;
+                const isNativeLanguage = target.code === selectedMyLang;
                 const targetTitle = isMyanmarLang ? target.nameMy : isEnLang ? target.nameEn : target.nameId;
                 return (
                   <button
                     key={target.code}
                     type="button"
+                    disabled={isNativeLanguage}
+                    title={
+                      isNativeLanguage
+                        ? isMyanmarLang
+                          ? 'မိခင်ဘာသာစကားနှင့် တူညီနေပါသည်'
+                          : isEnLang
+                          ? 'Same as your explanation language'
+                          : 'Sama dengan bahasa pengantar Anda'
+                        : undefined
+                    }
                     onClick={() => handleSelectTarget(target)}
-                    className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between h-24 ${
+                    className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between h-24 ${
+                      isNativeLanguage ? 'opacity-40 cursor-not-allowed ' : 'cursor-pointer '
+                    }${
                       isSelected
                         ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
                         : 'border-stone-200/90 dark:border-[#232F46] bg-stone-50/50 dark:bg-[#0B0F19]/50 hover:bg-stone-100/70 dark:hover:bg-slate-800/50'
@@ -479,6 +514,16 @@ export const CourseSwitcherModal: React.FC = () => {
             </div>
           </div>
 
+          {isSameLanguage && (
+            <div className="p-3 rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-xs font-semibold text-amber-800 dark:text-amber-300">
+              {isMyanmarLang
+                ? 'မိခင်ဘာသာစကားနှင့် သင်ယူမည့်ဘာသာစကား မတူရပါ။ အခြားဘာသာစကားကို ရွေးပါ။'
+                : isEnLang
+                ? 'Your explanation language must differ from the language you learn. Please pick another one.'
+                : 'Bahasa pengantar harus berbeda dari bahasa yang dipelajari. Silakan pilih yang lain.'}
+            </div>
+          )}
+
           {/* Active Configuration Summary Card */}
           <div className="p-3.5 rounded-2xl bg-gradient-to-r from-indigo-50/80 via-purple-50/60 to-emerald-50/80 dark:from-indigo-950/40 dark:via-purple-950/30 dark:to-emerald-950/40 border border-indigo-100/80 dark:border-indigo-900/40 flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -520,8 +565,8 @@ export const CourseSwitcherModal: React.FC = () => {
           <button
             type="button"
             onClick={handleApply}
-            disabled={isApplying}
-            className="px-5 py-2.5 rounded-xl font-extrabold text-xs text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-500/20 cursor-pointer flex items-center gap-2"
+            disabled={isApplying || isSameLanguage}
+            className="px-5 py-2.5 rounded-xl font-extrabold text-xs text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-500/20 cursor-pointer flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isApplying ? (
               <span>{isMyanmarLang ? 'ပြောင်းလဲနေသည်...' : 'Applying...'}</span>

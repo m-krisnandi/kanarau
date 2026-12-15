@@ -1,0 +1,85 @@
+@track MY
+@level MLT-3
+@deck_base 2300
+# Myanmar 3 (Menengah): health, work, polite register & honorific titles, culture & religion in
+# daily life, nature, news & society, phone communication and complex clause patterns.
+
+## ကျန်းမာရေး (Kesehatan) | Kesehatan | Health | ကျန်းမာရေး
+VOCABULARY | ဆရာဝန် | hsa-ya-wun | Dokter | Doctor | ဆရာ (guru/ahli) + ဝန် (pejabat). | ဆရာ (master) + ဝန် (officer). | ဆရာဝန်နဲ့ ပြဖို့ လိုတယ်။ | Anda perlu periksa ke dokter. | You need to see a doctor.
+VOCABULARY | ဆေး | hsay: | Obat | Medicine | "ဆေးသောက်" = minum obat. | "ဆေးသောက်" = take medicine. | ဒီဆေးကို တစ်နေ့ သုံးကြိမ် သောက်ပါ။ | Minum obat ini tiga kali sehari. | Take this medicine three times a day.
+VOCABULARY | ဖျားတယ် | hpya:-deh | Demam | To have a fever | "အဖျား" = demam (kata benda). | "အဖျား" = fever (noun). | ကလေး ဖျားနေတယ်။ | Anak itu sedang demam. | The child has a fever.
+VOCABULARY | ခေါင်းကိုက်တယ် | gaung: kaik-teh | Sakit kepala | To have a headache | ခေါင်း (kepala) + ကိုက် (nyeri/gigit). | Head + ache. | မနက်ကတည်းက ခေါင်းကိုက်နေတယ်။ | Saya sakit kepala sejak pagi. | I've had a headache since morning.
+VOCABULARY | ဗိုက်နာတယ် | baik na-deh | Sakit perut | To have a stomachache | ဗိုက် (perut) + နာ (sakit). | Stomach + hurt. | အစားမှားလို့ ဗိုက်နာတယ်။ | Saya sakit perut karena salah makan. | I have a stomachache from bad food.
+VOCABULARY | ချောင်းဆိုးတယ် | chaung: hso:-deh | Batuk | To cough | Sering bersama နှာစေးတယ် (pilek). | Often with နှာစေးတယ် (runny nose). | ချောင်းဆိုးပြီး နှာစေးနေတယ်။ | Saya batuk dan pilek. | I have a cough and a cold.
+VOCABULARY | ဆေးခန်း | hsay:-gan: | Klinik | Clinic | Lebih kecil daripada ဆေးရုံ (rumah sakit). | Smaller than ဆေးရုံ (hospital). | အနီးဆုံး ဆေးခန်း ဘယ်မှာလဲ။ | Di mana klinik terdekat? | Where is the nearest clinic?
+EXPRESSION | အနားယူပါ | a-na: yu-ba | Silakan istirahat | Please rest | Nasihat umum dari dokter. | Common doctor's advice. | နှစ်ရက်လောက် အနားယူပါ။ | Istirahatlah sekitar dua hari. | Rest for about two days.
+
+## အလုပ်ခွင် (Dunia Kerja) | Dunia Kerja | The Workplace | အလုပ်ခွင်
+VOCABULARY | ကုမ္ပဏီ | kon-pa-ni | Perusahaan | Company | Kata serapan dari bahasa Inggris "company". | From English "company". | ကျွန်တော် ကုမ္ပဏီတစ်ခုမှာ အလုပ်လုပ်တယ်။ | Saya bekerja di sebuah perusahaan. | I work at a company.
+VOCABULARY | လစာ | la-za | Gaji bulanan | Monthly salary | လ (bulan) + စာ (jatah). | Month + portion. | လစာ လကုန်မှာ ထုတ်ပေးတယ်။ | Gaji dibayar di akhir bulan. | Salary is paid at the end of the month.
+VOCABULARY | အစည်းအဝေး | a-si:-a-way: | Rapat | Meeting | "အစည်းအဝေးတက်" = menghadiri rapat. | "အစည်းအဝေးတက်" = attend a meeting. | အစည်းအဝေး နှစ်နာရီမှာ စမယ်။ | Rapat akan mulai pukul dua. | The meeting starts at two.
+VOCABULARY | မန်နေဂျာ | man-nay-ja | Manajer | Manager | Kata serapan dari bahasa Inggris. | A loanword from English. | မန်နေဂျာက ခွင့်ပြုပြီးပြီ။ | Manajer sudah memberi izin. | The manager has approved it.
+VOCABULARY | လုပ်ဖော်ကိုင်ဖက် | lok-hpaw-kaing-bet | Rekan kerja | Colleague | Harfiahnya "teman bekerja dan memegang". | Literally "partner in work". | လုပ်ဖော်ကိုင်ဖက်တွေ အရမ်းဖော်ရွေတယ်။ | Rekan kerja saya sangat ramah. | My colleagues are very friendly.
+VOCABULARY | ခွင့် | khwin | Izin; cuti | Leave; permission | "ခွင့်ယူ" = mengambil cuti. | "ခွင့်ယူ" = take leave. | မနက်ဖြန် ခွင့်ယူမယ်။ | Besok saya ambil cuti. | I'm taking leave tomorrow.
+VOCABULARY | အလုပ်ချိန် | a-lok-chein | Jam kerja | Working hours | "အလုပ်ချိန်ပို" = lembur. | "အလုပ်ချိန်ပို" = overtime. | အလုပ်ချိန် ကိုးနာရီကနေ ငါးနာရီအထိပါ။ | Jam kerja dari pukul sembilan sampai lima. | Working hours are nine to five.
+VOCABULARY | အလုပ်လျှောက်တယ် | a-lok shauk-teh | Melamar pekerjaan | To apply for a job | "လျှောက်လွှာ" = surat lamaran. | "လျှောက်လွှာ" = application form. | ဘဏ်မှာ အလုပ်လျှောက်ထားတယ်။ | Saya melamar kerja di bank. | I've applied for a job at a bank.
+
+## ယဉ်ကျေးသောစကား (Ragam Sopan & Gelar) | Ragam Sopan & Gelar Panggilan | Polite Register & Titles | ယဉ်ကျေးသောစကားနှင့် ခေါ်ဝေါ်ပုံ
+VOCABULARY | ဦး (U) | u: | Gelar untuk pria dewasa/terhormat ("Bapak") | Title for adult or respected men ("Mr.") | Contoh: ဦးအောင် = Pak Aung. | e.g. ဦးအောင် = Mr. Aung. | ဦးအောင်က ကျွန်တော့်ဆရာပါ။ | Pak Aung adalah guru saya. | U Aung is my teacher.
+VOCABULARY | ဒေါ် (Daw) | daw | Gelar untuk wanita dewasa/terhormat ("Ibu") | Title for adult or respected women ("Mrs./Ms.") | Dipakai untuk wanita yang lebih tua atau berkedudukan. | For older or senior women. | ဒေါ်ခင်က ဒီကျောင်းရဲ့ ကျောင်းအုပ်ပါ။ | Ibu Khin adalah kepala sekolah ini. | Daw Khin is this school's principal.
+VOCABULARY | ကို (Ko) | ko | Gelar untuk pria muda atau sebaya ("Mas") | Title for young men or peers | Lebih akrab daripada ဦး. | More casual than ဦး. | ကိုမင်း ဒီနေ့ မလာဘူး။ | Mas Min tidak datang hari ini. | Ko Min isn't coming today.
+VOCABULARY | မ (Ma) | ma | Gelar untuk wanita muda atau sebaya ("Mbak") | Title for young women or peers | Untuk wanita yang lebih tua dipakai ဒေါ်. | For older women use ဒေါ်. | မသီတာ ဘဏ်မှာ အလုပ်လုပ်တယ်။ | Mbak Thida bekerja di bank. | Ma Thida works at a bank.
+VOCABULARY | ဆရာ | hsa-ya | Guru; juga sapaan hormat "Pak" | Teacher; also a respectful "sir" | Bentuk perempuan: ဆရာမ. | Female form: ဆရာမ. | ဆရာ၊ မေးခွန်းတစ်ခု မေးလို့ရမလား။ | Pak, boleh saya bertanya? | Sir, may I ask a question?
+GRAMMAR | ခင်ဗျာ / ရှင့် | khin-bya / shin | Partikel sopan di akhir kalimat (pria / wanita) | Polite sentence-final particles (male / female speaker) | Pria memakai ခင်ဗျာ, wanita memakai ရှင့်. | Men use ခင်ဗျာ, women use ရှင့်. | ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။ | Terima kasih, Pak/Bu. (sopan, penutur pria) | Thank you, sir/madam (polite, male speaker).
+EXPRESSION | ကျေးဇူးပြုပြီး | kyay:-zu: pyu-bi: | Mohon; dengan hormat (formal) | Please (formal) | Lebih formal daripada ...ပါ saja. | More formal than just ...ပါ. | ကျေးဇူးပြုပြီး ဒီမှာ စောင့်ပေးပါ။ | Mohon tunggu di sini. | Please kindly wait here.
+EXPRESSION | ခွင့်ပြုပါ | khwin-pyu-ba | Permisi; izinkan saya | Excuse me; allow me | Dipakai saat lewat atau mohon pamit. | When passing by or taking leave. | ခွင့်ပြုပါ၊ အရင်ပြန်ပါရစေ။ | Permisi, izinkan saya pulang duluan. | Excuse me, allow me to leave first.
+
+## ယဉ်ကျေးမှုနှင့် ဓလေ့ (Budaya & Tradisi) | Budaya & Tradisi | Culture & Traditions | ယဉ်ကျေးမှုနှင့် ဓလေ့
+VOCABULARY | သင်္ကြန် | thin-gyan | Thingyan, festival air Tahun Baru Myanmar | Thingyan, the Myanmar New Year water festival | Dirayakan pertengahan April. | Celebrated in mid-April. | သင်္ကြန်မှာ ရေပက်ကြတယ်။ | Saat Thingyan orang saling menyiram air. | During Thingyan people splash water.
+VOCABULARY | ဘုန်းကြီး | hpon:-gyi: | Biksu | Buddhist monk | Disapa dengan ဆရာတော် (Sayadaw) untuk biksu senior. | Senior monks are addressed ဆရာတော်. | မနက်တိုင်း ဘုန်းကြီးတွေ ဆွမ်းခံကြတယ်။ | Setiap pagi para biksu berkeliling menerima sedekah makanan. | Every morning the monks go on alms rounds.
+VOCABULARY | ဘုန်းကြီးကျောင်း | hpon:-gyi:-kyaung: | Biara | Monastery | Juga tempat belajar anak-anak. | Also a place where children study. | ရွာမှာ ဘုန်းကြီးကျောင်း တစ်ကျောင်း ရှိတယ်။ | Di desa ada satu biara. | There is a monastery in the village.
+VOCABULARY | သနပ်ခါး | tha-nat-kha: | Thanaka, bedak kayu tradisional | Thanaka, traditional bark cosmetic paste | Dioleskan di wajah untuk melindungi kulit dari matahari. | Applied to the face as sun protection. | သူမ မျက်နှာမှာ သနပ်ခါး လိမ်းထားတယ်။ | Dia memakai thanaka di wajahnya. | She has thanaka on her face.
+VOCABULARY | လုံချည် | lon-gyi | Longyi, kain sarung khas Myanmar | Longyi, Myanmar sarong | Dipakai pria dan wanita; untuk wanita disebut ထဘီ. | Worn by men and women; women's version is ထဘီ. | ရုံးကို လုံချည် ဝတ်သွားတယ်။ | Dia memakai longyi ke kantor. | He wears a longyi to the office.
+EXPRESSION | ဖိနပ်ချွတ်ပါ | hpa-nat chut-pa | Lepaskan alas kaki | Please remove your shoes | Wajib di pagoda dan banyak rumah. | Required at pagodas and in many homes. | ဘုရားပေါ်မှာ ဖိနပ်ချွတ်ပါ။ | Lepaskan alas kaki di area pagoda. | Remove your shoes on the pagoda grounds.
+VOCABULARY | တန်ဆောင်တိုင် | tan-zaung-daing | Festival cahaya Tazaungdaing | Tazaungdaing festival of lights | Dirayakan saat bulan purnama bulan Tazaungmon (November). | Held on the full moon of Tazaungmon (November). | တန်ဆောင်တိုင်မှာ မီးပုံးတွေ လွှတ်ကြတယ်။ | Saat Tazaungdaing orang menerbangkan lampion. | At Tazaungdaing people release hot-air lanterns.
+VOCABULARY | ဘုရားပွဲ | hpa-ya:-bweh: | Festival pagoda | Pagoda festival | Ada pasar malam, pertunjukan, dan makanan. | Fairs, shows and food stalls. | ဒီလ ဘုရားပွဲ ရှိတယ်။ | Bulan ini ada festival pagoda. | There's a pagoda festival this month.
+
+## သဘာဝ (Alam & Cuaca) | Alam & Cuaca | Nature & Weather | သဘာဝနှင့် ရာသီဥတု
+VOCABULARY | ရာသီဥတု | ya-thi-u-du | Cuaca; iklim | Weather; climate | Myanmar punya tiga musim: panas, hujan, dingin. | Myanmar has three seasons: hot, rainy, cool. | ဒီနေ့ ရာသီဥတု ကောင်းတယ်။ | Cuaca hari ini bagus. | The weather is nice today.
+VOCABULARY | မိုးရွာတယ် | mo: ywa-deh | Hujan turun | It rains | မိုး (hujan) + ရွာ (turun). | Rain + fall. | ညနေ မိုးရွာမယ် ထင်တယ်။ | Sepertinya sore nanti hujan. | I think it will rain this evening.
+VOCABULARY | ချမ်းတယ် | chan:-deh | Dingin (cuaca) | Cold (weather) | Lawannya ပူတယ် (panas). | Opposite: ပူတယ် (hot). | ဆောင်းတွင်း မနက်ဆို ချမ်းတယ်။ | Pagi hari di musim dingin terasa dingin. | Mornings in the cool season are cold.
+VOCABULARY | လေ | lay | Angin; udara | Wind; air | "လေပြင်း" = angin kencang. | "လေပြင်း" = strong wind. | ဒီနေ့ လေ အရမ်းတိုက်တယ်။ | Hari ini anginnya kencang. | It's very windy today.
+VOCABULARY | မြစ် | myit | Sungai | River | Sungai terbesar: ဧရာဝတီ (Ayeyarwady). | Largest river: ဧရာဝတီ (Ayeyarwady). | ဧရာဝတီမြစ်က အရမ်းရှည်တယ်။ | Sungai Ayeyarwady sangat panjang. | The Ayeyarwady River is very long.
+VOCABULARY | တောင် | taung | Gunung; juga "selatan" | Mountain; also "south" | Makna ditentukan konteks. | Context decides the meaning. | ပုပ္ပါးတောင်ကို တက်ဖူးလား။ | Pernah mendaki Gunung Popa? | Have you climbed Mount Popa?
+VOCABULARY | ပင်လယ် | pin-leh | Laut | Sea | "ပင်လယ်ကမ်းခြေ" = pantai. | "ပင်လယ်ကမ်းခြေ" = beach. | ငပလီ ပင်လယ်ကမ်းခြေ အရမ်းလှတယ်။ | Pantai Ngapali sangat indah. | Ngapali beach is very beautiful.
+VOCABULARY | သစ်ပင် | thit-pin | Pohon | Tree | သစ် (kayu) + ပင် (tanaman). | Wood + plant. | အိမ်ရှေ့မှာ သစ်ပင် စိုက်မယ်။ | Saya akan menanam pohon di depan rumah. | I'll plant a tree in front of the house.
+
+## သတင်းနှင့် လူမှုရေး (Berita & Masyarakat) | Berita & Masyarakat | News & Society | သတင်းနှင့် လူမှုရေး
+VOCABULARY | သတင်း | tha-din: | Berita | News | "သတင်းစာ" = surat kabar. | "သတင်းစာ" = newspaper. | ဒီနေ့ သတင်း ကြည့်ပြီးပြီလား။ | Sudah menonton berita hari ini? | Have you watched today's news?
+VOCABULARY | အစိုးရ | a-so:-ya | Pemerintah | Government | Dipakai juga dalam bahasa tulis. | Same in the literary register. | အစိုးရက စီမံကိန်းသစ် ကြေညာတယ်။ | Pemerintah mengumumkan program baru. | The government announced a new plan.
+VOCABULARY | စီးပွားရေး | si:-bwa:-yay: | Ekonomi; bisnis | Economy; business | "စီးပွားရေးလုပ်" = berbisnis. | "စီးပွားရေးလုပ်" = do business. | စီးပွားရေး တိုးတက်လာတယ်။ | Ekonomi semakin maju. | The economy is improving.
+VOCABULARY | ပညာရေး | pyin-nya-yay: | Pendidikan | Education | ပညာ (ilmu) + ရေး (urusan). | Knowledge + affairs. | ပညာရေးက နိုင်ငံအတွက် အရေးကြီးတယ်။ | Pendidikan penting bagi negara. | Education is important for the country.
+VOCABULARY | ကျန်းမာရေး | kyan:-ma-yay: | Kesehatan (bidang) | Health (sector) | "ကျန်းမာရေးဝန်ကြီးဌာန" = Kementerian Kesehatan. | "Ministry of Health". | ကျန်းမာရေးက အဓိကပါ။ | Kesehatan adalah yang utama. | Health comes first.
+VOCABULARY | ကျေးရွာ | kyay:-ywa | Desa | Village | Bahasa lisan sering cukup ရွာ. | Colloquially just ရွာ. | သူ ကျေးရွာလေးမှာ မွေးခဲ့တယ်။ | Dia lahir di sebuah desa kecil. | She was born in a small village.
+VOCABULARY | မြို့ | myo | Kota | City / town | "မြို့တော်" = ibu kota. | "မြို့တော်" = capital city. | နေပြည်တော်က မြန်မာ့မြို့တော်ပါ။ | Naypyidaw adalah ibu kota Myanmar. | Naypyidaw is the capital of Myanmar.
+VOCABULARY | လူဦးရေ | lu-u:-yay | Jumlah penduduk | Population | လူ (orang) + ဦးရေ (jumlah kepala). | People + head count. | ရန်ကုန်မှာ လူဦးရေ များတယ်။ | Penduduk Yangon banyak. | Yangon has a large population.
+
+## ဆက်သွယ်ရေး (Telepon & Komunikasi) | Telepon & Komunikasi | Phone & Communication | ဖုန်းနှင့် ဆက်သွယ်ရေး
+VOCABULARY | ဖုန်း | hpon: | Telepon | Phone | "ဖုန်းနံပါတ်" = nomor telepon. | "ဖုန်းနံပါတ်" = phone number. | ဖုန်းနံပါတ် ပေးလို့ရမလား။ | Boleh minta nomor telepon? | Could I have your phone number?
+VOCABULARY | ဖုန်းဆက်တယ် | hpon: hset-teh | Menelepon | To call (by phone) | ဆက် = menyambung. | ဆက် = to connect. | ရောက်ရင် ဖုန်းဆက်မယ်။ | Saya akan menelepon setelah sampai. | I'll call when I arrive.
+VOCABULARY | စာပို့တယ် | sa poh-deh | Mengirim pesan | To send a message | Untuk SMS, chat, atau surat. | For texts, chats or letters. | Viber မှာ စာပို့ထားတယ်။ | Saya sudah kirim pesan lewat Viber. | I sent you a message on Viber.
+VOCABULARY | အင်တာနက် | in-ta-net | Internet | Internet | "အင်တာနက်လိုင်း" = koneksi internet. | "အင်တာနက်လိုင်း" = connection. | အင်တာနက် နှေးနေတယ်။ | Internetnya lambat. | The internet is slow.
+EXPRESSION | ခဏစောင့်ပါ | kha-na saung-ba | Tunggu sebentar | Please wait a moment | ခဏ = sebentar. | ခဏ = a moment. | ခဏစောင့်ပါ၊ မန်နေဂျာကို ခေါ်ပေးမယ်။ | Tunggu sebentar, saya panggilkan manajer. | One moment, I'll call the manager.
+EXPRESSION | ထပ်ပြောပါဦး | htat pyaw:-ba-oun: | Tolong ulangi | Please say it again | ဦး memberi nuansa "sekali lagi". | ဦး adds "once more". | နားမလည်လို့ ထပ်ပြောပါဦး။ | Saya tidak paham, tolong ulangi. | I didn't understand, please say it again.
+EXPRESSION | နားမလည်ဘူး | na: ma-leh-bu: | Saya tidak mengerti | I don't understand | နားလည် = mengerti. | နားလည် = understand. | တောင်းပန်ပါတယ်၊ နားမလည်ဘူး။ | Maaf, saya tidak mengerti. | Sorry, I don't understand.
+EXPRESSION | ဖြည်းဖြည်း ပြောပါ | hpyay:-byay: pyaw:-ba | Tolong bicara pelan-pelan | Please speak slowly | ဖြည်းဖြည်း = pelan-pelan. | ဖြည်းဖြည်း = slowly. | ကျေးဇူးပြုပြီး ဖြည်းဖြည်း ပြောပါ။ | Tolong bicara lebih pelan. | Please speak more slowly.
+
+## ဝါကျရှုပ် (Pola Kalimat Kompleks) | Pola Kalimat Kompleks | Complex Clause Patterns | ဝါကျရှုပ်ပုံစံများ
+GRAMMAR | ...ဖို့ | hpo | "Untuk" (tujuan) | "In order to" | Kata kerja + ဖို့. | Verb + ဖို့. | မြန်မာစာ သင်ဖို့ ရန်ကုန်ကို လာတယ်။ | Saya datang ke Yangon untuk belajar bahasa Myanmar. | I came to Yangon to learn Burmese.
+GRAMMAR | ...တဲ့ | deh | Penghubung relatif "yang" | Relative marker "that / which / who" | Klausa + တဲ့ + kata benda. | Clause + တဲ့ + noun. | ဒါ ကျွန်တော် ဝယ်ခဲ့တဲ့ စာအုပ်ပါ။ | Ini buku yang saya beli. | This is the book that I bought.
+GRAMMAR | ...အောင် | aung | "Agar / supaya" | "So that" | Kata kerja + အောင်. | Verb + အောင်. | နောက်မကျအောင် စောစောထွက်ပါ။ | Berangkatlah lebih awal agar tidak terlambat. | Leave early so that you aren't late.
+GRAMMAR | ...ပေမဲ့ | pay-meh | "Walaupun / tetapi" (dalam klausa) | "Although" (clause) | Kata kerja + ပေမဲ့. | Verb + ပေမဲ့. | မိုးရွာပေမဲ့ သူ လာခဲ့တယ်။ | Walaupun hujan, dia tetap datang. | Although it rained, he came.
+GRAMMAR | ...ရမယ် | ya-meh | "Harus" | "Must / have to" | Kata kerja + ရမယ်. | Verb + ရမယ်. | မနက်ဖြန် စောစော ထရမယ်။ | Besok saya harus bangun pagi. | I have to get up early tomorrow.
+GRAMMAR | ...သင့်တယ် | thin-deh | "Sebaiknya / seharusnya" | "Should" | Untuk memberi saran. | For advice. | ရေ များများ သောက်သင့်တယ်။ | Sebaiknya Anda minum banyak air. | You should drink plenty of water.
+GRAMMAR | ...ပေး | pay: | Melakukan sesuatu untuk orang lain | Doing something for someone | Kata kerja + ပေး + ပါ = tolong lakukan untuk saya. | Verb + ပေး + ပါ = please do it for me. | ဒီစာကို ဘာသာပြန်ပေးပါ။ | Tolong terjemahkan surat ini untuk saya. | Please translate this letter for me.
+GRAMMAR | ...ကြရအောင် | kya-ya-aung | "Ayo kita ..." | "Let's ..." | Ajakan untuk melakukan bersama. | An invitation to do something together. | ညစာ အတူတူ စားကြရအောင်။ | Ayo kita makan malam bersama. | Let's have dinner together.

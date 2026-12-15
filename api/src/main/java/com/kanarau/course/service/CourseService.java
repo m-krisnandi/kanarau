@@ -54,6 +54,13 @@ public class CourseService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Pengguna tidak ditemukan"));
 
+        // Explanations in the language being learned make every quiz answer identical to its prompt.
+        if (req.myLanguage() != null && req.targetLanguage() != null
+                && req.myLanguage().trim().equalsIgnoreCase(req.targetLanguage().trim())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "Bahasa pengantar tidak boleh sama dengan bahasa yang dipelajari");
+        }
+
         if (req.myLanguage() != null && !req.myLanguage().isBlank()) {
             user.setPreferredLanguage(req.myLanguage().trim().toLowerCase());
         }

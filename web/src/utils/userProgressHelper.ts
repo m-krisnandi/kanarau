@@ -74,6 +74,10 @@ export interface ActiveStudySession {
   answers: any[];
   percent: number;
   timestamp: number;
+  /** Explanation language the cards were built in; a session is only resumed in the same language. */
+  language?: string;
+  /** Course track the cards belong to (JA, ID, MY, EN). */
+  trackCode?: string;
 }
 
 export function getActiveSessionKey(userKey: string, deckId: string | number, studyMode?: string | null): string {

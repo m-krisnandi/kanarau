@@ -241,7 +241,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
   };
 
   const handleTestNotification = () => {
-    triggerToast(language === 'my' ? `လေ့လာမှု သတိပေးချက်- JLPT ${currentLevel} ပန်းတိုင် (~၁၅ မိနစ်) စတင်လေ့လာရန် အသင့်ဖြစ်ပါပြီ!` : language === 'en' ? `Study Reminder: JLPT ${currentLevel} Target (~15 mins) is ready!` : `Pengingat Sesi: Target Sesi Belajar JLPT ${currentLevel} (~15 mnt) siap dipelajari!`);
+    const goalLabel = activeTrack === 'JA' ? `JLPT ${currentLevel}` : `${activeTrack} ${activeLevel}`;
+    triggerToast(language === 'my' ? `လေ့လာမှု သတိပေးချက်- ${goalLabel} ပန်းတိုင် (~၁၅ မိနစ်) စတင်လေ့လာရန် အသင့်ဖြစ်ပါပြီ!` : language === 'en' ? `Study Reminder: ${goalLabel} Target (~15 mins) is ready!` : `Pengingat Sesi: Target Sesi Belajar ${goalLabel} (~15 mnt) siap dipelajari!`);
   };
 
   const handleSubmitBug = async (e: React.FormEvent) => {
@@ -523,15 +524,28 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             </span>
 
             <div className="grid grid-cols-3 gap-1.5 p-1 bg-stone-100 dark:bg-[#0B0F19] rounded-xl">
-              {LANGUAGE_OPTIONS.map((opt) => (
+              {LANGUAGE_OPTIONS.map((opt) => {
+                // The explanation language cannot be the language currently being learned.
+                const isTargetLanguage = opt.code === targetLanguage;
+                return (
                 <button
                   type="button"
                   key={opt.code}
+                  disabled={isTargetLanguage}
+                  title={
+                    isTargetLanguage
+                      ? language === 'my'
+                        ? 'သင်ယူနေသော ဘာသာစကားဖြစ်၍ ရွေးမရပါ'
+                        : language === 'en'
+                        ? 'This is the language you are learning'
+                        : 'Ini bahasa yang sedang Anda pelajari'
+                      : undefined
+                  }
                   onClick={() => {
                     setLanguage(opt.code);
                     triggerToast(language === 'my' ? `ဘာသာစကား- ${opt.nativeName}` : language === 'en' ? `Language: ${opt.name}` : `Bahasa: ${opt.name}`);
                   }}
-                  className={`py-2.5 px-2 rounded-xl font-bold text-xs transition-all flex items-center justify-center cursor-pointer text-center ${
+                  className={`py-2.5 px-2 rounded-xl font-bold text-xs transition-all flex items-center justify-center text-center disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer ${
                     language === opt.code
                       ? 'bg-white dark:bg-[#151D2E] text-indigo-700 dark:text-indigo-300 shadow-xs border border-indigo-100 dark:border-indigo-900'
                       : 'text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-slate-200 hover:bg-stone-200/50 dark:hover:bg-slate-800/50'
@@ -539,7 +553,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 >
                   <span className="text-xs font-bold truncate">{opt.nativeName}</span>
                 </button>
-              ))}
+                );
+              })}
             </div>
             <p className="text-[10px] text-[#A8A29E] dark:text-slate-500 px-1">
               {t.settings.languageDesc}
@@ -734,7 +749,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   <p className="text-[11px] text-[#57534E] dark:text-slate-300">
                     {t.settings.communityRoleLabel}{' '}
                     <span className="font-bold text-[#5865F2]">
-                      JLPT {currentLevel} {currentLevel === 'N1' ? 'Master' : 'Challenger'}
+                      {activeTrack === 'JA'
+                        ? `JLPT ${currentLevel} ${currentLevel === 'N1' ? 'Master' : 'Challenger'}`
+                        : `${activeTrack} ${activeLevel} Learner`}
                     </span>
                   </p>
                   <p className="text-[11px] text-[#57534E] dark:text-slate-300">

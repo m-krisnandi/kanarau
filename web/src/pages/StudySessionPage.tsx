@@ -97,8 +97,16 @@ export const StudySessionPage: React.FC = () => {
 
         // 1. Check if there is an in-progress session to resume
         const activeSession = getActiveStudySession(userKey, id, studyMode);
+        // Cards are stored already translated, so only resume a session built for the same
+        // explanation language and course (older sessions without this info: Japanese only).
+        const sessionMatchesCourse = activeSession
+          ? activeSession.language
+            ? activeSession.language === language && (activeSession.trackCode || 'JA') === track
+            : track === 'JA'
+          : false;
         if (
           activeSession &&
+          sessionMatchesCourse &&
           activeSession.cards &&
           activeSession.cards.length > 0 &&
           activeSession.currentIndex < activeSession.cards.length
@@ -132,10 +140,15 @@ export const StudySessionPage: React.FC = () => {
         if (track !== 'JA') {
           const [cardsRes, decksRes] = await Promise.allSettled([
             courseApi.getCards(track, id, language),
-            courseApi.getDecks(track, undefined, language),
+            courseApi.getDecks(track, activeLevel, language),
           ]);
-          if (cardsRes.status === 'fulfilled' && cardsRes.value?.data && cardsRes.value.data.length > 0) {
-            const mappedCards: QuizCard[] = cardsRes.value.data.map((c) => ({
+          const courseCards = cardsRes.status === 'fulfilled' && cardsRes.value?.data
+            ? cardsRes.value.data.filter(
+                (c) => c.meaning && c.meaning.trim().toLowerCase() !== c.target_text.trim().toLowerCase()
+              )
+            : [];
+          if (courseCards.length > 0) {
+            const mappedCards: QuizCard[] = courseCards.map((c) => ({
               id: c.id,
               kotoba_id: c.id,
               question: c.target_text,
@@ -147,7 +160,7 @@ export const StudySessionPage: React.FC = () => {
                 kanji: c.target_text,
                 hiragana: c.reading || '',
                 meaning: c.meaning,
-                jlpt_level: track as any,
+                jlpt_level: (activeLevel || track) as any,
                 part_of_speech: c.item_type || 'vocab',
                 example_sentence: c.example_sentence,
                 example_sentence_meaning: c.example_meaning,
@@ -176,6 +189,11 @@ export const StudySessionPage: React.FC = () => {
             setLoading(false);
             return;
           }
+          // Never fall back to Japanese decks for another course: show the empty state instead.
+          setCards([]);
+          setInitialCards([]);
+          setLoading(false);
+          return;
         }
 
         const [cardsRes, deckRes] = await Promise.allSettled([
@@ -295,6 +313,8 @@ export const StudySessionPage: React.FC = () => {
     saveActiveStudySession(userKey, {
       deckId: String(deckId || 1),
       studyMode,
+      language,
+      trackCode: track,
       currentIndex,
       totalCards: updatedCards.length,
       cards: updatedCards,
@@ -409,6 +429,8 @@ export const StudySessionPage: React.FC = () => {
       saveActiveStudySession(userKey, {
         deckId: String(deckId || 1),
         studyMode,
+        language,
+        trackCode: track,
         currentIndex: nextIdx,
         totalCards: cards.length,
         cards,
@@ -431,6 +453,8 @@ export const StudySessionPage: React.FC = () => {
       saveActiveStudySession(userKey, {
         deckId: String(deckId || 1),
         studyMode,
+        language,
+        trackCode: track,
         currentIndex: nextUnanswered,
         totalCards: cards.length,
         cards,
@@ -553,6 +577,27 @@ export const StudySessionPage: React.FC = () => {
     setAiInitialDisplay(display);
     setAiModalOpen(true);
   };
+
+  // Learning a course through its own language turns every quiz into "X → X".
+  if (track !== 'JA' && language === targetLanguage) {
+    return (
+      <div className="text-center py-16 space-y-4 max-w-sm mx-auto px-4">
+        <p className="text-sm text-[#78716C] dark:text-slate-400">
+          {language === 'my'
+            ? 'မိခင်ဘာသာစကားနှင့် သင်ယူနေသော ဘာသာစကား တူနေပါသည်။ ရှင်းလင်းချက်ဘာသာစကားကို ပြောင်းပါ။'
+            : language === 'en'
+            ? 'Your explanation language is the same as the language you are learning. Please choose a different explanation language.'
+            : 'Bahasa pengantar sama dengan bahasa yang sedang dipelajari. Silakan pilih bahasa pengantar lain.'}
+        </p>
+        <button
+          onClick={() => useCourseStore.getState().setModalOpen(true)}
+          className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold cursor-pointer"
+        >
+          {language === 'my' ? 'သင်ယူမှုအစီအစဉ် ပြောင်းရန်' : language === 'en' ? 'Change course settings' : 'Ubah pengaturan kursus'}
+        </button>
+      </div>
+    );
+  }
 
   if (loading) {
     return (

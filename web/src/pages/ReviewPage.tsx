@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { reviewApi, deckApi, progressApi } from '@/services/api';
+import { reviewApi, deckApi, progressApi, courseApi } from '@/services/api';
 import type { QuizCard, QuizAnswer, ReviewStats, Kotoba } from '@/types';
 import { rateByTime } from '@/utils';
 import { RotateCcw, Play, Check, X, ArrowLeft, BookOpen, Zap, ChevronRight } from 'lucide-react';
@@ -10,13 +10,36 @@ import { KotobaDetailModal } from '@/components/KotobaDetailModal';
 import { KanjiDetailView } from '@/components/KanjiDetailView';
 import { useMistakesStore } from '@/stores/mistakesStore';
 import { useAuthStore } from '@/stores/authStore';
-import { recordReviewCompletion, getUserKey, mergeDeckProgress } from '@/utils/userProgressHelper';
+import { recordReviewCompletion, getUserKey, mergeDeckProgress, mergeTrackDeckProgress } from '@/utils/userProgressHelper';
+import { useCourseStore } from '@/stores/courseStore';
 import { calculateUserLevel } from '@/utils/levelHelper';
+
+/** Whether a recorded mistake level (N2, BIPA-3, MLT-1, ...) belongs to the given course track. */
+function levelBelongsToTrack(level: string | undefined, track: string): boolean {
+  const lvl = (level || '').toUpperCase();
+  if (track === 'JA') return /^N[1-5]$/.test(lvl) || lvl === '';
+  if (track === 'ID') return lvl.startsWith('BIPA');
+  if (track === 'MY') return lvl === 'FOUNDATION' || lvl.startsWith('MLT');
+  return lvl.startsWith(track);
+}
+
+function shuffle<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j]!, arr[i]!];
+  }
+  return arr;
+}
 
 export const ReviewPage: React.FC = () => {
   const navigate = useNavigate();
   const { t, language } = useTranslation();
-  const currentLevel = useAuthStore((state) => state.currentLevel || state.user?.current_level || 'N2');
+  const jlptLevel = useAuthStore((state) => state.currentLevel || state.user?.current_level || 'N2');
+  const activeTrack = useCourseStore((state) => state.activeTrack) || 'JA';
+  const activeLevel = useCourseStore((state) => state.activeLevel);
+  const isCourseTrack = activeTrack !== 'JA';
+  const currentLevel = isCourseTrack ? activeLevel || activeTrack : jlptLevel;
   const [stats, setStats] = useState<ReviewStats | null>(null);
   const [queue, setQueue] = useState<QuizCard[]>([]);
   const [isReviewing, setIsReviewing] = useState(false);
@@ -36,12 +59,23 @@ export const ReviewPage: React.FC = () => {
   const [activeKanjiChar, setActiveKanjiChar] = useState<string | null>(null);
   const mistakes = useMistakesStore((state) => state.mistakes);
   const weakWords = useMemo(
-    () => [...mistakes].sort((a, b) => b.count - a.count || b.timestamp - a.timestamp).slice(0, 5),
-    [mistakes]
+    () =>
+      mistakes
+        .filter((m) => levelBelongsToTrack(m.level, activeTrack))
+        .sort((a, b) => b.count - a.count || b.timestamp - a.timestamp)
+        .slice(0, 5),
+    [mistakes, activeTrack]
   );
 
   useEffect(() => {
     async function loadData() {
+      // The server SRS queue only holds Japanese kotoba; other courses review from their own decks.
+      if (isCourseTrack) {
+        setStats(null);
+        setQueue([]);
+        setLoading(false);
+        return;
+      }
       try {
         const [statsRes, queueRes] = await Promise.all([
           reviewApi.getStats(),
@@ -63,13 +97,65 @@ export const ReviewPage: React.FC = () => {
       }
     }
     loadData();
-  }, [language]);
+  }, [language, isCourseTrack]);
 
   const [loadingRecent, setLoadingRecent] = useState(false);
 
   const startRecentPractice = async () => {
     setLoadingRecent(true);
     try {
+      if (isCourseTrack) {
+        const decksRes = await courseApi.getDecks(activeTrack, activeLevel, language);
+        const userKey = getUserKey(useAuthStore.getState().user);
+        const decks = mergeTrackDeckProgress(
+          (decksRes?.data || []).map((cd: any) => ({ id: cd.id, deck_id: cd.id, progress_percent: cd.progress_percent || 0 })),
+          userKey,
+          activeTrack
+        );
+        const started = decks.filter((d) => (d.progress_percent || 0) > 0);
+        const pickedDecks = (started.length > 0 ? started : decks).slice(0, 3);
+        const cardResults = await Promise.allSettled(
+          pickedDecks.map((d) => courseApi.getCards(activeTrack, d.id, language))
+        );
+        const courseCards: QuizCard[] = cardResults
+          .flatMap((r) => (r.status === 'fulfilled' ? r.value?.data || [] : []))
+          .filter((c) => c.meaning && c.meaning.trim().toLowerCase() !== c.target_text.trim().toLowerCase())
+          .map((c) => ({
+            id: `course_${c.id}`,
+            kotoba_id: c.id,
+            question: c.target_text,
+            correct_answer: c.meaning,
+            choices: c.choices && c.choices.length > 0 ? c.choices : [c.meaning],
+            direction: c.item_type || 'vocab',
+            kotoba: {
+              id: c.id,
+              kanji: c.target_text,
+              hiragana: c.reading || '',
+              meaning: c.meaning,
+              jlpt_level: (activeLevel || activeTrack) as any,
+              part_of_speech: c.item_type || 'vocab',
+              example_sentence: c.example_sentence,
+              example_sentence_meaning: c.example_meaning,
+              notes: c.notes,
+              isCourseItem: true,
+              track_code: activeTrack,
+            } as any,
+          }));
+        const practiceCards = shuffle(courseCards).slice(0, 20);
+        if (practiceCards.length > 0) {
+          setQueue(practiceCards);
+          setIsReviewing(true);
+          setCurrentIndex(0);
+          setAnswers([]);
+          answersRef.current = [];
+          setSelectedChoice(null);
+          setIsAnswered(false);
+          setIsFinished(false);
+          setCardStartTime(Date.now());
+          reviewSessionStartTimeRef.current = Date.now();
+        }
+        return;
+      }
       const res = await progressApi.getDeckProgress();
       const rawDecks = res?.data || [];
       const userKey = getUserKey(useAuthStore.getState().user);
@@ -134,6 +220,49 @@ export const ReviewPage: React.FC = () => {
     ];
     const poolReadings = ['にこむ', 'くべつ', 'あっとう', 'つげる', 'しずむ', 'あいかわらず', 'あじわう', 'あいまい'];
 
+    if (isCourseTrack) {
+      const answerPool = weakWords.map((w) => w.correctAnswer);
+      const courseWeakCards: QuizCard[] = weakWords.map((m, idx) => {
+        const distractors = answerPool.filter(
+          (a) => a !== m.correctAnswer && a.trim().toLowerCase() !== m.kanji.trim().toLowerCase()
+        );
+        const choices = shuffle(
+          Array.from(new Set([m.correctAnswer, m.wrongAnswer, ...distractors]))
+            .filter((c) => c && c.trim().toLowerCase() !== m.kanji.trim().toLowerCase())
+            .slice(0, 4)
+        );
+        return {
+          id: `weak_${m.id}_${idx}`,
+          kotoba_id: m.kotobaId as any,
+          question: m.kanji,
+          correct_answer: m.correctAnswer,
+          choices: choices.includes(m.correctAnswer) ? choices : [m.correctAnswer, ...choices].slice(0, 4),
+          direction: 'vocab',
+          kotoba: {
+            id: m.kotobaId || idx + 9100,
+            kanji: m.kanji,
+            hiragana: m.hiragana,
+            meaning: m.meaning,
+            jlpt_level: m.level as any,
+            part_of_speech: '',
+            isCourseItem: true,
+            track_code: activeTrack,
+          } as any,
+        };
+      });
+      setQueue(courseWeakCards);
+      setIsReviewing(true);
+      setCurrentIndex(0);
+      setAnswers([]);
+      answersRef.current = [];
+      setSelectedChoice(null);
+      setIsAnswered(false);
+      setIsFinished(false);
+      setCardStartTime(Date.now());
+      reviewSessionStartTimeRef.current = Date.now();
+      return;
+    }
+
     const weakCards: QuizCard[] = weakWords.map((m, idx) => {
       const kotobaObj: Kotoba = {
         id: m.kotobaId || (idx + 9100),
@@ -182,7 +311,12 @@ export const ReviewPage: React.FC = () => {
   };
 
   const rawCurrentCard = queue[currentIndex];
-  const currentCard = rawCurrentCard ? localizeQuizCard(rawCurrentCard, language) : null;
+  // Course cards arrive already localized from the server; only Japanese kotoba need client-side localization.
+  const currentCard = rawCurrentCard
+    ? (rawCurrentCard.kotoba as any)?.isCourseItem
+      ? rawCurrentCard
+      : localizeQuizCard(rawCurrentCard, language)
+    : null;
 
   const handleSelectChoice = (choice: string) => {
     if (isAnswered || !currentCard) return;
@@ -227,6 +361,15 @@ export const ReviewPage: React.FC = () => {
         const userKey = getUserKey(user);
         recordReviewCompletion(userKey, finalAnswers.length, Date.now() - reviewSessionStartTimeRef.current);
       } catch {}
+      if (isCourseTrack) {
+        // Course item ids are not Japanese kotoba ids, so don't submit them to the JLPT SRS endpoint.
+        useAuthStore.setState((state) =>
+          state.user
+            ? { ...state, user: { ...state.user, total_xp: (state.user.total_xp || 0) + initialCalculatedXp } }
+            : state
+        );
+        return;
+      }
       try {
         const res = await reviewApi.submitReview(finalAnswers);
         const serverXp = Number(res?.data?.xp_gained || 0);

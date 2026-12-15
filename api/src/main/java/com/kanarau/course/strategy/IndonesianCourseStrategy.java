@@ -5,7 +5,6 @@ import com.kanarau.course.dto.CourseDeckDto;
 import com.kanarau.course.dto.CourseLevelDto;
 import com.kanarau.course.dto.CourseTrackDto;
 import com.kanarau.course.entity.CourseDeck;
-import com.kanarau.course.entity.CourseItem;
 import com.kanarau.course.entity.CourseLevel;
 import com.kanarau.course.entity.CourseTrack;
 import com.kanarau.course.repository.CourseDeckRepository;
@@ -77,12 +76,20 @@ public class IndonesianCourseStrategy implements CourseTrackStrategy {
         }
 
         return List.of(
-                new CourseLevelDto("ID", "BIPA-1", "BIPA 1 (A1)", "my".equalsIgnoreCase(myLang) ? "အခြေခံ- နှုတ်ဆက်ခြင်း၊ ဂဏန်းများနှင့် အခြေခံစကားလုံးများ" : ("en".equalsIgnoreCase(myLang) ? "Beginner: Greetings, Numbers & Essentials" : "Pemula: Salam, Angka, Kosakata Esensial & Pelafalan"), 1),
-                new CourseLevelDto("ID", "BIPA-2", "BIPA 2 (A2)", "my".equalsIgnoreCase(myLang) ? "အခြေခံအဆင့်- နေ့စဉ်ဘဝ၊ လမ်းညွှန်ချက်များနှင့် ဈေးဝယ်ခြင်း" : ("en".equalsIgnoreCase(myLang) ? "Elementary: Daily Life, Directions & Shopping" : "Dasar: Kehidupan Sehari-hari, Arah & Belanja"), 2),
-                new CourseLevelDto("ID", "BIPA-3", "BIPA 3 (B1)", "my".equalsIgnoreCase(myLang) ? "အလယ်အလတ်- ဝါကျတည်ဆောက်ပုံနှင့် ရှေ့ဆက်စကားလုံးများ" : ("en".equalsIgnoreCase(myLang) ? "Intermediate: Sentence Patterns & Affixes" : "Menengah: Pola Kalimat & Imbuhan me-, ber-, di-"), 3),
-                new CourseLevelDto("ID", "BIPA-4", "BIPA 4 (B2)", "my".equalsIgnoreCase(myLang) ? "အထက်တန်း- လုပ်ငန်းခွင်နှင့် လူမှုဆက်ဆံရေးစကားပြော" : ("en".equalsIgnoreCase(myLang) ? "Upper-Intermediate: Workplace & Society" : "Menengah Atas: Percakapan Kerja, Sosial & Budaya"), 4),
-                new CourseLevelDto("ID", "BIPA-5", "BIPA 5 (C1)", "my".equalsIgnoreCase(myLang) ? "ကျွမ်းကျင်- တရားဝင်ရေးသားပြောဆိုမှုနှင့် UKBI စာမေးပွဲအဆင့်" : ("en".equalsIgnoreCase(myLang) ? "Advanced: Formal Discourse & UKBI Standard" : "Mahir: Wacana Formal, Esai & Standar UKBI"), 5)
+                level("BIPA-1", "BIPA 1", 1, myLang, "အခြေခံ- နှုတ်ဆက်ခြင်း၊ မိမိကိုယ်ကို မိတ်ဆက်ခြင်းနှင့် နေ့စဉ်လိုအပ်ချက်များ", "Beginner: greetings, self-introduction & daily needs", "Pemula: salam, perkenalan diri & kebutuhan sehari-hari"),
+                level("BIPA-2", "BIPA 2", 2, myLang, "အခြေခံအဆင့်- နေ့စဉ်ဘဝ၊ ဈေးဝယ်ခြင်းနှင့် လမ်းညွှန်", "Elementary: routines, shopping & directions", "Dasar: rutinitas, belanja & arah"),
+                level("BIPA-3", "BIPA 3", 3, myLang, "အလယ်အလတ်အစ- အတွေ့အကြုံ၊ အစီအစဉ်နှင့် ber-, me-, di- ရှေ့ဆက်များ", "Lower-intermediate: experiences, plans & affixes", "Madya awal: pengalaman, rencana & imbuhan ber-, me-, di-"),
+                level("BIPA-4", "BIPA 4", 4, myLang, "အလယ်အလတ်- အလုပ်ခွင်၊ အများပြည်သူဝန်ဆောင်မှုနှင့် သတင်း", "Intermediate: work, public services & news", "Madya: dunia kerja, layanan publik & berita"),
+                level("BIPA-5", "BIPA 5", 5, myLang, "အလယ်အလတ်အထက်- လူမှုရေးပြဿနာ၊ ဆင်ခြေပေးခြင်းနှင့် တရားဝင်စာ", "Upper-intermediate: social issues, argumentation & formal letters", "Madya atas: isu sosial, argumentasi & surat resmi"),
+                level("BIPA-6", "BIPA 6", 6, myLang, "အဆင့်မြင့်- ပညာရပ်ဆိုင်ရာဘာသာစကားနှင့် ပရော်ဖက်ရှင်နယ်တင်ပြချက်", "Advanced: academic & professional language", "Lanjut: bahasa akademik & profesional"),
+                level("BIPA-7", "BIPA 7", 7, myLang, "ကျွမ်းကျင်- စကားပုံ၊ စာပေ၊ ဥပဒေနှင့် မူဝါဒဘာသာစကား", "Mastery: proverbs, literature, legal & policy language", "Mahir: peribahasa, sastra, bahasa hukum & kebijakan")
         );
+    }
+
+    private static CourseLevelDto level(String code, String name, int sort, String myLang,
+                                        String descMy, String descEn, String descId) {
+        String desc = "my".equalsIgnoreCase(myLang) ? descMy : ("en".equalsIgnoreCase(myLang) ? descEn : descId);
+        return new CourseLevelDto("ID", code, name, desc, sort);
     }
 
     @Override
@@ -108,66 +115,6 @@ public class IndonesianCourseStrategy implements CourseTrackStrategy {
 
     @Override
     public List<CourseCardDto> getDeckCards(Long deckId, String myLang) {
-        List<CourseItem> items = itemRepository.findByDeckIdOrderBySortOrderAsc(deckId);
-        List<CourseItem> allTrackItems = itemRepository.findByTrackCodeAndLevelCodeOrderBySortOrderAsc("ID", "BIPA-1");
-
-        List<CourseCardDto> cards = new ArrayList<>();
-        for (CourseItem item : items) {
-            String meaning = item.getLocalizedMeaning(myLang);
-            List<String> choices = generateChoices(meaning, item.getItemType(), allTrackItems, myLang);
-
-            cards.add(new CourseCardDto(
-                    item.getId(),
-                    item.getTargetText(),
-                    item.getRomanization(),
-                    item.getItemType(),
-                    meaning,
-                    item.getLocalizedNotes(myLang),
-                    item.getExampleTarget(),
-                    item.getLocalizedExample(myLang),
-                    choices
-            ));
-        }
-        return cards;
-    }
-
-    private List<String> generateChoices(String correctAnswer, String itemType, List<CourseItem> pool, String myLang) {
-        Set<String> options = new LinkedHashSet<>();
-        options.add(correctAnswer);
-
-        // 1. Prioritize distractors with the exact same item_type (e.g. VOCABULARY vs VOCABULARY, EXPRESSION vs EXPRESSION)
-        if (itemType != null) {
-            List<CourseItem> sameTypePool = pool.stream()
-                    .filter(c -> itemType.equalsIgnoreCase(c.getItemType()))
-                    .toList();
-            List<CourseItem> shuffledSame = new ArrayList<>(sameTypePool);
-            Collections.shuffle(shuffledSame);
-
-            for (CourseItem cand : shuffledSame) {
-                String candMeaning = cand.getLocalizedMeaning(myLang);
-                if (candMeaning != null && !candMeaning.equalsIgnoreCase(correctAnswer)) {
-                    options.add(candMeaning);
-                    if (options.size() >= 4) break;
-                }
-            }
-        }
-
-        // 2. Fallback if not enough candidates of same type
-        if (options.size() < 4) {
-            List<CourseItem> shuffledPool = new ArrayList<>(pool);
-            Collections.shuffle(shuffledPool);
-
-            for (CourseItem cand : shuffledPool) {
-                String candMeaning = cand.getLocalizedMeaning(myLang);
-                if (candMeaning != null && !candMeaning.equalsIgnoreCase(correctAnswer)) {
-                    options.add(candMeaning);
-                    if (options.size() >= 4) break;
-                }
-            }
-        }
-
-        List<String> result = new ArrayList<>(options);
-        Collections.shuffle(result);
-        return result;
+        return CourseCardAssembler.build(itemRepository, "ID", deckId, myLang);
     }
 }

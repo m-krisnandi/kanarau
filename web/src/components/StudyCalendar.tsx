@@ -60,7 +60,7 @@ export const StudyCalendar: React.FC<Props> = ({
         </div>
 
         {/* 4 Summary Chips (2x2 on Mobile/Tablet to Prevent Overlap) */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 mt-3 pt-3 border-t border-[#EFEAE2]/60 dark:border-[#232F46] text-[11px]">
+        <div className={`grid grid-cols-2 ${countdownDays !== undefined ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-1.5 mt-3 pt-3 border-t border-[#EFEAE2]/60 dark:border-[#232F46] text-[11px]`}>
           <div className="flex items-center space-x-1.5 px-2 py-1.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/50 dark:border-amber-800/40 text-amber-900 dark:text-amber-300 min-w-0">
             <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
             <span className="font-semibold truncate">{t.calendar.streakChip(streak ?? 0)}</span>
@@ -76,10 +76,12 @@ export const StudyCalendar: React.FC<Props> = ({
             <span className="font-semibold truncate">{t.calendar.totalTimeChip(hours, mins)}</span>
           </div>
 
-          <div className="flex items-center space-x-1.5 px-2 py-1.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/50 dark:border-emerald-800/40 text-emerald-900 dark:text-emerald-300 min-w-0">
-            <Award className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span className="font-semibold truncate">{t.calendar.jlptCountdownChip(countdownDays ?? 49)}</span>
-          </div>
+          {countdownDays !== undefined && (
+            <div className="flex items-center space-x-1.5 px-2 py-1.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/50 dark:border-emerald-800/40 text-emerald-900 dark:text-emerald-300 min-w-0">
+              <Award className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <span className="font-semibold truncate">{t.calendar.jlptCountdownChip(countdownDays)}</span>
+            </div>
+          )}
         </div>
       </div>
 

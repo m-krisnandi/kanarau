@@ -20,8 +20,10 @@ import {
   mergeCalendarDays,
   getEffectiveUserXp,
 } from '@/utils/userProgressHelper';
+import { useCourseStore } from '@/stores/courseStore';
+import { CourseProgressView } from '@/components/CourseProgressView';
 
-export const ProgressPage: React.FC = () => {
+const JlptProgressView: React.FC = () => {
   const navigate = useNavigate();
   const { t, language } = useTranslation();
   const user = useAuthStore((state) => state.user);
@@ -729,4 +731,10 @@ export const ProgressPage: React.FC = () => {
       />
     </div>
   );
+};
+
+/** Japanese uses the JLPT view; other courses get a level-based course view. */
+export const ProgressPage: React.FC = () => {
+  const activeTrack = useCourseStore((state) => state.activeTrack);
+  return activeTrack && activeTrack !== 'JA' ? <CourseProgressView /> : <JlptProgressView />;
 };

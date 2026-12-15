@@ -1,0 +1,85 @@
+@track MY
+@level MLT-2
+@deck_base 2200
+# Myanmar 2 (Pra-Menengah): tense/aspect markers, SOV case particles, connectors, question words,
+# transport, hotel, feelings and time expressions.
+
+## ကာလပြ (Kala & Aspek) | Kala & Aspek | Tense & Aspect | ကာလပြစကားလုံးများ
+GRAMMAR | မယ် | meh | Penanda masa depan | Future marker | Kata kerja + မယ်; bentuk tulis: မည်. | Verb + မယ်; literary form: မည်. | မနက်ဖြန် ရန်ကုန် သွားမယ်။ | Besok saya akan ke Yangon. (ma-net-hpyan yan-gon thwa:-meh) | Tomorrow I will go to Yangon.
+GRAMMAR | ခဲ့တယ် | kheh-deh | Penanda masa lampau | Past marker | Sering dihilangkan jika keterangan waktu sudah jelas. | Often dropped when the time word is clear. | မနေ့က ဈေးသွားခဲ့တယ်။ | Kemarin saya pergi ke pasar. (ma-nay-ga zay: thwa:-kheh-deh) | Yesterday I went to the market.
+GRAMMAR | နေတယ် | nay-deh | Penanda sedang berlangsung | Progressive marker (-ing) | Kata kerja + နေတယ်. | Verb + နေတယ်. | သူ ထမင်းစားနေတယ်။ | Dia sedang makan. (thu hta-min sa:-nay-deh) | He is eating.
+GRAMMAR | ဖူးတယ် | hpu:-deh | Penanda "pernah" | "Have ever" (experience) | Negatif: မ + kata kerja + ဖူးဘူး. | Negative: မ + verb + ဖူးဘူး. | ကျွန်တော် ပုဂံ ရောက်ဖူးတယ်။ | Saya pernah ke Bagan. (kya-naw ba-gan yauk-hpu:-deh) | I have been to Bagan.
+GRAMMAR | မ...သေးဘူး | ma ... thay:-bu: | Pola "belum" | "Not yet" pattern | မ + kata kerja + သေးဘူး. | မ + verb + သေးဘူး. | သူ မလာသေးဘူး။ | Dia belum datang. (thu ma-la-thay:-bu:) | He hasn't come yet.
+GRAMMAR | တော့မယ် | dau-meh | Penanda "akan segera" | "About to" marker | Menunjukkan sesuatu sebentar lagi terjadi. | Shows something is imminent. | ရထား ထွက်တော့မယ်။ | Kereta akan segera berangkat. (ya-hta: htwet-tau-meh) | The train is about to leave.
+GRAMMAR | ချင်တယ် | chin-deh | Penanda keinginan "ingin" | "Want to" marker | Kata kerja + ချင်တယ်; negatif: မ...ချင်ဘူး. | Verb + ချင်တယ်; negative: မ...ချင်ဘူး. | မြန်မာစာ သင်ချင်တယ်။ | Saya ingin belajar bahasa Myanmar. (myan-ma-sa thin-chin-deh) | I want to learn Burmese.
+GRAMMAR | နိုင်တယ် | naing-deh | Penanda kemampuan "bisa" | "Can / be able to" marker | Negatif: မ...နိုင်ဘူး. | Negative: မ...နိုင်ဘူး. | ကျွန်တော် မြန်မာလို ပြောနိုင်တယ်။ | Saya bisa berbicara bahasa Myanmar. (kya-naw myan-ma-lo pyaw:-naing-deh) | I can speak Burmese.
+
+## ဝိဘတ် (Partikel Kasus) | Partikel Kasus (Pola SOV) | Case Particles (SOV Pattern) | ဝိဘတ်များ
+GRAMMAR | ...က | ka / ga | Penanda subjek; juga "dari" | Subject marker; also "from" | Urutan kalimat: Subjek-Objek-Kata kerja. | Word order: Subject-Object-Verb. | အမေက ဟင်းချက်တယ်။ | Ibulah yang memasak kari. (a-may-ga hin: chet-teh) | Mother cooks the curry.
+GRAMMAR | ...ကို | ko / go | Penanda objek; juga "ke" (arah) | Object marker; also "to" (direction) | Diletakkan setelah objek. | Placed after the object. | ကျွန်တော် ဆရာ့ကို မေးမယ်။ | Saya akan bertanya kepada guru. (kya-naw hsa-ya-go may:-meh) | I will ask the teacher.
+GRAMMAR | ...မှာ | hma | Penanda tempat/waktu "di" | Locative "at / in" | Juga untuk waktu: ငါးနာရီမှာ = pada pukul lima. | Also time: ငါးနာရီမှာ = at five. | သူ ရန်ကုန်မှာ နေတယ်။ | Dia tinggal di Yangon. (thu yan-gon-hma nay-deh) | He lives in Yangon.
+GRAMMAR | ...ကနေ | ga-nay | Penanda asal "dari" | "From" (origin) | Lebih jelas daripada က saja. | Clearer than က alone. | ကျွန်တော် အင်ဒိုနီးရှားကနေ လာတယ်။ | Saya datang dari Indonesia. (kya-naw in-do-ni:-sha:-ga-nay la-deh) | I come from Indonesia.
+GRAMMAR | ...နဲ့ | neh | "Dengan" / "dan" | "With" / "and" | Bentuk tulis: နှင့်. | Literary form: နှင့်. | သူငယ်ချင်းနဲ့ သွားမယ်။ | Saya akan pergi dengan teman. (tha-nge-gyin:-neh thwa:-meh) | I'll go with a friend.
+GRAMMAR | ...အတွက် | a-twet | "Untuk" | "For" | Kata benda + အတွက်. | Noun + အတွက်. | ဒါ မင်းအတွက်ပါ။ | Ini untukmu. (da min:-a-twet-pa) | This is for you.
+GRAMMAR | ...ထက် | htet | "Daripada" (perbandingan) | "Than" (comparison) | A + က + B + ထက် + (ပို) + sifat. | A + က + B + ထက် + adjective. | ရန်ကုန်က မန္တလေးထက် ကြီးတယ်။ | Yangon lebih besar daripada Mandalay. (yan-gon-ga man-da-lay:-htet kyi:-deh) | Yangon is bigger than Mandalay.
+GRAMMAR | ...လည်း | leh: | "Juga" | "Also / too" | Diletakkan setelah kata yang ditambahkan. | Placed after the word it adds to. | ကျွန်တော်လည်း သွားမယ်။ | Saya juga akan pergi. (kya-naw-leh: thwa:-meh) | I'll go too.
+
+## စကားဆက် (Kata Hubung) | Kata Hubung | Connectors | စကားဆက်များ
+VOCABULARY | ပြီးတော့ | pi:-dau | Lalu; kemudian | And then | Menghubungkan dua kegiatan berurutan. | Links two actions in sequence. | ထမင်းစားပြီးတော့ ကျောင်းသွားတယ်။ | Setelah makan, saya pergi ke sekolah. (hta-min sa:-pi:-dau kyaung: thwa:-deh) | After eating, I go to school.
+VOCABULARY | ဒါပေမဲ့ | da-bay-meh | Tetapi | But / however | Bentuk tulis: သို့သော်. | Literary form: သို့သော်. | ဈေးကြီးတယ်၊ ဒါပေမဲ့ ကောင်းတယ်။ | Mahal, tetapi bagus. (zay: kyi:-deh, da-bay-meh kaung:-deh) | It's expensive, but good.
+VOCABULARY | ဘာလို့လဲဆိုတော့ | ba-lo-leh:-hso-dau | Sebab (untuk menjelaskan) | Because (explaining) | Kalimat penjelasan biasanya berakhir dengan လို့ပါ. | The explanation usually ends with လို့ပါ. | မလာနိုင်ဘူး၊ ဘာလို့လဲဆိုတော့ နေမကောင်းလို့ပါ။ | Saya tidak bisa datang, sebab saya sakit. (ma-la-naing-bu:, ba-lo-leh:-hso-dau nay-ma-kaung:-lo-ba) | I can't come because I'm unwell.
+VOCABULARY | ဒါကြောင့် | da-gyaung | Oleh karena itu | Therefore / so | Bentuk tulis: ထို့ကြောင့်. | Literary form: ထို့ကြောင့်. | မိုးရွာတယ်၊ ဒါကြောင့် အိမ်မှာ နေမယ်။ | Hujan, jadi saya di rumah saja. (mo: ywa-deh, da-gyaung ein-hma nay-meh) | It's raining, so I'll stay home.
+GRAMMAR | ...ရင် | yin | "Jika" (pengandaian) | "If" (condition) | Kata kerja + ရင်, di awal klausa kedua. | Verb + ရင် ends the condition clause. | အားရင် လာခဲ့ပါ။ | Kalau senggang, datanglah. (a:-yin la-kheh-ba) | Come over if you're free.
+GRAMMAR | ...တဲ့အခါ | deh-a-kha | "Ketika" | "When" (at the time) | Kata kerja + တဲ့အခါ. | Verb + တဲ့အခါ. | ရန်ကုန်ရောက်တဲ့အခါ ဖုန်းဆက်ပါ။ | Ketika sampai di Yangon, telepon saya. (yan-gon yauk-teh-a-kha hpon: hset-pa) | Call me when you arrive in Yangon.
+GRAMMAR | ...လို့ | lo | "Karena" (di akhir klausa sebab) | "Because" (ends the reason clause) | Sebab diletakkan sebelum akibat. | The reason comes before the result. | နေမကောင်းလို့ ရုံးမသွားဘူး။ | Karena sakit, saya tidak ke kantor. (nay-ma-kaung:-lo yone: ma-thwa:-bu:) | I'm not going to the office because I'm unwell.
+VOCABULARY | ဒါမှမဟုတ် | da-hma-ma-hok | Atau | Or | Untuk pilihan dalam kalimat pernyataan dan pertanyaan. | For choices in statements and questions. | လက်ဖက်ရည် ဒါမှမဟုတ် ကော်ဖီ သောက်မလား။ | Mau teh susu atau kopi? (laphet-yay da-hma-ma-hok kaw-hpi thauk-ma-la:) | Would you like tea or coffee?
+
+## မေးခွန်းစကားလုံး (Kata Tanya) | Kata Tanya | Question Words | မေးခွန်းစကားလုံးများ
+VOCABULARY | ဘာ | ba | Apa | What | Kalimat diakhiri လဲ. | The sentence ends with လဲ. | ဘာစားမလဲ။ | Mau makan apa? (ba sa:-ma-leh:) | What will you eat?
+VOCABULARY | ဘယ်သူ | beh-thu | Siapa | Who | Kalimat diakhiri လဲ. | The sentence ends with လဲ. | ဒါ ဘယ်သူလဲ။ | Ini siapa? (da beh-thu-leh:) | Who is this?
+VOCABULARY | ဘယ်လို | beh-lo | Bagaimana | How | "ဘယ်လိုခေါ်လဲ" = disebut apa? | "ဘယ်လိုခေါ်လဲ" = what is it called? | ဒါ မြန်မာလို ဘယ်လိုခေါ်လဲ။ | Ini disebut apa dalam bahasa Myanmar? (da myan-ma-lo beh-lo khaw-leh:) | What is this called in Burmese?
+VOCABULARY | ဘာကြောင့် | ba-gyaung | Mengapa | Why | Sinonim lisan: ဘာလို့. | Colloquial synonym: ဘာလို့. | ဘာကြောင့် နောက်ကျတာလဲ။ | Mengapa terlambat? (ba-gyaung nauk-kya-da-leh:) | Why are you late?
+VOCABULARY | ဘယ်လောက် | beh-lauk | Berapa (harga/jumlah) | How much | Untuk harga, jarak, dan lama waktu. | For price, distance and duration. | ဒီအင်္ကျီ ဘယ်လောက်လဲ။ | Baju ini berapa? (di in:-gyi beh-lauk-leh:) | How much is this shirt?
+VOCABULARY | ဘယ်နှစ်ယောက် | beh-hna-yauk | Berapa orang | How many people | ယောက် adalah kata penggolong untuk orang. | ယောက် is the classifier for people. | ဘယ်နှစ်ယောက် လာမလဲ။ | Berapa orang yang akan datang? (beh-hna-yauk la-ma-leh:) | How many people are coming?
+VOCABULARY | ဘယ်ဟာ | beh-ha | Yang mana | Which one | Untuk memilih benda. | For choosing between things. | ဘယ်ဟာ ကြိုက်လဲ။ | Kamu suka yang mana? (beh-ha kyaik-leh:) | Which one do you like?
+VOCABULARY | ဘယ်အချိန် | beh-a-chein | Jam berapa; kapan | What time / when | Lebih spesifik daripada ဘယ်တော့. | More specific than ဘယ်တော့ (when). | ဘယ်အချိန် ထွက်မလဲ။ | Jam berapa berangkat? (beh-a-chein htwet-ma-leh:) | What time are you leaving?
+
+## သွားလာရေး (Transportasi) | Transportasi & Perjalanan | Transport & Travel | သွားလာရေး
+VOCABULARY | တက္ကစီ | tet-ka-si | Taksi | Taxi | Tawar harga sebelum naik jika tidak memakai aplikasi. | Agree the fare first if not using an app. | တက္ကစီ ငှားမယ်။ | Saya akan menyewa taksi. (tet-ka-si hnga:-meh) | I'll take a taxi.
+VOCABULARY | ဘတ်စ်ကား | bat-sa-ka: | Bus | Bus | Di Yangon disebut juga YBS. | In Yangon also called YBS. | ဘတ်စ်ကားနဲ့ ရုံးသွားတယ်။ | Saya ke kantor naik bus. (bat-sa-ka:-neh yone: thwa:-deh) | I go to the office by bus.
+VOCABULARY | ရထား | ya-hta: | Kereta api | Train | "ရထားဘူတာ" = stasiun kereta. | "ရထားဘူတာ" = train station. | ရထားနဲ့ မန္တလေး သွားမယ်။ | Saya akan ke Mandalay naik kereta. (ya-hta:-neh man-da-lay: thwa:-meh) | I'll go to Mandalay by train.
+VOCABULARY | လေယာဉ် | lay-yin | Pesawat terbang | Airplane | လေ (udara) + ယာဉ် (kendaraan). | Air + vehicle. | လေယာဉ် ဘယ်အချိန် ထွက်မလဲ။ | Pesawat berangkat jam berapa? (lay-yin beh-a-chein htwet-ma-leh:) | What time does the plane leave?
+VOCABULARY | လက်မှတ် | let-hmat | Tiket; juga tanda tangan | Ticket; also signature | Makna ditentukan konteks. | Context decides the meaning. | လက်မှတ် နှစ်စောင် ဝယ်မယ်။ | Saya mau beli dua tiket. (let-hmat hna-saung weh-meh) | I'll buy two tickets.
+EXPRESSION | ...ကို ပို့ပေးပါ | ...go poh-pay:-ba | Tolong antar saya ke ... | Please take me to ... | Kalimat utama untuk sopir taksi. | Key phrase for taxi drivers. | ဆူးလေဘုရားကို ပို့ပေးပါ။ | Tolong antar saya ke Pagoda Sule. (hsu:-lay hpa-ya:-go poh-pay:-ba) | Please take me to Sule Pagoda.
+EXPRESSION | ဒီမှာ ရပ်ပါ | di-hma yat-pa | Berhenti di sini | Stop here, please | ရပ် = berhenti. | ရပ် = stop. | ဒီမှာ ရပ်ပါ၊ ကျေးဇူးပဲ။ | Berhenti di sini, terima kasih. (di-hma yat-pa, kyay:-zu:-beh:) | Stop here, thanks.
+EXPRESSION | ဘယ်လောက်ကြာလဲ | beh-lauk kya-leh: | Berapa lama? | How long does it take? | ကြာ = memakan waktu. | ကြာ = to take (time). | လေဆိပ်ကို ဘယ်လောက်ကြာလဲ။ | Ke bandara berapa lama? (lay-zeik-ko beh-lauk kya-leh:) | How long does it take to the airport?
+
+## ဟိုတယ် (Hotel & Penginapan) | Hotel & Penginapan | Hotel & Accommodation | ဟိုတယ်နှင့် တည်းခိုခြင်း
+VOCABULARY | ဟိုတယ် | ho-teh | Hotel | Hotel | "တည်းခိုခန်း" = penginapan murah (guest house). | "တည်းခိုခန်း" = guest house. | ဒီဟိုတယ် သန့်ရှင်းတယ်။ | Hotel ini bersih. (di ho-teh than-shin:-deh) | This hotel is clean.
+VOCABULARY | အခန်း | a-khan: | Kamar; ruangan | Room | "အခန်းနံပါတ်" = nomor kamar. | "အခန်းနံပါတ်" = room number. | အခန်းနံပါတ် ဘယ်လောက်လဲ။ | Nomor kamarnya berapa? (a-khan: nan-bat beh-lauk-leh:) | What's the room number?
+VOCABULARY | သော့ | thau | Kunci | Key | "သော့ခတ်" = mengunci. | "သော့ခတ်" = to lock. | အခန်းသော့ ပေးပါ။ | Tolong berikan kunci kamar. (a-khan: thau pay:-ba) | Please give me the room key.
+VOCABULARY | ကုတင် | ga-din | Ranjang | Bed | Penggolong: လုံး. | Classifier: လုံး. | ကုတင် နှစ်လုံးပါတဲ့ အခန်း လိုချင်တယ်။ | Saya ingin kamar dengan dua ranjang. (ga-din hna-lon: pa-deh a-khan: lo-chin-deh) | I'd like a room with two beds.
+VOCABULARY | အဲယားကွန်း | eh-ya:-kun: | AC (pendingin ruangan) | Air conditioner | Kata serapan dari bahasa Inggris. | A loanword from English. | အဲယားကွန်း ပျက်နေတယ်။ | AC-nya rusak. (eh-ya:-kun: pyet-nay-deh) | The air conditioner is broken.
+VOCABULARY | ရေပူ | yay-bu | Air panas | Hot water | ရေ (air) + ပူ (panas). | Water + hot. | ရေပူ မလာဘူး။ | Air panasnya tidak keluar. (yay-bu ma-la-bu:) | There's no hot water.
+EXPRESSION | အခန်းလွတ် ရှိလား | a-khan:-lut shi-la: | Ada kamar kosong? | Are there any rooms available? | လွတ် = kosong / bebas. | လွတ် = free / vacant. | ဒီည အခန်းလွတ် ရှိလား။ | Malam ini ada kamar kosong? (di-nya a-khan:-lut shi-la:) | Any rooms free tonight?
+EXPRESSION | ဘယ်နှစ်ည | beh-hna-nya | Berapa malam? | How many nights? | ည = malam. | ည = night. | ဘယ်နှစ်ည တည်းမလဲ။ | Mau menginap berapa malam? (beh-hna-nya teh:-ma-leh:) | How many nights will you stay?
+
+## ခံစားချက် (Perasaan & Keadaan) | Perasaan & Keadaan | Feelings & States | ခံစားချက်များ
+VOCABULARY | ပျော်တယ် | pyaw-deh | Senang; gembira | Happy | "ပျော်ပါစေ" = semoga bahagia. | "ပျော်ပါစေ" = be happy (wish). | ဒီနေ့ အရမ်းပျော်တယ်။ | Hari ini saya sangat senang. (di-nay a-yan: pyaw-deh) | I'm very happy today.
+VOCABULARY | ဝမ်းနည်းတယ် | wun:-ne:-deh | Sedih | Sad | "ဝမ်းနည်းပါတယ်" juga untuk menyatakan belasungkawa. | Also used to offer condolences. | ဒီသတင်း ကြားရတာ ဝမ်းနည်းတယ်။ | Saya sedih mendengar berita ini. (di tha-din: kya:-ya-da wun:-ne:-deh) | I'm sad to hear this news.
+VOCABULARY | ပင်ပန်းတယ် | pin-ban:-deh | Lelah; capek | Tired | Penekanan: အရမ်းပင်ပန်းတယ်. | Stronger: အရမ်းပင်ပန်းတယ်. | ဒီနေ့ အလုပ်များလို့ ပင်ပန်းတယ်။ | Hari ini banyak kerja jadi saya capek. (di-nay a-lok mya:-lo pin-ban:-deh) | I'm tired because I was busy today.
+VOCABULARY | ဗိုက်ဆာတယ် | baik-hsa-deh | Lapar | Hungry | ဗိုက် (perut) + ဆာ (lapar). | Stomach + hungry. | ဗိုက်ဆာပြီ၊ စားကြရအောင်။ | Saya lapar, ayo makan. (baik hsa-bi, sa:-gya-ya-aung) | I'm hungry, let's eat.
+VOCABULARY | ရေငတ်တယ် | yay-ngat-teh | Haus | Thirsty | ရေ (air) + ငတ် (kekurangan). | Water + lacking. | ရေငတ်တယ်၊ ရေ ပေးပါ။ | Saya haus, tolong beri air. (yay-ngat-teh, yay pay:-ba) | I'm thirsty, some water please.
+VOCABULARY | စိတ်ဆိုးတယ် | seik-hso:-deh | Marah | Angry | စိတ် (hati/pikiran) + ဆိုး (buruk). | Mind + bad. | စိတ်မဆိုးပါနဲ့။ | Jangan marah. (seik ma-hso:-ba-neh) | Please don't be angry.
+VOCABULARY | ကြောက်တယ် | kyauk-teh | Takut | Afraid / scared | "...ကို ကြောက်တယ်" = takut pada ... | "...ကို ကြောက်တယ်" = afraid of ... | ကျွန်မ ခွေးကို ကြောက်တယ်။ | Saya takut anjing. (kya-ma khway:-go kyauk-teh) | I'm afraid of dogs.
+VOCABULARY | ပူတယ် | pu-deh | Panas (cuaca/suhu) | Hot | Lawannya ချမ်းတယ် (dingin). | Opposite: ချမ်းတယ် (cold). | ဒီနေ့ အရမ်းပူတယ်။ | Hari ini panas sekali. (di-nay a-yan: pu-deh) | It's very hot today.
+
+## အချိန်ပြစကား (Ungkapan Waktu) | Ungkapan Waktu | Time Expressions | အချိန်ပြစကားများ
+VOCABULARY | နာရီ | na-yi | Jam (pukul); jam tangan | Hour; clock / watch | "ဘယ်နှစ်နာရီလဲ" = jam berapa? | "ဘယ်နှစ်နာရီလဲ" = what time is it? | အခု ဘယ်နှစ်နာရီလဲ။ | Sekarang jam berapa? (a-khu beh-hna-na-yi-leh:) | What time is it now?
+VOCABULARY | မိနစ် | mi-nit | Menit | Minute | Kata serapan dari bahasa Inggris. | A loanword from English. | ဆယ်မိနစ် စောင့်ပါ။ | Tunggu sepuluh menit. (hseh-mi-nit saung-ba) | Please wait ten minutes.
+VOCABULARY | နေ့လယ် | nay-leh | Siang hari | Midday / noon | "နေ့လယ်စာ" = makan siang. | "နေ့လယ်စာ" = lunch. | နေ့လယ်စာ စားပြီးပြီလား။ | Sudah makan siang? (nay-leh-za sa:-pi:-bi-la:) | Have you had lunch?
+VOCABULARY | ညနေ | nya-nay | Sore hari | Evening / late afternoon | "ညနေစာ" = makan malam. | "ညနေစာ" = dinner. | ညနေ ငါးနာရီ တွေ့မယ်။ | Sampai jumpa pukul lima sore. (nya-nay nga:-na-yi twe-meh) | See you at five in the evening.
+VOCABULARY | နောက်အပတ် | nauk-a-pat | Minggu depan | Next week | နောက် = berikutnya. | နောက် = next. | နောက်အပတ် ပြန်လာမယ်။ | Saya akan kembali minggu depan. (nauk-a-pat pyan-la-meh) | I'll come back next week.
+VOCABULARY | မနှစ်က | ma-hnit-ka | Tahun lalu | Last year | "ဒီနှစ်" = tahun ini; "နောက်နှစ်" = tahun depan. | "ဒီနှစ်" = this year; "နောက်နှစ်" = next year. | မနှစ်က မြန်မာပြည် ရောက်ခဲ့တယ်။ | Tahun lalu saya ke Myanmar. (ma-hnit-ka myan-ma-pyi yauk-kheh-deh) | Last year I visited Myanmar.
+VOCABULARY | အမြဲ | a-myeh: | Selalu | Always | Lawannya "ဘယ်တော့မှ မ...ဘူး" (tidak pernah). | Opposite: "ဘယ်တော့မှ မ...ဘူး" (never). | သူ အမြဲ နောက်ကျတယ်။ | Dia selalu terlambat. (thu a-myeh: nauk-kya-deh) | He is always late.
+VOCABULARY | တစ်ခါတလေ | ta-kha-ta-lay | Kadang-kadang | Sometimes | Bisa di awal kalimat. | Can start a sentence. | တစ်ခါတလေ ရုပ်ရှင်ကြည့်တယ်။ | Kadang-kadang saya menonton film. (ta-kha-ta-lay yok-shin kyi-deh) | Sometimes I watch films.
