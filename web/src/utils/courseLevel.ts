@@ -4,7 +4,7 @@ const toBurmeseDigits = (n: string) => n.replace(/\d/g, (d) => BURMESE_DIGITS[Nu
 
 /**
  * Human-readable short label for a course level code, e.g.
- * ID "BIPA-3" -> "BIPA 3", MY "MLT-2" -> "Myanmar 2" / "Burmese 2" / "အဆင့် ၂", JA "N2" -> "N2".
+ * ID "BIPA-3" -> "BIPA 3", EN "IELTS-2" -> "IELTS 2", MY "MLT-2" -> "Myanmar 2" / "Burmese 2" / "အဆင့် ၂", JA "N2" -> "N2".
  * Internal codes (MLT-*, FOUNDATION) must never be shown to learners as-is.
  */
 export function formatCourseLevel(track: string | null | undefined, level: string | null | undefined, lang: string = 'id'): string {
@@ -25,6 +25,13 @@ export function formatCourseLevel(track: string | null | undefined, level: strin
     if (m) {
       return lang === 'my' ? `အဆင့် ${toBurmeseDigits(m[1]!)}` : lang === 'en' ? `Burmese ${m[1]}` : `Myanmar ${m[1]}`;
     }
+  }
+
+  if (trackCode === 'EN') {
+    const m = /^(TOEIC|IELTS)-?(\d+)$/i.exec(code);
+    if (m) return `${m[1]!.toUpperCase()} ${lang === 'my' ? toBurmeseDigits(m[2]!) : m[2]}`;
+    // Pre-TOEIC/IELTS accounts may still carry a CEFR code until they pick a new level.
+    if (/^CEFR-/i.test(code)) return 'TOEIC 1';
   }
 
   return code;

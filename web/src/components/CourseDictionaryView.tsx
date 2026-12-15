@@ -9,7 +9,7 @@ import { playUniversalAudio } from '@/utils/audioPlayer';
 const LEVELS: Record<string, string[]> = {
   ID: ['BIPA-1', 'BIPA-2', 'BIPA-3', 'BIPA-4', 'BIPA-5', 'BIPA-6', 'BIPA-7'],
   MY: ['FOUNDATION', 'MLT-1', 'MLT-2', 'MLT-3', 'MLT-4'],
-  EN: ['CEFR-A2', 'CEFR-B1', 'CEFR-B2', 'CEFR-C1'],
+  EN: ['TOEIC-1', 'TOEIC-2', 'TOEIC-3', 'IELTS-1', 'IELTS-2', 'IELTS-3'],
 };
 
 const COPY = {

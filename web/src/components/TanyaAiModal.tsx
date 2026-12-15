@@ -88,13 +88,8 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
       const pick = copy[language as 'id' | 'en' | 'my'] ?? copy.en;
       welcomeText = pick.welcome(levelLabel);
     } else if (targetLanguage === 'en') {
-      if (language === 'my') {
-        welcomeText = `မင်္ဂလာပါ! အင်္ဂလိပ်စာ (${levelLabel}) ဝေါဟာရ၊ သဒ္ဒါနှင့် စကားပြောလေ့ကျင့်ခန်းများကို မေးမြန်းနိုင်ပါသည်။`;
-      } else if (language === 'id') {
-        welcomeText = `Halo! Silakan tanyakan kosakata, tata bahasa bahasa Inggris (${levelLabel}), atau persiapan percakapan kerja.`;
-      } else {
-        welcomeText = `Hello! I am your AI Tutor. Ask me anything about English (${levelLabel}) vocabulary, grammar, and fluency!`;
-      }
+      const copy = EN_TUTOR_COPY[examOf(activeLevel)];
+      welcomeText = (copy[language as 'id' | 'en' | 'my'] ?? copy.en).welcome(levelLabel);
     }
 
     setMessages((prev) => {
@@ -119,6 +114,10 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
     // Track-specific questions
     if (targetLanguage === 'id' || targetLanguage === 'my') {
       const copy = COURSE_TUTOR_COPY[targetLanguage][courseTier(activeLevel)];
+      return (copy[language as 'id' | 'en' | 'my'] ?? copy.en).prompts;
+    }
+    if (targetLanguage === 'en') {
+      const copy = EN_TUTOR_COPY[examOf(activeLevel)];
       return (copy[language as 'id' | 'en' | 'my'] ?? copy.en).prompts;
     }
 
@@ -409,7 +408,11 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                   ? `Rekomendasi Topik (${levelLabel}):`
                   : `အကြံပြုထားသော ခေါင်းစဉ်များ (${levelLabel})-`
                 : targetLanguage === 'en'
-                ? `Recommended Topics (${levelLabel}):`
+                ? language === 'my'
+                  ? `အကြံပြုထားသော ခေါင်းစဉ်များ (${levelLabel})-`
+                  : language === 'id'
+                  ? `Rekomendasi Topik (${levelLabel}):`
+                  : `Recommended Topics (${levelLabel}):`
                 : weakWords.length > 0
                 ? t.ai.weakLabel(currentLevel)
                 : t.ai.suggestionLabel(currentLevel)}
@@ -738,3 +741,68 @@ const COURSE_TUTOR_COPY: Record<'id' | 'my', Record<CourseTier, Partial<Record<'
 };
 
 export const TanyaAiModal = React.memo(TanyaAiModalComponent);
+
+const examOf = (levelCode: string | null | undefined): 'TOEIC' | 'IELTS' =>
+  (levelCode || '').toUpperCase().startsWith('IELTS') ? 'IELTS' : 'TOEIC';
+
+/** English course: the two exams need different practice, so each gets its own greeting and prompts. */
+const EN_TUTOR_COPY: Record<'TOEIC' | 'IELTS', Record<'id' | 'en' | 'my', TutorCopy>> = {
+  TOEIC: {
+    id: {
+      welcome: (l) => `Halo! Saya tutor AI untuk ${l}. Kirim soal Part 5–7 untuk dibahas, tanyakan kosakata bisnis, atau minta latihan soal.`,
+      prompts: [
+        'Beri 3 soal latihan Part 5 (bentuk kata) beserta pembahasannya',
+        'Strategi menjawab Part 2: jebakan bunyi mirip dan jawaban tidak langsung',
+        'Bedanya affect vs effect dan rise vs raise, dengan contoh',
+        'Parafrase yang sering muncul di Part 7 (postpone = put off, dsb.)',
+      ],
+    },
+    en: {
+      welcome: (l) => `Hi! I'm your AI tutor for ${l}. Send a Part 5–7 question to break down, ask about business vocabulary, or request practice items.`,
+      prompts: [
+        'Give me 3 Part 5 word-form questions with explanations',
+        'Part 2 strategy: similar-sound traps and indirect answers',
+        'affect vs effect and rise vs raise, with examples',
+        'Common Part 7 paraphrases (postpone = put off, etc.)',
+      ],
+    },
+    my: {
+      welcome: (l) => `မင်္ဂလာပါ! ${l} အတွက် AI ဆရာ ဖြစ်ပါသည်။ Part 5–7 မေးခွန်းများ ပို့၍ ရှင်းပြခိုင်းနိုင်သည်၊ စီးပွားရေးဝေါဟာရ မေးနိုင်သည်၊ လေ့ကျင့်ခန်း တောင်းနိုင်သည်။`,
+      prompts: [
+        'Part 5 စကားလုံးပုံစံ လေ့ကျင့်ခန်း ၃ ခုနှင့် ရှင်းလင်းချက်',
+        'Part 2 ဖြေဆိုနည်း- အသံတူထောင်ချောက်နှင့် သွယ်ဝိုက်အဖြေ',
+        'affect နှင့် effect၊ rise နှင့် raise ကွာခြားချက်',
+        'Part 7 တွင် အဖြစ်များသော အဓိပ္ပာယ်တူ ပြန်ရေးပုံများ',
+      ],
+    },
+  },
+  IELTS: {
+    id: {
+      welcome: (l) => `Halo! Saya tutor AI untuk ${l}. Tempel jawaban Writing atau Speaking Anda untuk perkiraan band per kriteria, atau minta latihan soal.`,
+      prompts: [
+        'Beri topik Speaking Part 2 dan contoh jawaban Band 7',
+        'Cek esai Task 2 saya dan beri perkiraan band per kriteria',
+        'Cara menulis overview Task 1 untuk grafik garis',
+        'Bedanya False dan Not Given di Reading, dengan contoh',
+      ],
+    },
+    en: {
+      welcome: (l) => `Hi! I'm your AI tutor for ${l}. Paste a Writing or Speaking answer for an estimated band per criterion, or ask for practice.`,
+      prompts: [
+        'Give me a Speaking Part 2 topic and a Band 7 model answer',
+        'Check my Task 2 essay and estimate the band per criterion',
+        'How to write a Task 1 overview for a line graph',
+        'False vs Not Given in Reading, with examples',
+      ],
+    },
+    my: {
+      welcome: (l) => `မင်္ဂလာပါ! ${l} အတွက် AI ဆရာ ဖြစ်ပါသည်။ Writing သို့မဟုတ် Speaking အဖြေကို ပို့ပါက စံနှုန်းအလိုက် ခန့်မှန်း band ပေးပါမည်။`,
+      prompts: [
+        'Speaking Part 2 ခေါင်းစဉ်နှင့် Band 7 နမူနာအဖြေ',
+        'ကျွန်ုပ်၏ Task 2 စာစီကို စစ်ပြီး band ခန့်မှန်းပေးပါ',
+        'လိုင်းဂရပ်အတွက် Task 1 overview ရေးနည်း',
+        'Reading တွင် False နှင့် Not Given ကွာခြားချက်',
+      ],
+    },
+  },
+};

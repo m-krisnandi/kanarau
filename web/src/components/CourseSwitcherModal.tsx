@@ -14,6 +14,8 @@ interface LanguageOption {
 
 interface LevelOption {
   code: string;
+  /** Optional sub-heading, e.g. TOEIC vs IELTS inside the English course. */
+  group?: string;
   nameId: string;
   nameEn: string;
   nameMy: string;
@@ -231,40 +233,64 @@ const TARGET_COURSES: TargetOption[] = [
     flag: '🇬🇧',
     levels: [
       {
-        code: 'CEFR-A2',
-        nameId: 'Elementary (A2)',
-        nameEn: 'Elementary (A2)',
-        nameMy: 'Elementary (A2)',
-        descId: 'Percakapan Praktis & Kosakata Sehari-hari',
-        descEn: 'Practical English & Daily Vocabulary',
-        descMy: 'လက်တွေ့သုံး အင်္ဂလိပ်စကားပြောနှင့် အခြေခံများ',
+        code: 'TOEIC-1',
+        group: 'TOEIC',
+        nameId: 'TOEIC 1 · 450–600',
+        nameEn: 'TOEIC 1 · 450–600',
+        nameMy: 'TOEIC 1 · 450–600',
+        descId: 'Foto Part 1, tanya-jawab Part 2, kantor, jadwal & dasar Part 5',
+        descEn: 'Part 1 photos, Part 2 responses, office, schedules & Part 5 basics',
+        descMy: 'Part 1 ဓာတ်ပုံ၊ Part 2 တုံ့ပြန်မှု၊ ရုံး၊ အချိန်ဇယားနှင့် Part 5 အခြေခံ',
       },
       {
-        code: 'CEFR-B1',
-        nameId: 'Intermediate (B1)',
-        nameEn: 'Intermediate (B1)',
-        nameMy: 'Intermediate (B1)',
-        descId: 'Bahasa Inggris Kerja & Percakapan Lancar',
-        descEn: 'Workplace & Conversational English',
-        descMy: 'အလုပ်ခွင်သုံး အင်္ဂလိပ်စကားပြော',
+        code: 'TOEIC-2',
+        group: 'TOEIC',
+        nameId: 'TOEIC 2 · 600–785',
+        nameEn: 'TOEIC 2 · 600–785',
+        nameMy: 'TOEIC 2 · 600–785',
+        descId: 'SDM, keuangan, pengiriman, kontrak & pengumuman Part 3–4',
+        descEn: 'HR, finance, shipping, contracts & Part 3–4 announcements',
+        descMy: 'HR၊ ဘဏ္ဍာရေး၊ ကုန်ပို့ဆောင်ရေး၊ စာချုပ်နှင့် Part 3–4 ကြေညာချက်',
       },
       {
-        code: 'CEFR-B2',
-        nameId: 'Upper-Int (B2)',
-        nameEn: 'Upper-Int (B2)',
-        nameMy: 'Upper-Int (B2)',
-        descId: 'Negosiasi, Presentasi & Persiapan IELTS 6.5+',
-        descEn: 'Business Fluency & IELTS 6.5+ Prep',
-        descMy: 'စီးပွားရေးသုံးနှင့် IELTS 6.5+ ပြင်ဆင်မှု',
+        code: 'TOEIC-3',
+        group: 'TOEIC',
+        nameId: 'TOEIC 3 · 785+',
+        nameEn: 'TOEIC 3 · 785+',
+        nameMy: 'TOEIC 3 · 785+',
+        descId: 'Kolokasi, transisi Part 6, parafrase Part 7 & email bisnis',
+        descEn: 'Collocations, Part 6 transitions, Part 7 paraphrases & business email',
+        descMy: 'စကားတွဲ၊ Part 6 ဆက်စပ်စကား၊ Part 7 အဓိပ္ပာယ်တူနှင့် စီးပွားရေးအီးမေးလ်',
       },
       {
-        code: 'CEFR-C1',
-        nameId: 'Advanced (C1)',
-        nameEn: 'Advanced (C1)',
-        nameMy: 'Advanced (C1)',
-        descId: 'Komunikasi Profesional & Akademik',
-        descEn: 'Professional & Academic Communication',
-        descMy: 'အဆင့်မြင့် ပရော်ဖက်ရှင်နယ် အင်္ဂလိပ်စာ',
+        code: 'IELTS-1',
+        group: 'IELTS',
+        nameId: 'IELTS 1 · Band 5–5.5',
+        nameEn: 'IELTS 1 · Band 5–5.5',
+        nameMy: 'IELTS 1 · Band 5–5.5',
+        descId: 'Speaking Part 1, Listening Part 1, opini & tata bahasa Band 6',
+        descEn: 'Speaking Part 1, Listening Part 1, opinions & Band 6 grammar',
+        descMy: 'Speaking Part 1၊ Listening Part 1၊ ထင်မြင်ချက်နှင့် Band 6 သဒ္ဒါ',
+      },
+      {
+        code: 'IELTS-2',
+        group: 'IELTS',
+        nameId: 'IELTS 2 · Band 6–6.5',
+        nameEn: 'IELTS 2 · Band 6–6.5',
+        nameMy: 'IELTS 2 · Band 6–6.5',
+        descId: 'Writing Task 1 & 2, Speaking Part 2 & topik umum',
+        descEn: 'Writing Tasks 1 & 2, Speaking Part 2 & common topics',
+        descMy: 'Writing Task 1 နှင့် 2၊ Speaking Part 2 နှင့် အဖြစ်များသော ခေါင်းစဉ်',
+      },
+      {
+        code: 'IELTS-3',
+        group: 'IELTS',
+        nameId: 'IELTS 3 · Band 7+',
+        nameEn: 'IELTS 3 · Band 7+',
+        nameMy: 'IELTS 3 · Band 7+',
+        descId: 'Kosakata akademik, hedging, kohesi, Reading & Speaking Part 3',
+        descEn: 'Academic vocabulary, hedging, cohesion, Reading & Speaking Part 3',
+        descMy: 'ပညာရပ်ဝေါဟာရ၊ ချင့်ချိန်ပြောဆိုမှု၊ ဆက်စပ်မှု၊ Reading နှင့် Speaking Part 3',
       },
     ],
   },
@@ -320,8 +346,6 @@ export const CourseSwitcherModal: React.FC = () => {
   const isMyanmarLang = currentLanguage === 'my';
   const isEnLang = currentLanguage === 'en';
   const pick = (id: string, en: string, my: string) => (isMyanmarLang ? my : isEnLang ? en : id);
-  // English is being rebuilt as TOEIC / IELTS prep; keep it open only for people already enrolled
-  const isComingSoon = (target: TargetOption) => target.code === 'en' && activeTrack !== 'EN';
 
   const optionClass = (selected: boolean, disabled = false) =>
     `w-full flex items-center gap-3 px-3 py-3 rounded-xl border text-left transition-colors ${
@@ -387,7 +411,7 @@ export const CourseSwitcherModal: React.FC = () => {
                     onClick={() => {
                       setSelectedMyLang(opt.code);
                       if (opt.code === selectedTarget) {
-                        const fallback = TARGET_COURSES.find((c) => c.code !== opt.code && !isComingSoon(c));
+                        const fallback = TARGET_COURSES.find((c) => c.code !== opt.code);
                         if (fallback) handleSelectTarget(fallback);
                       }
                     }}
@@ -410,8 +434,7 @@ export const CourseSwitcherModal: React.FC = () => {
               {TARGET_COURSES.map((target) => {
                 const isSelected = selectedTarget === target.code;
                 const isNativeLanguage = target.code === selectedMyLang;
-                const soon = isComingSoon(target);
-                const disabled = isNativeLanguage || soon;
+                const disabled = isNativeLanguage;
                 const targetTitle = isMyanmarLang ? target.nameMy : isEnLang ? target.nameEn : target.nameId;
                 return (
                   <button
@@ -425,9 +448,7 @@ export const CourseSwitcherModal: React.FC = () => {
                     <span className="flex-1 min-w-0">
                       <span className="block text-[15px] font-semibold text-ink dark:text-[#F1ECE2]">{targetTitle}</span>
                       <span className="block text-xs text-muted dark:text-[#A8A091]">
-                        {soon
-                          ? pick('Segera hadir — TOEIC & IELTS', 'Coming soon — TOEIC & IELTS', 'မကြာမီ — TOEIC နှင့် IELTS')
-                          : isNativeLanguage
+                        {isNativeLanguage
                           ? pick('Sama dengan bahasa penjelasan', 'Same as your explanation language', 'ရှင်းပြမည့် ဘာသာနှင့် တူနေသည်')
                           : pick(`${target.levels.length} level`, `${target.levels.length} levels`, `အဆင့် ${target.levels.length} ဆင့်`)}
                       </span>
@@ -442,18 +463,28 @@ export const CourseSwitcherModal: React.FC = () => {
           <section>
             <h3 className="eyebrow mb-2">{pick('Mulai dari level', 'Start at level', 'စတင်မည့် အဆင့်')}</h3>
             <div className="space-y-2">
-              {currentTargetMeta.levels.map((lvl) => {
+              {currentTargetMeta.levels.map((lvl, idx) => {
                 const isSelected = selectedLevel === lvl.code;
+                const showGroup = lvl.group && lvl.group !== currentTargetMeta.levels[idx - 1]?.group;
                 const levelTitle = isMyanmarLang ? lvl.nameMy || lvl.nameEn : isEnLang ? lvl.nameEn : lvl.nameId;
                 const levelDesc = isMyanmarLang ? lvl.descMy || lvl.descEn : isEnLang ? lvl.descEn : lvl.descId;
                 return (
-                  <button key={lvl.code} type="button" onClick={() => setSelectedLevel(lvl.code)} className={optionClass(isSelected)}>
+                  <React.Fragment key={lvl.code}>
+                  {showGroup && (
+                    <p className={`text-sm font-semibold text-ink dark:text-[#F1ECE2] ${idx > 0 ? 'pt-3' : ''}`}>
+                      {lvl.group === 'TOEIC'
+                        ? pick('TOEIC — bahasa Inggris bisnis & kantor', 'TOEIC — business & workplace English', 'TOEIC — စီးပွားရေးနှင့် ရုံးသုံးအင်္ဂလိပ်')
+                        : pick('IELTS — akademik, speaking & writing', 'IELTS — academic, speaking & writing', 'IELTS — ပညာရပ်၊ speaking နှင့် writing')}
+                    </p>
+                  )}
+                  <button type="button" onClick={() => setSelectedLevel(lvl.code)} className={optionClass(isSelected)}>
                     <Radio on={isSelected} />
                     <span className="flex-1 min-w-0">
                       <span className="block text-sm font-semibold text-ink dark:text-[#F1ECE2]">{levelTitle}</span>
                       <span className="block text-xs text-muted dark:text-[#A8A091] truncate">{levelDesc}</span>
                     </span>
                   </button>
+                  </React.Fragment>
                 );
               })}
             </div>
@@ -481,7 +512,7 @@ export const CourseSwitcherModal: React.FC = () => {
           <button
             type="button"
             onClick={handleApply}
-            disabled={isApplying || isSameLanguage || isComingSoon(currentTargetMeta)}
+            disabled={isApplying || isSameLanguage}
             className="flex-1 h-12 rounded-xl font-semibold text-[15px] text-white bg-indigo-700 hover:bg-indigo-800 dark:bg-indigo-300 dark:text-[#12110E] dark:hover:bg-indigo-200 transition-colors flex items-center justify-center gap-2"
           >
             {isApplying ? pick('Menyimpan…', 'Saving…', 'သိမ်းနေသည်…') : pick('Simpan & mulai', 'Save & start', 'သိမ်းပြီး စတင်ရန်')}

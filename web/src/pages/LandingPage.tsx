@@ -58,7 +58,7 @@ const COPY: Record<Language, LandingCopy> = {
       { track: 'JA', name: 'Bahasa Jepang', levels: 'JLPT N5 – N1', detail: 'Kosakata, kanji, tata bahasa, membaca, dan mendengar dengan target ujian JLPT.' },
       { track: 'ID', name: 'Bahasa Indonesia', levels: 'BIPA 1 – 7', detail: 'Dari salam dan angka sampai diskusi formal dan teks akademik.' },
       { track: 'MY', name: 'Bahasa Myanmar', levels: 'Aksara + Level 1 – 4', detail: 'Mulai dari huruf dan bunyi, lalu percakapan sehari-hari.' },
-      { track: 'EN', name: 'Bahasa Inggris', levels: 'TOEIC · IELTS', detail: 'Persiapan ujian dengan materi terpisah untuk TOEIC dan IELTS.', soon: true },
+      { track: 'EN', name: 'Bahasa Inggris', levels: 'TOEIC · IELTS', detail: 'Persiapan ujian dengan materi terpisah untuk TOEIC dan IELTS.', soon: false },
     ],
     howTitle: 'Cara kerjanya',
     steps: [
@@ -89,7 +89,7 @@ const COPY: Record<Language, LandingCopy> = {
       { track: 'JA', name: 'Japanese', levels: 'JLPT N5 – N1', detail: 'Vocabulary, kanji, grammar, reading and listening, aimed at the JLPT.' },
       { track: 'ID', name: 'Indonesian', levels: 'BIPA 1 – 7', detail: 'From greetings and numbers to formal discussion and academic texts.' },
       { track: 'MY', name: 'Burmese', levels: 'Alphabet + Levels 1 – 4', detail: 'Start with letters and sounds, then everyday conversation.' },
-      { track: 'EN', name: 'English', levels: 'TOEIC · IELTS', detail: 'Exam preparation with separate material for TOEIC and IELTS.', soon: true },
+      { track: 'EN', name: 'English', levels: 'TOEIC · IELTS', detail: 'Exam preparation with separate material for TOEIC and IELTS.', soon: false },
     ],
     howTitle: 'How it works',
     steps: [
@@ -120,7 +120,7 @@ const COPY: Record<Language, LandingCopy> = {
       { track: 'JA', name: 'ဂျပန်ဘာသာ', levels: 'JLPT N5 – N1', detail: 'JLPT စာမေးပွဲအတွက် ဝေါဟာရ၊ ခန်းဂျီ၊ သဒ္ဒါ၊ ဖတ်ခြင်းနှင့် နားထောင်ခြင်း။' },
       { track: 'ID', name: 'အင်ဒိုနီးရှားဘာသာ', levels: 'BIPA 1 – 7', detail: 'နှုတ်ခွန်းဆက်ခြင်းမှ စ၍ တရားဝင် ဆွေးနွေးခြင်းနှင့် ပညာရပ်ဆိုင်ရာ စာများအထိ။' },
       { track: 'MY', name: 'မြန်မာဘာသာ', levels: 'အက္ခရာ + အဆင့် ၁ – ၄', detail: 'အက္ခရာနှင့် အသံမှ စတင်ပြီး နေ့စဉ် စကားပြောအထိ။' },
-      { track: 'EN', name: 'အင်္ဂလိပ်ဘာသာ', levels: 'TOEIC · IELTS', detail: 'TOEIC နှင့် IELTS အတွက် သီးခြား စာမေးပွဲ ပြင်ဆင်မှု။', soon: true },
+      { track: 'EN', name: 'အင်္ဂလိပ်ဘာသာ', levels: 'TOEIC · IELTS', detail: 'TOEIC နှင့် IELTS အတွက် သီးခြား စာမေးပွဲ ပြင်ဆင်မှု။', soon: false },
     ],
     howTitle: 'အလုပ်လုပ်ပုံ',
     steps: [
