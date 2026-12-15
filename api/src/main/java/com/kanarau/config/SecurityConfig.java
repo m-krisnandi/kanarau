@@ -31,12 +31,10 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
-                        .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/jisho/**").permitAll()
                         .requestMatchers("/decks/**").permitAll()
                         .anyRequest().permitAll() // Allow development flexibility; controllers can check auth
                 )
-                .headers(headers -> headers.frameOptions(frame -> frame.disable())) // for h2-console
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

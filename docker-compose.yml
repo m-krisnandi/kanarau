@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: kanarau
       POSTGRES_PASSWORD: kanarau_dev
     ports:
-      - "5432:5432"
+      - "5434:5432"  # host 5434 agar tidak bentrok dengan PostgreSQL lokal di 5432
     volumes:
       - pgdata:/var/lib/postgresql/data
 

@@ -58,3 +58,7 @@ dist/
 .next/
 .cache/
 .vite/
+
+# Python
+__pycache__/
+*.pyc

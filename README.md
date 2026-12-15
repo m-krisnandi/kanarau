@@ -15,7 +15,7 @@
 | Layer | Technology |
 |-------|-----------|
 | Backend | Java 25 + Spring Boot 3.4 |
-| Database | PostgreSQL (prod) / H2 (dev) |
+| Database | PostgreSQL (dev & prod) |
 | Frontend | React 19 + TypeScript + Vite |
 | Styling | Tailwind CSS |
 | PWA | Workbox |
@@ -26,20 +26,25 @@
 - Java 25+
 - Maven 3.9+
 - Node.js 26+
-- PostgreSQL 16+ (for production)
+- Docker (for the local PostgreSQL 16 database), or your own PostgreSQL 16+
 
 ### Development
 
 ```bash
-# Backend (runs on :8080)
+# Database (PostgreSQL 16 on host port 5434)
+docker compose up -d db
+
+# Backend (runs on :8085)
 cd api
 mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
-# Frontend (runs on :5173, proxies API to :8080)
+# Frontend (runs on :5173, proxies API to :8085)
 cd web
 npm install
 npm run dev
 ```
+
+To use your own PostgreSQL instead, set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME` and `DB_PASSWORD`.
 
 ### Production (Docker)
 
