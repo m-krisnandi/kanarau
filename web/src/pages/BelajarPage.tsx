@@ -28,6 +28,7 @@ import {
   FileText,
   Headphones,
 } from 'lucide-react';
+import { formatCourseLevel } from '@/utils/courseLevel';
 
 export const BelajarPage: React.FC = () => {
   const navigate = useNavigate();
@@ -36,6 +37,7 @@ export const BelajarPage: React.FC = () => {
   const storeLevel = useAuthStore((state) => state.currentLevel);
   const currentLevel = (storeLevel || user?.current_level || 'N2') as JLPTLevel;
   const { activeTrack, activeLevel, targetLanguage } = useCourseStore();
+  const levelLabel = formatCourseLevel(activeTrack, activeLevel, language);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const urlTab = searchParams.get('tab') as 'goi' | 'bunpo' | 'dokkai' | 'choukai' | null;
@@ -403,7 +405,7 @@ export const BelajarPage: React.FC = () => {
         </button>
 
         <span className="text-base font-bold font-mincho text-[#1E1B18] dark:text-slate-100">
-          {activeTrack === 'JA' ? t.belajar.pageTitle(currentLevel) : `${activeTrack} ${activeLevel}`}
+          {activeTrack === 'JA' ? t.belajar.pageTitle(currentLevel) : levelLabel}
         </span>
 
         <div className="w-16" />
@@ -490,10 +492,10 @@ export const BelajarPage: React.FC = () => {
               </h3>
               <p className="text-[10px] text-indigo-700 dark:text-indigo-300">
                 {language === 'my'
-                  ? `အဆင့် ${activeLevel} · အဆင့်လိုက်သင်ခန်းစာများနှင့် သဘာဝကျသော အသံထွက်`
+                  ? `${levelLabel} · အဆင့်လိုက်သင်ခန်းစာများနှင့် သဘာဝကျသော အသံထွက်`
                   : language === 'en'
-                  ? `Level ${activeLevel} · Step-by-Step Modules & Native Audio`
-                  : `Level ${activeLevel} · Modul Bertahap & Audio Pengucapan`}
+                  ? `${levelLabel} · Step-by-Step Modules & Native Audio`
+                  : `${levelLabel} · Modul Bertahap & Audio Pengucapan`}
               </p>
             </div>
           </div>
@@ -543,10 +545,10 @@ export const BelajarPage: React.FC = () => {
                {activeTrack === 'JA'
                  ? t.belajar.curriculumTitle(currentLevel)
                  : language === 'my'
-                 ? `နေ့စဉ် ဝေါဟာရ သင်ရိုးညွှန်းတမ်း ( ${activeLevel} )`
+                 ? `နေ့စဉ် ဝေါဟာရ သင်ရိုးညွှန်းတမ်း ( ${levelLabel} )`
                  : language === 'en'
-                 ? `Daily Vocabulary Curriculum ( ${activeLevel} )`
-                 : `Kurikulum Kosakata Harian ( ${activeLevel} )`}
+                 ? `Daily Vocabulary Curriculum ( ${levelLabel} )`
+                 : `Kurikulum Kosakata Harian ( ${levelLabel} )`}
              </span>
              <div className="flex items-center gap-2 shrink-0">
                {standardDecks.length > 0 && (

@@ -22,6 +22,7 @@ import {
   Check,
   HelpCircle,
 } from 'lucide-react';
+import { formatCourseLevel } from '@/utils/courseLevel';
 
 interface TanyaAiModalProps {
   isOpen: boolean;
@@ -41,8 +42,10 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
   const currentLevel = storeLevel || user?.current_level || 'N2';
   const targetLanguage = useCourseStore((state) => state.targetLanguage) || 'ja';
   const activeLevel = useCourseStore((state) => state.activeLevel) || 'BIPA-1';
+  const activeTrackCode = useCourseStore((state) => state.activeTrack) || 'JA';
   const mistakes = useMistakesStore((state) => state.mistakes);
   const { language, t } = useTranslation();
+  const levelLabel = formatCourseLevel(activeTrackCode, activeLevel, language);
 
   const weakWords = useMemo(() => {
     const filtered = currentLevel
@@ -82,27 +85,27 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
     let welcomeText = t.ai.welcome(currentLevel);
     if (targetLanguage === 'id') {
       if (language === 'my') {
-        welcomeText = `မင်္ဂလာပါ! ကျွန်ုပ်သည် Kanarau AI ဆရာ ဖြစ်ပါသည်။ အင်ဒိုနီးရှားဘာသာစကား (${activeLevel}) ဝေါဟာရ၊ သဒ္ဒါနှင့် နေ့စဉ်စကားပြောခန်းများကို မေးမြန်းနိုင်ပါသည်။`;
+        welcomeText = `မင်္ဂလာပါ! ကျွန်ုပ်သည် Kanarau AI ဆရာ ဖြစ်ပါသည်။ အင်ဒိုနီးရှားဘာသာစကား (${levelLabel}) ဝေါဟာရ၊ သဒ္ဒါနှင့် နေ့စဉ်စကားပြောခန်းများကို မေးမြန်းနိုင်ပါသည်။`;
       } else if (language === 'en') {
-        welcomeText = `Hello! I am your Kanarau AI Tutor. Ask me anything about Indonesian (${activeLevel}) vocabulary, sentence structures, and daily expressions!`;
+        welcomeText = `Hello! I am your Kanarau AI Tutor. Ask me anything about Indonesian (${levelLabel}) vocabulary, sentence structures, and daily expressions!`;
       } else {
-        welcomeText = `Halo! Saya AI Tutor Kanarau. Silakan tanyakan kosakata, tata bahasa BIPA (${activeLevel}), dan percakapan bahasa Indonesia!`;
+        welcomeText = `Halo! Saya AI Tutor Kanarau. Silakan tanyakan kosakata, tata bahasa BIPA (${levelLabel}), dan percakapan bahasa Indonesia!`;
       }
     } else if (targetLanguage === 'my') {
       if (language === 'id') {
-        welcomeText = `Halo! Saya AI Tutor Kanarau. Silakan tanyakan huruf abjad Myanmar (${activeLevel}), sistem nada, kosakata, atau percakapan sehari-hari bahasa Myanmar!`;
+        welcomeText = `Halo! Saya AI Tutor Kanarau. Silakan tanyakan huruf abjad Myanmar (${levelLabel}), sistem nada, kosakata, atau percakapan sehari-hari bahasa Myanmar!`;
       } else if (language === 'en') {
-        welcomeText = `Hello! I am your Kanarau AI Tutor. Ask me anything about Burmese (${activeLevel}) alphabet, tone rules, vocabulary, and phrases!`;
+        welcomeText = `Hello! I am your Kanarau AI Tutor. Ask me anything about Burmese (${levelLabel}) alphabet, tone rules, vocabulary, and phrases!`;
       } else {
-        welcomeText = `မင်္ဂလာပါ! မြန်မာဘာသာစကား (${activeLevel}) အက္ခရာ၊ အသံထွက်နှင့် နေ့စဉ်သုံးစကားများကို မေးမြန်းနိုင်ပါသည်။`;
+        welcomeText = `မင်္ဂလာပါ! မြန်မာဘာသာစကား (${levelLabel}) အက္ခရာ၊ အသံထွက်နှင့် နေ့စဉ်သုံးစကားများကို မေးမြန်းနိုင်ပါသည်။`;
       }
     } else if (targetLanguage === 'en') {
       if (language === 'my') {
-        welcomeText = `မင်္ဂလာပါ! အင်္ဂလိပ်စာ (${activeLevel}) ဝေါဟာရ၊ သဒ္ဒါနှင့် စကားပြောလေ့ကျင့်ခန်းများကို မေးမြန်းနိုင်ပါသည်။`;
+        welcomeText = `မင်္ဂလာပါ! အင်္ဂလိပ်စာ (${levelLabel}) ဝေါဟာရ၊ သဒ္ဒါနှင့် စကားပြောလေ့ကျင့်ခန်းများကို မေးမြန်းနိုင်ပါသည်။`;
       } else if (language === 'id') {
-        welcomeText = `Halo! Silakan tanyakan kosakata, tata bahasa bahasa Inggris (${activeLevel}), atau persiapan percakapan kerja.`;
+        welcomeText = `Halo! Silakan tanyakan kosakata, tata bahasa bahasa Inggris (${levelLabel}), atau persiapan percakapan kerja.`;
       } else {
-        welcomeText = `Hello! I am your AI Tutor. Ask me anything about English (${activeLevel}) vocabulary, grammar, and fluency!`;
+        welcomeText = `Hello! I am your AI Tutor. Ask me anything about English (${levelLabel}) vocabulary, grammar, and fluency!`;
       }
     }
 
@@ -428,11 +431,11 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                 </h3>
                 <span className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 px-2 py-0.5 rounded-full border border-indigo-100 dark:border-indigo-800">
                   {targetLanguage === 'id'
-                    ? `🇮🇩 ${activeLevel}`
+                    ? `🇮🇩 ${levelLabel}`
                     : targetLanguage === 'my'
-                    ? `🇲🇲 ${activeLevel}`
+                    ? `🇲🇲 ${levelLabel}`
                     : targetLanguage === 'en'
-                    ? `🇬🇧 ${activeLevel}`
+                    ? `🇬🇧 ${levelLabel}`
                     : `${t.common.level} ${currentLevel}`}
                 </span>
               </div>
@@ -462,16 +465,16 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
             <span>
               {targetLanguage === 'id'
                 ? language === 'my'
-                  ? `အကြံပြုထားသော ခေါင်းစဉ်များ (${activeLevel})-`
+                  ? `အကြံပြုထားသော ခေါင်းစဉ်များ (${levelLabel})-`
                   : language === 'en'
-                  ? `Recommended Topics (${activeLevel}):`
-                  : `Rekomendasi Topik (${activeLevel}):`
+                  ? `Recommended Topics (${levelLabel}):`
+                  : `Rekomendasi Topik (${levelLabel}):`
                 : targetLanguage === 'my'
                 ? language === 'id'
-                  ? `Rekomendasi Topik (${activeLevel}):`
-                  : `အကြံပြုထားသော ခေါင်းစဉ်များ (${activeLevel})-`
+                  ? `Rekomendasi Topik (${levelLabel}):`
+                  : `အကြံပြုထားသော ခေါင်းစဉ်များ (${levelLabel})-`
                 : targetLanguage === 'en'
-                ? `Recommended Topics (${activeLevel}):`
+                ? `Recommended Topics (${levelLabel}):`
                 : weakWords.length > 0
                 ? t.ai.weakLabel(currentLevel)
                 : t.ai.suggestionLabel(currentLevel)}

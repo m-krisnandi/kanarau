@@ -16,6 +16,7 @@ import {
   Flame,
   Award,
 } from 'lucide-react';
+import { formatCourseLevel } from '@/utils/courseLevel';
 
 interface DailyFocusRoutineCardProps {
   onStartStudy?: () => void;
@@ -62,6 +63,7 @@ export const DailyFocusRoutineCard: React.FC<DailyFocusRoutineCardProps> = ({
 
   const isMyanmarLang = currentLanguage === 'my';
   const isEnLang = currentLanguage === 'en';
+  const levelLabel = formatCourseLevel(activeTrack, activeLevel, currentLanguage);
 
   // Dynamic badge and text for current track
   const trackFlag = targetLanguage === 'id' ? '🇮🇩' : targetLanguage === 'my' ? '🇲🇲' : targetLanguage === 'ja' ? '🇯🇵' : '🇬🇧';
@@ -171,7 +173,7 @@ export const DailyFocusRoutineCard: React.FC<DailyFocusRoutineCardProps> = ({
                 onClick={onOpenCourseModal}
                 className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-stone-200/70 transition-colors cursor-pointer"
               >
-                {activeLevel} · {isMyanmarLang ? 'ပြောင်းမည်' : isEnLang ? 'Change' : 'Ubah'}
+                {levelLabel} · {isMyanmarLang ? 'ပြောင်းမည်' : isEnLang ? 'Change' : 'Ubah'}
               </button>
             </div>
             <p className="text-[11px] text-stone-500 dark:text-slate-400">

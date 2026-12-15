@@ -12,6 +12,7 @@ import { CourseSwitcherModal } from './CourseSwitcherModal';
 import { useCourseStore } from '@/stores/courseStore';
 import { progressApi } from '@/services/api';
 import { getUserKey, computeLocalStreak, computeTrackLocalStreak } from '@/utils/userProgressHelper';
+import { formatCourseLevel } from '@/utils/courseLevel';
 
 const JLPT_LEVEL_OPTIONS: { level: JLPTLevel; label: Record<Language, string> }[] = [
   { level: 'N5', label: { id: 'N5 - Pemula (Beginner)', en: 'N5 - Beginner', my: 'N5 - အခြေခံအဆင့်' } },
@@ -29,6 +30,7 @@ export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useThemeStore();
   const { language, setLanguage, t } = useTranslation();
   const { activeTrack, activeLevel, targetLanguage, setModalOpen } = useCourseStore();
+  const levelLabel = formatCourseLevel(activeTrack, activeLevel, language);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [levelMenuOpen, setLevelMenuOpen] = useState(false);
@@ -165,7 +167,7 @@ export const Navbar: React.FC = () => {
                   title="Ganti Program Belajar / Switch Course"
                   className="group flex items-center space-x-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border shadow-2xs transition-all active:scale-95 cursor-pointer select-none text-indigo-700 dark:text-indigo-300 bg-indigo-50/90 dark:bg-indigo-950/70 hover:bg-indigo-100/90 dark:hover:bg-indigo-900/80 border-indigo-200/80 dark:border-indigo-800/80"
                 >
-                  <span>{getTrackFlag()} {activeLevel}</span>
+                  <span>{getTrackFlag()} {levelLabel}</span>
                   <ChevronDown className="w-3 h-3 text-indigo-500" />
                 </button>
               )}

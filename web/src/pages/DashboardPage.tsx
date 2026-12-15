@@ -43,6 +43,7 @@ import {
   mergeTrackOverallStats,
   mergeTrackCalendarDays,
 } from '@/utils/userProgressHelper';
+import { formatCourseLevel } from '@/utils/courseLevel';
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -51,6 +52,7 @@ export const DashboardPage: React.FC = () => {
   const { pendingCount, setPendingCount } = useReviewStore();
   const { t, language } = useTranslation();
   const { activeTrack, activeLevel, targetLanguage, setModalOpen } = useCourseStore();
+  const levelLabel = formatCourseLevel(activeTrack, activeLevel, language);
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [leaderboardOpen, setLeaderboardOpen] = useState(false);
   const [overallStats, setOverallStats] = useState<OverallStats | null>(null);
@@ -65,6 +67,8 @@ export const DashboardPage: React.FC = () => {
   const [advanceDayTrigger, setAdvanceDayTrigger] = useState(0);
 
   const level = currentLevel;
+  // Day-cycle storage key: unchanged for Japanese, separate per course level for other tracks
+  const cycleLevel = activeTrack === 'JA' ? level : `${activeTrack}-${activeLevel}`;
   const effectiveUserXp = getTrackUserXp(user, activeTrack, overallStats);
   const userLvl = calculateUserLevel(effectiveUserXp, language);
   const userKey = getUserKey(user);
@@ -186,16 +190,18 @@ export const DashboardPage: React.FC = () => {
 
   // Cycle Mastery: Calculate active target day and module completion status across the level
   const cycleInfo = useMemo(() => {
+    const isJapanese = activeTrack === 'JA';
     const levelDecks = mergedDecks
-      .filter((d) => d.jlpt_level === level)
+      .filter((d) => d.jlpt_level === (isJapanese ? level : activeLevel))
       .sort((a, b) => (a.day_number || 1) - (b.day_number || 1));
 
-    const levelBunpo = BUNPO_UNITS.filter((u) => u.level === level);
-    const levelDokkai = DOKKAI_PASSAGES.filter((p) => p.level === level);
-    const levelChoukai = CHOUKAI_QUESTIONS.filter((q) => q.level === level);
+    // Bunpo / Dokkai / Choukai modules only exist for Japanese
+    const levelBunpo = isJapanese ? BUNPO_UNITS.filter((u) => u.level === level) : [];
+    const levelDokkai = isJapanese ? DOKKAI_PASSAGES.filter((p) => p.level === level) : [];
+    const levelChoukai = isJapanese ? CHOUKAI_QUESTIONS.filter((q) => q.level === level) : [];
 
     const maxDays = Math.max(
-      30,
+      isJapanese ? 30 : 1,
       ...levelDecks.map((d) => d.day_number || 1),
       ...levelBunpo.map((u) => u.dayNumber || 1),
       ...levelDokkai.map((p) => p.dayNumber || 1),
@@ -203,7 +209,7 @@ export const DashboardPage: React.FC = () => {
     );
 
     // Find the first day where lesson content (Goi, Bunpo, Dokkai/Choukai) is not 100% completed
-    const completedDaysKey = `kanarau_cycle_completed_days_${userKey}_${level}`;
+    const completedDaysKey = `kanarau_cycle_completed_days_${userKey}_${cycleLevel}`;
     let savedCompleted: Record<number, any> = {};
     try {
       const raw = localStorage.getItem(completedDaysKey);
@@ -273,7 +279,7 @@ export const DashboardPage: React.FC = () => {
     // Evaluate the 4 pillars for activeDay
     const activeGoiDeck = levelDecks.find((d) => d.day_number === activeDay);
     const activeDeckId = activeGoiDeck?.deck_id || activeDay;
-    const targetWordsCount = activeGoiDeck?.total_kotoba || 30;
+    const targetWordsCount = activeGoiDeck?.total_kotoba || (isJapanese ? 30 : 0);
     const isGoiDoneInCycle = Boolean(activeGoiDeck && (activeGoiDeck.progress_percent || 0) >= 100);
 
     const activeBunpoUnit = levelBunpo.find((u) => (u.dayNumber || 1) === activeDay);
@@ -328,12 +334,12 @@ export const DashboardPage: React.FC = () => {
       isPrevDayCompleted,
       newlyCompletedDays,
     };
-  }, [mergedDecks, level, bunpoResults, dokkaiResults, choukaiResults, pendingCount, dailyActivities, todayStr, userKey, advanceDayTrigger]);
+  }, [mergedDecks, level, activeTrack, activeLevel, cycleLevel, bunpoResults, dokkaiResults, choukaiResults, pendingCount, dailyActivities, todayStr, userKey, advanceDayTrigger]);
 
   useEffect(() => {
     if (cycleInfo.newlyCompletedDays && cycleInfo.newlyCompletedDays.length > 0) {
       try {
-        const key = `kanarau_cycle_completed_days_${userKey}_${level}`;
+        const key = `kanarau_cycle_completed_days_${userKey}_${cycleLevel}`;
         const existing = JSON.parse(localStorage.getItem(key) || '{}');
         let changed = false;
         cycleInfo.newlyCompletedDays.forEach((d) => {
@@ -347,11 +353,11 @@ export const DashboardPage: React.FC = () => {
         }
       } catch {}
     }
-  }, [cycleInfo.newlyCompletedDays, userKey, level, todayStr]);
+  }, [cycleInfo.newlyCompletedDays, userKey, cycleLevel, todayStr]);
 
   const advanceToNextDay = (day: number) => {
     try {
-      const key = `kanarau_cycle_completed_days_${userKey}_${level}`;
+      const key = `kanarau_cycle_completed_days_${userKey}_${cycleLevel}`;
       const existing = JSON.parse(localStorage.getItem(key) || '{}');
       existing[day] = { completedAt: todayStr, advanced: true };
       localStorage.setItem(key, JSON.stringify(existing));
@@ -361,7 +367,8 @@ export const DashboardPage: React.FC = () => {
 
   const handleQuickLaunch = () => {
     if (activeTrack !== 'JA') {
-      navigate('/belajar');
+      const hasCourseDeck = cycleInfo.targetWordsCount > 0 && !cycleInfo.isGoiDoneInCycle;
+      navigate(hasCourseDeck ? `/study-session/${cycleInfo.activeDeckId}?track=${activeTrack}` : '/belajar');
       return;
     }
     if (cycleInfo.isDayFullyComplete && cycleInfo.activeDay < cycleInfo.maxDays) {
@@ -394,24 +401,26 @@ export const DashboardPage: React.FC = () => {
       }
       return `Mulai Belajar DAY ${cycleInfo.activeDay}`;
     }
+    const pick = (id: string, en: string, my: string) => (language === 'my' ? my : language === 'en' ? en : id);
+    const day = cycleInfo.activeDay;
     if (cycleInfo.isDayFullyComplete) {
-      return cycleInfo.activeDay < cycleInfo.maxDays
-        ? `Lanjut DAY ${cycleInfo.activeDay + 1} →`
-        : `Kurikulum Selesai ✓`;
+      return day < cycleInfo.maxDays
+        ? pick(`Lanjut DAY ${day + 1} →`, `Continue to DAY ${day + 1} →`, `DAY ${day + 1} သို့ ဆက်သွားရန် →`)
+        : pick('Kurikulum Selesai ✓', 'Curriculum Complete ✓', 'သင်ရိုးညွှန်းတမ်း ပြီးဆုံးပါပြီ ✓');
     }
     if (!cycleInfo.isGoiDoneInCycle) {
-      return `Mulai Goi DAY ${cycleInfo.activeDay}`;
+      return pick(`Mulai Goi DAY ${day}`, `Start Goi DAY ${day}`, `Goi DAY ${day} စတင်ရန်`);
     }
     if (!cycleInfo.isBunpoDoneInCycle) {
-      return `Lanjut Bunpo DAY ${cycleInfo.activeDay}`;
+      return pick(`Lanjut Bunpo DAY ${day}`, `Continue Bunpo DAY ${day}`, `Bunpo DAY ${day} ဆက်လေ့လာရန်`);
     }
     if (!cycleInfo.isDokkaiChoukaiDoneInCycle) {
-      return `Lanjut Dokkai DAY ${cycleInfo.activeDay}`;
+      return pick(`Lanjut Dokkai DAY ${day}`, `Continue Dokkai DAY ${day}`, `Dokkai DAY ${day} ဆက်လေ့လာရန်`);
     }
     if (pendingCount > 0) {
       return `Review SRS (${pendingCount})`;
     }
-    return `DAY ${cycleInfo.activeDay} Tuntas ✓`;
+    return pick(`DAY ${day} Tuntas ✓`, `DAY ${day} Complete ✓`, `DAY ${day} ပြီးဆုံးပါပြီ ✓`);
   }, [activeTrack, language, cycleInfo, pendingCount]);
 
   const weekDays = useMemo(() => {
@@ -463,7 +472,7 @@ export const DashboardPage: React.FC = () => {
                 title="Ganti Program Belajar"
               >
                 <span>{targetLanguage === 'id' ? '🇮🇩' : targetLanguage === 'my' ? '🇲🇲' : targetLanguage === 'en' ? '🇬🇧' : '🇯🇵'}</span>
-                <span>{activeTrack === 'JA' ? `${t.common.level} ${level}` : `${activeTrack} ${activeLevel}`}</span>
+                <span>{activeTrack === 'JA' ? `${t.common.level} ${level}` : levelLabel}</span>
               </button>
               <span className="text-[10px] sm:text-[11px] text-[#78716C] dark:text-slate-400 flex items-center space-x-1">
                 <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
@@ -491,7 +500,7 @@ export const DashboardPage: React.FC = () => {
             ) : (
               <div className="text-right shrink-0">
                 <span className="text-[9px] sm:text-[10px] font-bold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800/60 px-2 sm:px-2.5 py-0.5 rounded-lg border border-indigo-200 block shadow-2xs">
-                  {activeTrack} {activeLevel}
+                  {levelLabel}
                 </span>
               </div>
             )}
@@ -502,7 +511,7 @@ export const DashboardPage: React.FC = () => {
               {t.dashboard.greeting((user?.name || (user?.email ? user.email.split('@')[0] : '')) || 'Pembelajar')}
             </h1>
             <p className="text-[11px] sm:text-xs text-[#78716C] dark:text-slate-400 shrink-0 ml-2">
-              {t.dashboard.focusPrefix} <strong className="text-[#1E1B18] dark:text-slate-100 font-bold">DAY {cycleInfo.activeDay} {activeTrack === 'JA' ? level : activeLevel}</strong>
+              {t.dashboard.focusPrefix} <strong className="text-[#1E1B18] dark:text-slate-100 font-bold">DAY {cycleInfo.activeDay} {activeTrack === 'JA' ? level : levelLabel}</strong>
             </p>
           </div>
 
@@ -667,7 +676,7 @@ export const DashboardPage: React.FC = () => {
                         )}
                       </div>
                       <p className="text-[8px] sm:text-[9px] text-[#78716C] dark:text-slate-400 truncate">
-                        {cycleInfo.isGoiDoneInCycle ? `✓ ${cycleInfo.targetWordsCount} kata tuntas` : t.dashboard.goiDescShort(cycleInfo.targetWordsCount)}
+                        {cycleInfo.isGoiDoneInCycle ? (language === 'my' ? `✓ စကားလုံး ${cycleInfo.targetWordsCount} လုံး ပြီးပါပြီ` : language === 'en' ? `✓ ${cycleInfo.targetWordsCount} words done` : `✓ ${cycleInfo.targetWordsCount} kata tuntas`) : t.dashboard.goiDescShort(cycleInfo.targetWordsCount)}
                       </p>
                     </div>
                   </div>
@@ -844,7 +853,7 @@ export const DashboardPage: React.FC = () => {
                         {pendingCount > 0
                           ? t.dashboard.srsPendingShort(pendingCount)
                           : cycleInfo.isReviewDoneInCycle
-                          ? '✓ Semua kartu up to date'
+                          ? (language === 'my' ? '✓ ကတ်အားလုံး ပြီးစီးပါပြီ' : language === 'en' ? '✓ All cards up to date' : '✓ Semua kartu up to date')
                           : t.dashboard.srsUpToDateShort}
                       </p>
                     </div>

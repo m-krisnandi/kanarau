@@ -12,6 +12,7 @@ import { useMistakesStore } from '@/stores/mistakesStore';
 import { useAuthStore } from '@/stores/authStore';
 import { recordReviewCompletion, getUserKey, mergeDeckProgress, mergeTrackDeckProgress } from '@/utils/userProgressHelper';
 import { useCourseStore } from '@/stores/courseStore';
+import { formatCourseLevel } from '@/utils/courseLevel';
 import { calculateUserLevel } from '@/utils/levelHelper';
 
 /** Whether a recorded mistake level (N2, BIPA-3, MLT-1, ...) belongs to the given course track. */
@@ -39,7 +40,7 @@ export const ReviewPage: React.FC = () => {
   const activeTrack = useCourseStore((state) => state.activeTrack) || 'JA';
   const activeLevel = useCourseStore((state) => state.activeLevel);
   const isCourseTrack = activeTrack !== 'JA';
-  const currentLevel = isCourseTrack ? activeLevel || activeTrack : jlptLevel;
+  const currentLevel = isCourseTrack ? formatCourseLevel(activeTrack, activeLevel, language) || activeTrack : jlptLevel;
   const [stats, setStats] = useState<ReviewStats | null>(null);
   const [queue, setQueue] = useState<QuizCard[]>([]);
   const [isReviewing, setIsReviewing] = useState(false);
@@ -667,7 +668,7 @@ export const ReviewPage: React.FC = () => {
             className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 text-xs cursor-pointer active:scale-98"
           >
             <Play className="w-4 h-4 fill-white" />
-            <span>{t.review.startBtn} ({queue.length} Kartu Jatuh Tempo)</span>
+            <span>{t.review.startBtn} ({t.review.dueCards(queue.length)})</span>
           </button>
         ) : weakWords.length > 0 ? (
           <button
@@ -675,7 +676,7 @@ export const ReviewPage: React.FC = () => {
             className="w-full py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 text-xs cursor-pointer active:scale-98"
           >
             <Play className="w-4 h-4 fill-white" />
-            <span>Review {weakWords.length} Kosakata Belum Dikuasai</span>
+            <span>{t.review.reviewWeakBtn(weakWords.length)}</span>
           </button>
         ) : (
           <button

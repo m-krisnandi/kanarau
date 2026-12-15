@@ -39,6 +39,7 @@ import {
   saveActiveStudySession,
   clearActiveStudySession,
 } from '@/utils/userProgressHelper';
+import { formatCourseLevel } from '@/utils/courseLevel';
 
 export const StudySessionPage: React.FC = () => {
   const { deckId } = useParams<{ deckId: string }>();
@@ -508,10 +509,10 @@ export const StudySessionPage: React.FC = () => {
 
     if (targetLanguage === 'id') {
       prompt = language === 'my'
-        ? `အင်ဒိုနီးရှားဘာသာ (${activeLevel}) ဝေါဟာရ "${word}" အကြောင်းကို ရှင်းပြပေးပါ။\n၁။ အဓိပ္ပာယ်နှင့် သုံးစွဲပုံ (ဖော်မလ်/အလွတ်သဘော)\n၂။ ဝါကျဖွဲ့စည်းပုံ (S-V-O vs S-O-V): အင်ဒိုနီးရှားတွင် ကြိယာသည် ကံရှေ့တွင်လာပြီး မြန်မာစကားနှင့် အစီအစဉ် ပြောင်းပြန်ဖြစ်ပုံ\n၃။ လက်တွေ့ကျသော ဥပမာစာကြောင်း ၁ ကြောင်းနှင့် မြန်မာဘာသာပြန်\nကျေးဇူးပြု၍ JLPT သို့မဟုတ် ဂျပန်စာနှင့် ပတ်သက်သောအရာများ လုံးဝမထည့်ပါနှင့်။`
+        ? `အင်ဒိုနီးရှားဘာသာ (${formatCourseLevel(track, activeLevel, language)}) ဝေါဟာရ "${word}" အကြောင်းကို ရှင်းပြပေးပါ။\n၁။ အဓိပ္ပာယ်နှင့် သုံးစွဲပုံ (ဖော်မလ်/အလွတ်သဘော)\n၂။ ဝါကျဖွဲ့စည်းပုံ (S-V-O vs S-O-V): အင်ဒိုနီးရှားတွင် ကြိယာသည် ကံရှေ့တွင်လာပြီး မြန်မာစကားနှင့် အစီအစဉ် ပြောင်းပြန်ဖြစ်ပုံ\n၃။ လက်တွေ့ကျသော ဥပမာစာကြောင်း ၁ ကြောင်းနှင့် မြန်မာဘာသာပြန်\nကျေးဇူးပြု၍ JLPT သို့မဟုတ် ဂျပန်စာနှင့် ပတ်သက်သောအရာများ လုံးဝမထည့်ပါနှင့်။`
         : language === 'en'
-        ? `Explain the Indonesian (${activeLevel}) word "${word}". Provide meaning, sentence structure breakdown (SVO order vs SOV), and 1 practical example with translation. Do not mention JLPT or Japanese.`
-        : `Jelaskan secara ringkas kosakata Bahasa Indonesia (${activeLevel}) "${word}". Berikan nuansa pemakaian, analisis pola kalimat (SPO), dan 1 contoh praktis kalimat.`;
+        ? `Explain the Indonesian (${formatCourseLevel(track, activeLevel, language)}) word "${word}". Provide meaning, sentence structure breakdown (SVO order vs SOV), and 1 practical example with translation. Do not mention JLPT or Japanese.`
+        : `Jelaskan secara ringkas kosakata Bahasa Indonesia (${formatCourseLevel(track, activeLevel, language)}) "${word}". Berikan nuansa pemakaian, analisis pola kalimat (SPO), dan 1 contoh praktis kalimat.`;
       display = language === 'my'
         ? `"${word}" ဝါကျဖွဲ့စည်းပုံ (S-V-O) နှင့် အဓိပ္ပာယ်`
         : language === 'en'
@@ -519,9 +520,9 @@ export const StudySessionPage: React.FC = () => {
         : `Arti & Pola SPO "${word}"`;
     } else if (targetLanguage === 'my') {
       prompt = language === 'id'
-        ? `Jelaskan kosakata / huruf Myanmar (${activeLevel}) "${word}". Berikan cara baca fonetik latin untuk orang Indonesia, arti, dan pola kalimat dasar Burma (S-O-V). Jangan sebutkan JLPT.`
+        ? `Jelaskan kosakata / huruf Myanmar (${formatCourseLevel(track, activeLevel, language)}) "${word}". Berikan cara baca fonetik latin untuk orang Indonesia, arti, dan pola kalimat dasar Burma (S-O-V). Jangan sebutkan JLPT.`
         : language === 'en'
-        ? `Explain the Burmese (${activeLevel}) word/letter "${word}". Provide romanized pronunciation, meaning, and SOV sentence pattern. Do not mention JLPT.`
+        ? `Explain the Burmese (${formatCourseLevel(track, activeLevel, language)}) word/letter "${word}". Provide romanized pronunciation, meaning, and SOV sentence pattern. Do not mention JLPT.`
         : `မြန်မာစကားလုံး "${word}" ၏ အဓိပ္ပာယ်၊ အသံထွက်နှင့် သုံးစွဲပုံကို ရှင်းပြပါ။`;
       display = language === 'id' ? `Tanya bahasa Myanmar: ${word}` : `Ask Burmese: ${word}`;
     } else {
@@ -550,10 +551,10 @@ export const StudySessionPage: React.FC = () => {
 
     if (targetLanguage === 'id') {
       prompt = language === 'my'
-        ? `ကျွန်ုပ်သည် အင်ဒိုနီးရှားဘာသာ (${activeLevel}) မေးခွန်း "${word}" (အဓိပ္ပာယ်: "${meaning}") ကို ဖြေဆိုခဲ့သည်။ ကျွန်ုပ်၏ ရွေးချယ်မှုမှာ "${selectedChoice}" ဖြစ်ပြီး မှန်ကန်သောအဖြေမှာ "${currentCard.correct_answer}" ဖြစ်သည်။ ကျွန်ုပ်ရွေးချယ်မှု အဘယ်ကြောင့် မှားယွင်းရသနည်း၊ အဓိပ္ပာယ်နှင့် ဝါကျဖွဲ့စည်းပုံ (S-V-O) ကွာခြားချက်ကို မြန်မာဘာသာဖြင့် တိုတိုရှင်းရှင်း ရှင်းပြပေးပါ။ (JLPT သို့မဟုတ် ဂျပန်စာနှင့် ပတ်သက်သောအရာများ လုံးဝမထည့်ပါနှင့်)`
+        ? `ကျွန်ုပ်သည် အင်ဒိုနီးရှားဘာသာ (${formatCourseLevel(track, activeLevel, language)}) မေးခွန်း "${word}" (အဓိပ္ပာယ်: "${meaning}") ကို ဖြေဆိုခဲ့သည်။ ကျွန်ုပ်၏ ရွေးချယ်မှုမှာ "${selectedChoice}" ဖြစ်ပြီး မှန်ကန်သောအဖြေမှာ "${currentCard.correct_answer}" ဖြစ်သည်။ ကျွန်ုပ်ရွေးချယ်မှု အဘယ်ကြောင့် မှားယွင်းရသနည်း၊ အဓိပ္ပာယ်နှင့် ဝါကျဖွဲ့စည်းပုံ (S-V-O) ကွာခြားချက်ကို မြန်မာဘာသာဖြင့် တိုတိုရှင်းရှင်း ရှင်းပြပေးပါ။ (JLPT သို့မဟုတ် ဂျပန်စာနှင့် ပတ်သက်သောအရာများ လုံးဝမထည့်ပါနှင့်)`
         : language === 'en'
-        ? `I answered an Indonesian (${activeLevel}) question about "${word}". I chose "${selectedChoice}", but the correct answer is "${currentCard.correct_answer}". Briefly explain why my choice was wrong and the usage/SPO word order difference.`
-        : `Saya menjawab soal Bahasa Indonesia (${activeLevel}) tentang "${word}". Pilihan saya "${selectedChoice}", jawaban benar "${currentCard.correct_answer}". Jelaskan singkat mengapa pilihan saya keliru dan apa perbedaannya.`;
+        ? `I answered an Indonesian (${formatCourseLevel(track, activeLevel, language)}) question about "${word}". I chose "${selectedChoice}", but the correct answer is "${currentCard.correct_answer}". Briefly explain why my choice was wrong and the usage/SPO word order difference.`
+        : `Saya menjawab soal Bahasa Indonesia (${formatCourseLevel(track, activeLevel, language)}) tentang "${word}". Pilihan saya "${selectedChoice}", jawaban benar "${currentCard.correct_answer}". Jelaskan singkat mengapa pilihan saya keliru dan apa perbedaannya.`;
       display = language === 'my'
         ? `အဘယ်ကြောင့် မှားယွင်းသနည်း "${selectedChoice}"? အဖြေမှန် - "${currentCard.correct_answer}"`
         : language === 'en'
@@ -561,8 +562,8 @@ export const StudySessionPage: React.FC = () => {
         : `Kenapa keliru "${selectedChoice}"? Jawaban benar: "${currentCard.correct_answer}"`;
     } else if (targetLanguage === 'my') {
       prompt = language === 'id'
-        ? `Saya menjawab soal bahasa Myanmar (${activeLevel}) "${word}". Pilihan saya "${selectedChoice}", jawaban benar "${currentCard.correct_answer}". Jelaskan singkat letak kekeliruan dan cara mengingatnya.`
-        : `I answered a Burmese (${activeLevel}) question about "${word}". I chose "${selectedChoice}", correct answer is "${currentCard.correct_answer}". Explain why it is wrong.`;
+        ? `Saya menjawab soal bahasa Myanmar (${formatCourseLevel(track, activeLevel, language)}) "${word}". Pilihan saya "${selectedChoice}", jawaban benar "${currentCard.correct_answer}". Jelaskan singkat letak kekeliruan dan cara mengingatnya.`
+        : `I answered a Burmese (${formatCourseLevel(track, activeLevel, language)}) question about "${word}". I chose "${selectedChoice}", correct answer is "${currentCard.correct_answer}". Explain why it is wrong.`;
       display = `Koreksi Pilihan: "${selectedChoice}" vs "${currentCard.correct_answer}"`;
     } else {
       prompt = language === 'my'
@@ -931,7 +932,7 @@ export const StudySessionPage: React.FC = () => {
           {/* Top Tag / Pill */}
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-rose-700 bg-rose-50/90 px-2.5 py-0.5 rounded-full border border-rose-200/60 shadow-2xs">
-              {t.studySession.newKotobaBadge}
+              {track !== 'JA' ? t.studySession.newItemBadge : t.studySession.newKotobaBadge}
             </span>
 
             <span className="text-[10px] font-semibold text-[#A8A29E]">

@@ -32,6 +32,7 @@ import {
   Unlink,
   ShieldCheck,
 } from 'lucide-react';
+import { formatCourseLevel } from '@/utils/courseLevel';
 
 interface SettingsDrawerProps {
   isOpen: boolean;
@@ -53,6 +54,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
   const { theme, setTheme } = useThemeStore();
   const { language, setLanguage, t } = useTranslation();
   const { activeTrack, activeLevel, targetLanguage, setModalOpen } = useCourseStore();
+  const levelLabel = formatCourseLevel(activeTrack, activeLevel, language);
   const [tanyaAiOpen, setTanyaAiOpen] = useState(false);
   const [activeSubModal, setActiveSubModal] = useState<SubModalType>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -241,7 +243,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
   };
 
   const handleTestNotification = () => {
-    const goalLabel = activeTrack === 'JA' ? `JLPT ${currentLevel}` : `${activeTrack} ${activeLevel}`;
+    const goalLabel = activeTrack === 'JA' ? `JLPT ${currentLevel}` : levelLabel;
     triggerToast(language === 'my' ? `လေ့လာမှု သတိပေးချက်- ${goalLabel} ပန်းတိုင် (~၁၅ မိနစ်) စတင်လေ့လာရန် အသင့်ဖြစ်ပါပြီ!` : language === 'en' ? `Study Reminder: ${goalLabel} Target (~15 mins) is ready!` : `Pengingat Sesi: Target Sesi Belajar ${goalLabel} (~15 mnt) siap dipelajari!`);
   };
 
@@ -292,7 +294,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
               仮習う
             </span>
             <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800/60 px-2 py-0.5 rounded-full border border-indigo-100">
-              {activeTrack === 'JA' ? `JLPT ${currentLevel}` : `${activeTrack} ${activeLevel}`}
+              {activeTrack === 'JA' ? `JLPT ${currentLevel}` : levelLabel}
             </span>
           </div>
           <button
@@ -366,7 +368,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                     {language === 'my' ? 'လေ့လာမှု ပရိုဂရမ်' : language === 'en' ? 'Learning Track' : 'Program Belajar'}
                   </span>
                   <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-                    {activeLevel}
+                    {levelLabel}
                   </span>
                 </div>
                 <p className="text-[10px] text-stone-500 dark:text-slate-400">
@@ -636,7 +638,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   </div>
                   <div>
                     <h4 className="font-bold text-xs text-indigo-950 dark:text-indigo-200">
-                      {activeTrack} {activeLevel}
+                      {levelLabel}
                     </h4>
                     <p className="text-[11px] text-indigo-700 dark:text-indigo-300">
                       {language === 'my' ? 'ပရိုဂရမ် သို့မဟုတ် အဆင့် ပြောင်းရန် နှိပ်ပါ' : language === 'en' ? 'Click to switch level or track' : 'Klik untuk mengubah level / program'}
@@ -751,7 +753,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                     <span className="font-bold text-[#5865F2]">
                       {activeTrack === 'JA'
                         ? `JLPT ${currentLevel} ${currentLevel === 'N1' ? 'Master' : 'Challenger'}`
-                        : `${activeTrack} ${activeLevel} Learner`}
+                        : `${levelLabel} Learner`}
                     </span>
                   </p>
                   <p className="text-[11px] text-[#57534E] dark:text-slate-300">

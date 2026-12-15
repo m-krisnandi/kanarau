@@ -13,6 +13,7 @@ import {
   mergeTrackOverallStats,
   mergeTrackCalendarDays,
 } from '@/utils/userProgressHelper';
+import { formatCourseLevel } from '@/utils/courseLevel';
 
 const TRACK_NAMES: Record<string, Record<string, string>> = {
   ID: { id: 'Bahasa Indonesia', en: 'Indonesian', my: 'အင်ဒိုနီးရှားဘာသာ' },
@@ -59,6 +60,7 @@ export const CourseProgressView: React.FC = () => {
   const { language } = useTranslation();
   const user = useAuthStore((state) => state.user);
   const { activeTrack, activeLevel } = useCourseStore();
+
   const userKey = getUserKey(user);
   const copy = COPY[(language as keyof typeof COPY) in COPY ? (language as keyof typeof COPY) : 'en'];
   const trackName = TRACK_NAMES[activeTrack]?.[language] ?? activeTrack;
@@ -128,7 +130,7 @@ export const CourseProgressView: React.FC = () => {
       <div>
         <h1 className="text-2xl font-bold text-[#1E1B18] dark:text-slate-100">{copy.title}</h1>
         <p className="text-sm text-[#78716C] dark:text-slate-400 mt-1">
-          {trackName} · {activeLevel}
+          {trackName} · {formatCourseLevel(activeTrack, activeLevel, language)}
         </p>
       </div>
 
