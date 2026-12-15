@@ -83,22 +83,10 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
   // Initialize welcome message tailored to user level and learning track
   useEffect(() => {
     let welcomeText = t.ai.welcome(currentLevel);
-    if (targetLanguage === 'id') {
-      if (language === 'my') {
-        welcomeText = `မင်္ဂလာပါ! ကျွန်ုပ်သည် Kanarau AI ဆရာ ဖြစ်ပါသည်။ အင်ဒိုနီးရှားဘာသာစကား (${levelLabel}) ဝေါဟာရ၊ သဒ္ဒါနှင့် နေ့စဉ်စကားပြောခန်းများကို မေးမြန်းနိုင်ပါသည်။`;
-      } else if (language === 'en') {
-        welcomeText = `Hello! I am your Kanarau AI Tutor. Ask me anything about Indonesian (${levelLabel}) vocabulary, sentence structures, and daily expressions!`;
-      } else {
-        welcomeText = `Halo! Saya AI Tutor Kanarau. Silakan tanyakan kosakata, tata bahasa BIPA (${levelLabel}), dan percakapan bahasa Indonesia!`;
-      }
-    } else if (targetLanguage === 'my') {
-      if (language === 'id') {
-        welcomeText = `Halo! Saya AI Tutor Kanarau. Silakan tanyakan huruf abjad Myanmar (${levelLabel}), sistem nada, kosakata, atau percakapan sehari-hari bahasa Myanmar!`;
-      } else if (language === 'en') {
-        welcomeText = `Hello! I am your Kanarau AI Tutor. Ask me anything about Burmese (${levelLabel}) alphabet, tone rules, vocabulary, and phrases!`;
-      } else {
-        welcomeText = `မင်္ဂလာပါ! မြန်မာဘာသာစကား (${levelLabel}) အက္ခရာ၊ အသံထွက်နှင့် နေ့စဉ်သုံးစကားများကို မေးမြန်းနိုင်ပါသည်။`;
-      }
+    if (targetLanguage === 'id' || targetLanguage === 'my') {
+      const copy = COURSE_TUTOR_COPY[targetLanguage][courseTier(activeLevel)];
+      const pick = copy[language as 'id' | 'en' | 'my'] ?? copy.en;
+      welcomeText = pick.welcome(levelLabel);
     } else if (targetLanguage === 'en') {
       if (language === 'my') {
         welcomeText = `မင်္ဂလာပါ! အင်္ဂလိပ်စာ (${levelLabel}) ဝေါဟာရ၊ သဒ္ဒါနှင့် စကားပြောလေ့ကျင့်ခန်းများကို မေးမြန်းနိုင်ပါသည်။`;
@@ -129,56 +117,9 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
     const list: string[] = [];
 
     // Track-specific questions
-    if (targetLanguage === 'id') {
-      if (language === 'my') {
-        list.push(
-          'အခြေခံ ဝါကျဖွဲ့စည်းပုံ (S-V-O vs S-O-V) ကွာခြားချက်နှင့် ဥပမာများ',
-          'အင်ဒိုနီးရှားတွင် ကြိယာ (Verb) နှင့် ကံ (Object) အစီအစဉ် ပြောင်းပြန်ဖြစ်ပုံ',
-          'အင်ဒိုနီးရှား နာမ်စား "Kami" နှင့် "Kita" ခွဲခြားနည်း',
-          '"Selamat pagi" နှင့် "Selamat siang" အသုံးပြုပုံ ကွာခြားချက်',
-          'အင်ဒိုနီးရှား ဝါကျအစိတ်အပိုင်းများ (Subject, Verb, Object, Modifier) အသုံးပြုပုံ'
-        );
-      } else if (language === 'en') {
-        list.push(
-          'Indonesian Word Order (S-P-O vs S-O-V) and sentence structure',
-          'Difference between "Kami" and "Kita"',
-          'When to use "Selamat pagi" vs "Selamat siang"',
-          'Basic Subjek, Predikat, Objek, Keterangan breakdown'
-        );
-      } else {
-        list.push(
-          'Pola dasar kalimat S-P-O Bahasa Indonesia vs S-O-V',
-          'Perbedaan kata ganti kami dan kita dalam konteks formal',
-          'Contoh pembagian Subjek, Predikat, Objek, Keterangan',
-          'Aturan imbuhan me- dan ber- dalam percakapan'
-        );
-      }
-      return list.slice(0, 5);
-    }
-
-    if (targetLanguage === 'my') {
-      if (language === 'id') {
-        list.push(
-          'Cara membedakan konsonan က (Ka-Gyi) dan ခ (Kha-Gwe)',
-          'Penjelasan 3 sistem nada dalam Bahasa Myanmar',
-          'Contoh ungkapan salam sehari-hari di Myanmar',
-          'Struktur kalimat dasar Burma (S-O-V)'
-        );
-      } else if (language === 'en') {
-        list.push(
-          'How to pronounce Burmese consonants က and ခ',
-          'Explanation of the 3 tones in Burmese language',
-          'Daily greeting phrases in Myanmar',
-          'Basic Burmese sentence structure (SOV)'
-        );
-      } else {
-        list.push(
-          'အခြေခံ ဗျည်း ၃၃ လုံး အသံထွက် ကွာခြားချက်',
-          'အခြေခံ ဝါကျတည်ဆောက်ပုံ (SOV) ဥပမာများ',
-          'နေ့စဉ်သုံး နှုတ်ဆက်စကား လေ့ကျင့်ခန်း'
-        );
-      }
-      return list.slice(0, 4);
+    if (targetLanguage === 'id' || targetLanguage === 'my') {
+      const copy = COURSE_TUTOR_COPY[targetLanguage][courseTier(activeLevel)];
+      return (copy[language as 'id' | 'en' | 'my'] ?? copy.en).prompts;
     }
 
     // 1. Prioritize weak kanji from user actual mistakes
@@ -324,7 +265,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
     }
 
     return list.slice(0, 5);
-  }, [currentLevel, weakWords, language]);
+  }, [currentLevel, weakWords, language, targetLanguage, activeLevel]);
 
   const handleSend = async (textToSend?: string, displayText?: string) => {
     const text = textToSend || input.trim();
@@ -621,11 +562,15 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                     ? 'Ask about Indonesian vocabulary, SVO sentence structure, or grammar...'
                     : 'Tanyakan kosakata, struktur kalimat S-P-O, atau tata bahasa BIPA...'
                   : targetLanguage === 'my'
-                  ? language === 'id'
-                    ? 'Tanyakan aksara Burma, sistem nada, atau pola kalimat SOV...'
-                    : 'မြန်မာ အက္ခရာ၊ သဒ္ဒါ သို့မဟုတ် စကားပြောကို မေးမြန်းပါ...'
+                  ? language === 'en'
+                    ? 'Ask anything about Burmese…'
+                    : 'Tanyakan apa saja tentang bahasa Myanmar…'
                   : targetLanguage === 'en'
-                  ? 'Ask about English vocabulary, grammar, or conversation...'
+                  ? language === 'my'
+                    ? 'အင်္ဂလိပ်စာအကြောင်း ဘာမဆို မေးပါ…'
+                    : language === 'id'
+                    ? 'Tanyakan apa saja tentang bahasa Inggris…'
+                    : 'Ask anything about English…'
                   : t.ai.placeholder(currentLevel)
               }
               disabled={loading}
@@ -643,6 +588,153 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
       </div>
     </div>
   );
+};
+
+type CourseTier = 'basic' | 'mid' | 'adv';
+
+/** Map a course level code (FOUNDATION, MLT-3, BIPA-5 …) to a coarse difficulty tier. */
+function courseTier(levelCode: string | null | undefined): CourseTier {
+  const code = (levelCode || '').toUpperCase();
+  if (code === 'FOUNDATION') return 'basic';
+  const n = Number(code.match(/(\d+)$/)?.[1] ?? 1);
+  if (code.startsWith('BIPA')) return n <= 2 ? 'basic' : n <= 4 ? 'mid' : 'adv';
+  return n <= 1 ? 'basic' : n <= 3 ? 'mid' : 'adv';
+}
+
+interface TutorCopy {
+  welcome: (level: string) => string;
+  prompts: string[];
+}
+
+/**
+ * Greeting and suggested questions per target language, level tier and
+ * explanation language, so a level-4 learner is not offered alphabet drills.
+ */
+const COURSE_TUTOR_COPY: Record<'id' | 'my', Record<CourseTier, Partial<Record<'id' | 'en' | 'my', TutorCopy>> & { en: TutorCopy }>> = {
+  my: {
+    basic: {
+      id: {
+        welcome: (l) => `Halo! Saya tutor AI Kanarau. Tanyakan aksara, nada, kosakata, atau percakapan dasar bahasa Myanmar (${l}).`,
+        prompts: [
+          'Cara membedakan konsonan က (ka) dan ခ (kha)',
+          'Penjelasan 3 nada dalam bahasa Myanmar',
+          'Contoh salam sehari-hari dalam bahasa Myanmar',
+          'Struktur kalimat dasar S-O-V bahasa Myanmar',
+        ],
+      },
+      en: {
+        welcome: (l) => `Hi! I'm the Kanarau AI tutor. Ask about Burmese script, tones, vocabulary or first conversations (${l}).`,
+        prompts: [
+          'How to tell the consonants က (ka) and ခ (kha) apart',
+          'The 3 tones of Burmese, explained',
+          'Everyday greetings in Burmese',
+          'Basic Burmese word order (S-O-V)',
+        ],
+      },
+    },
+    mid: {
+      id: {
+        welcome: (l) => `Halo! Tanyakan pola kalimat, partikel, kala, atau dialog sehari-hari bahasa Myanmar (${l}).`,
+        prompts: [
+          'Kapan memakai ခဲ့ (lampau) dan မယ် (akan datang)?',
+          'Beda partikel ကို dan မှာ, dengan contoh',
+          'Menyambung kalimat dengan ပြီး dan ရင်',
+          'Dialog singkat memesan kamar hotel dalam bahasa Myanmar',
+        ],
+      },
+      en: {
+        welcome: (l) => `Hi! Ask about Burmese sentence patterns, particles, tense or everyday dialogues (${l}).`,
+        prompts: [
+          'When to use ခဲ့ (past) vs မယ် (future)',
+          'The particles ကို and မှာ, with examples',
+          'Linking clauses with ပြီး and ရင်',
+          'Short dialogue: booking a hotel room in Burmese',
+        ],
+      },
+    },
+    adv: {
+      id: {
+        welcome: (l) => `Halo! Tanyakan ragam tulis, bahasa resmi, berita, atau nuansa makna bahasa Myanmar (${l}).`,
+        prompts: [
+          'Perbedaan ragam tulis dan ragam lisan bahasa Myanmar',
+          'Padanan ragam tulis: သည် vs တယ်, ၏ vs ရဲ့',
+          'Cara membaca judul berita berbahasa Myanmar',
+          'Ungkapan sopan untuk surat resmi',
+        ],
+      },
+      en: {
+        welcome: (l) => `Hi! Ask about literary Burmese, formal language, news or shades of meaning (${l}).`,
+        prompts: [
+          'Written vs spoken Burmese: the main differences',
+          'Literary equivalents: သည် vs တယ်, ၏ vs ရဲ့',
+          'How to read Burmese news headlines',
+          'Polite expressions for formal letters',
+        ],
+      },
+    },
+  },
+  id: {
+    basic: {
+      en: {
+        welcome: (l) => `Hi! I'm the Kanarau AI tutor. Ask about Indonesian greetings, word order, numbers or everyday phrases (${l}).`,
+        prompts: [
+          'Difference between "kami" and "kita"',
+          'When to say "Selamat pagi", "siang", "sore" and "malam"',
+          'Indonesian word order (S-P-O-K) with examples',
+          'Counting and asking prices in Indonesian',
+        ],
+      },
+      my: {
+        welcome: (l) => `မင်္ဂလာပါ! Kanarau AI ဆရာပါ။ အင်ဒိုနီးရှား နှုတ်ဆက်စကား၊ ဝါကျအစီအစဉ်၊ ဂဏန်းနှင့် နေ့စဉ်သုံးစကားများ (${l}) ကို မေးနိုင်ပါသည်။`,
+        prompts: [
+          '"kami" နှင့် "kita" ကွာခြားချက်',
+          '"Selamat pagi / siang / sore / malam" ဘယ်အချိန်သုံးရမလဲ',
+          'အင်ဒိုနီးရှား ဝါကျအစီအစဉ် (S-P-O-K) ဥပမာများ',
+          'အင်ဒိုနီးရှားလို ဂဏန်းနှင့် ဈေးနှုန်း မေးနည်း',
+        ],
+      },
+    },
+    mid: {
+      en: {
+        welcome: (l) => `Hi! Ask about Indonesian affixes, active and passive, time markers or giving opinions (${l}).`,
+        prompts: [
+          'How the prefixes ber- and me- change a word',
+          'Active vs passive: membaca vs dibaca',
+          'When to use sudah, sedang, akan and belum',
+          'Giving an opinion politely in Indonesian',
+        ],
+      },
+      my: {
+        welcome: (l) => `မင်္ဂလာပါ! အင်ဒိုနီးရှား ရှေ့ဆက်/နောက်ဆက်၊ active/passive နှင့် အချိန်ပြစကားများ (${l}) ကို မေးနိုင်ပါသည်။`,
+        prompts: [
+          'ber- နှင့် me- ရှေ့ဆက်များက စကားလုံးကို ဘယ်လိုပြောင်းသလဲ',
+          'Active နှင့် Passive: membaca နှင့် dibaca',
+          'sudah, sedang, akan, belum ဘယ်အချိန်သုံးမလဲ',
+          'အင်ဒိုနီးရှားလို ယဉ်ကျေးစွာ ထင်မြင်ချက်ပေးနည်း',
+        ],
+      },
+    },
+    adv: {
+      en: {
+        welcome: (l) => `Hi! Ask about formal Indonesian, the suffixes -kan and -i, proverbs or academic writing (${l}).`,
+        prompts: [
+          'Suffixes -kan vs -i: memberikan vs memberi',
+          'Formal vs casual Indonesian (baku vs gaul)',
+          'Common peribahasa (proverbs) and their meaning',
+          'Writing an effective formal email in Indonesian',
+        ],
+      },
+      my: {
+        welcome: (l) => `မင်္ဂလာပါ! တရားဝင် အင်ဒိုနီးရှားဘာသာ၊ စကားပုံနှင့် ပညာရပ်ဆိုင်ရာ အရေးအသား (${l}) ကို မေးနိုင်ပါသည်။`,
+        prompts: [
+          '-kan နှင့် -i နောက်ဆက်: memberikan နှင့် memberi',
+          'တရားဝင် (baku) နှင့် အပြောစကား (gaul) ကွာခြားချက်',
+          'အသုံးများသော peribahasa (စကားပုံ) များနှင့် အဓိပ္ပာယ်',
+          'အင်ဒိုနီးရှားလို တရားဝင်အီးမေးလ် ရေးနည်း',
+        ],
+      },
+    },
+  },
 };
 
 export const TanyaAiModal = React.memo(TanyaAiModalComponent);

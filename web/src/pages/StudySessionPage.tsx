@@ -941,28 +941,28 @@ export const StudySessionPage: React.FC = () => {
         )}
 
         {/* Main Question Container Card */}
-        <div className="card-washi rounded-2xl p-6 sm:p-7 text-center relative border border-[#E4DBCC] shadow-xs space-y-3 bg-white dark:bg-[#1B1915] dark:border-[#2D2A23]">
+        <div className="rounded-2xl p-6 sm:p-7 text-center relative border border-line shadow-xs space-y-3 bg-surface dark:bg-[#1B1915] dark:border-[#2D2A23]">
           {/* Top Tag / Pill */}
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-rose-700 bg-rose-50/90 px-2.5 py-0.5 rounded-full border border-rose-200/60 shadow-2xs dark:bg-rose-950/40 dark:border-rose-800/50 dark:text-rose-300">
+            <span className="eyebrow">
               {track !== 'JA' ? t.studySession.newItemBadge : t.studySession.newKotobaBadge}
             </span>
 
-            <span className="text-[10px] font-semibold text-[#A8A29E]">
+            <span className="text-xs font-semibold text-muted dark:text-[#A8A091] tabular-nums">
               {currentIndex + 1} / {cards.length}
             </span>
           </div>
 
           {/* Center Huge Question Word */}
           <div className="py-2">
-            <h1 className="text-4xl sm:text-5xl font-bold font-jp text-[#1E1B18] tracking-wider select-none leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-bold font-jp text-[#1E1B18] tracking-wide select-none leading-[1.35]">
               {currentCard?.question}
             </h1>
             {currentCard?.kotoba?.hiragana &&
               currentCard.kotoba.hiragana !== currentCard.question &&
               currentCard.direction !== 'kanji_to_hiragana' &&
               !isAlphabetItem && (
-              <p className="text-xs font-semibold text-indigo-600 font-jp mt-1">
+              <p className="text-sm font-medium text-muted dark:text-[#A8A091] font-jp mt-2">
                 {currentCard.kotoba.hiragana}
               </p>
             )}
@@ -970,10 +970,10 @@ export const StudySessionPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => playUniversalAudio(currentCard?.question || '', targetLanguage)}
-                className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs border border-indigo-200/60 dark:border-indigo-800/60"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line dark:border-[#2D2A23] text-xs font-semibold text-ink dark:text-[#F1ECE2] hover:bg-paper dark:hover:bg-[#12110E] transition-colors cursor-pointer active:scale-95"
                 title="Dengarkan Pengucapan / Listen"
               >
-                <Volume2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                <Volume2 className="w-3.5 h-3.5" />
                 <span>Audio</span>
               </button>
             </div>
@@ -986,7 +986,7 @@ export const StudySessionPage: React.FC = () => {
            {!isExamMode && <div className="flex items-center justify-center space-x-2">
             <button
               onClick={() => setShowHint(!showHint)}
-              className="inline-flex items-center space-x-1.5 text-xs font-semibold text-amber-800 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 px-3 py-1 rounded-full border border-amber-200 transition-colors shadow-2xs cursor-pointer dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line dark:border-[#2D2A23] text-xs font-semibold text-ink dark:text-[#F1ECE2] hover:bg-paper dark:hover:bg-[#12110E] transition-colors cursor-pointer active:scale-95" aria-expanded={showHint}
             >
               <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
               <span>{t.studySession.hint}</span>
@@ -994,29 +994,29 @@ export const StudySessionPage: React.FC = () => {
 
             <button
               onClick={handleAskAiAboutCurrent}
-              className="inline-flex items-center space-x-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full border border-indigo-200 transition-colors shadow-2xs cursor-pointer dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line dark:border-[#2D2A23] text-xs font-semibold text-ink dark:text-[#F1ECE2] hover:bg-paper dark:hover:bg-[#12110E] transition-colors cursor-pointer active:scale-95"
             >
-              <MessageCircleQuestion className="w-3.5 h-3.5 text-indigo-600" />
+              <MessageCircleQuestion className="w-3.5 h-3.5" />
               <span>{t.studySession.askAi}</span>
             </button>
            </div>}
 
           {/* Expanded Rich Amber Hint Box */}
           {showHint && !isExamMode && hintDetails && (
-            <div className="mt-3 p-4 bg-gradient-to-br from-[#FFFDF9] to-[#FFF9ED] border border-[#FDE68A] rounded-2xl text-left text-xs shadow-xs animate-fade-in space-y-2.5">
+            <div className="mt-3 pt-4 border-t border-line dark:border-[#2D2A23] text-left text-xs animate-fade-in space-y-3">
               {/* Hint Title Header */}
-              <div className="flex items-center space-x-1.5 text-amber-900 font-bold border-b border-amber-200/70 pb-1.5">
-                <Lightbulb className="w-4 h-4 text-amber-600 shrink-0" />
-                <span className="text-[11px] uppercase tracking-wider">{t.studySession.hintTitle}</span>
+              <div className="eyebrow flex items-center gap-1.5">
+                <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                <span>{t.studySession.hintTitle}</span>
               </div>
 
               {/* Primary Clue: Meaning for reading quiz, or Reading for meaning quiz */}
               {hintDetails.primaryClue?.value && (
-                <div className="bg-amber-100/70 rounded-xl p-2.5 border border-amber-200/80 dark:bg-amber-950/40 dark:border-amber-800/50">
-                  <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wide block mb-0.5">
+                <div className="rounded-lg bg-amber-100/60 dark:bg-amber-950/30 px-3 py-2">
+                  <span className="text-[11px] font-semibold text-amber-800 dark:text-amber-300 block mb-0.5">
                     {hintDetails.primaryClue.label}
                   </span>
-                  <span className="font-semibold text-amber-950 text-sm leading-snug block">
+                  <span className="font-semibold text-ink dark:text-[#F1ECE2] text-sm leading-snug block">
                     {hintDetails.primaryClue.value}
                   </span>
                 </div>
@@ -1024,8 +1024,8 @@ export const StudySessionPage: React.FC = () => {
 
               {/* Context: Example Sentence & Translation */}
               {hintDetails.exampleSentence && (
-                <div className="space-y-1.5 bg-white/90 dark:bg-stone-900/90 rounded-xl p-2.5 border border-amber-200/70 shadow-2xs">
-                  <div className="text-[10px] font-bold text-amber-800 uppercase tracking-wide flex items-center justify-between">
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-semibold text-muted dark:text-[#A8A091] flex items-center justify-between">
                     <div className="flex items-center space-x-1">
                       <BookOpen className="w-3 h-3 text-amber-600 shrink-0" />
                       <span>{t.studySession.hintExample}</span>
@@ -1034,10 +1034,10 @@ export const StudySessionPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => playUniversalAudio(hintDetails.exampleSentence || '', targetLanguage, 1.0)}
-                      className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-amber-100/90 hover:bg-amber-200 text-amber-900 text-[10px] font-bold transition-all active:scale-95 cursor-pointer border border-amber-300/80 shadow-2xs dark:bg-amber-950/40 dark:text-amber-300"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-line dark:border-[#2D2A23] text-ink dark:text-[#F1ECE2] text-[11px] font-semibold hover:bg-paper dark:hover:bg-[#12110E] transition-colors cursor-pointer"
                       title="Dengarkan Contoh Kalimat / Listen Natural Audio"
                     >
-                      <Volume2 className="w-3 h-3 text-amber-700 shrink-0" />
+                      <Volume2 className="w-3 h-3 shrink-0" />
                       <span>Audio</span>
                     </button>
                   </div>
@@ -1045,7 +1045,7 @@ export const StudySessionPage: React.FC = () => {
                     {hintDetails.exampleSentence}
                   </p>
                   {hintDetails.exampleTranslation && (
-                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-amber-100/80">
+                    <div className="flex items-center justify-between gap-2">
                       <p className="text-[11px] text-[#57534E] dark:text-stone-300 leading-normal italic">
                         "{hintDetails.exampleTranslation}"
                       </p>
