@@ -34,7 +34,7 @@ public class ProgressService {
     private final StudySessionRepository studySessionRepository;
     private final CourseDeckProgressRepository courseDeckProgressRepository;
     private final UserTrackStatsRepository userTrackStatsRepository;
-    private final LocalDate examDate;
+    private final LocalDate configuredExamDate;
     private final JlptLevel examLevel;
     private final ZoneId studyZone;
 
@@ -45,7 +45,7 @@ public class ProgressService {
             StudySessionRepository studySessionRepository,
             CourseDeckProgressRepository courseDeckProgressRepository,
             UserTrackStatsRepository userTrackStatsRepository,
-            @Value("${kanarau.jlpt.exam-date:2026-12-06}") String examDate,
+            @Value("${kanarau.jlpt.exam-date:}") String examDate,
             @Value("${kanarau.jlpt.exam-level:N2}") String examLevel,
             @Value("${kanarau.jlpt.timezone:Asia/Jakarta}") String timezone
     ) {
@@ -55,7 +55,7 @@ public class ProgressService {
         this.studySessionRepository = studySessionRepository;
         this.courseDeckProgressRepository = courseDeckProgressRepository;
         this.userTrackStatsRepository = userTrackStatsRepository;
-        this.examDate = LocalDate.parse(examDate);
+        this.configuredExamDate = JlptExamCalendar.parseOrNull(examDate);
         this.examLevel = JlptLevel.valueOf(examLevel.toUpperCase(Locale.ROOT));
         this.studyZone = ZoneId.of(timezone);
     }
@@ -234,7 +234,11 @@ public class ProgressService {
     }
 
     public JlptCountdownResponse getCountdown() {
-        LocalDate today = LocalDate.now(studyZone);
+        return getCountdown(LocalDate.now(studyZone));
+    }
+
+    JlptCountdownResponse getCountdown(LocalDate today) {
+        LocalDate examDate = JlptExamCalendar.nextExamDate(today, configuredExamDate);
         long days = ChronoUnit.DAYS.between(today, examDate);
         int daysRemaining = (int) Math.max(0, days);
 

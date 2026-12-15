@@ -16,31 +16,51 @@ import java.time.ZonedDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 class ProgressServiceTest {
 
-    @Test
-    void countdownUsesConfiguredExamDateAndLevel() {
-        ProgressService service = new ProgressService(
+    private static ProgressService serviceWithExamDate(String examDate) {
+        return new ProgressService(
                 mock(DeckRepository.class),
                 mock(DeckKotobaRepository.class),
                 mock(UserProgressRepository.class),
                 mock(StudySessionRepository.class),
                 mock(CourseDeckProgressRepository.class),
                 mock(UserTrackStatsRepository.class),
-                "2026-12-06",
+                examDate,
                 "N2",
                 "Asia/Jakarta"
         );
+    }
 
-        JlptCountdownResponse response = service.getCountdown();
+    @Test
+    void countdownUsesConfiguredExamDateWhileUpcoming() {
+        JlptCountdownResponse response = serviceWithExamDate("2027-07-11").getCountdown(LocalDate.of(2027, 7, 1));
 
-        assertEquals(LocalDate.of(2026, 12, 6).toString(), response.examDate());
+        assertEquals("2027-07-11", response.examDate());
         assertEquals(JlptLevel.N2, response.level());
-        assertTrue(response.daysRemaining() >= 0);
+        assertEquals(10, response.daysRemaining());
+    }
+
+    @Test
+    void countdownRollsOverToNextSittingAfterConfiguredDatePassed() {
+        JlptCountdownResponse response = serviceWithExamDate("2026-12-06").getCountdown(LocalDate.of(2026, 12, 15));
+
+        assertEquals("2027-07-04", response.examDate());
+        assertEquals(201, response.daysRemaining());
+    }
+
+    @Test
+    void countdownDerivesFirstSundayOfJulyAndDecemberWhenUnset() {
+        ProgressService service = serviceWithExamDate("");
+
+        assertEquals("2027-07-04", service.getCountdown(LocalDate.of(2027, 1, 10)).examDate());
+        assertEquals("2027-07-04", service.getCountdown(LocalDate.of(2027, 7, 4)).examDate());
+        assertEquals(0, service.getCountdown(LocalDate.of(2027, 7, 4)).daysRemaining());
+        assertEquals("2027-12-05", service.getCountdown(LocalDate.of(2027, 7, 5)).examDate());
+        assertEquals("2028-07-02", service.getCountdown(LocalDate.of(2027, 12, 6)).examDate());
     }
 
     @Test
@@ -58,7 +78,7 @@ class ProgressServiceTest {
                 repository,
                 mock(CourseDeckProgressRepository.class),
                 mock(UserTrackStatsRepository.class),
-                "2026-12-06",
+                "",
                 "N2",
                 "Asia/Jakarta"
         );

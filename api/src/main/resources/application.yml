@@ -19,7 +19,8 @@ spring:
 # JWT & CORS Configuration
 kanarau:
   jlpt:
-    exam-date: ${JLPT_EXAM_DATE:2026-12-06}
+    # Empty = next first Sunday of July/December; set JLPT_EXAM_DATE to pin an announced date
+    exam-date: ${JLPT_EXAM_DATE:}
     exam-level: ${JLPT_EXAM_LEVEL:N2}
     timezone: ${JLPT_TIMEZONE:Asia/Jakarta}
   jwt:
