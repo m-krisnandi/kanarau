@@ -367,6 +367,10 @@ export const DashboardPage: React.FC = () => {
 
   const handleQuickLaunch = () => {
     if (activeTrack !== 'JA') {
+      if (cycleInfo.isDayFullyComplete && cycleInfo.activeDay < cycleInfo.maxDays) {
+        advanceToNextDay(cycleInfo.activeDay);
+        return;
+      }
       const hasCourseDeck = cycleInfo.targetWordsCount > 0 && !cycleInfo.isGoiDoneInCycle;
       navigate(hasCourseDeck ? `/study-session/${cycleInfo.activeDeckId}?track=${activeTrack}` : '/belajar');
       return;
@@ -394,6 +398,10 @@ export const DashboardPage: React.FC = () => {
 
   const quickLaunchLabel = useMemo(() => {
     if (activeTrack !== 'JA') {
+      if (cycleInfo.isDayFullyComplete && cycleInfo.activeDay < cycleInfo.maxDays) {
+        const next = cycleInfo.activeDay + 1;
+        return language === 'my' ? `DAY ${next} သို့ ဆက်သွားရန် →` : language === 'en' ? `Continue to DAY ${next} →` : `Lanjut DAY ${next} →`;
+      }
       if (language === 'my') {
         return `DAY ${cycleInfo.activeDay} လေ့လာမှု စတင်ရန်`;
       } else if (language === 'en') {
