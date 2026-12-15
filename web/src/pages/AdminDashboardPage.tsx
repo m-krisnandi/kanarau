@@ -387,11 +387,11 @@ export const AdminDashboardPage: React.FC = () => {
       )}
 
       {/* Header Bar */}
-      <div className="flex items-center justify-between pb-2 border-b border-[#EFEAE2] dark:border-[#232F46]">
+      <div className="flex items-center justify-between pb-2 border-b border-[#E4DBCC] dark:border-[#2D2A23]">
         <div className="flex items-center space-x-3">
           <button
             onClick={() => navigate('/')}
-            className="w-8 h-8 rounded-xl bg-white dark:bg-[#151D2E] border border-[#EFEAE2] dark:border-[#232F46] flex items-center justify-center text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer shadow-xs"
+            className="w-8 h-8 rounded-xl bg-white dark:bg-[#1B1915] border border-[#E4DBCC] dark:border-[#2D2A23] flex items-center justify-center text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer shadow-xs"
             title={t.common.homeTooltip}
           >
             <ArrowLeft className="w-4 h-4" />
@@ -412,7 +412,7 @@ export const AdminDashboardPage: React.FC = () => {
         <button
           onClick={handleRefresh}
           disabled={refreshing}
-          className="p-2 rounded-xl bg-white dark:bg-[#151D2E] border border-[#EFEAE2] dark:border-[#232F46] text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer shadow-xs"
+          className="p-2 rounded-xl bg-white dark:bg-[#1B1915] border border-[#E4DBCC] dark:border-[#2D2A23] text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer shadow-xs"
           title={t.admin.refresh}
         >
           <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-indigo-600' : ''}`} />
@@ -420,12 +420,12 @@ export const AdminDashboardPage: React.FC = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex bg-[#EFEAE2] dark:bg-[#151D2E] p-1 rounded-xl">
+      <div className="flex bg-[#E4DBCC] dark:bg-[#1B1915] p-1 rounded-xl">
         <button
           onClick={() => setActiveTab('overview')}
           className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
             activeTab === 'overview'
-              ? 'bg-white dark:bg-[#1E293B] text-stone-900 dark:text-white shadow-xs'
+              ? 'bg-white dark:bg-[#26231D] text-stone-900 dark:text-white shadow-xs'
               : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
           }`}
         >
@@ -436,7 +436,7 @@ export const AdminDashboardPage: React.FC = () => {
           onClick={() => setActiveTab('users')}
           className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
             activeTab === 'users'
-              ? 'bg-white dark:bg-[#1E293B] text-stone-900 dark:text-white shadow-xs'
+              ? 'bg-white dark:bg-[#26231D] text-stone-900 dark:text-white shadow-xs'
               : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
           }`}
         >
@@ -447,7 +447,7 @@ export const AdminDashboardPage: React.FC = () => {
           onClick={() => setActiveTab('feedbacks')}
           className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
             activeTab === 'feedbacks'
-              ? 'bg-white dark:bg-[#1E293B] text-stone-900 dark:text-white shadow-xs'
+              ? 'bg-white dark:bg-[#26231D] text-stone-900 dark:text-white shadow-xs'
               : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
           }`}
         >
@@ -464,7 +464,7 @@ export const AdminDashboardPage: React.FC = () => {
         <div className="space-y-4">
           {/* Key Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="p-3.5 bg-white dark:bg-[#151D2E] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs">
+            <div className="p-3.5 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs">
               <span className="text-[11px] font-semibold text-stone-400 dark:text-zinc-500 block">
                 {t.admin.kpi.totalUsers}
               </span>
@@ -478,7 +478,7 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3.5 bg-white dark:bg-[#151D2E] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs">
+            <div className="p-3.5 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs">
               <span className="text-[11px] font-semibold text-stone-400 dark:text-zinc-500 block">
                 {t.admin.kpi.studySessions}
               </span>
@@ -492,7 +492,7 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3.5 bg-white dark:bg-[#151D2E] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs">
+            <div className="p-3.5 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs">
               <span className="text-[11px] font-semibold text-stone-400 dark:text-zinc-500 block">
                 {(t.admin.kpi as any).cardsStudiedTitle || 'Kartu Dipelajari'}
               </span>
@@ -506,7 +506,7 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3.5 bg-white dark:bg-[#151D2E] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs">
+            <div className="p-3.5 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs">
               <span className="text-[11px] font-semibold text-stone-400 dark:text-zinc-500 block">
                 {t.admin.kpi.masteredWords}
               </span>
@@ -522,8 +522,8 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {/* CHART 1: Interactive JLPT Level Distribution Bar Chart */}
-          <div className="p-4 bg-white dark:bg-[#151D2E] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs space-y-3">
-            <div className="flex items-center justify-between pb-1 border-b border-stone-100 dark:border-[#232F46]">
+          <div className="p-4 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs space-y-3">
+            <div className="flex items-center justify-between pb-1 border-b border-stone-100 dark:border-[#2D2A23]">
               <div className="flex items-center space-x-2">
                 <BarChart3 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <h3 className="text-xs font-bold text-stone-900 dark:text-white font-mincho">
@@ -536,7 +536,7 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
 
             {/* Visual Bar Columns */}
-            <div className="h-44 flex items-end justify-between gap-3 pt-6 pb-2 px-2 bg-stone-50/60 dark:bg-[#101623] rounded-xl border border-stone-200/50 dark:border-[#232F46]/60">
+            <div className="h-44 flex items-end justify-between gap-3 pt-6 pb-2 px-2 bg-stone-50/60 dark:bg-[#15130F] rounded-xl border border-stone-200/50 dark:border-[#2D2A23]/60">
               {['N5', 'N4', 'N3', 'N2', 'N1'].map((lvl) => {
                 const count = overview.levelDistribution[lvl] || 0;
                 const percentage =
@@ -567,7 +567,7 @@ export const AdminDashboardPage: React.FC = () => {
                     </div>
 
                     {/* Gradient Bar */}
-                    <div className="w-full max-w-[42px] bg-stone-200/60 dark:bg-[#1C2538] rounded-t-xl overflow-hidden flex items-end h-full">
+                    <div className="w-full max-w-[42px] bg-stone-200/60 dark:bg-[#211F1A] rounded-t-xl overflow-hidden flex items-end h-full">
                       <div
                         style={{ height: `${barHeightPercent}%` }}
                         className={`w-full bg-gradient-to-t ${colors.bar} rounded-t-xl transition-all duration-500 group-hover:brightness-110 shadow-xs`}
@@ -585,8 +585,8 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {/* CHART 2: 7-Day Study Activity Trend Area Chart */}
-          <div className="p-4 bg-white dark:bg-[#151D2E] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-1 border-b border-stone-100 dark:border-[#232F46]">
+          <div className="p-4 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-1 border-b border-stone-100 dark:border-[#2D2A23]">
               <div className="flex items-center space-x-2">
                 <TrendingUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <div>
@@ -611,15 +611,15 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
 
             {/* SVG Area Chart */}
-            <div className="relative bg-stone-50/60 dark:bg-[#101623] rounded-xl p-3 border border-stone-200/50 dark:border-[#232F46]/60">
+            <div className="relative bg-stone-50/60 dark:bg-[#15130F] rounded-xl p-3 border border-stone-200/50 dark:border-[#2D2A23]/60">
               <svg
                 viewBox={`0 0 ${svgWidth} ${svgHeight}`}
                 className="w-full h-36 overflow-visible"
               >
                 <defs>
                   <linearGradient id="indigoAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#6366F1" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#6366F1" stopOpacity="0.0" />
+                    <stop offset="0%" stopColor="#4E75AF" stopOpacity="0.35" />
+                    <stop offset="100%" stopColor="#4E75AF" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
 
@@ -664,7 +664,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <path
                     d={curvePath}
                     fill="none"
-                    stroke="#4F46E5"
+                    stroke="#355990"
                     strokeWidth="3"
                     strokeLinecap="round"
                     className="dark:stroke-indigo-400"
@@ -681,9 +681,9 @@ export const AdminDashboardPage: React.FC = () => {
                         cy={p.y}
                         r={isHovered ? 6 : 4}
                         fill="#FFFFFF"
-                        stroke="#4F46E5"
+                        stroke="#355990"
                         strokeWidth="2.5"
-                        className="cursor-pointer transition-all dark:fill-[#0F172A] dark:stroke-indigo-400"
+                        className="cursor-pointer transition-all dark:fill-[#16140F] dark:stroke-indigo-400"
                         onMouseEnter={() => setHoveredDayIndex(idx)}
                         onMouseLeave={() => setHoveredDayIndex(null)}
                       />
@@ -696,7 +696,7 @@ export const AdminDashboardPage: React.FC = () => {
                             width="70"
                             height="24"
                             rx="6"
-                            fill="#0F172A"
+                            fill="#16140F"
                             className="shadow-lg"
                           />
                           <text
@@ -738,8 +738,8 @@ export const AdminDashboardPage: React.FC = () => {
           {/* CHART 3: SRS Retention Donut & Platform Accuracy Breakdown */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* Donut Gauge: Global Accuracy */}
-            <div className="p-4 bg-white dark:bg-[#151D2E] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs space-y-3 flex flex-col justify-between">
-              <div className="flex items-center space-x-2 pb-1 border-b border-stone-100 dark:border-[#232F46]">
+            <div className="p-4 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs space-y-3 flex flex-col justify-between">
+              <div className="flex items-center space-x-2 pb-1 border-b border-stone-100 dark:border-[#2D2A23]">
                 <PieChart className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <h3 className="text-xs font-bold text-stone-900 dark:text-white font-mincho">
                   {(t.admin as any).charts?.globalAccuracyLabel || 'Akurasi Global'}
@@ -784,14 +784,14 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
 
               {/* Mini Health Badges */}
-              <div className="grid grid-cols-2 gap-2 text-center text-[10px] pt-1 border-t border-stone-100 dark:border-[#232F46]">
-                <div className="p-1.5 bg-stone-50 dark:bg-[#182234] rounded-lg">
+              <div className="grid grid-cols-2 gap-2 text-center text-[10px] pt-1 border-t border-stone-100 dark:border-[#2D2A23]">
+                <div className="p-1.5 bg-stone-50 dark:bg-[#1E1C17] rounded-lg">
                   <span className="text-stone-400 dark:text-zinc-500 block">{(t.admin as any).charts?.activeLearners || "Pembelajar Aktif"}</span>
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">
                     {overview.totalUsers > 0 ? Math.round((overview.activeLearners / overview.totalUsers) * 100) : 0}% ({overview.activeLearners}/{overview.totalUsers})
                   </span>
                 </div>
-                <div className="p-1.5 bg-stone-50 dark:bg-[#182234] rounded-lg">
+                <div className="p-1.5 bg-stone-50 dark:bg-[#1E1C17] rounded-lg">
                   <span className="text-stone-400 dark:text-zinc-500 block">{(t.admin as any).charts?.feedbackDone || "Feedback Selesai"}</span>
                   <span className="font-bold text-indigo-600 dark:text-indigo-400">
                     {overview.totalFeedbacks > 0
@@ -803,8 +803,8 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
 
             {/* SRS Status Retention Breakdown */}
-            <div className="p-4 bg-white dark:bg-[#151D2E] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs space-y-3 flex flex-col justify-between">
-              <div className="flex items-center space-x-2 pb-1 border-b border-stone-100 dark:border-[#232F46]">
+            <div className="p-4 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs space-y-3 flex flex-col justify-between">
+              <div className="flex items-center space-x-2 pb-1 border-b border-stone-100 dark:border-[#2D2A23]">
                 <Activity className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <h3 className="text-xs font-bold text-stone-900 dark:text-white font-mincho">
                   {(t.admin as any).charts?.srsHealthTitle || 'Retensi SRS Platform'}
@@ -824,7 +824,7 @@ export const AdminDashboardPage: React.FC = () => {
                       {overview.totalMasteredWords} {(t.admin as any).charts?.wordsUnit || "kata"}
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-stone-100 dark:bg-[#1C2538] rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-stone-100 dark:bg-[#211F1A] rounded-full overflow-hidden">
                     <div
                       style={{ width: `${Math.round((overview.totalMasteredWords / totalSrsCount) * 100)}%` }}
                       className="h-full bg-emerald-500 rounded-full transition-all duration-500"
@@ -843,7 +843,7 @@ export const AdminDashboardPage: React.FC = () => {
                       {overview.srsDistribution?.REVIEW || 0} {(t.admin as any).charts?.wordsUnit || "kata"}
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-stone-100 dark:bg-[#1C2538] rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-stone-100 dark:bg-[#211F1A] rounded-full overflow-hidden">
                     <div
                       style={{ width: `${Math.round(((overview.srsDistribution?.REVIEW || 0) / totalSrsCount) * 100)}%` }}
                       className="h-full bg-sky-500 rounded-full transition-all duration-500"
@@ -862,7 +862,7 @@ export const AdminDashboardPage: React.FC = () => {
                       {overview.srsDistribution?.LEARNING || 0} {(t.admin as any).charts?.wordsUnit || "kata"}
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-stone-100 dark:bg-[#1C2538] rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-stone-100 dark:bg-[#211F1A] rounded-full overflow-hidden">
                     <div
                       style={{ width: `${Math.round(((overview.srsDistribution?.LEARNING || 0) / totalSrsCount) * 100)}%` }}
                       className="h-full bg-amber-500 rounded-full transition-all duration-500"
@@ -871,7 +871,7 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-[10px] text-stone-400 dark:text-zinc-500 leading-relaxed pt-1 border-t border-stone-100 dark:border-[#232F46]">
+              <p className="text-[10px] text-stone-400 dark:text-zinc-500 leading-relaxed pt-1 border-t border-stone-100 dark:border-[#2D2A23]">
                 {(t.admin as any).charts?.srsRetentionNote || "Perhitungan retensi interval otomatis berdasarkan model SM-2 spaced repetition seluruh pembelajar."}
               </p>
             </div>
@@ -881,7 +881,7 @@ export const AdminDashboardPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button
               onClick={() => setActiveTab('users')}
-              className="p-3.5 bg-white dark:bg-[#151D2E] hover:bg-stone-50 dark:hover:bg-[#1E293B] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs flex items-center justify-between text-left transition-colors cursor-pointer group"
+              className="p-3.5 bg-white dark:bg-[#1B1915] hover:bg-stone-50 dark:hover:bg-[#26231D] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs flex items-center justify-between text-left transition-colors cursor-pointer group"
             >
               <div className="flex items-center space-x-3">
                 <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
@@ -901,7 +901,7 @@ export const AdminDashboardPage: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('feedbacks')}
-              className="p-3.5 bg-white dark:bg-[#151D2E] hover:bg-stone-50 dark:hover:bg-[#1E293B] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs flex items-center justify-between text-left transition-colors cursor-pointer group"
+              className="p-3.5 bg-white dark:bg-[#1B1915] hover:bg-stone-50 dark:hover:bg-[#26231D] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs flex items-center justify-between text-left transition-colors cursor-pointer group"
             >
               <div className="flex items-center space-x-3">
                 <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
@@ -933,7 +933,7 @@ export const AdminDashboardPage: React.FC = () => {
                 value={userSearch}
                 onChange={(e) => setUserSearch(e.target.value)}
                 placeholder={t.admin.usersTab.searchPlaceholder}
-                className="w-full pl-9 pr-4 py-2 bg-white dark:bg-[#151D2E] border border-[#EFEAE2] dark:border-[#232F46] rounded-xl text-xs text-stone-900 dark:text-white placeholder:text-stone-400 focus:outline-hidden focus:border-indigo-500 shadow-xs"
+                className="w-full pl-9 pr-4 py-2 bg-white dark:bg-[#1B1915] border border-[#E4DBCC] dark:border-[#2D2A23] rounded-xl text-xs text-stone-900 dark:text-white placeholder:text-stone-400 focus:outline-hidden focus:border-indigo-500 shadow-xs"
               />
               <Search className="w-4 h-4 text-stone-400 absolute left-3 top-2.5" />
             </div>
@@ -948,7 +948,7 @@ export const AdminDashboardPage: React.FC = () => {
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                       selectedLevelFilter === lvl
                         ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'bg-white dark:bg-[#151D2E] text-stone-600 dark:text-zinc-400 border border-stone-200 dark:border-[#232F46] hover:text-indigo-600'
+                        : 'bg-white dark:bg-[#1B1915] text-stone-600 dark:text-zinc-400 border border-stone-200 dark:border-[#2D2A23] hover:text-indigo-600'
                     }`}
                   >
                     {lvl === 'all' ? t.admin.usersTab.allLevels : lvl}
@@ -974,7 +974,7 @@ export const AdminDashboardPage: React.FC = () => {
           {/* Users Cards List */}
           <div className="space-y-2">
             {filteredUsers.length === 0 ? (
-              <div className="text-center py-10 bg-white dark:bg-[#151D2E] rounded-2xl border border-dashed border-[#EFEAE2] dark:border-[#232F46] text-stone-400 dark:text-zinc-500 text-xs">
+              <div className="text-center py-10 bg-white dark:bg-[#1B1915] rounded-2xl border border-dashed border-[#E4DBCC] dark:border-[#2D2A23] text-stone-400 dark:text-zinc-500 text-xs">
                 {t.admin.usersTab.empty}
               </div>
             ) : (
@@ -982,7 +982,7 @@ export const AdminDashboardPage: React.FC = () => {
                 <div
                   key={u.id}
                   onClick={() => handleOpenUserDetail(u.id)}
-                  className="p-3.5 bg-white dark:bg-[#151D2E] hover:bg-stone-50 dark:hover:bg-[#1E293B] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition-colors group"
+                  className="p-3.5 bg-white dark:bg-[#1B1915] hover:bg-stone-50 dark:hover:bg-[#26231D] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition-colors group"
                 >
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold flex items-center justify-center text-sm shrink-0 border border-indigo-200 dark:border-indigo-800">
@@ -999,7 +999,7 @@ export const AdminDashboardPage: React.FC = () => {
                             <span>ADMIN</span>
                           </span>
                         )}
-                        <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-stone-100 dark:bg-[#0B0F19] text-stone-700 dark:text-zinc-300">
+                        <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-stone-100 dark:bg-[#12110E] text-stone-700 dark:text-zinc-300">
                           {u.currentLevel}
                         </span>
                       </div>
@@ -1054,14 +1054,14 @@ export const AdminDashboardPage: React.FC = () => {
           {/* Status & Category Filters */}
           <div className="flex flex-col sm:flex-row gap-2 items-start sm:items-center justify-between">
             {/* Status Tabs */}
-            <div className="flex bg-[#EFEAE2] dark:bg-[#151D2E] p-0.5 rounded-xl">
+            <div className="flex bg-[#E4DBCC] dark:bg-[#1B1915] p-0.5 rounded-xl">
               {(['ALL', 'PENDING', 'REVIEWED', 'RESOLVED'] as const).map((st) => (
                 <button
                   key={st}
                   onClick={() => setFeedbackStatusFilter(st)}
                   className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                     feedbackStatusFilter === st
-                      ? 'bg-white dark:bg-[#1E293B] text-stone-900 dark:text-white shadow-xs'
+                      ? 'bg-white dark:bg-[#26231D] text-stone-900 dark:text-white shadow-xs'
                       : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                   }`}
                 >
@@ -1082,7 +1082,7 @@ export const AdminDashboardPage: React.FC = () => {
               <select
                 value={feedbackCategoryFilter}
                 onChange={(e) => setFeedbackCategoryFilter(e.target.value)}
-                className="bg-white dark:bg-[#151D2E] border border-[#EFEAE2] dark:border-[#232F46] rounded-lg px-2.5 py-1 text-xs text-stone-800 dark:text-zinc-200 cursor-pointer"
+                className="bg-white dark:bg-[#1B1915] border border-[#E4DBCC] dark:border-[#2D2A23] rounded-lg px-2.5 py-1 text-xs text-stone-800 dark:text-zinc-200 cursor-pointer"
               >
                 <option value="ALL">{t.admin.feedbackTab.catAll}</option>
                 <option value="qna">{t.admin.feedbackTab.catQna}</option>
@@ -1097,19 +1097,19 @@ export const AdminDashboardPage: React.FC = () => {
           {/* Feedbacks List */}
           <div className="space-y-2.5">
             {filteredFeedbacks.length === 0 ? (
-              <div className="text-center py-10 bg-white dark:bg-[#151D2E] rounded-2xl border border-dashed border-[#EFEAE2] dark:border-[#232F46] text-stone-400 dark:text-zinc-500 text-xs">
+              <div className="text-center py-10 bg-white dark:bg-[#1B1915] rounded-2xl border border-dashed border-[#E4DBCC] dark:border-[#2D2A23] text-stone-400 dark:text-zinc-500 text-xs">
                 {t.admin.feedbackTab.empty}
               </div>
             ) : (
               filteredFeedbacks.map((f) => (
                 <div
                   key={f.id}
-                  className="p-4 bg-white dark:bg-[#151D2E] rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] shadow-xs space-y-2.5"
+                  className="p-4 bg-white dark:bg-[#1B1915] rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] shadow-xs space-y-2.5"
                 >
                   {/* Header Row */}
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 dark:bg-[#1E293B] text-stone-700 dark:text-zinc-300">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 dark:bg-[#26231D] text-stone-700 dark:text-zinc-300">
                         {getCategoryLabel(f.category)}
                       </span>
                       {getStatusBadge(f.status)}
@@ -1127,7 +1127,7 @@ export const AdminDashboardPage: React.FC = () => {
                   </p>
 
                   {/* Footer Row: User Info & Actions */}
-                  <div className="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-[#232F46] text-[11px]">
+                  <div className="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-[#2D2A23] text-[11px]">
                     <div className="text-stone-500 dark:text-zinc-400">
                       <span className="font-semibold text-stone-700 dark:text-zinc-300">
                         {f.userName || (language === 'my' ? 'လေ့လာသူ' : language === 'en' ? 'Learner' : 'Pengguna')}
@@ -1178,10 +1178,10 @@ export const AdminDashboardPage: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-[#121824] border border-[#EFEAE2] dark:border-[#232F46] rounded-2xl max-w-md w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up"
+            className="bg-white dark:bg-[#171511] border border-[#E4DBCC] dark:border-[#2D2A23] rounded-2xl max-w-md w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up"
           >
             {/* Modal Header */}
-            <div className="p-4 border-b border-[#EFEAE2] dark:border-[#232F46] flex items-center justify-between">
+            <div className="p-4 border-b border-[#E4DBCC] dark:border-[#2D2A23] flex items-center justify-between">
               <div className="flex items-center space-x-2.5">
                 <div className="w-9 h-9 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold flex items-center justify-center text-xs border border-indigo-200 dark:border-indigo-800">
                   {selectedUserDetail.userStats.displayName.slice(0, 2).toUpperCase()}
@@ -1205,7 +1205,7 @@ export const AdminDashboardPage: React.FC = () => {
 
               <button
                 onClick={() => setSelectedUserDetail(null)}
-                className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] dark:hover:bg-[#28354D] text-stone-500 hover:text-stone-800 dark:text-zinc-400 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-[#26231D] dark:hover:bg-[#34302A] text-stone-500 hover:text-stone-800 dark:text-zinc-400 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1214,7 +1214,7 @@ export const AdminDashboardPage: React.FC = () => {
             {/* Modal Scrollable Body */}
             <div className="p-5 overflow-y-auto space-y-4 text-xs">
               {/* Role & Admin Access Actions */}
-              <div className="p-3 bg-stone-50 dark:bg-[#182234] rounded-xl border border-stone-200/70 dark:border-[#232F46] space-y-2">
+              <div className="p-3 bg-stone-50 dark:bg-[#1E1C17] rounded-xl border border-stone-200/70 dark:border-[#2D2A23] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold text-stone-600 dark:text-zinc-300">
                     {(t.admin as any).addAdmin?.roleLabel || 'Hak Akses'}
@@ -1223,7 +1223,7 @@ export const AdminDashboardPage: React.FC = () => {
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${
                       selectedUserDetail.userStats.role === 'ADMIN'
                         ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
-                        : 'bg-stone-100 dark:bg-[#1E293B] text-stone-700 dark:text-zinc-400 border-stone-200 dark:border-[#232F46]'
+                        : 'bg-stone-100 dark:bg-[#26231D] text-stone-700 dark:text-zinc-400 border-stone-200 dark:border-[#2D2A23]'
                     }`}
                   >
                     {selectedUserDetail.userStats.role === 'ADMIN' ? 'ADMIN' : 'USER'}
@@ -1267,39 +1267,39 @@ export const AdminDashboardPage: React.FC = () => {
 
               {/* Top Stats Grid */}
               <div className="grid grid-cols-3 gap-2">
-                <div className="p-2.5 bg-stone-50 dark:bg-[#182234] rounded-xl text-center border border-stone-200/70 dark:border-[#232F46]">
+                <div className="p-2.5 bg-stone-50 dark:bg-[#1E1C17] rounded-xl text-center border border-stone-200/70 dark:border-[#2D2A23]">
                   <span className="text-[10px] text-stone-400 dark:text-zinc-500 block font-semibold">{t.admin.userDetail.level}</span>
                   <span className="font-bold text-sm text-indigo-600 dark:text-indigo-400">{selectedUserDetail.userStats.currentLevel}</span>
                 </div>
-                <div className="p-2.5 bg-stone-50 dark:bg-[#182234] rounded-xl text-center border border-stone-200/70 dark:border-[#232F46]">
+                <div className="p-2.5 bg-stone-50 dark:bg-[#1E1C17] rounded-xl text-center border border-stone-200/70 dark:border-[#2D2A23]">
                   <span className="text-[10px] text-stone-400 dark:text-zinc-500 block font-semibold">{t.admin.userDetail.streak}</span>
                   <span className="font-bold text-sm text-amber-600 dark:text-amber-400">{t.admin.userDetail.streakDays(selectedUserDetail.userStats.streak)}</span>
                 </div>
-                <div className="p-2.5 bg-stone-50 dark:bg-[#182234] rounded-xl text-center border border-stone-200/70 dark:border-[#232F46]">
+                <div className="p-2.5 bg-stone-50 dark:bg-[#1E1C17] rounded-xl text-center border border-stone-200/70 dark:border-[#2D2A23]">
                   <span className="text-[10px] text-stone-400 dark:text-zinc-500 block font-semibold">{t.admin.userDetail.accuracy}</span>
                   <span className="font-bold text-sm text-emerald-600 dark:text-emerald-400">{selectedUserDetail.userStats.accuracyRate}%</span>
                 </div>
               </div>
 
               {/* SRS Mastery Breakdown */}
-              <div className="p-3 bg-stone-50 dark:bg-[#182234] rounded-xl border border-stone-200/70 dark:border-[#232F46] space-y-2">
+              <div className="p-3 bg-stone-50 dark:bg-[#1E1C17] rounded-xl border border-stone-200/70 dark:border-[#2D2A23] space-y-2">
                 <span className="text-[11px] font-bold text-stone-600 dark:text-zinc-300 block">
                   {t.admin.userDetail.srsTitle}
                 </span>
                 <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="p-2 bg-white dark:bg-[#1E293B] rounded-lg">
+                  <div className="p-2 bg-white dark:bg-[#26231D] rounded-lg">
                     <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block">{t.admin.userDetail.mastered}</span>
                     <span className="text-sm font-extrabold text-stone-800 dark:text-white">
                       {selectedUserDetail.statusBreakdown.MASTERED ?? 0}
                     </span>
                   </div>
-                  <div className="p-2 bg-white dark:bg-[#1E293B] rounded-lg">
+                  <div className="p-2 bg-white dark:bg-[#26231D] rounded-lg">
                     <span className="text-[10px] text-sky-600 dark:text-sky-400 font-bold block">{t.admin.userDetail.review}</span>
                     <span className="text-sm font-extrabold text-stone-800 dark:text-white">
                       {selectedUserDetail.statusBreakdown.REVIEW ?? 0}
                     </span>
                   </div>
-                  <div className="p-2 bg-white dark:bg-[#1E293B] rounded-lg">
+                  <div className="p-2 bg-white dark:bg-[#26231D] rounded-lg">
                     <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold block">{t.admin.userDetail.learning}</span>
                     <span className="text-sm font-extrabold text-stone-800 dark:text-white">
                       {selectedUserDetail.statusBreakdown.LEARNING ?? 0}
@@ -1320,7 +1320,7 @@ export const AdminDashboardPage: React.FC = () => {
                     {selectedUserDetail.recentSessions.map((s) => (
                       <div
                         key={s.id}
-                        className="p-2.5 bg-stone-50 dark:bg-[#182234] rounded-xl flex items-center justify-between border border-stone-200/70 dark:border-[#232F46]"
+                        className="p-2.5 bg-stone-50 dark:bg-[#1E1C17] rounded-xl flex items-center justify-between border border-stone-200/70 dark:border-[#2D2A23]"
                       >
                         <div>
                           <span className="font-bold text-stone-800 dark:text-white block">
@@ -1358,10 +1358,10 @@ export const AdminDashboardPage: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-[#121824] border border-[#EFEAE2] dark:border-[#232F46] rounded-2xl max-w-sm w-full p-5 shadow-2xl animate-slide-up space-y-4"
+            className="bg-white dark:bg-[#171511] border border-[#E4DBCC] dark:border-[#2D2A23] rounded-2xl max-w-sm w-full p-5 shadow-2xl animate-slide-up space-y-4"
           >
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-[#232F46]">
+            <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-[#2D2A23]">
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                   <ShieldPlus className="w-4 h-4" />
@@ -1373,14 +1373,14 @@ export const AdminDashboardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAddAdminModal(false)}
-                className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] text-stone-500 dark:text-zinc-400 flex items-center justify-center text-xs cursor-pointer transition-colors"
+                className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-[#26231D] text-stone-500 dark:text-zinc-400 flex items-center justify-center text-xs cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Tabs: Promote vs Create */}
-            <div className="flex bg-[#EFEAE2] dark:bg-[#151D2E] p-1 rounded-xl">
+            <div className="flex bg-[#E4DBCC] dark:bg-[#1B1915] p-1 rounded-xl">
               <button
                 type="button"
                 onClick={() => {
@@ -1389,7 +1389,7 @@ export const AdminDashboardPage: React.FC = () => {
                 }}
                 className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   adminModalTab === 'promote'
-                    ? 'bg-white dark:bg-[#1E293B] text-stone-900 dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-[#26231D] text-stone-900 dark:text-white shadow-xs'
                     : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                 }`}
               >
@@ -1403,7 +1403,7 @@ export const AdminDashboardPage: React.FC = () => {
                 }}
                 className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   adminModalTab === 'create'
-                    ? 'bg-white dark:bg-[#1E293B] text-stone-900 dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-[#26231D] text-stone-900 dark:text-white shadow-xs'
                     : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                 }`}
               >
@@ -1429,7 +1429,7 @@ export const AdminDashboardPage: React.FC = () => {
                     required
                     value={selectedPromoteUserId}
                     onChange={(e) => setSelectedPromoteUserId(Number(e.target.value) || '')}
-                    className="w-full px-3 py-2 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-[#232F46] rounded-xl text-xs text-stone-900 dark:text-white focus:outline-hidden focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-[#2D2A23] rounded-xl text-xs text-stone-900 dark:text-white focus:outline-hidden focus:border-indigo-500"
                   >
                     <option value="">{(t.admin as any).addAdmin?.selectPlaceholder || '-- Pilih pengguna untuk dijadikan Admin --'}</option>
                     {users
@@ -1446,7 +1446,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowAddAdminModal(false)}
-                    className="flex-1 py-2 bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] text-stone-700 dark:text-zinc-300 font-bold rounded-xl text-xs cursor-pointer transition-colors"
+                    className="flex-1 py-2 bg-stone-100 hover:bg-stone-200 dark:bg-[#26231D] text-stone-700 dark:text-zinc-300 font-bold rounded-xl text-xs cursor-pointer transition-colors"
                   >
                     {t.common.cancel}
                   </button>
@@ -1474,7 +1474,7 @@ export const AdminDashboardPage: React.FC = () => {
                     value={newAdminEmail}
                     onChange={(e) => setNewAdminEmail(e.target.value)}
                     placeholder="misal: admin2 atau nama@email.com"
-                    className="w-full px-3 py-2 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-[#232F46] rounded-xl text-xs text-stone-900 dark:text-white focus:outline-hidden focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-[#2D2A23] rounded-xl text-xs text-stone-900 dark:text-white focus:outline-hidden focus:border-indigo-500"
                     autoCapitalize="none"
                     autoCorrect="off"
                   />
@@ -1489,7 +1489,7 @@ export const AdminDashboardPage: React.FC = () => {
                     value={newAdminName}
                     onChange={(e) => setNewAdminName(e.target.value)}
                     placeholder={(t.admin as any).addAdmin?.namePlaceholder || t.common.level}
-                    className="w-full px-3 py-2 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-[#232F46] rounded-xl text-xs text-stone-900 dark:text-white focus:outline-hidden focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-[#2D2A23] rounded-xl text-xs text-stone-900 dark:text-white focus:outline-hidden focus:border-indigo-500"
                   />
                 </div>
 
@@ -1503,7 +1503,7 @@ export const AdminDashboardPage: React.FC = () => {
                     value={newAdminPassword}
                     onChange={(e) => setNewAdminPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full px-3 py-2 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-[#232F46] rounded-xl text-xs text-stone-900 dark:text-white focus:outline-hidden focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-[#2D2A23] rounded-xl text-xs text-stone-900 dark:text-white focus:outline-hidden focus:border-indigo-500"
                   />
                 </div>
 
@@ -1511,7 +1511,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowAddAdminModal(false)}
-                    className="flex-1 py-2 bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] text-stone-700 dark:text-zinc-300 font-bold rounded-xl text-xs cursor-pointer transition-colors"
+                    className="flex-1 py-2 bg-stone-100 hover:bg-stone-200 dark:bg-[#26231D] text-stone-700 dark:text-zinc-300 font-bold rounded-xl text-xs cursor-pointer transition-colors"
                   >
                     {t.common.cancel}
                   </button>

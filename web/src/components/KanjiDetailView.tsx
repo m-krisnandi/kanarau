@@ -187,16 +187,16 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-[#151D2E] border border-[#EFEAE2] dark:border-[#232F46] w-full max-w-md rounded-2xl shadow-xl overflow-hidden animate-slide-up max-h-[92vh] flex flex-col">
+        className="bg-white dark:bg-[#1B1915] border border-[#E4DBCC] dark:border-[#2D2A23] w-full max-w-md rounded-2xl shadow-xl overflow-hidden animate-slide-up max-h-[92vh] flex flex-col">
         {/* Header */}
-        <div className="px-5 py-3 border-b border-[#EFEAE2] dark:border-[#232F46] flex items-center justify-between">
+        <div className="px-5 py-3 border-b border-[#E4DBCC] dark:border-[#2D2A23] flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <button
               onClick={() => {
                 stopAllAudio();
                 onClose();
               }}
-              className="p-1 rounded-full text-stone-500 hover:text-stone-800 dark:text-zinc-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-[#1E293B] transition-colors cursor-pointer"
+              className="p-1 rounded-full text-stone-500 hover:text-stone-800 dark:text-zinc-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-[#26231D] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
@@ -207,7 +207,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
               stopAllAudio();
               onClose();
             }}
-            className="p-1 rounded-full text-stone-400 hover:text-stone-700 dark:text-zinc-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-[#1E293B] transition-colors cursor-pointer"
+            className="p-1 rounded-full text-stone-400 hover:text-stone-700 dark:text-zinc-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-[#26231D] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -253,7 +253,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
                     </button>
                   </div>
                   <div className="flex items-center justify-center space-x-2 mt-1">
-                    <span className="text-xs px-2 py-0.5 bg-stone-100 dark:bg-[#1E293B] text-stone-600 dark:text-zinc-300 rounded-md font-medium">
+                    <span className="text-xs px-2 py-0.5 bg-stone-100 dark:bg-[#26231D] text-stone-600 dark:text-zinc-300 rounded-md font-medium">
                       {t.kanjiDetail.strokes(kanji.stroke_count)}
                     </span>
                     <span className="text-xs px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 rounded-md font-medium border border-indigo-100 dark:border-indigo-800/70">
@@ -264,7 +264,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
               </div>
 
               {/* Cara Baca with Auto Play & Individual Audio Playback */}
-              <div className="bg-stone-50 dark:bg-[#0F172A] rounded-xl p-4 border border-[#EFEAE2] dark:border-[#232F46] space-y-3">
+              <div className="bg-stone-50 dark:bg-[#16140F] rounded-xl p-4 border border-[#E4DBCC] dark:border-[#2D2A23] space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold text-stone-500 dark:text-zinc-400 uppercase tracking-wider block">
                     {t.kanjiDetail.readings}
@@ -308,7 +308,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
                               className={`inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border text-xs font-jp font-medium transition-all cursor-pointer ${
                                 isCurrentlyPlaying
                                   ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs scale-105 ring-2 ring-indigo-300'
-                                  : 'bg-white dark:bg-[#1E293B] text-stone-800 dark:text-zinc-200 border-stone-200 dark:border-stone-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400'
+                                  : 'bg-white dark:bg-[#26231D] text-stone-800 dark:text-zinc-200 border-stone-200 dark:border-stone-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400'
                               }`}
                               title={`${t.common.audioListen} ${t.common.onReading} ${r}`}
                             >
@@ -339,7 +339,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
                               className={`inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border text-xs font-jp font-medium transition-all cursor-pointer ${
                                 isCurrentlyPlaying
                                   ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs scale-105 ring-2 ring-emerald-300'
-                                  : 'bg-white dark:bg-[#1E293B] text-stone-800 dark:text-zinc-200 border-stone-200 dark:border-stone-700 hover:border-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-400'
+                                  : 'bg-white dark:bg-[#26231D] text-stone-800 dark:text-zinc-200 border-stone-200 dark:border-stone-700 hover:border-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-400'
                               }`}
                               title={`${t.common.audioListen} ${t.common.kunReading} ${r}`}
                             >
@@ -392,7 +392,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
                           onClose();
                           onSelectKotoba?.(k);
                         }}
-                        className="p-2.5 bg-white dark:bg-[#1E293B]/70 border border-[#EFEAE2] dark:border-[#232F46] hover:border-indigo-300 dark:hover:border-indigo-500 rounded-lg flex items-center justify-between cursor-pointer transition-all hover:bg-indigo-50/30 dark:hover:bg-indigo-950/30"
+                        className="p-2.5 bg-white dark:bg-[#26231D]/70 border border-[#E4DBCC] dark:border-[#2D2A23] hover:border-indigo-300 dark:hover:border-indigo-500 rounded-lg flex items-center justify-between cursor-pointer transition-all hover:bg-indigo-50/30 dark:hover:bg-indigo-950/30"
                       >
                         <div>
                           <div className="flex items-baseline space-x-2">
@@ -405,7 +405,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
                           </div>
                           <p className="text-xs text-stone-600 dark:text-zinc-400 line-clamp-1">{k.meaning}</p>
                         </div>
-                        <span className="text-[10px] px-1.5 py-0.5 bg-stone-100 dark:bg-[#0F172A] text-stone-600 dark:text-zinc-300 rounded">
+                        <span className="text-[10px] px-1.5 py-0.5 bg-stone-100 dark:bg-[#16140F] text-stone-600 dark:text-zinc-300 rounded">
                           {k.jlpt_level}
                         </span>
                       </div>
@@ -419,7 +419,7 @@ export const KanjiDetailView: React.FC<Props> = ({ character, onClose, onSelectK
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-stone-50 dark:bg-[#0F172A] border-t border-[#EFEAE2] dark:border-[#232F46] text-center text-[10px] text-stone-400 dark:text-zinc-500">
+        <div className="p-3 bg-stone-50 dark:bg-[#16140F] border-t border-[#E4DBCC] dark:border-[#2D2A23] text-center text-[10px] text-stone-400 dark:text-zinc-500">
           {t.kanjiDetail.credits}
         </div>
       </div>

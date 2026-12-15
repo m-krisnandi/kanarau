@@ -2,16 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useCourseStore, type TargetLanguage, type TrackCode } from '@/stores/courseStore';
 import { useLanguageStore } from '@/stores/languageStore';
 import type { Language } from '@/locales/translations';
-import {
-  X,
-  Sparkles,
-  Globe,
-  GraduationCap,
-  ArrowRight,
-  CheckCircle2,
-  BookOpen,
-  Compass,
-} from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
+import { CourseGlyph } from './CourseGlyph';
 
 interface LanguageOption {
   code: Language;
@@ -324,264 +316,167 @@ export const CourseSwitcherModal: React.FC = () => {
 
   const isMyanmarLang = selectedMyLang === 'my';
   const isEnLang = selectedMyLang === 'en';
+  const pick = (id: string, en: string, my: string) => (isMyanmarLang ? my : isEnLang ? en : id);
+  // English is being rebuilt as TOEIC / IELTS prep; keep it open only for people already enrolled
+  const isComingSoon = (target: TargetOption) => target.code === 'en' && activeTrack !== 'EN';
+
+  const optionClass = (selected: boolean, disabled = false) =>
+    `w-full flex items-center gap-3 px-3 py-3 rounded-xl border text-left transition-colors ${
+      disabled
+        ? 'opacity-50 cursor-not-allowed border-[#E4DBCC] dark:border-[#2D2A23]'
+        : selected
+        ? 'border-indigo-700 bg-indigo-50 dark:border-indigo-300 dark:bg-indigo-950/50'
+        : 'border-[#E4DBCC] dark:border-[#2D2A23] hover:border-[#CFC3AF] dark:hover:border-[#4A443A]'
+    }`;
+
+  const Radio: React.FC<{ on: boolean }> = ({ on }) => (
+    <span
+      className={`w-4.5 h-4.5 rounded-full border-2 shrink-0 flex items-center justify-center ${
+        on ? 'border-indigo-700 dark:border-indigo-300' : 'border-[#CFC3AF] dark:border-[#4A443A]'
+      }`}
+    >
+      {on && <span className="w-2 h-2 rounded-full bg-indigo-700 dark:bg-indigo-300" />}
+    </span>
+  );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#151D2E] rounded-3xl shadow-2xl border border-stone-200/90 dark:border-[#232F46] flex flex-col">
-        {/* Header */}
-        <div className="sticky top-0 z-20 flex items-center justify-between p-4 sm:p-5 border-b border-stone-100 dark:border-[#1E293B] bg-white/95 dark:bg-[#151D2E]/95 backdrop-blur-md">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-xs">
-              <Compass className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-stone-900 dark:text-white leading-tight">
-                {isMyanmarLang
-                  ? 'သင်ယူမှုအစီအစဉ် ရွေးချယ်ပါ'
-                  : isEnLang
-                  ? 'Language & Track Settings'
-                  : 'Pengaturan Bahasa & Program Belajar'}
-              </h2>
-              <p className="text-xs text-stone-500 dark:text-slate-400">
-                {isMyanmarLang
-                  ? 'မိခင်ဘာသာစကားနှင့် သင်ယူလိုသော ဘာသာစကားကို သတ်မှတ်ပါ'
-                  : isEnLang
-                  ? 'Choose your native language and the language you want to master'
-                  : 'Atur bahasa pengantar Anda dan bahasa yang ingin Anda pelajari'}
-              </p>
-            </div>
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-[#1F1C17]/50 animate-fade-in"
+      onClick={(e) => e.target === e.currentTarget && setModalOpen(false)}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="course-switcher-title"
+        className="relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto bg-paper dark:bg-[#1B1915] rounded-t-3xl sm:rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] flex flex-col animate-slide-up"
+      >
+        <div className="sticky top-0 z-20 flex items-start justify-between gap-3 px-5 pt-5 pb-3 bg-paper dark:bg-[#1B1915]">
+          <div>
+            <h2 id="course-switcher-title" className="font-display text-2xl font-medium text-ink dark:text-[#F1ECE2] leading-tight">
+              {pick('Kursus & bahasa', 'Course & language', 'သင်တန်းနှင့် ဘာသာစကား')}
+            </h2>
+            <p className="text-sm text-muted dark:text-[#A8A091] mt-1">
+              {pick('Pilih bahasa yang dipelajari dan bahasa penjelasannya.', 'Pick what to learn and the language it is explained in.', 'လေ့လာမည့် ဘာသာနှင့် ရှင်းပြမည့် ဘာသာကို ရွေးပါ။')}
+            </p>
           </div>
           <button
+            type="button"
             onClick={() => setModalOpen(false)}
-            className="p-2 rounded-xl text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-slate-800 transition-colors"
+            aria-label={pick('Tutup', 'Close', 'ပိတ်ရန်')}
+            className="w-9 h-9 -mr-2 rounded-lg flex items-center justify-center text-muted hover:text-ink hover:bg-[#ECE4D6] dark:hover:bg-[#26231D] dark:hover:text-[#F1ECE2] shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Content Body */}
-        <div className="p-4 sm:p-6 space-y-6 flex-1 text-sm">
-          {/* Step 1: My Language (Native / Interface) */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-bold text-stone-800 dark:text-slate-200 flex items-center gap-1.5">
-                <Globe className="w-3.5 h-3.5" />
-                {isMyanmarLang
-                  ? '၁။ ကျွန်ုပ်၏ မိခင်ဘာသာစကား'
-                  : isEnLang
-                  ? '1. Explanation language'
-                  : '1. Bahasa pengantar'}
-              </span>
-              <span className="text-[11px] text-stone-400 dark:text-slate-500">
-                {isMyanmarLang ? 'ရှင်းလင်းချက်များ ထွက်ပေါ်မည့် ဘာသာစကား' : isEnLang ? 'Used for explanations & AI' : 'Untuk penjelasan & AI'}
-              </span>
+        <div className="px-5 pb-5 space-y-6 flex-1">
+          <section>
+            <h3 className="eyebrow mb-2">{pick('Saya ingin belajar', 'I want to learn', 'လေ့လာလိုသော ဘာသာ')}</h3>
+            <div className="space-y-2">
+              {TARGET_COURSES.map((target) => {
+                const isSelected = selectedTarget === target.code;
+                const isNativeLanguage = target.code === selectedMyLang;
+                const soon = isComingSoon(target);
+                const disabled = isNativeLanguage || soon;
+                const targetTitle = isMyanmarLang ? target.nameMy : isEnLang ? target.nameEn : target.nameId;
+                return (
+                  <button
+                    key={target.code}
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => handleSelectTarget(target)}
+                    className={optionClass(isSelected, disabled)}
+                  >
+                    <CourseGlyph track={target.trackCode} size="md" tone={isSelected ? 'ink' : 'paper'} />
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-[15px] font-semibold text-ink dark:text-[#F1ECE2]">{targetTitle}</span>
+                      <span className="block text-xs text-muted dark:text-[#A8A091]">
+                        {soon
+                          ? pick('Segera hadir — TOEIC & IELTS', 'Coming soon — TOEIC & IELTS', 'မကြာမီ — TOEIC နှင့် IELTS')
+                          : isNativeLanguage
+                          ? pick('Sama dengan bahasa penjelasan', 'Same as your explanation language', 'ရှင်းပြမည့် ဘာသာနှင့် တူနေသည်')
+                          : pick(`${target.levels.length} level`, `${target.levels.length} levels`, `အဆင့် ${target.levels.length} ဆင့်`)}
+                      </span>
+                    </span>
+                    {!disabled && <Radio on={isSelected} />}
+                  </button>
+                );
+              })}
             </div>
+          </section>
 
-            <div className="grid grid-cols-3 gap-2">
+          <section>
+            <h3 className="eyebrow mb-2">{pick('Mulai dari level', 'Start at level', 'စတင်မည့် အဆင့်')}</h3>
+            <div className="space-y-2">
+              {currentTargetMeta.levels.map((lvl) => {
+                const isSelected = selectedLevel === lvl.code;
+                const levelTitle = isMyanmarLang ? lvl.nameMy || lvl.nameEn : isEnLang ? lvl.nameEn : lvl.nameId;
+                const levelDesc = isMyanmarLang ? lvl.descMy || lvl.descEn : isEnLang ? lvl.descEn : lvl.descId;
+                return (
+                  <button key={lvl.code} type="button" onClick={() => setSelectedLevel(lvl.code)} className={optionClass(isSelected)}>
+                    <Radio on={isSelected} />
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-sm font-semibold text-ink dark:text-[#F1ECE2]">{levelTitle}</span>
+                      <span className="block text-xs text-muted dark:text-[#A8A091] truncate">{levelDesc}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section>
+            <h3 className="eyebrow mb-2">{pick('Dijelaskan dalam', 'Explained in', 'ရှင်းပြမည့် ဘာသာ')}</h3>
+            <div className="grid grid-cols-3 gap-2" role="radiogroup">
               {MY_LANG_OPTIONS.map((opt) => {
                 const isSelected = selectedMyLang === opt.code;
                 return (
                   <button
                     key={opt.code}
                     type="button"
+                    role="radio"
+                    aria-checked={isSelected}
                     onClick={() => setSelectedMyLang(opt.code)}
-                    className={`p-3 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1.5 ${
+                    className={`h-11 px-2 rounded-xl border text-sm font-semibold truncate transition-colors ${
                       isSelected
-                        ? 'border-indigo-600 dark:border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 shadow-xs ring-2 ring-indigo-500/20'
-                        : 'border-stone-200/90 dark:border-[#232F46] bg-stone-50/50 dark:bg-[#0B0F19]/50 hover:bg-stone-100/70 dark:hover:bg-slate-800/50'
+                        ? 'border-indigo-700 bg-indigo-50 text-indigo-800 dark:border-indigo-300 dark:bg-indigo-950/50 dark:text-indigo-200'
+                        : 'border-[#E4DBCC] dark:border-[#2D2A23] text-ink dark:text-[#F1ECE2] hover:border-[#CFC3AF]'
                     }`}
                   >
-                    <span className="text-2xl">{opt.flag}</span>
-                    <span className="font-bold text-xs text-stone-800 dark:text-slate-200">
-                      {opt.nativeName}
-                    </span>
-                    <span className="text-[10px] text-stone-400 dark:text-slate-500">
-                      {opt.name}
-                    </span>
+                    {opt.nativeName}
                   </button>
                 );
               })}
             </div>
-          </div>
-
-          {/* Step 2: Target Learning Language */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-bold text-stone-800 dark:text-slate-200 flex items-center gap-1.5">
-                <GraduationCap className="w-3.5 h-3.5" />
-                {isMyanmarLang
-                  ? '၂။ ကျွန်ုပ် သင်ယူလိုသော ဘာသာစကား'
-                  : isEnLang
-                  ? '2. I want to learn'
-                  : '2. Saya ingin belajar'}
-              </span>
-              <span className="text-[11px] text-stone-400 dark:text-slate-500">
-                {isMyanmarLang ? 'လေ့လာလိုသည့် ဘာသာစကား' : isEnLang ? 'What you will study' : 'Materi yang dipelajari'}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {TARGET_COURSES.map((target) => {
-                const isSelected = selectedTarget === target.code;
-                const isNativeLanguage = target.code === selectedMyLang;
-                const targetTitle = isMyanmarLang ? target.nameMy : isEnLang ? target.nameEn : target.nameId;
-                return (
-                  <button
-                    key={target.code}
-                    type="button"
-                    disabled={isNativeLanguage}
-                    title={
-                      isNativeLanguage
-                        ? isMyanmarLang
-                          ? 'မိခင်ဘာသာစကားနှင့် တူညီနေပါသည်'
-                          : isEnLang
-                          ? 'Same as your explanation language'
-                          : 'Sama dengan bahasa pengantar Anda'
-                        : undefined
-                    }
-                    onClick={() => handleSelectTarget(target)}
-                    className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between h-24 ${
-                      isNativeLanguage ? 'opacity-40 cursor-not-allowed ' : 'cursor-pointer '
-                    }${
-                      isSelected
-                        ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 shadow-xs ring-2 ring-emerald-500/20'
-                        : 'border-stone-200/90 dark:border-[#232F46] bg-stone-50/50 dark:bg-[#0B0F19]/50 hover:bg-stone-100/70 dark:hover:bg-slate-800/50'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between w-full">
-                      <span className="text-2xl">{target.flag}</span>
-                      {isSelected && <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
-                    </div>
-                    <div>
-                      <p className="font-extrabold text-xs text-stone-900 dark:text-white leading-tight">
-                        {targetTitle}
-                      </p>
-                      <p className="text-[11px] text-stone-500 dark:text-slate-400 mt-0.5">
-                        {isMyanmarLang ? `အဆင့် ${target.levels.length} ဆင့်` : isEnLang ? `${target.levels.length} levels` : `${target.levels.length} level`}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Step 3: Choose Level */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-bold text-stone-800 dark:text-slate-200 flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5" />
-                {isMyanmarLang
-                  ? '၃။ စတင်မည့် အဆင့် ရွေးချယ်ပါ'
-                  : isEnLang
-                  ? '3. Choose your level'
-                  : '3. Pilih level'}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {currentTargetMeta.levels.map((lvl) => {
-                const isSelected = selectedLevel === lvl.code;
-                return (
-                  <button
-                    key={lvl.code}
-                    type="button"
-                    onClick={() => setSelectedLevel(lvl.code)}
-                    className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between ${
-                      isSelected
-                        ? 'border-amber-500 dark:border-amber-400 bg-amber-50/60 dark:bg-amber-950/40 shadow-xs ring-2 ring-amber-500/20'
-                        : 'border-stone-200/80 dark:border-[#232F46] bg-white dark:bg-[#0B0F19]/40 hover:bg-stone-50 dark:hover:bg-slate-800/40'
-                    }`}
-                  >
-                    {(() => {
-                      const levelTitle = isMyanmarLang ? (lvl.nameMy || lvl.nameEn) : isEnLang ? lvl.nameEn : lvl.nameId;
-                      const levelDesc = isMyanmarLang ? (lvl.descMy || lvl.descEn) : isEnLang ? lvl.descEn : lvl.descId;
-                      return (
-                        <div className="space-y-0.5">
-                          <span className="font-extrabold text-xs text-stone-900 dark:text-white block">
-                            {levelTitle}
-                          </span>
-                          <span className="text-[11px] text-stone-500 dark:text-slate-400 block leading-relaxed line-clamp-1">
-                            {levelDesc}
-                          </span>
-                        </div>
-                      );
-                    })()}
-                    {isSelected && <CheckCircle2 className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 ml-2" />}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          </section>
 
           {isSameLanguage && (
-            <div className="p-3 rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-xs font-semibold text-amber-800 dark:text-amber-300">
-              {isMyanmarLang
-                ? 'မိခင်ဘာသာစကားနှင့် သင်ယူမည့်ဘာသာစကား မတူရပါ။ အခြားဘာသာစကားကို ရွေးပါ။'
-                : isEnLang
-                ? 'Your explanation language must differ from the language you learn. Please pick another one.'
-                : 'Bahasa pengantar harus berbeda dari bahasa yang dipelajari. Silakan pilih yang lain.'}
-            </div>
+            <p className="text-sm text-rose-700 dark:text-rose-400">
+              {pick(
+                'Bahasa penjelasan harus berbeda dari bahasa yang dipelajari.',
+                'The explanation language must differ from the language you learn.',
+                'ရှင်းပြမည့် ဘာသာသည် လေ့လာမည့် ဘာသာနှင့် မတူရပါ။'
+              )}
+            </p>
           )}
-
-          {/* Active Configuration Summary Card */}
-          <div className="p-3.5 rounded-2xl bg-gradient-to-r from-indigo-50/80 via-purple-50/60 to-emerald-50/80 dark:from-indigo-950/40 dark:via-purple-950/30 dark:to-emerald-950/40 border border-indigo-100/80 dark:border-indigo-900/40 flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <span className="text-2xl">
-                {MY_LANG_OPTIONS.find((m) => m.code === selectedMyLang)?.flag}
-              </span>
-              <ArrowRight className="w-4 h-4 text-stone-400" />
-              <span className="text-2xl">{currentTargetMeta.flag}</span>
-              <div>
-                <span className="text-xs font-bold text-stone-900 dark:text-white block">
-                  {selectedMyLang.toUpperCase()} ➔ {selectedTarget.toUpperCase()} ({selectedLevel})
-                </span>
-                <span className="text-[10px] text-stone-500 dark:text-slate-400 block">
-                  {isMyanmarLang
-                    ? 'ရှင်းလင်းချက်များနှင့် AI Sensei သည် မြန်မာဘာသာဖြင့် ဖြစ်ပါမည်'
-                    : isEnLang
-                    ? 'Explanations & AI Sensei will be in your native language'
-                    : 'Materi bahasa target dengan penjelasan bahasa ibu Anda'}
-                </span>
-              </div>
-            </div>
-            <div className="shrink-0">
-              <span className="px-2.5 py-1 text-[10px] font-extrabold rounded-lg bg-indigo-600 text-white shadow-xs">
-                30 Min / Day
-              </span>
-            </div>
-          </div>
         </div>
 
-        {/* Footer Actions */}
-        <div className="sticky bottom-0 z-20 flex items-center justify-end gap-2.5 p-4 border-t border-stone-100 dark:border-[#1E293B] bg-white/95 dark:bg-[#151D2E]/95 backdrop-blur-md">
+        <div className="sticky bottom-0 z-20 flex items-center gap-2 px-5 py-4 border-t border-[#E4DBCC] dark:border-[#2D2A23] bg-paper dark:bg-[#1B1915] pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
           <button
             type="button"
             onClick={() => setModalOpen(false)}
-            className="px-4 py-2.5 rounded-xl font-bold text-xs text-stone-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="h-12 px-4 rounded-xl font-semibold text-sm text-ink dark:text-[#F1ECE2] hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
           >
-            {isMyanmarLang ? 'မလုပ်တော့ပါ' : isEnLang ? 'Cancel' : 'Batal'}
+            {pick('Batal', 'Cancel', 'မလုပ်တော့ပါ')}
           </button>
           <button
             type="button"
             onClick={handleApply}
-            disabled={isApplying || isSameLanguage}
-            className="px-5 py-2.5 rounded-xl font-extrabold text-xs text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-500/20 cursor-pointer flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled={isApplying || isSameLanguage || isComingSoon(currentTargetMeta)}
+            className="flex-1 h-12 rounded-xl font-semibold text-[15px] text-white bg-indigo-700 hover:bg-indigo-800 dark:bg-indigo-300 dark:text-[#12110E] dark:hover:bg-indigo-200 transition-colors flex items-center justify-center gap-2"
           >
-            {isApplying ? (
-              <span>{isMyanmarLang ? 'ပြောင်းလဲနေသည်...' : 'Applying...'}</span>
-            ) : (
-              <>
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>
-                  {isMyanmarLang
-                    ? 'အတည်ပြုပြီး စတင်လေ့လာပါ'
-                    : isEnLang
-                    ? 'Apply & Start Learning'
-                    : 'Terapkan & Mulai Belajar'}
-                </span>
-              </>
-            )}
+            {isApplying ? pick('Menyimpan…', 'Saving…', 'သိမ်းနေသည်…') : pick('Simpan & mulai', 'Save & start', 'သိမ်းပြီး စတင်ရန်')}
+            {!isApplying && <ArrowRight className="w-4 h-4" />}
           </button>
         </div>
       </div>

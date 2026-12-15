@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { progressApi, deckApi } from '@/services/api';
 import type { OverallStats, DeckProgress, MonthlyCalendar, JLPTCountdown, JLPTLevel, Kotoba } from '@/types';
 import { StudyCalendar } from '@/components/StudyCalendar';
-import { Flame, Clock, Award, CheckCircle, ShieldCheck, AlertTriangle, BookOpen, FileText, Headphones, Trophy, ChevronRight, Play, X, Volume2 } from 'lucide-react';
+import { ShieldCheck, AlertTriangle, BookOpen, FileText, Headphones, ChevronRight, Play, X, Volume2 } from 'lucide-react';
 import { DOKKAI_PASSAGES } from '@/data/dokkaiData';
 import { CHOUKAI_QUESTIONS } from '@/data/choukaiData';
 import { useTranslation } from '@/stores/languageStore';
@@ -198,101 +198,58 @@ const JlptProgressView: React.FC = () => {
   const levels: JLPTLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
   return (
-    <div className="space-y-5 pb-24 max-w-md mx-auto">
-      {/* Header */}
-      <div className="pt-1 text-center">
-        <h1 className="text-xl font-bold font-mincho text-[#1E1B18] tracking-tight">{t.progress.title}</h1>
-        <p className="text-xs text-[#78716C] mt-0.5">
-          {t.progress.subtitle}
+    <div className="space-y-7 pb-24 max-w-md mx-auto">
+      <header className="pt-4">
+        <p className="eyebrow">JLPT {currentLevel}</p>
+        <h1 className="font-display text-[2rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-1">{t.progress.title}</h1>
+      </header>
+
+      {/* Ledger of key numbers — a ruled table, not four icon cards */}
+      <dl className="grid grid-cols-2 border-t border-ink/80 dark:border-[#F1ECE2]/50">
+        {[
+          { label: t.progress.streak, value: `${stats?.current_streak ?? 0}`, unit: t.progress.days, note: t.progress.longestStreak(stats?.longest_streak ?? 0) },
+          { label: t.progress.totalTime, value: t.progress.formatTotalTime(hours, mins), unit: '', note: t.progress.allSessions },
+          { label: t.progress.masteredWords, value: `${stats?.total_cards_learned ?? 0}`, unit: t.progress.words, note: t.progress.accuracy(stats?.average_accuracy ?? 0) },
+          { label: t.progress.jlptTarget, value: `${countdown?.days_remaining ?? 0}`, unit: t.progress.days, note: t.progress.level(countdown?.level || currentLevel) },
+        ].map((item, i) => (
+          <div key={item.label} className={`py-4 border-b border-[#E4DBCC] dark:border-[#2D2A23] ${i % 2 === 0 ? 'pr-4 border-r' : 'pl-4'}`}>
+            <dt className="text-xs font-medium text-muted dark:text-[#A8A091]">{item.label}</dt>
+            <dd className="mt-1">
+              <span className="font-display text-[1.75rem] leading-none font-medium text-ink dark:text-[#F1ECE2] tabular-nums">{item.value}</span>
+              {item.unit && <span className="text-sm text-muted dark:text-[#A8A091] ml-1.5">{item.unit}</span>}
+            </dd>
+            <dd className="text-[11px] text-muted dark:text-[#847C6E] mt-1.5">{item.note}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* XP level, opens the leaderboard */}
+      <button type="button" onClick={() => setLeaderboardOpen(true)} className="w-full text-left group">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-sm text-ink dark:text-[#F1ECE2]">
+            <span className="font-semibold">Lv. {userLvl.level}</span>
+            <span className="text-muted dark:text-[#A8A091]"> · {userLvl.title}</span>
+          </p>
+          <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 flex items-center gap-0.5 shrink-0">
+            {t.leaderboard?.title}
+            <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+          </span>
+        </div>
+        <div className="mt-2 h-1.5 rounded-full bg-[#ECE4D6] dark:bg-[#26231D] overflow-hidden">
+          <div className="h-full rounded-full bg-amber-400 transition-[width] duration-500" style={{ width: `${userLvl.progressPercent}%` }} />
+        </div>
+        <p className="text-[11px] text-muted dark:text-[#847C6E] mt-1.5 tabular-nums">
+          {userLvl.totalXp} XP ·{' '}
+          {language === 'my'
+            ? `အဆင့် ${userLvl.level + 1} သို့ ${userLvl.progressPercent}%`
+            : language === 'en'
+            ? `${userLvl.progressPercent}% to level ${userLvl.level + 1}`
+            : `${userLvl.progressPercent}% menuju level ${userLvl.level + 1}`}
         </p>
-      </div>
-
-      {/* Gamification Level & Leaderboard Card */}
-      <div
-        onClick={() => setLeaderboardOpen(true)}
-        className="card-washi rounded-2xl p-3.5 border border-amber-200/90 dark:border-amber-800/60 bg-gradient-to-r from-amber-50/70 via-white to-orange-50/40 dark:from-[#151D2E] dark:via-[#151D2E] dark:to-amber-950/20 shadow-xs cursor-pointer hover:border-amber-300 dark:hover:border-amber-500 transition-all group active:scale-98"
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-xs shrink-0">
-              <Trophy className="w-5 h-5 fill-amber-200" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-900/60 px-2 py-0.5 rounded-full">
-                  Level {userLvl.level}
-                </span>
-                <span className="text-sm font-bold font-mincho text-[#1E1B18] dark:text-slate-100">
-                  {userLvl.title}
-                </span>
-              </div>
-              <p className="text-[11px] text-[#78716C] dark:text-slate-400 mt-0.5">
-                {userLvl.totalXp} XP · {userLvl.progressPercent}% menuju Level {userLvl.level + 1}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center space-x-1 text-xs font-bold text-amber-700 dark:text-amber-400 group-hover:translate-x-0.5 transition-transform shrink-0 ml-2">
-            <span>{t.leaderboard?.title || 'Papan Peringkat'}</span>
-            <ChevronRight className="w-4 h-4" />
-          </div>
-        </div>
-        <div className="w-full bg-amber-100 dark:bg-amber-950/60 h-1.5 rounded-full overflow-hidden mt-3">
-          <div
-            className="bg-gradient-to-r from-amber-500 to-orange-500 h-full rounded-full transition-all duration-500"
-            style={{ width: `${userLvl.progressPercent}%` }}
-          />
-        </div>
-      </div>
-
-      {/* 4 Summary Badges */}
-      <div className="grid grid-cols-2 gap-2.5">
-        <div className="card-washi rounded-2xl p-4 border border-[#EFEAE2] space-y-1">
-          <div className="flex items-center space-x-1.5 text-amber-500">
-            <Flame className="w-4 h-4 fill-amber-500" />
-            <span className="text-[11px] font-bold text-[#78716C]">{t.progress.streak}</span>
-          </div>
-          <div className="text-2xl font-bold font-mincho text-[#1E1B18]">
-            {stats?.current_streak ?? 0} {t.progress.days}
-          </div>
-          <p className="text-[10px] text-[#A8A29E]">{t.progress.longestStreak(stats?.longest_streak ?? 0)}</p>
-        </div>
-
-        <div className="card-washi rounded-2xl p-4 border border-[#EFEAE2] space-y-1">
-          <div className="flex items-center space-x-1.5 text-indigo-500">
-            <Clock className="w-4 h-4" />
-            <span className="text-[11px] font-bold text-[#78716C]">{t.progress.totalTime}</span>
-          </div>
-          <div className="text-2xl font-bold font-mincho text-[#1E1B18]">
-            {t.progress.formatTotalTime(hours, mins)}
-          </div>
-          <p className="text-[10px] text-[#A8A29E]">{t.progress.allSessions}</p>
-        </div>
-
-        <div className="card-washi rounded-2xl p-4 border border-[#EFEAE2] space-y-1">
-          <div className="flex items-center space-x-1.5 text-emerald-600">
-            <CheckCircle className="w-4 h-4" />
-            <span className="text-[11px] font-bold text-[#78716C]">{t.progress.masteredWords}</span>
-          </div>
-          <div className="text-2xl font-bold font-mincho text-[#1E1B18]">
-            {stats?.total_cards_learned ?? 0} {t.progress.words}
-          </div>
-          <p className="text-[10px] text-[#A8A29E]">{t.progress.accuracy(stats?.average_accuracy ?? 0)}</p>
-        </div>
-
-        <div className="card-washi rounded-2xl p-4 border border-[#EFEAE2] space-y-1">
-          <div className="flex items-center space-x-1.5 text-rose-500">
-            <Award className="w-4 h-4" />
-            <span className="text-[11px] font-bold text-[#78716C]">{t.progress.jlptTarget}</span>
-          </div>
-          <div className="text-2xl font-bold font-mincho text-[#1E1B18]">
-            H-{countdown?.days_remaining ?? 49}
-          </div>
-          <p className="text-[10px] text-[#A8A29E]">{t.progress.level(countdown?.level || currentLevel)}</p>
-        </div>
-      </div>
+      </button>
 
       {/* JLPT 3-Section Exam Readiness Card (Min. 19/60 Tiap Seksi) */}
-      <div className="card-washi rounded-2xl p-4 border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-br from-indigo-50/40 via-white to-amber-50/20 dark:from-[#151D2E] dark:via-[#151D2E] dark:to-slate-900 shadow-xs space-y-3.5">
+      <div className="card-washi rounded-2xl p-4 border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-br from-indigo-50/40 via-white to-amber-50/20 dark:from-[#1B1915] dark:via-[#1B1915] dark:to-slate-900 shadow-xs space-y-3.5">
         <div className="flex items-start justify-between">
           <div className="space-y-0.5">
             <div className="flex items-center space-x-2">
@@ -334,7 +291,7 @@ const JlptProgressView: React.FC = () => {
         {/* 3 Section Gauges */}
         <div className="space-y-2.5 pt-1">
           {/* Section 1: Goi & Bunpo */}
-          <div className="p-2.5 rounded-xl bg-white/90 dark:bg-[#0B0F19] border border-stone-200/70 dark:border-slate-800 space-y-1.5 shadow-2xs">
+          <div className="p-2.5 rounded-xl bg-white/90 dark:bg-[#12110E] border border-stone-200/70 dark:border-slate-800 space-y-1.5 shadow-2xs">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center space-x-1.5">
                 <BookOpen className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
@@ -376,7 +333,7 @@ const JlptProgressView: React.FC = () => {
           </div>
 
           {/* Section 2: Dokkai */}
-          <div className="p-2.5 rounded-xl bg-white/90 dark:bg-[#0B0F19] border border-stone-200/70 dark:border-slate-800 space-y-1.5 shadow-2xs">
+          <div className="p-2.5 rounded-xl bg-white/90 dark:bg-[#12110E] border border-stone-200/70 dark:border-slate-800 space-y-1.5 shadow-2xs">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center space-x-1.5">
                 <FileText className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -417,7 +374,7 @@ const JlptProgressView: React.FC = () => {
           </div>
 
           {/* Section 3: Choukai */}
-          <div className="p-2.5 rounded-xl bg-white/90 dark:bg-[#0B0F19] border border-stone-200/70 dark:border-slate-800 space-y-1.5 shadow-2xs">
+          <div className="p-2.5 rounded-xl bg-white/90 dark:bg-[#12110E] border border-stone-200/70 dark:border-slate-800 space-y-1.5 shadow-2xs">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center space-x-1.5">
                 <Headphones className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
@@ -523,14 +480,14 @@ const JlptProgressView: React.FC = () => {
           </div>
 
           {/* Level Filter Pills */}
-          <div className="flex items-center bg-[#EFEAE2]/60 p-0.5 rounded-lg border border-[#E5DFD5] dark:bg-slate-800/60">
+          <div className="flex items-center bg-[#E4DBCC]/60 p-0.5 rounded-lg border border-[#E5DFD5] dark:bg-slate-800/60">
             {levels.map((lvl) => (
               <button
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
                 className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-colors cursor-pointer ${
                   selectedLevel === lvl
-                    ? 'bg-white text-indigo-700 shadow-2xs dark:bg-[#151D2E] dark:text-indigo-300'
+                    ? 'bg-white text-indigo-700 shadow-2xs dark:bg-[#1B1915] dark:text-indigo-300'
                     : 'text-[#78716C] hover:text-[#1E1B18]'
                 }`}
               >
@@ -542,7 +499,7 @@ const JlptProgressView: React.FC = () => {
 
         <div className="space-y-2">
           {filteredDecks.length === 0 ? (
-            <div className="card-washi rounded-xl p-6 text-center text-xs text-[#78716C] border border-[#EFEAE2]">
+            <div className="card-washi rounded-xl p-6 text-center text-xs text-[#78716C] border border-[#E4DBCC]">
               {(t.progress as any).noDecks ? (t.progress as any).noDecks(selectedLevel) : `Belum ada dek untuk tingkat ${selectedLevel}.`}
             </div>
           ) : (
@@ -559,7 +516,7 @@ const JlptProgressView: React.FC = () => {
                 <div
                   key={dp.deck_id}
                   onClick={() => handleOpenDeckDetail(dp)}
-                  className="card-washi card-washi-hover rounded-xl p-3.5 border border-[#EFEAE2] hover:border-indigo-300 dark:hover:border-indigo-600 transition-all cursor-pointer space-y-2.5 group"
+                  className="card-washi card-washi-hover rounded-xl p-3.5 border border-[#E4DBCC] hover:border-indigo-300 dark:hover:border-indigo-600 transition-all cursor-pointer space-y-2.5 group"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
@@ -577,7 +534,7 @@ const JlptProgressView: React.FC = () => {
                   </div>
 
                   {/* Multi-segment SRS Progress Bar */}
-                  <div className="w-full bg-[#EFEAE2] h-1.5 rounded-full overflow-hidden flex dark:bg-slate-800/60">
+                  <div className="w-full bg-[#E4DBCC] h-1.5 rounded-full overflow-hidden flex dark:bg-slate-800/60">
                     <div
                       className="bg-emerald-500 h-full transition-all"
                       style={{ width: `${masteredPct}%` }}
@@ -624,10 +581,10 @@ const JlptProgressView: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#FAF8F5] dark:bg-[#121824] rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden border border-[#EFEAE2] dark:border-[#232F46] shadow-2xl animate-slide-up"
+            className="bg-[#F5F0E7] dark:bg-[#171511] rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden border border-[#E4DBCC] dark:border-[#2D2A23] shadow-2xl animate-slide-up"
           >
             {/* Header */}
-            <div className="p-4 border-b border-[#EFEAE2] dark:border-[#232F46] flex items-center justify-between bg-white dark:bg-[#151D2E]">
+            <div className="p-4 border-b border-[#E4DBCC] dark:border-[#2D2A23] flex items-center justify-between bg-white dark:bg-[#1B1915]">
               <div>
                 <h3 className="font-bold text-base font-mincho text-[#1E1B18] dark:text-white">
                   {t.progress.deckWordsDetailTitle
@@ -653,7 +610,7 @@ const JlptProgressView: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setSelectedDeckForDetail(null)}
-                  className="w-8 h-8 rounded-full bg-[#EFEAE2]/70 dark:bg-[#1E293B] hover:bg-[#E2DDD5] dark:hover:bg-[#28354D] text-[#57534E] dark:text-slate-300 flex items-center justify-center text-xs font-bold cursor-pointer transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#E4DBCC]/70 dark:bg-[#26231D] hover:bg-[#E2DDD5] dark:hover:bg-[#34302A] text-[#57534E] dark:text-slate-300 flex items-center justify-center text-xs font-bold cursor-pointer transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -682,7 +639,7 @@ const JlptProgressView: React.FC = () => {
                     <div
                       key={k.id}
                       onClick={() => setActiveKotobaForDetail(k)}
-                      className="card-washi rounded-xl p-3 border border-[#EFEAE2] dark:border-[#232F46] hover:border-indigo-300 dark:hover:border-indigo-600 cursor-pointer flex items-center justify-between transition-all group active:scale-[0.99]"
+                      className="card-washi rounded-xl p-3 border border-[#E4DBCC] dark:border-[#2D2A23] hover:border-indigo-300 dark:hover:border-indigo-600 cursor-pointer flex items-center justify-between transition-all group active:scale-[0.99]"
                     >
                       <div className="min-w-0 pr-2">
                         <div className="flex items-baseline space-x-2">

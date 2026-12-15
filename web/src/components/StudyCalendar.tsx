@@ -43,13 +43,13 @@ export const StudyCalendar: React.FC<Props> = ({
   const emptyDays = Array.from({ length: firstDay });
 
   return (
-    <div className="card-washi rounded-2xl overflow-hidden border border-[#EFEAE2] dark:border-[#232F46] dark:bg-[#151D2E]">
+    <div className="card-washi rounded-2xl overflow-hidden border border-[#E4DBCC] dark:border-[#2D2A23] dark:bg-[#1B1915]">
       {/* Calendar Header */}
-      <div className="px-4 sm:px-5 py-4 border-b border-[#EFEAE2] dark:border-[#232F46] bg-[#FAF8F5]/60 dark:bg-[#0B0F19]/60">
+      <div className="px-4 sm:px-5 py-4 border-b border-[#E4DBCC] dark:border-[#2D2A23] bg-[#F5F0E7]/60 dark:bg-[#12110E]/60">
         <div className="flex items-center justify-between">
           <button
             onClick={onPrevMonth}
-            className="w-8 h-8 rounded-full hover:bg-white dark:hover:bg-slate-800 text-[#78716C] dark:text-slate-400 hover:text-[#1E1B18] dark:hover:text-slate-100 flex items-center justify-center transition-colors border border-transparent hover:border-[#EFEAE2] dark:hover:border-slate-700 cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-white dark:hover:bg-slate-800 text-[#78716C] dark:text-slate-400 hover:text-[#1E1B18] dark:hover:text-slate-100 flex items-center justify-center transition-colors border border-transparent hover:border-[#E4DBCC] dark:hover:border-slate-700 cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -61,20 +61,20 @@ export const StudyCalendar: React.FC<Props> = ({
           </div>
           <button
             onClick={onNextMonth}
-            className="w-8 h-8 rounded-full hover:bg-white dark:hover:bg-slate-800 text-[#78716C] dark:text-slate-400 hover:text-[#1E1B18] dark:hover:text-slate-100 flex items-center justify-center transition-colors border border-transparent hover:border-[#EFEAE2] dark:hover:border-slate-700 cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-white dark:hover:bg-slate-800 text-[#78716C] dark:text-slate-400 hover:text-[#1E1B18] dark:hover:text-slate-100 flex items-center justify-center transition-colors border border-transparent hover:border-[#E4DBCC] dark:hover:border-slate-700 cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
         {/* 4 Summary Chips (2x2 on Mobile/Tablet to Prevent Overlap) */}
-        <div className={`grid grid-cols-2 ${countdownDays !== undefined ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-1.5 mt-3 pt-3 border-t border-[#EFEAE2]/60 dark:border-[#232F46] text-[11px]`}>
+        <div className={`grid grid-cols-2 ${countdownDays !== undefined ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-1.5 mt-3 pt-3 border-t border-[#E4DBCC]/60 dark:border-[#2D2A23] text-[11px]`}>
           <div className="flex items-center space-x-1.5 px-2 py-1.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/50 dark:border-amber-800/40 text-amber-900 dark:text-amber-300 min-w-0">
             <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
             <span className="font-semibold truncate">{t.calendar.streakChip(streak ?? 0)}</span>
           </div>
 
-          <div className="flex items-center space-x-1.5 px-2 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-slate-800/50 border border-[#EFEAE2] dark:border-slate-700/50 text-[#57534E] dark:text-slate-300 min-w-0">
+          <div className="flex items-center space-x-1.5 px-2 py-1.5 rounded-lg bg-[#F5F0E7] dark:bg-slate-800/50 border border-[#E4DBCC] dark:border-slate-700/50 text-[#57534E] dark:text-slate-300 min-w-0">
             <CalendarIcon className="w-3.5 h-3.5 text-[#78716C] dark:text-slate-400 shrink-0" />
             <span className="font-semibold truncate">{t.calendar.activeDaysChip(studiedDays)}</span>
           </div>
@@ -94,14 +94,14 @@ export const StudyCalendar: React.FC<Props> = ({
       </div>
 
       {/* Weekday Labels */}
-      <div className="grid grid-cols-7 border-b border-[#EFEAE2] dark:border-[#232F46] bg-[#FAF8F5]/30 dark:bg-[#0B0F19]/40 text-center py-2 text-[11px] font-bold text-[#A8A29E] dark:text-slate-400 uppercase tracking-wider">
+      <div className="grid grid-cols-7 border-b border-[#E4DBCC] dark:border-[#2D2A23] bg-[#F5F0E7]/30 dark:bg-[#12110E]/40 text-center py-2 text-[11px] font-bold text-[#A8A29E] dark:text-slate-400 uppercase tracking-wider">
         {t.calendar.daysShort.map((dayName, idx) => (
           <div key={idx}>{dayName}</div>
         ))}
       </div>
 
       {/* Days Grid */}
-      <div className="grid grid-cols-7 gap-1 p-2 bg-[#FAF8F5]/20 dark:bg-[#0B0F19]/20">
+      <div className="grid grid-cols-7 gap-1 p-2 bg-[#F5F0E7]/20 dark:bg-[#12110E]/20">
         {emptyDays.map((_, i) => (
           <div key={`empty-${i}`} className="min-h-[52px] rounded-xl bg-transparent" />
         ))}
@@ -141,7 +141,7 @@ export const StudyCalendar: React.FC<Props> = ({
                     : 'bg-indigo-50/60 dark:bg-indigo-950/25 border-indigo-100/80 dark:border-indigo-900/40 text-indigo-900 dark:text-indigo-300'
                   : isMissed
                   ? 'bg-rose-50/40 dark:bg-rose-950/25 border-rose-100 dark:border-rose-900/30 text-rose-700 dark:text-rose-400'
-                  : 'bg-white dark:bg-[#0B0F19]/70 border-[#EFEAE2]/60 dark:border-slate-800 text-[#78716C] dark:text-slate-400'
+                  : 'bg-white dark:bg-[#12110E]/70 border-[#E4DBCC]/60 dark:border-slate-800 text-[#78716C] dark:text-slate-400'
               }`}
             >
               <div className="flex items-center justify-between px-0.5">

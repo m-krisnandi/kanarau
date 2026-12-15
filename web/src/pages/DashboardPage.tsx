@@ -1,27 +1,12 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Sun,
-  Moon,
-  ChevronRight,
-  Flame,
-  Target,
-  Sparkles,
-  BookOpen,
-  Layers,
-  FileText,
-  Headphones,
-  TrendingUp,
-  Trophy,
-  Check,
-} from 'lucide-react';
+import { ChevronRight, MessageCircleQuestion, RotateCcw, Trophy, Check, ArrowRight } from 'lucide-react';
 import { useAuthStore } from '@/stores/authStore';
 import { useReviewStore } from '@/stores/reviewStore';
 import { useTranslation } from '@/stores/languageStore';
 import { reviewApi, progressApi, courseApi } from '@/services/api';
 import type { OverallStats, DayStats } from '@/types';
 import { useCourseStore } from '@/stores/courseStore';
-import { DailyFocusRoutineCard } from '@/components/DailyFocusRoutineCard';
 import { TanyaAiModal } from '@/components/TanyaAiModal';
 import { LeaderboardModal } from '@/components/LeaderboardModal';
 import { calculateUserLevel } from '@/utils/levelHelper';
@@ -31,13 +16,8 @@ import { CHOUKAI_QUESTIONS } from '@/data/choukaiData';
 import { formatLocalYMD } from '@/utils';
 import {
   getUserKey,
-  mergeDeckProgress,
-  mergeOverallStats,
-  mergeCalendarDays,
-  computeLocalStreak,
   computeTrackLocalStreak,
   getLocalDailyActivity,
-  getEffectiveUserXp,
   getTrackUserXp,
   mergeTrackDeckProgress,
   mergeTrackOverallStats,
@@ -396,613 +376,328 @@ export const DashboardPage: React.FC = () => {
     }
   };
 
+  const pick = (id: string, en: string, my: string) => (language === 'my' ? my : language === 'en' ? en : id);
+  const isJapanese = activeTrack === 'JA';
+  const day = cycleInfo.activeDay;
+  const isLastDay = day >= cycleInfo.maxDays;
+
+  const activeDeck = useMemo(
+    () => mergedDecks.find((d) => d.jlpt_level === (isJapanese ? level : activeLevel) && d.day_number === day),
+    [mergedDecks, isJapanese, level, activeLevel, day]
+  );
+  const deckProgress = Math.min(100, Math.round(activeDeck?.progress_percent || 0));
+  const dayProgress = isJapanese ? Math.round((cycleInfo.completedCount / 4) * 100) : cycleInfo.isDayFullyComplete ? 100 : deckProgress;
+  const deckTitle: string = activeDeck?.deck_name || activeDeck?.name || '';
+  const minutes = Math.max(5, Math.round((cycleInfo.targetWordsCount || 10) * 0.6));
+
   const quickLaunchLabel = useMemo(() => {
-    if (activeTrack !== 'JA') {
-      if (cycleInfo.isDayFullyComplete && cycleInfo.activeDay < cycleInfo.maxDays) {
-        const next = cycleInfo.activeDay + 1;
-        return language === 'my' ? `DAY ${next} သို့ ဆက်သွားရန် →` : language === 'en' ? `Continue to DAY ${next} →` : `Lanjut DAY ${next} →`;
-      }
-      if (language === 'my') {
-        return `DAY ${cycleInfo.activeDay} လေ့လာမှု စတင်ရန်`;
-      } else if (language === 'en') {
-        return `Start DAY ${cycleInfo.activeDay} Study`;
-      }
-      return `Mulai Belajar DAY ${cycleInfo.activeDay}`;
-    }
-    const pick = (id: string, en: string, my: string) => (language === 'my' ? my : language === 'en' ? en : id);
-    const day = cycleInfo.activeDay;
     if (cycleInfo.isDayFullyComplete) {
-      return day < cycleInfo.maxDays
-        ? pick(`Lanjut DAY ${day + 1} →`, `Continue to DAY ${day + 1} →`, `DAY ${day + 1} သို့ ဆက်သွားရန် →`)
-        : pick('Kurikulum Selesai ✓', 'Curriculum Complete ✓', 'သင်ရိုးညွှန်းတမ်း ပြီးဆုံးပါပြီ ✓');
+      return isLastDay
+        ? pick('Kurikulum selesai — lihat materi', 'Curriculum complete — browse lessons', 'သင်ရိုး ပြီးဆုံးပါပြီ')
+        : pick(`Lanjut ke hari ${day + 1}`, `Continue to day ${day + 1}`, `နေ့ ${day + 1} သို့ ဆက်သွားရန်`);
     }
-    if (!cycleInfo.isGoiDoneInCycle) {
-      return pick(`Mulai Goi DAY ${day}`, `Start Goi DAY ${day}`, `Goi DAY ${day} စတင်ရန်`);
+    if (!isJapanese) {
+      return deckProgress > 0
+        ? pick('Lanjutkan pelajaran', 'Continue lesson', 'သင်ခန်းစာ ဆက်လေ့လာရန်')
+        : pick('Mulai pelajaran', 'Start lesson', 'သင်ခန်းစာ စတင်ရန်');
     }
-    if (!cycleInfo.isBunpoDoneInCycle) {
-      return pick(`Lanjut Bunpo DAY ${day}`, `Continue Bunpo DAY ${day}`, `Bunpo DAY ${day} ဆက်လေ့လာရန်`);
+    if (!cycleInfo.isGoiDoneInCycle) return pick('Mulai kosakata', 'Start vocabulary', 'ဝေါဟာရ စတင်ရန်');
+    if (!cycleInfo.isBunpoDoneInCycle) return pick('Lanjut tata bahasa', 'Continue grammar', 'သဒ္ဒါ ဆက်လေ့လာရန်');
+    if (!cycleInfo.isDokkaiChoukaiDoneInCycle) return pick('Lanjut membaca / mendengar', 'Continue reading / listening', 'ဖတ်ခြင်း / နားထောင်ခြင်း');
+    return pick(`Ulang ${pendingCount} kartu`, `Review ${pendingCount} cards`, `ကတ် ${pendingCount} ခု ပြန်နွှေးရန်`);
+  }, [isJapanese, language, cycleInfo, pendingCount, deckProgress, isLastDay, day]);
+
+  const handlePrimary = () => {
+    if (cycleInfo.isDayFullyComplete && isLastDay) {
+      navigate('/belajar');
+      return;
     }
-    if (!cycleInfo.isDokkaiChoukaiDoneInCycle) {
-      return pick(`Lanjut Dokkai DAY ${day}`, `Continue Dokkai DAY ${day}`, `Dokkai DAY ${day} ဆက်လေ့လာရန်`);
-    }
-    if (pendingCount > 0) {
-      return `Review SRS (${pendingCount})`;
-    }
-    return pick(`DAY ${day} Tuntas ✓`, `DAY ${day} Complete ✓`, `DAY ${day} ပြီးဆုံးပါပြီ ✓`);
-  }, [activeTrack, language, cycleInfo, pendingCount]);
+    handleQuickLaunch();
+  };
 
   const weekDays = useMemo(() => {
     const today = new Date();
     const todayYMD = formatLocalYMD(today);
-
     const dayOfWeek = today.getDay(); // 0 is Sunday
     const mondayDiff = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
     const monday = new Date(today);
     monday.setDate(today.getDate() + mondayDiff);
-
     const labels = t.dashboard.weekDaysShort;
 
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date(monday);
       d.setDate(monday.getDate() + i);
       const dateYMD = formatLocalYMD(d);
-      const isToday = dateYMD === todayYMD;
-      const isPast = dateYMD < todayYMD;
       const isFuture = dateYMD > todayYMD;
-
       const statDay = calendarDays.find((cd) => cd.date === dateYMD);
-      // Strictly prevent future dates from showing studied = true
-      const hasStudied = !isFuture && Boolean(statDay?.studied);
-
       return {
         label: labels[i] || '',
         dayNum: d.getDate(),
         dateYMD,
-        isToday,
-        isPast,
+        isToday: dateYMD === todayYMD,
         isFuture,
-        hasStudied,
+        hasStudied: !isFuture && Boolean(statDay?.studied),
       };
     });
   }, [calendarDays, t.dashboard.weekDaysShort]);
 
+  const studiedThisWeek = weekDays.filter((d) => d.hasStudied).length;
+  const firstName = ((user?.name || (user?.email ? user.email.split('@')[0] : '')) || '').trim().split(/\s+/)[0] || pick('Pelajar', 'Learner', 'ကျောင်းသား');
+  const hour = new Date().getHours();
+  const greetingWord =
+    language === 'my'
+      ? 'မင်္ဂလာပါ'
+      : language === 'en'
+      ? hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
+      : hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
+  // Browsers ship no Burmese date names, so format that one by hand
+  const now = new Date();
+  const dateLabel =
+    language === 'my'
+      ? `${['တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'][now.getDay()]}၊ ${
+          ['ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်', 'ဇူလိုင်', 'ဩဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ'][now.getMonth()]
+        } ${now.getDate()}`
+      : new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'id-ID', { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+  const courseLabel = isJapanese ? `JLPT ${level}` : levelLabel;
+
+  // Japanese days bundle four parts; show them as a checklist inside the "today" block
+  const jaSteps = [
+    {
+      key: 'goi',
+      label: pick('Kosakata', 'Vocabulary', 'ဝေါဟာရ'),
+      hint: t.dashboard.goiDescShort(cycleInfo.targetWordsCount),
+      done: cycleInfo.isGoiDoneInCycle,
+      go: () => navigate(cycleInfo.isGoiDoneInCycle ? '/belajar?tab=goi' : `/study-session/${cycleInfo.activeDeckId}`),
+    },
+    {
+      key: 'bunpo',
+      label: pick('Tata bahasa', 'Grammar', 'သဒ္ဒါ'),
+      hint: t.dashboard.bunpoDescShort(level),
+      done: cycleInfo.isBunpoDoneInCycle,
+      go: () => navigate('/belajar?tab=bunpo'),
+    },
+    {
+      key: 'dokkai',
+      label: pick('Membaca / mendengar', 'Reading / listening', 'ဖတ်ခြင်း / နားထောင်ခြင်း'),
+      hint: t.dashboard.practicePendingShort(level),
+      done: cycleInfo.isDokkaiChoukaiDoneInCycle,
+      go: () => navigate(cycleInfo.isDokkaiDoneInCycle ? '/belajar?tab=choukai' : '/belajar?tab=dokkai'),
+    },
+    {
+      key: 'review',
+      label: pick('Ulang kartu', 'Review cards', 'ကတ်များ ပြန်နွှေး'),
+      hint: pendingCount > 0 ? t.dashboard.srsPendingShort(pendingCount) : t.dashboard.srsUpToDateShort,
+      done: cycleInfo.isReviewDoneInCycle,
+      go: () => navigate('/review'),
+    },
+  ];
+  const currentStepIndex = jaSteps.findIndex((s) => !s.done);
+
+  const secondaryRows = [
+    {
+      key: 'review',
+      icon: RotateCcw,
+      title: pick('Ulang kartu', 'Review cards', 'ကတ်များ ပြန်နွှေး'),
+      meta:
+        pendingCount > 0
+          ? pick(`${pendingCount} kartu menunggu`, `${pendingCount} cards due`, `ကတ် ${pendingCount} ခု စောင့်နေသည်`)
+          : pick('Semua sudah diulang', 'All caught up', 'အားလုံး ပြီးပါပြီ'),
+      emphasis: pendingCount > 0,
+      onClick: () => navigate('/review'),
+      hidden: isJapanese,
+    },
+    {
+      key: 'tutor',
+      icon: MessageCircleQuestion,
+      title: pick('Tanya tutor', 'Ask the tutor', 'ဆရာကို မေးရန်'),
+      meta: pick('Minta penjelasan kata atau kalimat', 'Get a word or sentence explained', 'စကားလုံး သို့မဟုတ် စာကြောင်း ရှင်းပြချက်'),
+      emphasis: false,
+      onClick: () => setAiModalOpen(true),
+      hidden: false,
+    },
+    {
+      key: 'rank',
+      icon: Trophy,
+      title: pick('Peringkat', 'Leaderboard', 'အဆင့်စာရင်း'),
+      meta: `Lv. ${userLvl.level} · ${userLvl.totalXp} XP`,
+      emphasis: false,
+      onClick: () => setLeaderboardOpen(true),
+      hidden: false,
+    },
+  ].filter((r) => !r.hidden);
+
   return (
     <>
-      <div className="space-y-2 sm:space-y-2.5 pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] max-w-md mx-auto w-full">
-        {/* Authentic Welcoming Dashboard Header */}
-        <div className="card-washi rounded-2xl p-2.5 sm:p-3 border border-[#EFEAE2] dark:border-[#232F46] relative overflow-hidden bg-gradient-to-br from-white via-white to-indigo-50/20 dark:from-[#151D2E] dark:via-[#151D2E] dark:to-indigo-950/30 shadow-xs">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => setModalOpen(true)}
-                className="text-[10px] sm:text-[11px] font-extrabold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800/60 px-2 sm:px-2.5 py-0.5 rounded-full border border-indigo-100/80 cursor-pointer hover:bg-indigo-100 transition-colors flex items-center space-x-1"
-                title="Ganti Program Belajar"
-              >
-                <span>{targetLanguage === 'id' ? '🇮🇩' : targetLanguage === 'my' ? '🇲🇲' : targetLanguage === 'en' ? '🇬🇧' : '🇯🇵'}</span>
-                <span>{activeTrack === 'JA' ? `${t.common.level} ${level}` : levelLabel}</span>
-              </button>
-              <span className="text-[10px] sm:text-[11px] text-[#78716C] dark:text-slate-400 flex items-center space-x-1">
-                <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                <span>{t.dashboard.streak(currentStreak)}</span>
-              </span>
-              {/* Gamification User Level Badge */}
-              <button
-                type="button"
-                onClick={() => setLeaderboardOpen(true)}
-                className="inline-flex items-center space-x-1 text-[10px] sm:text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/70 px-2 py-0.5 rounded-full border border-amber-200/80 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors shadow-2xs cursor-pointer active:scale-95"
-                title={`${userLvl.title} (${userLvl.totalXp} XP)`}
-              >
-                <Trophy className="w-3 h-3 text-amber-500 fill-amber-400" />
-                <span>Lv. {userLvl.level}</span>
-                <span className="text-[9px] opacity-75 font-normal">({userLvl.totalXp} XP)</span>
-              </button>
-            </div>
+      <div className="pt-5 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] max-w-md mx-auto w-full space-y-8">
+        {/* Greeting */}
+        <header className="animate-rise">
+          <p className="eyebrow">{dateLabel}</p>
+          <h1 className="font-display text-[2rem] leading-[1.1] font-medium text-ink dark:text-[#F1ECE2] mt-1.5">
+            {greetingWord}, <span className="marker">{firstName}</span>.
+          </h1>
+          <p className="text-sm text-muted dark:text-[#A8A091] mt-2">
+            {courseLabel}
+            {' · '}
+            {currentStreak > 0
+              ? pick(`${currentStreak} hari beruntun`, `${currentStreak}-day streak`, `${currentStreak} ရက် ဆက်တိုက်`)
+              : pick('Mulai streak hari ini', 'Start a streak today', 'ယနေ့ စတင်လိုက်ပါ')}
+            {isJapanese && (
+              <>
+                {' · '}
+                {pick(`JLPT ${countdownDays} hari lagi`, `JLPT in ${countdownDays} days`, `JLPT ${countdownDays} ရက်အလို`)}
+              </>
+            )}
+          </p>
+        </header>
 
-            {activeTrack === 'JA' ? (
-              <div className="text-right shrink-0">
-                <span className="text-[9px] sm:text-[10px] font-bold text-amber-800 bg-amber-50 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800/60 px-2 sm:px-2.5 py-0.5 rounded-lg border border-amber-200 block shadow-2xs">
-                  {t.dashboard.countdown(countdownDays)}
-                </span>
-              </div>
-            ) : null}
-          </div>
-
-          <div className="mt-1.5 flex items-baseline justify-between">
-            <h1 className="text-sm sm:text-base font-bold font-mincho text-[#1E1B18] dark:text-slate-100 tracking-tight truncate">
-              {t.dashboard.greeting((user?.name || (user?.email ? user.email.split('@')[0] : '')) || 'Pembelajar')}
-            </h1>
-            <p className="text-[11px] sm:text-xs text-[#78716C] dark:text-slate-400 shrink-0 ml-2">
-              {t.dashboard.focusPrefix} <strong className="text-[#1E1B18] dark:text-slate-100 font-bold">DAY {cycleInfo.activeDay} {activeTrack === 'JA' ? level : levelLabel}</strong>
-            </p>
-          </div>
-
-          {/* Quick Launch Strip */}
-          <div className="mt-1.5 pt-1.5 border-t border-[#F2ECE3] dark:border-[#232F46] flex items-center justify-between">
-            <div className="flex items-center space-x-1.5 text-[11px] sm:text-xs text-[#57534E] dark:text-slate-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{t.dashboard.todayTarget(cycleInfo.targetWordsCount)}</span>
-            </div>
-            <button
-              onClick={handleQuickLaunch}
-              className="flex items-center space-x-1 text-[11px] sm:text-xs font-bold text-indigo-700 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors cursor-pointer active:scale-95 py-0.5"
-            >
-              <span>{quickLaunchLabel}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-
-        {/* 30-Minute Daily Focus Routine Card */}
-        <DailyFocusRoutineCard
-          onStartStudy={handleQuickLaunch}
-          onOpenAi={() => setAiModalOpen(true)}
-          onOpenCourseModal={() => setModalOpen(true)}
-        />
-
-        {/* Pola 2 Sesi Harian & 4 Pilar Ujian (Exclusively for Japanese JLPT track) */}
-        {activeTrack === 'JA' && (
-          <>
-            <div className="card-washi rounded-2xl p-2.5 sm:p-3 border border-indigo-200/90 dark:border-indigo-900/60 bg-gradient-to-br from-indigo-50/40 via-white to-amber-50/20 dark:from-[#151D2E] dark:via-[#151D2E] dark:to-slate-900 shadow-xs space-y-1.5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-1.5 min-w-0">
-              <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
-                <Target className="w-3 h-3 fill-white" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-bold text-xs sm:text-sm text-[#1E1B18] dark:text-slate-100 font-mincho leading-tight truncate">
-                  {t.dashboard.routineTitle}
-                </h3>
-                <p className="text-[9px] sm:text-[10px] text-indigo-700 dark:text-indigo-300 font-medium leading-tight truncate">
-                  {t.dashboard.packageCycleSub(cycleInfo.activeDay, cycleInfo.completedCount)}
-                </p>
-              </div>
-            </div>
-            <span className={`text-[8px] sm:text-[9px] font-bold px-2 py-0.5 rounded-full border shrink-0 ml-1 ${
-              cycleInfo.isDayFullyComplete
-                ? 'text-emerald-700 bg-emerald-50 border-emerald-200 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60'
-                : 'text-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800/60 border-indigo-200'
-            }`}>
-              {cycleInfo.isDayFullyComplete ? t.dashboard.packageCompleteBadge(cycleInfo.activeDay) : `DAY ${cycleInfo.activeDay}`}
-            </span>
-          </div>
-
-          {/* Celebratory Banner if package completed or prev day finished today */}
-          {cycleInfo.isDayFullyComplete ? (
-            <div className="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-between shadow-2xs">
-              <span className="text-[10px] sm:text-[11px] font-bold text-emerald-800 dark:text-emerald-200">
-                {t.dashboard.cycleCelebration(cycleInfo.activeDay)}
-              </span>
-              {cycleInfo.activeDay < cycleInfo.maxDays ? (
-                <button
-                  onClick={() => advanceToNextDay(cycleInfo.activeDay)}
-                  className="text-[9px] font-extrabold text-emerald-900 bg-emerald-200/90 hover:bg-emerald-300 px-2 py-0.5 rounded-md cursor-pointer transition-colors shrink-0 ml-2"
-                >
-                  Mulai DAY {cycleInfo.activeDay + 1} →
-                </button>
-              ) : (
-                <button
-                  onClick={() => navigate('/belajar')}
-                  className="text-[9px] font-extrabold text-emerald-900 bg-emerald-200/90 hover:bg-emerald-300 px-2 py-0.5 rounded-md cursor-pointer transition-colors shrink-0 ml-2"
-                >
-                  Lihat Semua
-                </button>
-              )}
-            </div>
-          ) : cycleInfo.isPrevDayCompleted && cycleInfo.prevDay ? (
-            <div className="px-2.5 py-1 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/40 text-[9.5px] font-semibold text-emerald-800 dark:text-emerald-300 shadow-2xs">
-              {t.dashboard.cycleCelebration(cycleInfo.prevDay)}
-            </div>
-          ) : null}
-
-          <div className="grid grid-cols-2 gap-2 sm:gap-2.5 pt-0.5">
-            {/* BLOK 1: SESI PAGI (Input Materi Baru) */}
-            <div className="p-1.5 sm:p-2 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 space-y-1 flex flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-1 text-amber-900 dark:text-amber-300 font-bold text-[10px] sm:text-xs min-w-0">
-                  <Sun className="w-3 h-3 text-amber-600 dark:text-amber-400 fill-amber-500 shrink-0" />
-                  <span className="truncate">{t.dashboard.morningShort}</span>
-                </div>
-                <span className="text-[8px] font-bold text-amber-800 bg-white dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800/60 px-1 py-0.2 rounded border border-amber-200 shrink-0">
-                  {t.dashboard.morningTag}
-                </span>
-              </div>
-
-              <div className="space-y-1">
-                <div
-                  onClick={() => navigate(cycleInfo.isGoiDoneInCycle ? '/belajar?tab=goi' : (cycleInfo.activeDeckId ? `/study-session/${cycleInfo.activeDeckId}` : '/belajar?tab=goi'))}
-                  className={`p-1.5 sm:p-2 rounded-lg border cursor-pointer transition-all flex items-center justify-between shadow-2xs group active:scale-95 ${
-                    cycleInfo.isGoiDoneInCycle
-                      ? 'bg-emerald-50/80 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800/60'
-                      : 'bg-white dark:bg-[#0B0F19] border-amber-100 dark:border-slate-800 hover:border-amber-300 dark:hover:border-amber-500/50'
-                  }`}
-                >
-                  <div className="flex items-center space-x-1.5 min-w-0">
-                    <span
-                      className={`w-4 h-4 rounded text-[8px] sm:text-[9px] font-bold flex items-center justify-center shrink-0 ${
-                        cycleInfo.isGoiDoneInCycle
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-amber-100 dark:bg-amber-950 dark:text-amber-400 text-amber-800'
-                      }`}
-                    >
-                      {cycleInfo.isGoiDoneInCycle ? '✓' : '1'}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center space-x-1">
-                        <p
-                          className={`font-bold text-[10px] sm:text-[11px] truncate ${
-                            cycleInfo.isGoiDoneInCycle
-                              ? 'text-emerald-900 dark:text-emerald-200'
-                              : 'text-[#1E1B18] dark:text-slate-100'
-                          }`}
-                        >
-                          語彙 Goi: D{cycleInfo.activeDay}
-                        </p>
-                        {cycleInfo.isGoiDoneInCycle && (
-                          <span className="text-[7.5px] font-extrabold text-emerald-800 bg-emerald-100 dark:bg-emerald-900/80 dark:text-emerald-300 px-1 py-0.2 rounded shrink-0">
-                            ✓ {t.dashboard.practiceDoneShort || 'Selesai'}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[8px] sm:text-[9px] text-[#78716C] dark:text-slate-400 truncate">
-                        {cycleInfo.isGoiDoneInCycle ? (language === 'my' ? `✓ စကားလုံး ${cycleInfo.targetWordsCount} လုံး ပြီးပါပြီ` : language === 'en' ? `✓ ${cycleInfo.targetWordsCount} words done` : `✓ ${cycleInfo.targetWordsCount} kata tuntas`) : t.dashboard.goiDescShort(cycleInfo.targetWordsCount)}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight
-                    className={`w-3 h-3 shrink-0 transition-colors ${
-                      cycleInfo.isGoiDoneInCycle
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-stone-400 dark:text-slate-500 group-hover:text-amber-700 dark:group-hover:text-amber-400'
-                    }`}
-                  />
-                </div>
-
-                <div
-                  onClick={() => navigate('/belajar?tab=bunpo')}
-                  className={`p-1.5 sm:p-2 rounded-lg border cursor-pointer transition-all flex items-center justify-between shadow-2xs group active:scale-95 ${
-                    cycleInfo.isBunpoDoneInCycle
-                      ? 'bg-emerald-50/80 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800/60'
-                      : 'bg-white dark:bg-[#0B0F19] border-amber-100 dark:border-slate-800 hover:border-amber-300 dark:hover:border-amber-500/50'
-                  }`}
-                >
-                  <div className="flex items-center space-x-1.5 min-w-0">
-                    <span
-                      className={`w-4 h-4 rounded text-[8px] sm:text-[9px] font-bold flex items-center justify-center shrink-0 ${
-                        cycleInfo.isBunpoDoneInCycle
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-amber-100 dark:bg-amber-950 dark:text-amber-400 text-amber-800'
-                      }`}
-                    >
-                      {cycleInfo.isBunpoDoneInCycle ? '✓' : '2'}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center space-x-1">
-                        <p
-                          className={`font-bold text-[10px] sm:text-[11px] truncate ${
-                            cycleInfo.isBunpoDoneInCycle
-                              ? 'text-emerald-900 dark:text-emerald-200'
-                              : 'text-[#1E1B18] dark:text-slate-100'
-                          }`}
-                        >
-                          文法 Bunpo ★: D{cycleInfo.activeDay}
-                        </p>
-                        {cycleInfo.isBunpoDoneInCycle && (
-                          <span className="text-[7.5px] font-extrabold text-emerald-800 bg-emerald-100 dark:bg-emerald-900/80 dark:text-emerald-300 px-1 py-0.2 rounded shrink-0">
-                            ✓ {t.dashboard.practiceDoneShort || 'Selesai'}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[8px] sm:text-[9px] text-[#78716C] dark:text-slate-400 truncate">
-                        {cycleInfo.isBunpoDoneInCycle ? '✓ Pola kalimat tuntas' : t.dashboard.bunpoDescShort(level)}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight
-                    className={`w-3 h-3 shrink-0 transition-colors ${
-                      cycleInfo.isBunpoDoneInCycle
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-stone-400 dark:text-slate-500 group-hover:text-amber-700 dark:group-hover:text-amber-400'
-                    }`}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* BLOK 2: SESI MALAM (Aplikasi & Review) */}
-            <div className="p-1.5 sm:p-2 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-800/40 space-y-1 flex flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-1 text-indigo-900 dark:text-indigo-300 font-bold text-[10px] sm:text-xs min-w-0">
-                  <Moon className="w-3 h-3 text-indigo-600 dark:text-indigo-400 fill-indigo-500 shrink-0" />
-                  <span className="truncate">{t.dashboard.nightShort}</span>
-                </div>
-                <span className="text-[8px] font-bold text-indigo-800 bg-white dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800/60 px-1 py-0.2 rounded border border-indigo-200 shrink-0">
-                  {t.dashboard.nightTag}
-                </span>
-              </div>
-
-              <div className="space-y-1">
-                <div
-                  onClick={() => navigate(cycleInfo.isDokkaiDoneInCycle ? '/belajar?tab=choukai' : '/belajar?tab=dokkai')}
-                  className={`p-1.5 sm:p-2 rounded-lg border cursor-pointer transition-all flex items-center justify-between shadow-2xs group active:scale-95 ${
-                    cycleInfo.isDokkaiChoukaiDoneInCycle
-                      ? 'bg-emerald-50/80 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800/60'
-                      : 'bg-white dark:bg-[#0B0F19] border-indigo-100 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/50'
-                  }`}
-                >
-                  <div className="flex items-center space-x-1.5 min-w-0">
-                    <span
-                      className={`w-4 h-4 rounded text-[8px] sm:text-[9px] font-bold flex items-center justify-center shrink-0 ${
-                        cycleInfo.isDokkaiChoukaiDoneInCycle
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-400'
-                      }`}
-                    >
-                      {cycleInfo.isDokkaiChoukaiDoneInCycle ? '✓' : '3'}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center space-x-1">
-                        <p
-                          className={`font-bold text-[10px] sm:text-[11px] truncate ${
-                            cycleInfo.isDokkaiChoukaiDoneInCycle
-                              ? 'text-emerald-900 dark:text-emerald-200'
-                              : 'text-[#1E1B18] dark:text-slate-100'
-                          }`}
-                        >
-                          読解 / 聴解: D{cycleInfo.activeDay}
-                        </p>
-                        {cycleInfo.isDokkaiChoukaiDoneInCycle && (
-                          <span className="text-[7.5px] font-extrabold text-emerald-800 bg-emerald-100 dark:bg-emerald-900/80 dark:text-emerald-300 px-1 py-0.2 rounded shrink-0">
-                            ✓ {t.dashboard.practiceDoneShort || 'Selesai'}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[8px] sm:text-[9px] text-[#78716C] dark:text-slate-400 truncate">
-                        {cycleInfo.isDokkaiChoukaiDoneInCycle
-                          ? (cycleInfo.isDokkaiDoneInCycle && cycleInfo.isChoukaiDoneInCycle ? '✓ Dokkai & Choukai tuntas' : '✓ 1 Latihan tuntas')
-                          : t.dashboard.practicePendingShort(level)}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight className={`w-3 h-3 shrink-0 transition-colors ${
-                    cycleInfo.isDokkaiChoukaiDoneInCycle
-                      ? 'text-emerald-600 dark:text-emerald-400'
-                      : 'text-stone-400 dark:text-slate-500 group-hover:text-indigo-700 dark:group-hover:text-indigo-400'
-                  }`} />
-                </div>
-
-                <div
-                  onClick={() => navigate('/review')}
-                  className={`p-1.5 sm:p-2 rounded-lg border cursor-pointer transition-all flex items-center justify-between shadow-2xs group active:scale-95 ${
-                    pendingCount > 0
-                      ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700/70 ring-1 ring-amber-200 dark:ring-amber-800/40'
-                      : cycleInfo.isReviewDoneInCycle
-                      ? 'bg-emerald-50/80 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-800/60'
-                      : 'bg-white dark:bg-[#0B0F19] border-indigo-100 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/50'
-                  }`}
-                >
-                  <div className="flex items-center space-x-1.5 min-w-0">
-                    <span
-                      className={`w-4 h-4 rounded text-[8px] sm:text-[9px] font-bold flex items-center justify-center shrink-0 ${
-                        pendingCount > 0
-                          ? 'bg-amber-500 text-white animate-pulse'
-                          : cycleInfo.isReviewDoneInCycle
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-400'
-                      }`}
-                    >
-                      {pendingCount > 0 ? '4' : (cycleInfo.isReviewDoneInCycle ? '✓' : '4')}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center space-x-1">
-                        <p
-                          className={`font-bold text-[10px] sm:text-[11px] truncate ${
-                            cycleInfo.isReviewDoneInCycle && pendingCount === 0
-                              ? 'text-emerald-900 dark:text-emerald-200'
-                              : 'text-[#1E1B18] dark:text-slate-100'
-                          }`}
-                        >
-                          {t.common.reviewSrs}
-                        </p>
-                        {pendingCount > 0 ? (
-                          <span className="text-[8px] font-extrabold text-amber-800 bg-amber-100 dark:bg-amber-900/80 dark:text-amber-200 px-1 rounded-full border border-amber-300 shrink-0">
-                            {pendingCount}
-                          </span>
-                        ) : cycleInfo.isReviewDoneInCycle ? (
-                          <span className="text-[7.5px] font-extrabold text-emerald-800 bg-emerald-100 dark:bg-emerald-900/80 dark:text-emerald-300 px-1 py-0.2 rounded shrink-0">
-                            ✓ {t.dashboard.practiceDoneShort || 'Selesai'}
-                          </span>
-                        ) : (
-                          <span className="text-[7.5px] font-semibold text-slate-500 bg-slate-100 dark:bg-slate-800 dark:text-slate-400 px-1 py-0.2 rounded shrink-0">
-                            {t.dashboard.srsUpToDateShort}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[8px] sm:text-[9px] text-[#78716C] dark:text-slate-400 truncate">
-                        {pendingCount > 0
-                          ? t.dashboard.srsPendingShort(pendingCount)
-                          : cycleInfo.isReviewDoneInCycle
-                          ? (language === 'my' ? '✓ ကတ်အားလုံး ပြီးစီးပါပြီ' : language === 'en' ? '✓ All cards up to date' : '✓ Semua kartu up to date')
-                          : t.dashboard.srsUpToDateShort}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight
-                    className={`w-3 h-3 shrink-0 transition-colors ${
-                      cycleInfo.isReviewDoneInCycle && pendingCount === 0
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-stone-400 dark:text-slate-500 group-hover:text-indigo-700 dark:group-hover:text-indigo-400'
-                    }`}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 4 Pilar Ujian JLPT Strip (Quick Category Launcher) */}
-        <div className="card-washi rounded-2xl p-2 sm:p-2.5 border border-[#EFEAE2] dark:border-[#232F46] bg-white dark:bg-[#151D2E] shadow-2xs space-y-1.5">
-          <div className="flex items-center justify-between px-0.5">
-            <span className="text-[10px] sm:text-[11px] font-bold text-[#A8A29E] dark:text-slate-400 uppercase tracking-wider font-mincho">
-              {t.dashboard.pillarsTitle(level)}
-            </span>
-            <span className="text-[8px] sm:text-[9px] font-bold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800/60 px-2.5 py-0.5 rounded-full border border-indigo-100">
-              {t.dashboard.pillarsBadge}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-2 pt-0.5">
-            <button
-              onClick={() => navigate('/belajar?tab=goi')}
-              className="py-1.5 px-1 sm:py-2 rounded-xl bg-[#FAF8F5] dark:bg-[#0B0F19] hover:bg-indigo-50/60 dark:hover:bg-indigo-950/30 border border-[#EFEAE2] dark:border-slate-800 hover:border-indigo-200 dark:hover:border-indigo-500/40 transition-all text-center flex flex-col items-center justify-center space-y-1 active:scale-95 shadow-2xs cursor-pointer"
-            >
-              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              </div>
-              <span className="text-[9px] sm:text-[10px] font-bold text-[#1E1B18] dark:text-slate-200 tracking-tight">
-                {t.dashboard.pillarGoi}
-              </span>
-            </button>
-
-            <button
-              onClick={() => navigate('/belajar?tab=bunpo')}
-              className="py-1.5 px-1 sm:py-2 rounded-xl bg-[#FAF8F5] dark:bg-[#0B0F19] hover:bg-indigo-50/60 dark:hover:bg-indigo-950/30 border border-[#EFEAE2] dark:border-slate-800 hover:border-indigo-200 dark:hover:border-indigo-500/40 transition-all text-center flex flex-col items-center justify-center space-y-1 active:scale-95 shadow-2xs cursor-pointer"
-            >
-              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              </div>
-              <span className="text-[9px] sm:text-[10px] font-bold text-[#1E1B18] dark:text-slate-200 tracking-tight">
-                {t.dashboard.pillarBunpo}
-              </span>
-            </button>
-
-            <button
-              onClick={() => navigate('/belajar?tab=dokkai')}
-              className="py-1.5 px-1 sm:py-2 rounded-xl bg-[#FAF8F5] dark:bg-[#0B0F19] hover:bg-emerald-50/60 dark:hover:bg-emerald-950/30 border border-[#EFEAE2] dark:border-slate-800 hover:border-emerald-200 dark:hover:border-emerald-500/40 transition-all text-center flex flex-col items-center justify-center space-y-1 active:scale-95 shadow-2xs cursor-pointer"
-            >
-              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              </div>
-              <span className="text-[9px] sm:text-[10px] font-bold text-[#1E1B18] dark:text-slate-200 tracking-tight">
-                {t.dashboard.pillarDokkai}
-              </span>
-            </button>
-
-            <button
-              onClick={() => navigate('/belajar?tab=choukai')}
-              className="py-1.5 px-1 sm:py-2 rounded-xl bg-[#FAF8F5] dark:bg-[#0B0F19] hover:bg-violet-50/60 dark:hover:bg-violet-950/30 border border-[#EFEAE2] dark:border-slate-800 hover:border-violet-200 dark:hover:border-violet-500/40 transition-all text-center flex flex-col items-center justify-center space-y-1 active:scale-95 shadow-2xs cursor-pointer"
-            >
-              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-violet-50 dark:bg-violet-950/80 text-violet-600 dark:text-violet-400 flex items-center justify-center">
-                <Headphones className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              </div>
-              <span className="text-[9px] sm:text-[10px] font-bold text-[#1E1B18] dark:text-slate-200 tracking-tight">
-                {t.dashboard.pillarChoukai}
-              </span>
-            </button>
-          </div>
-        </div>
-      </>
-    )}
-
-    {/* 5. Aktivitas Belajar Minggu Ini & Ringkasan Progres */}
-        <div
-          onClick={() => navigate('/progress')}
-          className="card-washi rounded-2xl p-2.5 sm:p-3 border border-[#EFEAE2] dark:border-[#232F46] bg-white dark:bg-[#151D2E] shadow-2xs space-y-1.5 cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-600/50 transition-all group active:scale-98"
+        {/* Today: the one thing to do */}
+        <section
+          className="rounded-2xl bg-surface dark:bg-[#1B1915] border border-[#E4DBCC] dark:border-[#2D2A23] p-5 animate-rise [animation-delay:60ms]"
+          aria-labelledby="today-title"
         >
-          <div className="flex items-center justify-between px-0.5">
-            <div className="flex items-center space-x-1.5">
-              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-500 text-amber-500" />
-              </div>
-              <span className="text-[10px] sm:text-[11px] font-bold text-[#1E1B18] dark:text-slate-100 font-mincho">
-                {t.dashboard.weeklyActivityTitle}
-              </span>
-            </div>
-            <div className="flex items-center space-x-0.5 text-[9px] sm:text-[10px] text-indigo-600 dark:text-indigo-400 font-bold group-hover:translate-x-0.5 transition-transform">
-              <span>{t.dashboard.detailLink}</span>
-              <ChevronRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-            </div>
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="eyebrow">
+              {pick('Hari ini', 'Today', 'ယနေ့')} · {pick('Hari', 'Day', 'နေ့')} {day}
+              <span className="font-normal normal-case tracking-normal"> / {cycleInfo.maxDays}</span>
+            </p>
+            <span className="text-xs font-semibold tabular-nums text-muted dark:text-[#A8A091]">{dayProgress}%</span>
           </div>
 
-          {/* 7-Day Streak Pills */}
-          <div className="grid grid-cols-7 gap-1 pt-0.5">
-            {weekDays.map((day) => (
-              <div
-                key={day.dateYMD}
-                className={`flex flex-col items-center py-1.5 px-0.5 rounded-xl border text-center transition-all ${
-                  day.isToday
-                    ? day.hasStudied
-                      ? 'ring-1.5 ring-amber-500 border-amber-400 bg-amber-50/80 dark:bg-amber-950/60 font-bold'
-                      : 'ring-1.5 ring-indigo-500 border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/50 font-bold'
-                    : day.hasStudied
-                    ? 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200/80 dark:border-amber-800/50'
-                    : 'bg-stone-50/60 dark:bg-[#0B0F19] border-stone-200/60 dark:border-slate-800 opacity-70'
-                }`}
-              >
-                <span className="text-[8px] sm:text-[9px] font-medium text-stone-500 dark:text-slate-400 truncate w-full">
-                  {day.label}
-                </span>
-                <div className="my-0.5 flex items-center justify-center h-3.5">
-                  {day.hasStudied ? (
-                    <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-500 fill-amber-500" />
-                  ) : day.isToday ? (
-                    <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-indigo-500 animate-pulse" />
-                  ) : (
-                    <span className={`w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full ${day.isFuture ? 'bg-stone-200 dark:bg-slate-700' : 'bg-stone-300 dark:bg-slate-600'}`} />
-                  )}
-                </div>
+          <h2 id="today-title" className="font-display text-[1.625rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-2">
+            {cycleInfo.isDayFullyComplete
+              ? pick(`Hari ${day} selesai.`, `Day ${day} done.`, `နေ့ ${day} ပြီးပါပြီ။`)
+              : isJapanese
+              ? pick('Empat langkah hari ini', 'Four steps for today', 'ယနေ့အတွက် အဆင့် ၄ ဆင့်')
+              : deckTitle || pick(`Pelajaran hari ${day}`, `Day ${day} lesson`, `နေ့ ${day} သင်ခန်းစာ`)}
+          </h2>
+          <p className="text-sm text-muted dark:text-[#A8A091] mt-1">
+            {cycleInfo.isDayFullyComplete
+              ? pick('Bagus. Istirahat, atau lanjut kalau masih semangat.', 'Nice work. Rest, or keep going while you have the energy.', 'ကောင်းပါတယ်။ အနားယူပါ သို့မဟုတ် ဆက်လေ့လာပါ။')
+              : isJapanese
+              ? pick(`4 bagian · sekitar 30 menit`, `4 parts · about 30 minutes`, `အပိုင်း ၄ ပိုင်း · မိနစ် ၃၀ ခန့်`)
+              : pick(
+                  `${cycleInfo.targetWordsCount} kata & kalimat · sekitar ${minutes} menit`,
+                  `${cycleInfo.targetWordsCount} words & phrases · about ${minutes} min`,
+                  `စကားလုံး ${cycleInfo.targetWordsCount} လုံး · မိနစ် ${minutes} ခန့်`
+                )}
+          </p>
+
+          <div className="mt-4 h-1.5 rounded-full bg-[#ECE4D6] dark:bg-[#26231D] overflow-hidden" role="progressbar" aria-valuenow={dayProgress} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full rounded-full bg-amber-400 transition-[width] duration-700 ease-out" style={{ width: `${dayProgress}%` }} />
+          </div>
+
+          {isJapanese && (
+            <ol className="mt-4 -mx-1">
+              {jaSteps.map((step, i) => {
+                const isCurrent = i === currentStepIndex;
+                return (
+                  <li key={step.key}>
+                    <button
+                      type="button"
+                      onClick={step.go}
+                      className="w-full flex items-center gap-3 px-1 py-2 rounded-lg text-left hover:bg-[#F5F0E7] dark:hover:bg-[#26231D] transition-colors"
+                    >
+                      <span
+                        className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                          step.done
+                            ? 'bg-emerald-600 text-white'
+                            : isCurrent
+                            ? 'border-2 border-indigo-700 text-indigo-700 dark:border-indigo-300 dark:text-indigo-300'
+                            : 'border border-[#CFC3AF] dark:border-[#4A443A] text-muted'
+                        }`}
+                      >
+                        {step.done ? <Check className="w-3.5 h-3.5" strokeWidth={3} /> : i + 1}
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className={`block text-sm ${step.done ? 'text-muted line-through decoration-[#CFC3AF]' : 'text-ink dark:text-[#F1ECE2]'} ${isCurrent ? 'font-semibold' : 'font-medium'}`}>
+                          {step.label}
+                        </span>
+                        {isCurrent && <span className="block text-xs text-muted dark:text-[#A8A091] truncate">{step.hint}</span>}
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-[#CFC3AF] dark:text-[#4A443A] shrink-0" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+
+          <button
+            type="button"
+            onClick={handlePrimary}
+            className="mt-5 w-full h-12 rounded-xl bg-indigo-700 hover:bg-indigo-800 dark:bg-indigo-300 dark:hover:bg-indigo-200 text-white dark:text-[#12110E] font-semibold text-[15px] flex items-center justify-center gap-2 transition-colors"
+          >
+            <span>{quickLaunchLabel}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </section>
+
+        {/* Secondary actions as a quiet list */}
+        <section className="animate-rise [animation-delay:120ms]">
+          <ul className="border-y border-[#E4DBCC] dark:border-[#2D2A23] divide-y divide-[#E4DBCC] dark:divide-[#2D2A23]">
+            {secondaryRows.map((row) => {
+              const Icon = row.icon;
+              return (
+                <li key={row.key}>
+                  <button type="button" onClick={row.onClick} className="w-full flex items-center gap-3 py-3.5 text-left group">
+                    <Icon className={`w-5 h-5 shrink-0 ${row.emphasis ? 'text-rose-600' : 'text-muted dark:text-[#A8A091]'}`} strokeWidth={1.75} />
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-[15px] font-medium text-ink dark:text-[#F1ECE2]">{row.title}</span>
+                      <span className={`block text-xs truncate ${row.emphasis ? 'text-rose-700 dark:text-rose-400 font-medium' : 'text-muted dark:text-[#A8A091]'}`}>{row.meta}</span>
+                    </span>
+                    <ChevronRight className="w-4 h-4 text-[#CFC3AF] dark:text-[#4A443A] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {/* This week */}
+        <section className="animate-rise [animation-delay:180ms]">
+          <div className="flex items-baseline justify-between">
+            <h3 className="eyebrow">{pick('Minggu ini', 'This week', 'ဤအပတ်')}</h3>
+            <button type="button" onClick={() => navigate('/progress')} className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:underline underline-offset-4">
+              {pick('Lihat progres', 'See progress', 'တိုးတက်မှု ကြည့်ရန်')} →
+            </button>
+          </div>
+
+          <div className="grid grid-cols-7 gap-1.5 mt-3">
+            {weekDays.map((d) => (
+              <div key={d.dateYMD} className="flex flex-col items-center gap-1.5">
+                <span className={`text-[10px] font-semibold ${d.isToday ? 'text-ink dark:text-[#F1ECE2]' : 'text-muted dark:text-[#847C6E]'}`}>{d.label}</span>
                 <span
-                  className={`text-[9px] sm:text-[10px] font-bold ${
-                    day.isToday
-                      ? day.hasStudied
-                        ? 'text-amber-800 dark:text-amber-300'
-                        : 'text-indigo-600 dark:text-indigo-400'
-                      : day.hasStudied
-                      ? 'text-amber-800 dark:text-amber-300'
-                      : 'text-stone-400 dark:text-slate-500'
+                  className={`w-full aspect-square max-w-10 rounded-lg flex items-center justify-center text-xs font-semibold tabular-nums ${
+                    d.hasStudied
+                      ? 'bg-amber-300 text-ink dark:bg-amber-400/80'
+                      : d.isToday
+                      ? 'border-2 border-ink dark:border-[#F1ECE2] text-ink dark:text-[#F1ECE2]'
+                      : d.isFuture
+                      ? 'border border-dashed border-[#DCD2C1] dark:border-[#34302A] text-[#B5AA98] dark:text-[#5F584C]'
+                      : 'bg-[#ECE4D6] dark:bg-[#26231D] text-muted dark:text-[#847C6E]'
                   }`}
                 >
-                  {day.dayNum}
+                  {d.dayNum}
                 </span>
               </div>
             ))}
           </div>
 
-          {/* Mini Stats Summary Pill Strip */}
-          <div className="grid grid-cols-3 gap-1 pt-1 border-t border-[#F2ECE3] dark:border-[#232F46]/80 text-center">
-            <div className="bg-[#FAF8F5] dark:bg-[#0B0F19] py-0.5 px-1 rounded-lg border border-stone-100 dark:border-slate-800/80">
-              <div className="text-[8px] sm:text-[9px] text-[#78716C] dark:text-slate-400 truncate leading-tight">{t.dashboard.statsWordsLearned}</div>
-              <div className="text-[11px] sm:text-xs font-bold text-indigo-700 dark:text-indigo-400 font-sans leading-tight">
-                {overallStats?.total_cards_learned ?? 0}
-              </div>
-            </div>
-            <div className="bg-[#FAF8F5] dark:bg-[#0B0F19] py-0.5 px-1 rounded-lg border border-stone-100 dark:border-slate-800/80">
-              <div className="text-[8px] sm:text-[9px] text-[#78716C] dark:text-slate-400 truncate leading-tight">{t.dashboard.statsAvgAccuracy}</div>
-              <div className="text-[11px] sm:text-xs font-bold text-emerald-600 dark:text-emerald-400 font-sans leading-tight">
-                {Math.round(overallStats?.average_accuracy ?? 0)}%
-              </div>
-            </div>
-            <div className="bg-[#FAF8F5] dark:bg-[#0B0F19] py-0.5 px-1 rounded-lg border border-stone-100 dark:border-slate-800/80">
-              <div className="text-[8px] sm:text-[9px] text-[#78716C] dark:text-slate-400 truncate leading-tight">{t.dashboard.statsStudyTime}</div>
-              <div className="text-[11px] sm:text-xs font-bold text-amber-600 dark:text-amber-400 font-sans leading-tight">
-                {overallStats?.total_study_time_minutes ?? 0} <span className="text-[8px] sm:text-[9px] font-normal">{t.dashboard.unitMinutes}</span>
-              </div>
-            </div>
-          </div>
-        </div>
+          <p className="mt-4 text-sm text-muted dark:text-[#A8A091] leading-relaxed">
+            <strong className="font-display text-lg font-semibold text-ink dark:text-[#F1ECE2] tabular-nums">{studiedThisWeek}</strong>{' '}
+            {pick('hari belajar', 'study days', 'ရက် လေ့လာခဲ့')}
+            <span className="mx-2 text-[#CFC3AF]">/</span>
+            <strong className="font-display text-lg font-semibold text-ink dark:text-[#F1ECE2] tabular-nums">{overallStats?.total_cards_learned ?? 0}</strong>{' '}
+            {pick('kata dikuasai', 'words learned', 'စကားလုံး')}
+            <span className="mx-2 text-[#CFC3AF]">/</span>
+            <strong className="font-display text-lg font-semibold text-ink dark:text-[#F1ECE2] tabular-nums">{Math.round(overallStats?.average_accuracy ?? 0)}%</strong>{' '}
+            {pick('akurasi', 'accuracy', 'တိကျမှု')}
+          </p>
+        </section>
       </div>
 
-      {/* Tanya AI Modal */}
-      <TanyaAiModal
-        isOpen={aiModalOpen}
-        onClose={() => setAiModalOpen(false)}
-      />
-
-      {/* Leaderboard Modal */}
-      <LeaderboardModal
-        isOpen={leaderboardOpen}
-        onClose={() => setLeaderboardOpen(false)}
-      />
+      <TanyaAiModal isOpen={aiModalOpen} onClose={() => setAiModalOpen(false)} />
+      <LeaderboardModal isOpen={leaderboardOpen} onClose={() => setLeaderboardOpen(false)} />
     </>
   );
 };

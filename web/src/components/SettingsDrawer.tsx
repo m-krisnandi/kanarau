@@ -11,7 +11,7 @@ import { TanyaAiModal } from './TanyaAiModal';
 import {
   X,
   Home,
-  Sparkles,
+  MessageCircleQuestion,
   ArrowUpCircle,
   ArrowDownCircle,
   Bell,
@@ -32,6 +32,7 @@ import {
   Unlink,
   ShieldCheck,
 } from 'lucide-react';
+import { CourseGlyph } from './CourseGlyph';
 import { formatCourseLevel } from '@/utils/courseLevel';
 
 interface SettingsDrawerProps {
@@ -286,20 +287,20 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
       />
 
       {/* Drawer Panel */}
-      <aside className="fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-white dark:bg-[#151D2E] shadow-2xl flex flex-col border-l border-[#EFEAE2] dark:border-[#1E293B] animate-slide-left">
+      <aside className="fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-white dark:bg-[#1B1915] shadow-2xl flex flex-col border-l border-[#E4DBCC] dark:border-[#26231D] animate-slide-left">
         {/* Drawer Header */}
-        <div className="p-4 border-b border-[#EFEAE2] dark:border-[#1E293B] flex items-center justify-between">
+        <div className="p-4 border-b border-[#E4DBCC] dark:border-[#26231D] flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <span className="text-lg font-bold font-mincho text-[#1E1B18] dark:text-slate-100">
-              仮習う
+            <span className="font-display text-xl font-semibold tracking-tight text-ink dark:text-[#F1ECE2]">
+              kanarau<span className="text-amber-500">.</span>
             </span>
-            <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800/60 px-2 py-0.5 rounded-full border border-indigo-100">
+            <span className="text-xs font-semibold text-muted dark:text-[#A8A091]">
               {activeTrack === 'JA' ? `JLPT ${currentLevel}` : levelLabel}
             </span>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#FAF8F5] dark:bg-slate-800 text-[#78716C] dark:text-slate-300 hover:text-[#1E1B18] dark:hover:text-slate-100 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#F5F0E7] dark:bg-slate-800 text-[#78716C] dark:text-slate-300 hover:text-[#1E1B18] dark:hover:text-slate-100 flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -317,7 +318,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 navigate('/login');
               }
             }}
-            className="card-washi rounded-2xl p-3 border border-[#EFEAE2] dark:border-[#1E293B] bg-gradient-to-br from-[#FAF8F5] via-white to-indigo-50/20 dark:from-[#0B0F19] dark:via-[#151D2E] dark:to-indigo-950/30 flex items-center justify-between cursor-pointer hover:border-indigo-200 transition-all group"
+            className="card-washi rounded-2xl p-3 border border-[#E4DBCC] dark:border-[#26231D] bg-gradient-to-br from-[#F5F0E7] via-white to-indigo-50/20 dark:from-[#12110E] dark:via-[#1B1915] dark:to-indigo-950/30 flex items-center justify-between cursor-pointer hover:border-indigo-200 transition-all group"
           >
             <div className="flex items-center space-x-2.5">
               <div className="w-10 h-10 rounded-full bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shadow-xs">
@@ -356,12 +357,10 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
               onClose();
               setModalOpen(true);
             }}
-            className="card-washi rounded-2xl p-3 border border-indigo-200/90 dark:border-indigo-800/70 bg-gradient-to-r from-indigo-50/70 via-white to-purple-50/50 dark:from-[#151D2E] dark:via-[#151D2E] dark:to-indigo-950/40 flex items-center justify-between cursor-pointer hover:border-indigo-300 transition-all shadow-2xs group"
+            className="card-washi rounded-2xl p-3 flex items-center justify-between cursor-pointer hover:border-[#CFC3AF] transition-colors group"
           >
             <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg shadow-xs">
-                {targetLanguage === 'id' ? '🇮🇩' : targetLanguage === 'my' ? '🇲🇲' : targetLanguage === 'en' ? '🇬🇧' : '🇯🇵'}
-              </div>
+              <CourseGlyph track={activeTrack} size="md" />
               <div>
                 <div className="flex items-center space-x-1.5">
                   <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
@@ -396,7 +395,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 onClose();
                 navigate('/');
               }}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F19] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
             >
               <div className="flex items-center space-x-2.5">
                 <Home className="w-4 h-4 text-stone-500 dark:text-slate-400 group-hover:text-indigo-600" />
@@ -413,7 +412,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
               className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 transition-colors text-xs font-semibold text-indigo-700 dark:text-indigo-300 group cursor-pointer"
             >
               <div className="flex items-center space-x-2.5">
-                <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <MessageCircleQuestion className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>{t.settings.tanyaAiMenu}</span>
               </div>
               <ChevronRight className="w-3.5 h-3.5 text-indigo-400" />
@@ -429,7 +428,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             {/* Hubungkan Discord */}
             <button
               onClick={() => setActiveSubModal('discord')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F19] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
             >
               <div className="flex items-center space-x-2.5">
                 <div className="w-6 h-6 rounded-md bg-[#5865F2] flex items-center justify-center text-white">
@@ -450,7 +449,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             {/* Notifikasi Harian */}
             <button
               onClick={() => setActiveSubModal('notif')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F19] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
             >
               <div className="flex items-center space-x-2.5">
                 <Bell className="w-4 h-4 text-stone-500 dark:text-slate-400 group-hover:text-indigo-600" />
@@ -465,7 +464,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             {/* Pengaturan Belajar */}
             <button
               onClick={() => setActiveSubModal('study_settings')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F19] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
             >
               <div className="flex items-center space-x-2.5">
                 <Settings className="w-4 h-4 text-stone-500 dark:text-slate-400 group-hover:text-indigo-600" />
@@ -480,7 +479,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             {/* Lapor Bug / Masukan */}
             <button
               onClick={() => setActiveSubModal('bug')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F19] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
             >
               <div className="flex items-center space-x-2.5">
                 <AlertTriangle className="w-4 h-4 text-amber-500" />
@@ -498,7 +497,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   navigate('/admin');
                   onClose();
                 }}
-                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F19] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
+                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-[#F5F0E7] dark:hover:bg-[#12110E] transition-colors text-xs font-semibold text-[#1E1B18] dark:text-slate-200 group cursor-pointer"
               >
                 <div className="flex items-center space-x-2.5">
                   <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
@@ -520,12 +519,12 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
           </div>
 
           {/* Language Switcher Section */}
-          <div className="space-y-2 pt-2 border-t border-[#EFEAE2] dark:border-[#1E293B]">
+          <div className="space-y-2 pt-2 border-t border-[#E4DBCC] dark:border-[#26231D]">
             <span className="text-[10px] font-bold text-[#A8A29E] dark:text-slate-500 uppercase tracking-wider block px-1">
               {t.settings.languageSection}
             </span>
 
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-stone-100 dark:bg-[#0B0F19] rounded-xl">
+            <div className="grid grid-cols-3 gap-1.5 p-1 bg-stone-100 dark:bg-[#12110E] rounded-xl">
               {LANGUAGE_OPTIONS.map((opt) => {
                 // The explanation language cannot be the language currently being learned.
                 const isTargetLanguage = opt.code === targetLanguage;
@@ -549,7 +548,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   }}
                   className={`py-2.5 px-2 rounded-xl font-bold text-xs transition-all flex items-center justify-center text-center disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer ${
                     language === opt.code
-                      ? 'bg-white dark:bg-[#151D2E] text-indigo-700 dark:text-indigo-300 shadow-xs border border-indigo-100 dark:border-indigo-900'
+                      ? 'bg-white dark:bg-[#1B1915] text-indigo-700 dark:text-indigo-300 shadow-xs border border-indigo-100 dark:border-indigo-900'
                       : 'text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-slate-200 hover:bg-stone-200/50 dark:hover:bg-slate-800/50'
                   }`}
                 >
@@ -564,7 +563,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
           </div>
 
           {/* Level Switcher Section */}
-          <div className="space-y-2.5 pt-2 border-t border-[#EFEAE2] dark:border-[#1E293B]">
+          <div className="space-y-2.5 pt-2 border-t border-[#E4DBCC] dark:border-[#26231D]">
             <div className="flex items-center justify-between px-1">
               <span className="text-[10px] font-bold text-[#A8A29E] dark:text-slate-500 uppercase tracking-wider block">
                 {activeTrack === 'JA' ? t.settings.changeLevelTitle : t.settings.changeCourseLevelTitle}
@@ -583,7 +582,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
 
             {activeTrack === 'JA' ? (
               <>
-                <div className="grid grid-cols-5 gap-1.5 p-1 bg-stone-100 dark:bg-[#0B0F19] rounded-xl">
+                <div className="grid grid-cols-5 gap-1.5 p-1 bg-stone-100 dark:bg-[#12110E] rounded-xl">
                   {(['N5', 'N4', 'N3', 'N2', 'N1'] as const).map((lvl) => {
                     const isActive = (activeLevel || currentLevel) === lvl;
                     return (
@@ -633,9 +632,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 className="card-washi rounded-xl p-3 border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 flex items-center justify-between cursor-pointer hover:border-indigo-300 transition-colors"
               >
                 <div className="flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shadow-2xs">
-                    {targetLanguage === 'id' ? '🇮🇩' : targetLanguage === 'my' ? '🇲🇲' : '🇬🇧'}
-                  </div>
+                  <CourseGlyph track={activeTrack} size="md" />
                   <div>
                     <h4 className="font-bold text-xs text-indigo-950 dark:text-indigo-200">
                       {levelLabel}
@@ -652,7 +649,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
         </div>
 
         {/* Drawer Footer */}
-        <div className="p-4 border-t border-[#EFEAE2] dark:border-[#1E293B] space-y-2 bg-[#FAF8F5]/60 dark:bg-[#0B0F19]/60">
+        <div className="p-4 border-t border-[#E4DBCC] dark:border-[#26231D] space-y-2 bg-[#F5F0E7]/60 dark:bg-[#12110E]/60">
           {user ? (
             <button
               onClick={handleLogout}
@@ -674,8 +671,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             </button>
           )}
 
-          <p className="text-[10px] text-center text-[#A8A29E] dark:text-slate-500 font-mono">
-            Kanarau v1.0.0 · SRS System
+          <p className="text-[11px] text-center text-muted dark:text-[#847C6E]">
+            Kanarau · v1.1
           </p>
         </div>
       </aside>
@@ -688,8 +685,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
           lang={language}
           translate="no"
         >
-          <div className="bg-white dark:bg-[#151D2E] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#EFEAE2] dark:border-[#1E293B] animate-slide-up max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#EFEAE2] dark:border-[#1E293B] pb-3">
+          <div className="bg-white dark:bg-[#1B1915] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E4DBCC] dark:border-[#26231D] animate-slide-up max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#26231D] pb-3">
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 rounded-lg bg-[#5865F2] flex items-center justify-center text-white shadow-2xs">
                   <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
@@ -784,7 +781,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                     value={discordInputUser}
                     onChange={(e) => setDiscordInputUser(e.target.value)}
                     placeholder={t.settings.discordTagPlaceholder}
-                    className="w-full pl-7 pr-3 py-2.5 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-hidden focus:border-[#5865F2] text-[#1E1B18] dark:text-slate-100"
+                    className="w-full pl-7 pr-3 py-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-hidden focus:border-[#5865F2] text-[#1E1B18] dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -809,14 +806,14 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   value={discordInputWebhook}
                   onChange={(e) => setDiscordInputWebhook(e.target.value)}
                   placeholder="https://discord.com/api/webhooks/..."
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-slate-700 rounded-xl text-xs text-[#1E1B18] dark:text-slate-100 focus:outline-hidden focus:border-[#5865F2]"
+                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs text-[#1E1B18] dark:text-slate-100 focus:outline-hidden focus:border-[#5865F2]"
                 />
                 <p className="text-[10px] text-stone-400 dark:text-slate-500 mt-1">
                   {t.settings.discordWebhookNote}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-stone-50 dark:bg-[#0B0F19] rounded-xl border border-stone-200 dark:border-slate-700">
+              <div className="flex items-center justify-between p-3 bg-stone-50 dark:bg-[#12110E] rounded-xl border border-stone-200 dark:border-slate-700">
                 <div>
                   <span className="font-bold text-[#1E1B18] dark:text-slate-100 block">{t.settings.sendReminders}</span>
                   <span className="text-[10px] text-stone-500 dark:text-slate-400">{t.settings.morningNightSchedule}</span>
@@ -829,7 +826,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 />
               </div>
 
-              <div className="pt-2 border-t border-[#EFEAE2] dark:border-[#1E293B] space-y-2">
+              <div className="pt-2 border-t border-[#E4DBCC] dark:border-[#26231D] space-y-2">
                 <button
                   type="submit"
                   disabled={discordLoading}
@@ -872,9 +869,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
         <div onClick={(e) => { if (e.target === e.currentTarget) setActiveSubModal(null); }} className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
           <form
             onSubmit={handleSaveNotif}
-            className="bg-white dark:bg-[#151D2E] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#EFEAE2] dark:border-[#1E293B] animate-slide-up"
+            className="bg-white dark:bg-[#1B1915] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E4DBCC] dark:border-[#26231D] animate-slide-up"
           >
-            <div className="flex items-center justify-between border-b border-[#EFEAE2] dark:border-[#1E293B] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#26231D] pb-3">
               <div className="flex items-center space-x-2">
                 <Bell className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <h3 className="font-bold text-sm text-[#1E1B18] dark:text-slate-100">{t.settings.reminderSchedule}</h3>
@@ -889,7 +886,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between p-3 bg-stone-50 dark:bg-[#0B0F19] rounded-xl border border-stone-200 dark:border-slate-700">
+              <div className="flex items-center justify-between p-3 bg-stone-50 dark:bg-[#12110E] rounded-xl border border-stone-200 dark:border-slate-700">
                 <span className="font-bold text-[#1E1B18] dark:text-slate-100">{t.settings.dailyReminderStatus}</span>
                 <input
                   type="checkbox"
@@ -907,7 +904,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   type="time"
                   value={notifMorning}
                   onChange={(e) => setNotifMorning(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-[#1E1B18] dark:text-slate-100"
+                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-[#1E1B18] dark:text-slate-100"
                 />
               </div>
 
@@ -919,7 +916,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   type="time"
                   value={notifEvening}
                   onChange={(e) => setNotifEvening(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-[#1E1B18] dark:text-slate-100"
+                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-[#1E1B18] dark:text-slate-100"
                 />
               </div>
 
@@ -934,7 +931,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
               </button>
             </div>
 
-            <div className="pt-2 border-t border-[#EFEAE2] dark:border-[#1E293B] flex gap-2">
+            <div className="pt-2 border-t border-[#E4DBCC] dark:border-[#26231D] flex gap-2">
               <button
                 type="button"
                 onClick={() => setActiveSubModal(null)}
@@ -956,9 +953,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
         <div onClick={(e) => { if (e.target === e.currentTarget) setActiveSubModal(null); }} className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
           <form
             onSubmit={handleSubmitBug}
-            className="bg-white dark:bg-[#151D2E] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#EFEAE2] dark:border-[#1E293B] animate-slide-up"
+            className="bg-white dark:bg-[#1B1915] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E4DBCC] dark:border-[#26231D] animate-slide-up"
           >
-            <div className="flex items-center justify-between border-b border-[#EFEAE2] dark:border-[#1E293B] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#26231D] pb-3">
               <div className="flex items-center space-x-2">
                 <AlertTriangle className="w-4 h-4 text-amber-500" />
                 <h3 className="font-bold text-sm text-[#1E1B18] dark:text-slate-100">{t.settings.reportBug}</h3>
@@ -978,7 +975,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 <select
                   value={bugCategory}
                   onChange={(e) => setBugCategory(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-slate-700 rounded-xl text-xs font-medium cursor-pointer text-[#1E1B18] dark:text-slate-100"
+                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs font-medium cursor-pointer text-[#1E1B18] dark:text-slate-100"
                 >
                   <option value="qna">{t.settings.bugCategories.qna}</option>
                   <option value="audio">{t.settings.bugCategories.audio}</option>
@@ -996,12 +993,12 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   value={bugDesc}
                   onChange={(e) => setBugDesc(e.target.value)}
                   placeholder={t.settings.bugDescPlaceholder}
-                  className="w-full p-3 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-slate-700 rounded-xl text-xs leading-relaxed focus:outline-hidden focus:border-indigo-400 text-[#1E1B18] dark:text-slate-100"
+                  className="w-full p-3 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs leading-relaxed focus:outline-hidden focus:border-indigo-400 text-[#1E1B18] dark:text-slate-100"
                 />
               </div>
             </div>
 
-            <div className="pt-2 border-t border-[#EFEAE2] dark:border-[#1E293B] flex gap-2">
+            <div className="pt-2 border-t border-[#E4DBCC] dark:border-[#26231D] flex gap-2">
               <button
                 type="button"
                 onClick={() => setActiveSubModal(null)}
@@ -1022,9 +1019,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
       {/* 4. PENGATURAN AKUN & GANTI PASSWORD MODAL */}
       {activeSubModal === 'profile' && (
         <div onClick={(e) => { if (e.target === e.currentTarget) setActiveSubModal(null); }} className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
-          <div className="bg-white dark:bg-[#151D2E] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#EFEAE2] dark:border-[#1E293B] animate-slide-up max-h-[90vh] overflow-y-auto">
+          <div className="bg-white dark:bg-[#1B1915] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E4DBCC] dark:border-[#26231D] animate-slide-up max-h-[90vh] overflow-y-auto">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#EFEAE2] dark:border-[#1E293B] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#26231D] pb-3">
               <h3 className="font-bold text-base text-[#1E1B18] dark:text-slate-100">{t.settings.drawerTitle}</h3>
               <button
                 type="button"
@@ -1038,13 +1035,13 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             {/* Section 1: Tampilan (Light / Dark) */}
             <div className="space-y-1.5 text-xs">
               <span className="font-bold text-stone-600 dark:text-slate-300 block">{t.settings.themeTitle}</span>
-              <div className="grid grid-cols-2 p-1 bg-stone-100 dark:bg-[#0B0F19] rounded-xl gap-1">
+              <div className="grid grid-cols-2 p-1 bg-stone-100 dark:bg-[#12110E] rounded-xl gap-1">
                 <button
                   type="button"
                   onClick={() => setTheme('light')}
                   className={`py-2 px-3 rounded-lg font-bold text-xs transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
                     theme === 'light'
-                      ? 'bg-white dark:bg-[#151D2E] text-stone-900 dark:text-slate-100 shadow-xs'
+                      ? 'bg-white dark:bg-[#1B1915] text-stone-900 dark:text-slate-100 shadow-xs'
                       : 'text-stone-500 hover:text-stone-800 dark:text-slate-400'
                   }`}
                 >
@@ -1071,7 +1068,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             </div>
 
             {/* Section 2: Nama Tampilan & Email */}
-            <form onSubmit={handleSaveProfile} className="space-y-3 pt-2 border-t border-[#EFEAE2] dark:border-[#1E293B] text-xs">
+            <form onSubmit={handleSaveProfile} className="space-y-3 pt-2 border-t border-[#E4DBCC] dark:border-[#26231D] text-xs">
               <p className="text-[11px] text-stone-400 dark:text-slate-500">
                 {t.settings.namePublicNote}
               </p>
@@ -1083,7 +1080,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   required
                   value={profileName}
                   onChange={(e) => setProfileName(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-hidden focus:border-indigo-500 text-[#1E1B18] dark:text-slate-100"
+                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-hidden focus:border-indigo-500 text-[#1E1B18] dark:text-slate-100"
                 />
               </div>
 
@@ -1106,7 +1103,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             </form>
 
             {/* Section 3: Ganti Password */}
-            <form onSubmit={handleChangePassword} className="space-y-3 pt-3 border-t border-[#EFEAE2] dark:border-[#1E293B] text-xs">
+            <form onSubmit={handleChangePassword} className="space-y-3 pt-3 border-t border-[#E4DBCC] dark:border-[#26231D] text-xs">
               <div className="flex items-center space-x-1.5 font-bold text-sm text-[#1E1B18] dark:text-slate-100">
                 <Lock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>{t.settings.changePassword}</span>
@@ -1133,7 +1130,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder={t.settings.passwordMinPlaceholder}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-slate-700 rounded-xl text-xs focus:outline-hidden focus:border-indigo-500 text-[#1E1B18] dark:text-slate-100"
+                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs focus:outline-hidden focus:border-indigo-500 text-[#1E1B18] dark:text-slate-100"
                 />
               </div>
 
@@ -1145,7 +1142,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder={t.settings.passwordConfirmPlaceholder}
-                  className="w-full p-2.5 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-slate-700 rounded-xl text-xs focus:outline-hidden focus:border-indigo-500 text-[#1E1B18] dark:text-slate-100"
+                  className="w-full p-2.5 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-slate-700 rounded-xl text-xs focus:outline-hidden focus:border-indigo-500 text-[#1E1B18] dark:text-slate-100"
                 />
               </div>
 
@@ -1166,9 +1163,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
         <div onClick={(e) => { if (e.target === e.currentTarget) setActiveSubModal(null); }} className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
           <form
             onSubmit={handleSaveStudySettings}
-            className="bg-white dark:bg-[#151D2E] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#EFEAE2] dark:border-[#1E293B] animate-slide-up"
+            className="bg-white dark:bg-[#1B1915] rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#E4DBCC] dark:border-[#26231D] animate-slide-up"
           >
-            <div className="flex items-center justify-between border-b border-[#EFEAE2] dark:border-[#1E293B] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#26231D] pb-3">
               <div className="flex items-center space-x-2">
                 <Settings className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <h3 className="font-bold text-sm text-[#1E1B18] dark:text-slate-100">{(t.settings as any).studySettingsModalTitle || t.settings.studySettings || "Pengaturan Belajar"}</h3>
@@ -1194,7 +1191,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                       className={`py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                         defaultSpeed === spd
                           ? 'bg-indigo-600 text-white border-indigo-600'
-                          : 'bg-stone-50 dark:bg-[#0B0F19] border-stone-200 dark:border-slate-700 text-stone-700 dark:text-slate-300'
+                          : 'bg-stone-50 dark:bg-[#12110E] border-stone-200 dark:border-slate-700 text-stone-700 dark:text-slate-300'
                       }`}
                     >
                       {spd}
@@ -1204,7 +1201,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
               </div>
 
               {activeTrack === 'JA' && (
-              <div className="flex items-center justify-between p-3 bg-stone-50 dark:bg-[#0B0F19] rounded-xl border border-stone-200 dark:border-slate-700">
+              <div className="flex items-center justify-between p-3 bg-stone-50 dark:bg-[#12110E] rounded-xl border border-stone-200 dark:border-slate-700">
                 <div>
                   <span className="font-bold text-[#1E1B18] dark:text-slate-100 block">{t.settings.furiganaTitle}</span>
                   <span className="text-[10px] text-stone-500 dark:text-slate-400">{t.settings.furiganaDesc}</span>
@@ -1226,7 +1223,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
               </div>
             </div>
 
-            <div className="pt-2 border-t border-[#EFEAE2] dark:border-[#1E293B] flex gap-2">
+            <div className="pt-2 border-t border-[#E4DBCC] dark:border-[#26231D] flex gap-2">
               <button
                 type="button"
                 onClick={() => setActiveSubModal(null)}

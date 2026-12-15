@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Volume2, Sparkles, BookOpen, Layers } from 'lucide-react';
+import { X, Volume2, MessageCircleQuestion, BookOpen, Layers } from 'lucide-react';
 import { playUniversalAudio, stopAudio } from '@/utils/audioPlayer';
 import type { Language } from '@/locales/translations';
 
@@ -98,8 +98,6 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
   const notesTitle = isMy ? 'မှတ်ချက်' : isEn ? 'Usage Notes' : 'Catatan Penggunaan';
   const closeLabel = isMy ? 'ပိတ်ရန်' : isEn ? 'Close' : 'Tutup';
 
-  const trackFlag =
-    targetLanguage === 'id' ? '🇮🇩' : targetLanguage === 'my' ? '🇲🇲' : targetLanguage === 'en' ? '🇬🇧' : '🇯🇵';
 
   return (
     <div
@@ -113,13 +111,12 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-[#121824] border border-[#EFEAE2] dark:border-[#232F46] text-stone-900 dark:text-[#F8FAFC] w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-slide-up max-h-[92vh] flex flex-col"
+        className="bg-white dark:bg-[#171511] border border-[#E4DBCC] dark:border-[#2D2A23] text-stone-900 dark:text-[#F1ECE2] w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-slide-up max-h-[92vh] flex flex-col"
       >
         {/* Top Minimal Bar */}
-        <div className="px-5 pt-3.5 pb-2.5 flex items-center justify-between border-b border-[#EFEAE2] dark:border-[#232F46]/70">
+        <div className="px-5 pt-3.5 pb-2.5 flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#2D2A23]/70">
           <div className="flex items-center space-x-2">
             <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/70 flex items-center gap-1">
-              <span>{trackFlag}</span>
               <span>{item.level_code || 'BIPA'}</span>
             </span>
             <span className="text-[11px] font-medium text-stone-500 dark:text-zinc-400">
@@ -131,7 +128,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
               stopAudio();
               onClose();
             }}
-            className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] dark:hover:bg-[#28354D] text-stone-500 hover:text-stone-800 dark:text-zinc-400 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-[#26231D] dark:hover:bg-[#34302A] text-stone-500 hover:text-stone-800 dark:text-zinc-400 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label={closeLabel}
           >
             <X className="w-3.5 h-3.5" />
@@ -177,7 +174,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
 
           {/* Usage Notes */}
           {item.notes && (
-            <div className="bg-stone-50/90 dark:bg-[#1A2234] border border-stone-200/80 dark:border-[#232F46] rounded-2xl p-3.5 space-y-1">
+            <div className="bg-stone-50/90 dark:bg-[#1F1D18] border border-stone-200/80 dark:border-[#2D2A23] rounded-2xl p-3.5 space-y-1">
               <div className="text-[11px] font-bold text-stone-600 dark:text-slate-400">
                 {notesTitle}
               </div>
@@ -220,7 +217,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
 
           {/* S-P-O vs S-O-V Sentence Structure Breakdown for Indonesian Track */}
           {targetLanguage === 'id' && (
-            <div className="bg-gradient-to-br from-amber-50/70 via-white to-amber-50/40 dark:from-[#1E293B]/70 dark:via-[#151D2E] dark:to-[#1E293B]/40 border border-amber-200/80 dark:border-amber-900/50 rounded-2xl p-4 space-y-3 shadow-xs">
+            <div className="bg-gradient-to-br from-amber-50/70 via-white to-amber-50/40 dark:from-[#26231D]/70 dark:via-[#1B1915] dark:to-[#26231D]/40 border border-amber-200/80 dark:border-amber-900/50 rounded-2xl p-4 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                   <div className="w-6 h-6 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs shadow-2xs">
@@ -242,9 +239,9 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
               {/* Comparison Formula Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {/* Indonesian SPO / SVO */}
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2234] border border-amber-100 dark:border-amber-900/50 space-y-1.5 shadow-2xs">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1F1D18] border border-amber-100 dark:border-amber-900/50 space-y-1.5 shadow-2xs">
                   <div className="flex items-center justify-between text-[11px] font-bold text-stone-800 dark:text-stone-200">
-                    <span>{isMy ? '🇮🇩 အင်ဒိုနီးရှား' : isEn ? '🇮🇩 Indonesian' : '🇮🇩 Bahasa Indonesia'}</span>
+                    <span>{isMy ? 'အင်ဒိုနီးရှား' : isEn ? 'Indonesian' : 'Bahasa Indonesia'}</span>
                     <span className="font-mono text-indigo-600 dark:text-indigo-400 font-extrabold">
                       {isMy ? 'S - V - O' : isEn ? 'S - V - O' : 'S - P - O'}
                     </span>
@@ -272,9 +269,9 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
                 </div>
 
                 {/* Myanmar SOV */}
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2234] border border-amber-100 dark:border-amber-900/50 space-y-1.5 shadow-2xs">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1F1D18] border border-amber-100 dark:border-amber-900/50 space-y-1.5 shadow-2xs">
                   <div className="flex items-center justify-between text-[11px] font-bold text-stone-800 dark:text-stone-200">
-                    <span>{isMy ? '🇲🇲 မြန်မာ' : isEn ? '🇲🇲 Burmese' : '🇲🇲 Bahasa Myanmar'}</span>
+                    <span>{isMy ? 'မြန်မာ' : isEn ? 'Burmese' : 'Bahasa Myanmar'}</span>
                     <span className="font-mono text-amber-600 dark:text-amber-400 font-extrabold">S - O - V</span>
                   </div>
                   <div className="flex items-center gap-1 text-[10px] font-bold flex-wrap">
@@ -384,7 +381,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
                     }}
                     className="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-xs transition-colors cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                    <MessageCircleQuestion className="w-3.5 h-3.5 text-amber-300" />
                     <span>
                       {isMy
                         ? 'AI အား S-V-O ဝါကျဖွဲ့စည်းပုံ အသေးစိတ် မေးမြန်းရန်'
@@ -400,7 +397,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
 
           {/* S-O-V vs S-P-O Breakdown for Myanmar Track */}
           {targetLanguage === 'my' && (
-            <div className="bg-gradient-to-br from-emerald-50/70 via-white to-emerald-50/40 dark:from-[#1E293B]/70 dark:via-[#151D2E] dark:to-[#1E293B]/40 border border-emerald-200/80 dark:border-emerald-900/50 rounded-2xl p-4 space-y-3 shadow-xs">
+            <div className="bg-gradient-to-br from-emerald-50/70 via-white to-emerald-50/40 dark:from-[#26231D]/70 dark:via-[#1B1915] dark:to-[#26231D]/40 border border-emerald-200/80 dark:border-emerald-900/50 rounded-2xl p-4 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                   <div className="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shadow-2xs">
@@ -436,7 +433,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
                     }}
                     className="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-xs transition-colors cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                    <MessageCircleQuestion className="w-3.5 h-3.5 text-amber-300" />
                     <span>{isEn ? 'Ask AI to Analyze Burmese SOV Pattern' : 'Tanya AI Bedah Pola SOV Bahasa Myanmar'}</span>
                   </button>
                 </div>
@@ -446,13 +443,13 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
         </div>
 
         {/* Footer Close Button */}
-        <div className="p-4 border-t border-[#EFEAE2] dark:border-[#232F46]/70 flex justify-center bg-stone-50/50 dark:bg-[#121824]">
+        <div className="p-4 border-t border-[#E4DBCC] dark:border-[#2D2A23]/70 flex justify-center bg-stone-50/50 dark:bg-[#171511]">
           <button
             onClick={() => {
               stopAudio();
               onClose();
             }}
-            className="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] dark:hover:bg-[#28354D] text-stone-700 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-[#26231D] dark:hover:bg-[#34302A] text-stone-700 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer"
           >
             {closeLabel}
           </button>

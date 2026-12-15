@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Trophy, Medal, Flame, Zap, X, Crown, Sparkles, TrendingUp, Users } from 'lucide-react';
+import { Trophy, Medal, Flame, Zap, X, Crown, MessageCircleQuestion, TrendingUp, Users } from 'lucide-react';
+import { CourseGlyph } from '@/components/CourseGlyph';
 import { leaderboardApi } from '@/services/api';
 import type { LeaderboardData, LeaderboardEntry } from '@/types';
 import { useTranslation } from '@/stores/languageStore';
@@ -196,10 +197,10 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-[#FAF8F5] dark:bg-[#121826] rounded-3xl shadow-2xl border border-stone-200 dark:border-slate-800 flex flex-col max-h-[90vh] overflow-hidden cursor-default"
+        className="w-full max-w-lg bg-[#F5F0E7] dark:bg-[#121826] rounded-3xl shadow-2xl border border-stone-200 dark:border-slate-800 flex flex-col max-h-[90vh] overflow-hidden cursor-default"
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-stone-200 dark:border-slate-800 flex items-center justify-between bg-white/70 dark:bg-[#151D2E]/80 backdrop-blur-md">
+        <div className="px-5 py-4 border-b border-stone-200 dark:border-slate-800 flex items-center justify-between bg-white/70 dark:bg-[#1B1915]/80 backdrop-blur-md">
           <div className="flex items-center space-x-2.5">
             <div className="w-10 h-10 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-200 dark:border-amber-900/50 shadow-2xs">
               <Trophy className="w-5 h-5 fill-amber-500 text-amber-600" />
@@ -239,7 +240,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                     : 'bg-white dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200/70 dark:hover:bg-slate-700 border border-stone-200 dark:border-slate-700'
                 }`}
               >
-                <span className="text-sm leading-none">{trk.flag}</span>
+                <CourseGlyph track={trk.code} tone="paper" />
                 <span>{trk.label}</span>
               </button>
             );
@@ -363,7 +364,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                         className={`flex items-center justify-between p-3 rounded-2xl border transition-all ${
                           item.is_current_user
                             ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700 shadow-xs'
-                            : 'bg-white/80 dark:bg-[#151D2E] border-stone-200/80 dark:border-slate-800 hover:border-stone-300 dark:hover:border-slate-700'
+                            : 'bg-white/80 dark:bg-[#1B1915] border-stone-200/80 dark:border-slate-800 hover:border-stone-300 dark:hover:border-slate-700'
                         }`}
                       >
                         <div className="flex items-center space-x-3 min-w-0">
@@ -419,13 +420,13 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
         {myEntry && (
           <div className="p-3.5 sm:p-4 bg-linear-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white border-t border-indigo-800/60 shadow-inner flex items-center justify-between">
             <div className="flex items-center space-x-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center font-extrabold text-sm border border-white/20 dark:bg-[#151D2E]">
+              <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center font-extrabold text-sm border border-white/20 dark:bg-[#1B1915]">
                 #{myEntry.rank}
               </div>
               <div className="min-w-0">
                 <span className="text-xs font-bold text-indigo-100 flex items-center space-x-1">
                   <span>{t.leaderboard.yourRank}</span>
-                  <Sparkles className="w-3 h-3 text-amber-300" />
+                  <MessageCircleQuestion className="w-3 h-3 text-amber-300" />
                 </span>
                 <p className="text-[11px] text-indigo-200 font-sans font-medium">
                   Lv. {calculateUserLevel(myEntry.total_xp, language).level} • {calculateUserLevel(myEntry.total_xp, language).title}

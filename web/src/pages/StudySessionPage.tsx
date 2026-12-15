@@ -21,7 +21,7 @@ import {
   X,
   Zap,
   Lightbulb,
-  Sparkles,
+  MessageCircleQuestion,
   ChevronRight,
   AlertCircle,
   Award,
@@ -646,7 +646,7 @@ export const StudySessionPage: React.FC = () => {
           </div>
 
           {/* Celebration Banner Card */}
-          <div className="card-washi rounded-2xl p-5 text-center space-y-2 border border-[#EFEAE2] shadow-xs">
+          <div className="card-washi rounded-2xl p-5 text-center space-y-2 border border-[#E4DBCC] shadow-xs">
             <div className="w-13 h-13 mx-auto rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 shadow-2xs dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
               <Award className="w-7 h-7" />
             </div>
@@ -739,7 +739,7 @@ export const StudySessionPage: React.FC = () => {
                         setSelectedKotobaForDetail(kotoba);
                       }
                     }}
-                    className="card-washi card-washi-hover rounded-xl p-3 flex items-center justify-between border border-[#EFEAE2] cursor-pointer transition-all hover:border-indigo-300 dark:hover:border-indigo-700 group active:scale-[0.99]"
+                    className="card-washi card-washi-hover rounded-xl p-3 flex items-center justify-between border border-[#E4DBCC] cursor-pointer transition-all hover:border-indigo-300 dark:hover:border-indigo-700 group active:scale-[0.99]"
                     title={t.studySession.detailAndConjugation}
                   >
                     <div className="space-y-0.5 pr-2 min-w-0">
@@ -836,7 +836,7 @@ export const StudySessionPage: React.FC = () => {
   }
 
   // --- ACTIVE QUIZ SCREEN ---
-  const currentPercent = ((currentIndex / cards.length) * 100).toFixed(2);
+  const currentPercent = Math.round((currentIndex / cards.length) * 100);
   const activeDeckTitle = deckTitle || `DAY ${deckId || '1'} ${currentLevel}`;
 
   const hintDetails = currentCard
@@ -885,7 +885,7 @@ export const StudySessionPage: React.FC = () => {
 
           {/* Progress percent & deck tag */}
           <div className="text-right flex flex-col items-end">
-            <div className="w-20 bg-[#EFEAE2] h-1.5 rounded-full overflow-hidden mb-1 dark:bg-slate-800/60">
+            <div className="w-20 bg-[#E4DBCC] h-1.5 rounded-full overflow-hidden mb-1 dark:bg-slate-800/60">
               <div
                 className="bg-amber-500 h-full rounded-full transition-all duration-300"
                 style={{ width: `${currentPercent}%` }}
@@ -928,7 +928,7 @@ export const StudySessionPage: React.FC = () => {
         )}
 
         {/* Main Question Container Card */}
-        <div className="card-washi rounded-2xl p-6 sm:p-7 text-center relative border border-[#EFEAE2] shadow-xs space-y-3 bg-white dark:bg-[#151D2E] dark:border-[#232F46]">
+        <div className="card-washi rounded-2xl p-6 sm:p-7 text-center relative border border-[#E4DBCC] shadow-xs space-y-3 bg-white dark:bg-[#1B1915] dark:border-[#2D2A23]">
           {/* Top Tag / Pill */}
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-rose-700 bg-rose-50/90 px-2.5 py-0.5 rounded-full border border-rose-200/60 shadow-2xs dark:bg-rose-950/40 dark:border-rose-800/50 dark:text-rose-300">
@@ -983,7 +983,7 @@ export const StudySessionPage: React.FC = () => {
               onClick={handleAskAiAboutCurrent}
               className="inline-flex items-center space-x-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full border border-indigo-200 transition-colors shadow-2xs cursor-pointer dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300"
             >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <MessageCircleQuestion className="w-3.5 h-3.5 text-indigo-600" />
               <span>{t.studySession.askAi}</span>
             </button>
            </div>}
@@ -1104,8 +1104,8 @@ export const StudySessionPage: React.FC = () => {
                     : isWrongSelected
                     ? 'border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold shadow-xs dark:bg-rose-950/40 dark:text-rose-300'
                     : isAnswered
-                    ? 'bg-white/60 border-[#EFEAE2] text-[#A8A29E] opacity-60 dark:bg-[#151D2E] dark:border-[#232F46]'
-                    : 'bg-white hover:bg-[#FAF8F5] border-[#EFEAE2] text-[#1E1B18] shadow-2xs dark:bg-[#151D2E] dark:border-[#232F46] dark:text-slate-100'
+                    ? 'bg-white/60 border-[#E4DBCC] text-[#A8A29E] opacity-60 dark:bg-[#1B1915] dark:border-[#2D2A23]'
+                    : 'bg-white hover:bg-[#F5F0E7] border-[#E4DBCC] text-[#1E1B18] shadow-2xs dark:bg-[#1B1915] dark:border-[#2D2A23] dark:text-slate-100'
                 }`}
               >
                 <div className="flex items-center space-x-3.5">
@@ -1181,16 +1181,16 @@ export const StudySessionPage: React.FC = () => {
                       setSelectedKotobaForDetail(k);
                     }
                   }}
-                  className="inline-flex items-center space-x-1 text-[10px] font-bold text-stone-700 bg-white hover:bg-stone-50 px-2 py-0.5 rounded-full border border-stone-200 shadow-2xs transition-colors cursor-pointer dark:bg-[#151D2E] dark:border-slate-700 dark:text-slate-200"
+                  className="inline-flex items-center space-x-1 text-[10px] font-bold text-stone-700 bg-white hover:bg-stone-50 px-2 py-0.5 rounded-full border border-stone-200 shadow-2xs transition-colors cursor-pointer dark:bg-[#1B1915] dark:border-slate-700 dark:text-slate-200"
                 >
                   <BookOpen className="w-3 h-3 text-stone-600" />
                   <span>{t.studySession.detailAndConjugation}</span>
                 </button>
                 <button
                   onClick={handleAskAiWhyWrong}
-                  className="inline-flex items-center space-x-1 text-[10px] font-bold text-indigo-700 bg-white hover:bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200 shadow-2xs transition-colors cursor-pointer dark:bg-[#151D2E] dark:border-indigo-800/50 dark:text-indigo-300"
+                  className="inline-flex items-center space-x-1 text-[10px] font-bold text-indigo-700 bg-white hover:bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200 shadow-2xs transition-colors cursor-pointer dark:bg-[#1B1915] dark:border-indigo-800/50 dark:text-indigo-300"
                 >
-                  <Sparkles className="w-3 h-3 text-indigo-600" />
+                  <MessageCircleQuestion className="w-3 h-3 text-indigo-600" />
                   <span>{t.studySession.askAi}</span>
                 </button>
               </div>
@@ -1207,7 +1207,7 @@ export const StudySessionPage: React.FC = () => {
                 {t.studySession.meaningLabel} <span className="font-semibold">{currentCard.kotoba.meaning}</span>
               </p>
                {hintDetails?.partOfSpeech && (
-                 <p className="text-[11px] text-[#78716C] bg-white/70 p-2 rounded-xl border border-rose-100 flex items-center space-x-1 dark:bg-[#151D2E] dark:border-rose-800/50">
+                 <p className="text-[11px] text-[#78716C] bg-white/70 p-2 rounded-xl border border-rose-100 flex items-center space-x-1 dark:bg-[#1B1915] dark:border-rose-800/50">
                    <span className="font-bold text-[#57534E]">{t.studySession.hintPartOfSpeech}:</span>
                    <span>{hintDetails.partOfSpeech}</span>
                  </p>
@@ -1219,7 +1219,7 @@ export const StudySessionPage: React.FC = () => {
 
       {/* Sticky Bottom Feedback Bar */}
       {isAnswered && (
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EFEAE2] shadow-lg animate-slide-up dark:bg-[#151D2E] dark:border-[#232F46]">
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E4DBCC] shadow-lg animate-slide-up dark:bg-[#1B1915] dark:border-[#2D2A23]">
           <div className="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
             <div>
               {isLastAnswerCorrect ? (

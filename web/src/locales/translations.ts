@@ -16,7 +16,7 @@ export const LANGUAGE_OPTIONS: LanguageOption[] = [
 export const translations = {
   id: {
     common: {
-      appName: '仮習う',
+      appName: 'Kanarau',
       homeTooltip: 'Kembali ke Beranda',
       levelActive: (lvl: string, next: string) => `Level ${lvl} aktif. Klik untuk beralih ke ${next}.`,
       levelToast: (lvl: string) => `Level dialihkan ke JLPT ${lvl}`,
@@ -45,9 +45,9 @@ export const translations = {
     },
     nav: {
       belajar: 'Belajar',
-      review: 'Review',
-      jisho: 'Jisho',
-      statistik: 'Statistik',
+      review: 'Ulang',
+      jisho: 'Kamus',
+      statistik: 'Progres',
     },
     dashboard: {
       greeting: (name: string) => `Konnichiwa, ${name}`,
@@ -247,9 +247,9 @@ export const translations = {
       },
     },
     review: {
-      title: 'Hutang Review',
-      subtitle: 'Spaced Repetition otomatis menguji kotoba sebelum daya ingat menurun.',
-      dueDesc: 'Kosakata yang perlu kamu review hari ini',
+      title: 'Ulang kartu',
+      subtitle: 'Pengulangan berjarak',
+      dueDesc: 'kartu perlu diulang hari ini',
       startBtn: 'Mulai Sesi Review SRS',
       dueCards: (count: number) => `${count} Kartu Jatuh Tempo`,
       reviewWeakBtn: (count: number) => `Ulangi ${count} Kosakata Belum Dikuasai`,
@@ -432,7 +432,7 @@ export const translations = {
       minuteBadge: (m: number) => `${m}m`,
     },
     login: {
-      tagline: 'Belajar Kosakata & Kanji JLPT N2 / N1 secara terarah',
+      tagline: 'Bahasa Jepang, Indonesia, dan Myanmar — sedikit demi sedikit setiap hari.',
       tabLogin: 'Masuk',
       tabRegister: 'Daftar Baru',
       fullName: 'Nama Lengkap',
@@ -749,7 +749,7 @@ export const translations = {
 
   en: {
     common: {
-      appName: '仮習う',
+      appName: 'Kanarau',
       homeTooltip: 'Back to Home',
       levelActive: (lvl: string, next: string) => `Level ${lvl} active. Click to switch to ${next}.` ,
       levelToast: (lvl: string) => `Level switched to JLPT ${lvl}`,
@@ -780,7 +780,7 @@ export const translations = {
       belajar: 'Learn',
       review: 'Review',
       jisho: 'Dictionary',
-      statistik: 'Stats',
+      statistik: 'Progress',
     },
     dashboard: {
       greeting: (name: string) => `Konnichiwa, ${name}`,
@@ -980,9 +980,9 @@ export const translations = {
       },
     },
     review: {
-      title: 'Review Queue',
-      subtitle: 'Spaced Repetition automatically reviews words right before retention drops.',
-      dueDesc: 'Vocabulary words you need to review today',
+      title: 'Review cards',
+      subtitle: 'Spaced repetition',
+      dueDesc: 'cards due today',
       startBtn: 'Start SRS Review Session',
       dueCards: (count: number) => `${count} Cards Due`,
       reviewWeakBtn: (count: number) => `Review ${count} Unmastered Words`,
@@ -1165,7 +1165,7 @@ export const translations = {
       minuteBadge: (m: number) => `${m}min`,
     },
     login: {
-      tagline: 'Focused JLPT N2 / N1 Vocabulary & Kanji Learning',
+      tagline: 'Japanese, Indonesian and Burmese — a little every day.',
       tabLogin: 'Log In',
       tabRegister: 'Register',
       fullName: 'Full Name',
@@ -1482,7 +1482,7 @@ export const translations = {
 
   my: {
     common: {
-      appName: '仮習う',
+      appName: 'Kanarau',
       homeTooltip: 'ပင်မစာမျက်နှာသို့ ပြန်သွားရန်',
       levelActive: (lvl: string, next: string) => `အဆင့် ${lvl} အသုံးပြုနေသည်။ ${next} သို့ပြောင်းရန် နှိပ်ပါ။`,
       levelToast: (lvl: string) => `အဆင့်ကို JLPT ${lvl} သို့ ပြောင်းလိုက်ပါပြီ`,
@@ -1511,9 +1511,9 @@ export const translations = {
     },
     nav: {
       belajar: 'လေ့လာရန်',
-      review: 'ပြန်လည်လေ့လာ',
+      review: 'ပြန်နွှေး',
       jisho: 'အဘိဓာန်',
-      statistik: 'စာရင်းအင်း',
+      statistik: 'တိုးတက်မှု',
     },
     dashboard: {
       greeting: (name: string) => `မင်္ဂလာပါ, ${name}`,
@@ -1713,9 +1713,9 @@ export const translations = {
       },
     },
     review: {
-      title: 'ပြန်လည်လေ့လာရန်စာရင်း',
-      subtitle: 'မေ့လျော့မသွားမီ မှတ်ဉာဏ်ကို အလိုအလျောက် စမ်းသပ်ပေးပါသည်။',
-      dueDesc: 'ယနေ့ ပြန်လည်လေ့လာရမည့် ဝေါဟာရများ',
+      title: 'ကတ်များ ပြန်နွှေး',
+      subtitle: 'အချိန်ခြား ပြန်နွှေးခြင်း',
+      dueDesc: 'ယနေ့ ပြန်နွှေးရမည့် ကတ်',
       startBtn: 'SRS ပြန်လည်လေ့လာမှု စတင်ရန်',
       dueCards: (count: number) => `ပြန်လည်လေ့လာရန် ကတ် ${count} ခု`,
       reviewWeakBtn: (count: number) => `မကျွမ်းကျင်သေးသော ဝေါဟာရ ${count} လုံး ပြန်လေ့လာရန်`,
@@ -1898,7 +1898,7 @@ export const translations = {
       minuteBadge: (m: number) => `${m}မိ`,
     },
     login: {
-      tagline: 'JLPT N2 / N1 ဝေါဟာရနှင့် ခန်းဂျီး လေ့လာခြင်း',
+      tagline: 'ဂျပန်၊ အင်ဒိုနီးရှားနှင့် မြန်မာဘာသာ — နေ့စဉ် နည်းနည်းချင်း။',
       tabLogin: 'ဝင်ရောက်ရန်',
       tabRegister: 'အကောင့်သစ်ဖွင့်ရန်',
       fullName: 'နာမည်အပြည့်အစုံ',

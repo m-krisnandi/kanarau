@@ -38,7 +38,7 @@ import {
   X,
   ChevronRight,
   ArrowLeft,
-  Sparkles,
+  MessageCircleQuestion,
   HelpCircle,
   FileText,
   Lightbulb,
@@ -675,7 +675,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
             className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all shadow-2xs ${
               activeCategory === 'all'
                 ? 'bg-emerald-600 text-white shadow-xs'
-                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#EFEAE2]'
+                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#E4DBCC]'
             }`}
           >
             {t.modules.dokkai.allTexts(levelPassages.length)}
@@ -685,7 +685,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
             className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all shadow-2xs ${
               activeCategory === 'tanbun'
                 ? 'bg-emerald-600 text-white shadow-xs'
-                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#EFEAE2]'
+                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#E4DBCC]'
             }`}
           >
             短文 Tanbun
@@ -695,7 +695,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
             className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all shadow-2xs ${
               activeCategory === 'chuubun'
                 ? 'bg-emerald-600 text-white shadow-xs'
-                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#EFEAE2]'
+                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#E4DBCC]'
             }`}
           >
             中文 Chuubun
@@ -705,7 +705,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
             className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all shadow-2xs ${
               activeCategory === 'jouhou'
                 ? 'bg-emerald-600 text-white shadow-xs'
-                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#EFEAE2]'
+                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#E4DBCC]'
             }`}
           >
             情報検索 Info
@@ -753,7 +753,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                     ? 'border-emerald-200/90 bg-gradient-to-r from-emerald-50/20 via-white to-white hover:border-emerald-300'
                     : isToday
                     ? 'border-indigo-200/90 bg-white ring-1 ring-indigo-200/50 shadow-xs hover:border-indigo-300'
-                    : 'border-[#EFEAE2] bg-white hover:border-emerald-300'
+                    : 'border-[#E4DBCC] bg-white hover:border-emerald-300'
                 }`}
               >
                 <div className="flex items-start justify-between">
@@ -765,7 +765,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                             ? 'bg-stone-100 text-stone-500 border-stone-200'
                             : isToday
                             ? 'text-indigo-700 bg-indigo-50 border-indigo-200'
-                            : 'text-[#1E1B18] bg-stone-50 border-[#EFEAE2]'
+                            : 'text-[#1E1B18] bg-stone-50 border-[#E4DBCC]'
                         }`}>
                           DAY {passage.dayNumber}
                         </span>
@@ -817,7 +817,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                     </div>
                   </div>
 
-                  <div className="w-8 h-8 rounded-xl bg-[#FAF8F5] border border-[#EFEAE2] flex items-center justify-center text-[#78716C] shrink-0 mt-1">
+                  <div className="w-8 h-8 rounded-xl bg-[#F5F0E7] border border-[#E4DBCC] flex items-center justify-center text-[#78716C] shrink-0 mt-1">
                     {isLocked ? (
                       <Lock className="w-4 h-4 text-[#8C827A]" />
                     ) : (
@@ -870,15 +870,15 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
               onClick={handleAskAiAboutPassage}
               className="inline-flex items-center space-x-1 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-full border border-indigo-200 transition-colors shadow-2xs"
             >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <MessageCircleQuestion className="w-3.5 h-3.5 text-indigo-600" />
               <span>{t.studySession.askAi}</span>
             </button>
           </div>
         </div>
 
         {/* Reading Passage Card */}
-        <div className="card-washi rounded-2xl p-5 border border-[#EFEAE2] bg-white shadow-xs space-y-3">
-          <div className="flex items-center justify-between border-b border-[#F2ECE3] pb-2.5">
+        <div className="card-washi rounded-2xl p-5 border border-[#E4DBCC] bg-white shadow-xs space-y-3">
+          <div className="flex items-center justify-between border-b border-[#ECE4D6] pb-2.5">
             <div>
               <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
                 {activePassage.categoryLabel}
@@ -1062,7 +1062,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
             <div
               onMouseUp={handlePassageSelect}
               onTouchEnd={handlePassageSelect}
-              className="pt-2 font-jp text-sm sm:text-base leading-loose text-[#1E1B18] whitespace-pre-line tracking-wide bg-[#FAF8F5] p-4 rounded-xl border border-[#EFEAE2] select-text cursor-text"
+              className="pt-2 font-jp text-sm sm:text-base leading-loose text-[#1E1B18] whitespace-pre-line tracking-wide bg-[#F5F0E7] p-4 rounded-xl border border-[#E4DBCC] select-text cursor-text"
             >
               {activePassage.passageText}
             </div>
@@ -1106,7 +1106,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
             return (
               <div
                 key={q.id}
-                className="card-washi rounded-2xl p-5 border border-[#EFEAE2] bg-white space-y-3 shadow-xs"
+                className="card-washi rounded-2xl p-5 border border-[#E4DBCC] bg-white space-y-3 shadow-xs"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start space-x-2 flex-1">
@@ -1123,7 +1123,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                     className="inline-flex items-center space-x-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-full border border-indigo-200 transition-colors shadow-2xs shrink-0"
                     title={language === 'my' ? 'AI ကိုမေးပါ - စာပိုဒ်အထောက်အထားနှင့် အဖြေသုံးသပ်ချက်' : language === 'en' ? 'Ask AI: Text evidence & answer analysis' : 'Tanya AI: Bukti kalimat teks dan analisis kunci jawaban'}
                   >
-                    <Sparkles className="w-3 h-3 text-indigo-600" />
+                    <MessageCircleQuestion className="w-3 h-3 text-indigo-600" />
                     <span>{t.studySession.askAi}</span>
                   </button>
                 </div>
@@ -1147,8 +1147,8 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                             : isWrongSelected
                             ? 'border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold shadow-xs'
                             : isAnswered
-                            ? 'bg-white/60 border-[#EFEAE2] text-[#A8A29E] opacity-60'
-                            : 'bg-[#FAF8F5] hover:bg-white border-[#EFEAE2] text-[#1E1B18] shadow-2xs'
+                            ? 'bg-white/60 border-[#E4DBCC] text-[#A8A29E] opacity-60'
+                            : 'bg-[#F5F0E7] hover:bg-white border-[#E4DBCC] text-[#1E1B18] shadow-2xs'
                         }`}
                       >
                         <div className="flex items-center space-x-2.5">
@@ -1195,7 +1195,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                         onClick={() => handleAskAiAboutQuestion(q, qIndex)}
                         className="inline-flex items-center space-x-1 text-[10px] font-bold text-indigo-700 hover:text-indigo-900 underline transition-colors"
                       >
-                        <Sparkles className="w-3 h-3 text-indigo-600" />
+                        <MessageCircleQuestion className="w-3 h-3 text-indigo-600" />
                         <span>{t.modules.dokkai.askAiQuestion}</span>
                       </button>
                     </div>
@@ -1253,7 +1253,7 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
                 onClick={handleBackToList}
                 className={`py-3 px-4 font-bold rounded-xl text-xs sm:text-sm transition-all shadow-xs active:scale-[0.99] ${
                   nextPassage
-                    ? 'bg-white hover:bg-[#FAF8F5] text-[#44403C] border border-[#EFEAE2]'
+                    ? 'bg-white hover:bg-[#F5F0E7] text-[#44403C] border border-[#E4DBCC]'
                     : 'w-full bg-[#1E1B18] hover:bg-black text-white'
                 }`}
               >

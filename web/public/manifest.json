@@ -1,11 +1,11 @@
 {
-  "name": "Kanarau 仮習う - Belajar JLPT N2 & N1",
+  "name": "Kanarau",
   "short_name": "Kanarau",
-  "description": "Aplikasi belajar kosakata dan kanji JLPT N2 dan N1 dengan Spaced Repetition otomatis",
+  "description": "Belajar bahasa Jepang, Indonesia, dan Myanmar setiap hari",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAFAF9",
-  "theme_color": "#4F46E5",
+  "background_color": "#F4EFE6",
+  "theme_color": "#F4EFE6",
   "orientation": "portrait-primary",
   "icons": [
     {

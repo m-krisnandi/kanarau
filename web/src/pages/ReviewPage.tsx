@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { reviewApi, deckApi, progressApi, courseApi } from '@/services/api';
 import type { QuizCard, QuizAnswer, ReviewStats, Kotoba } from '@/types';
 import { rateByTime } from '@/utils';
-import { RotateCcw, Play, Check, X, ArrowLeft, BookOpen, Zap, ChevronRight } from 'lucide-react';
+import { Play, Check, X, ArrowLeft, BookOpen, Zap, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '@/stores/languageStore';
 import { localizeQuizCard, localizeKotoba } from '@/locales/vocabularyTranslations';
@@ -434,14 +434,14 @@ export const ReviewPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="w-full bg-[#EFEAE2] h-1.5 rounded-full overflow-hidden dark:bg-slate-800/60">
+        <div className="w-full bg-[#E4DBCC] h-1.5 rounded-full overflow-hidden dark:bg-slate-800/60">
           <div
             className="bg-indigo-600 h-full transition-all duration-300 rounded-full"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
 
-        <div className="card-washi rounded-2xl p-8 text-center space-y-2 min-h-[170px] flex flex-col justify-center border border-[#EFEAE2] shadow-xs">
+        <div className="card-washi rounded-2xl p-8 text-center space-y-2 min-h-[170px] flex flex-col justify-center border border-[#E4DBCC] shadow-xs">
           <span className="text-[10px] font-bold text-[#A8A29E] uppercase tracking-wider">
             {t.review.whatIsMeaning}
           </span>
@@ -476,7 +476,7 @@ export const ReviewPage: React.FC = () => {
                     ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold shadow-xs dark:bg-emerald-950/40 dark:text-emerald-300'
                     : isWrongSelected
                     ? 'bg-rose-50 border-rose-400 text-rose-900 shadow-xs dark:bg-rose-950/40 dark:text-rose-300'
-                    : 'card-washi card-washi-hover text-[#292524] hover:bg-[#FAF8F5]'
+                    : 'card-washi card-washi-hover text-[#292524] hover:bg-[#F5F0E7]'
                 }`}
               >
                 <span className="font-jp text-sm sm:text-base">{choice}</span>
@@ -569,11 +569,11 @@ export const ReviewPage: React.FC = () => {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-2 gap-3 max-w-xs mx-auto">
-          <div className="card-washi rounded-2xl p-3.5 border border-[#EFEAE2]">
+          <div className="card-washi rounded-2xl p-3.5 border border-[#E4DBCC]">
             <div className="text-2xl font-extrabold text-indigo-700 font-mincho">{accuracy}%</div>
             <p className="text-[11px] text-[#78716C] mt-0.5">{t.review.accuracy}</p>
           </div>
-          <div className="card-washi rounded-2xl p-3.5 border border-[#EFEAE2]">
+          <div className="card-washi rounded-2xl p-3.5 border border-[#E4DBCC]">
             <div className="text-2xl font-extrabold text-emerald-700 font-mincho">{correct}/{total}</div>
             <p className="text-[11px] text-[#78716C] mt-0.5">
               {language === 'my' ? 'မှန်ကန်သော ကတ်' : language === 'en' ? 'Cards Correct' : 'Kartu Benar'}
@@ -582,7 +582,7 @@ export const ReviewPage: React.FC = () => {
         </div>
 
         {/* Level Progress */}
-        <div className="card-washi rounded-2xl p-4 border border-[#EFEAE2] max-w-xs mx-auto text-left space-y-2">
+        <div className="card-washi rounded-2xl p-4 border border-[#E4DBCC] max-w-xs mx-auto text-left space-y-2">
           <div className="flex items-center justify-between text-xs font-bold text-[#1E1B18]">
             <span className="flex items-center space-x-1.5">
               <span className="text-amber-500">Lv.{userLvl.level}</span>
@@ -591,7 +591,7 @@ export const ReviewPage: React.FC = () => {
             </span>
             <span className="text-indigo-700 font-extrabold">{userLvl.totalXp} EXP</span>
           </div>
-          <div className="w-full bg-[#EFEAE2] h-2 rounded-full overflow-hidden dark:bg-slate-800/60">
+          <div className="w-full bg-[#E4DBCC] h-2 rounded-full overflow-hidden dark:bg-slate-800/60">
             <div
               className="bg-gradient-to-r from-indigo-500 to-purple-600 h-full rounded-full transition-all duration-500"
               style={{ width: `${userLvl.progressPercent}%` }}
@@ -618,126 +618,106 @@ export const ReviewPage: React.FC = () => {
 
   // --- OVERVIEW SCREEN ---
   return (
-    <div className="space-y-5 pb-24 max-w-md mx-auto">
-      <div className="text-center pt-1">
-        <h1 className="text-xl font-bold font-mincho text-[#1E1B18] tracking-tight">{t.review.title}</h1>
-        <p className="text-xs text-[#78716C] mt-1">
-          {t.review.subtitle}
+    <div className="space-y-7 pt-4 pb-24 max-w-md mx-auto">
+      <header>
+        <p className="eyebrow">{t.review.subtitle}</p>
+        <h1 className="font-display text-[2rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-1">{t.review.title}</h1>
+      </header>
+
+      <section>
+        <p className="flex items-baseline gap-3">
+          <span className="font-display text-6xl leading-none font-medium text-ink dark:text-[#F1ECE2] tabular-nums">{queue.length}</span>
+          <span className="text-sm text-muted dark:text-[#A8A091]">{t.review.dueDesc}</span>
         </p>
-      </div>
-
-      <div className="card-washi rounded-2xl p-5 sm:p-6 border border-[#EFEAE2] text-center space-y-4 shadow-xs">
-        <div className="w-14 h-14 bg-indigo-50 text-indigo-700 rounded-2xl mx-auto flex items-center justify-center border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
-          <RotateCcw className="w-7 h-7" />
-        </div>
-
-        <div>
-          <span className="text-3xl sm:text-4xl font-extrabold font-mincho text-[#1E1B18]">
-            {queue.length}
-          </span>
-          <p className="text-xs text-[#78716C] mt-1">
-            {t.review.dueDesc}
-          </p>
-        </div>
 
         {queue.length === 0 && (
-          <div className="p-3 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/50 rounded-xl text-left space-y-1 text-xs">
-            <p className="font-bold text-indigo-900 dark:text-indigo-300 flex items-center space-x-1.5">
-              <span>✓</span>
-              <span>
-                {language === 'id'
-                  ? 'Semua Review Hari Ini Sudah Tuntas'
-                  : language === 'en'
-                  ? 'All Reviews Completed for Today'
-                  : 'ယနေ့အတွက် ပြန်လည်လေ့လာမှုများ ပြီးပါပြီ'}
-              </span>
-            </p>
-            <p className="text-[11px] text-indigo-700/90 dark:text-indigo-300/80 leading-relaxed">
-              {language === 'id'
-                ? 'Kosakata baru yang baru dipelajari hari ini akan masuk antrean review mulai besok sesuai interval kurva lupa SRS (Spaced Repetition).'
-                : language === 'en'
-                ? 'Vocabulary learned today will enter your review queue tomorrow based on spaced repetition intervals.'
-                : 'ယနေ့ လေ့လာထားသော ဝေါဟာရများသည် SRS စနစ်အရ မနက်ဖြန်တွင် ပြန်လည်လေ့လာရန် စတင်ပေါ်လာပါမည်။'}
-            </p>
-          </div>
+          <p className="mt-4 text-sm text-muted dark:text-[#A8A091] leading-relaxed">
+            <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+              {language === 'id' ? 'Semua beres untuk hari ini. ' : language === 'en' ? 'All done for today. ' : 'ယနေ့အတွက် အားလုံး ပြီးပါပြီ။ '}
+            </span>
+            {language === 'id'
+              ? 'Kata yang baru kamu pelajari akan muncul di sini mulai besok, saat waktunya diulang.'
+              : language === 'en'
+              ? 'Words you learned today will show up here from tomorrow, when they are due.'
+              : 'ယနေ့ လေ့လာထားသော စကားလုံးများကို မနက်ဖြန်မှစ၍ ဤနေရာတွင် ပြန်နွှေးရပါမည်။'}
+          </p>
         )}
 
         {queue.length > 0 ? (
           <button
+            type="button"
             onClick={startReviewSession}
-            className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 text-xs cursor-pointer active:scale-98"
+            className="mt-5 w-full h-12 bg-indigo-700 hover:bg-indigo-800 text-white dark:bg-indigo-300 dark:text-[#12110E] dark:hover:bg-indigo-200 font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 text-[15px]"
           >
-            <Play className="w-4 h-4 fill-white" />
+            <Play className="w-4 h-4 fill-current" />
             <span>{t.review.startBtn} ({t.review.dueCards(queue.length)})</span>
           </button>
         ) : weakWords.length > 0 ? (
           <button
+            type="button"
             onClick={startWeaknessReview}
-            className="w-full py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 text-xs cursor-pointer active:scale-98"
+            className="mt-5 w-full h-12 bg-indigo-700 hover:bg-indigo-800 text-white dark:bg-indigo-300 dark:text-[#12110E] dark:hover:bg-indigo-200 font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 text-[15px]"
           >
-            <Play className="w-4 h-4 fill-white" />
+            <Play className="w-4 h-4 fill-current" />
             <span>{t.review.reviewWeakBtn(weakWords.length)}</span>
           </button>
         ) : (
           <button
+            type="button"
             onClick={startRecentPractice}
             disabled={loadingRecent}
-            className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 text-xs cursor-pointer active:scale-98"
+            className="mt-5 w-full h-12 border border-ink/80 dark:border-[#F1ECE2]/60 text-ink dark:text-[#F1ECE2] hover:bg-[#ECE4D6] dark:hover:bg-[#26231D] font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 text-[15px]"
           >
-            <Play className="w-4 h-4 fill-white" />
+            <Play className="w-4 h-4" />
             <span>
               {loadingRecent
-                ? 'Menyiapkan kartu...'
+                ? language === 'en'
+                  ? 'Preparing cards…'
+                  : language === 'my'
+                  ? 'ကတ်များ ပြင်ဆင်နေသည်…'
+                  : 'Menyiapkan kartu…'
                 : language === 'en'
-                ? 'Practice Recent Words (Self-Drill)'
+                ? 'Practise recent words'
                 : language === 'my'
                 ? 'လတ်တလော စကားလုံးများ လေ့ကျင့်ရန်'
-                : 'Latihan Mandiri Kosakata Terakhir'}
+                : 'Latih kata-kata terakhir'}
             </span>
           </button>
         )}
-      </div>
+      </section>
 
-      <div className="grid grid-cols-3 gap-3">
-        <div className="card-washi rounded-2xl p-3.5 text-center border border-[#EFEAE2]">
-          <span className="text-base font-bold text-emerald-700">
-            {stats?.due_today ?? queue.length}
-          </span>
-          <p className="text-[10px] text-[#78716C] mt-0.5">{t.review.today}</p>
-        </div>
-        <div className="card-washi rounded-2xl p-3.5 text-center border border-[#EFEAE2]">
-          <span className="text-base font-bold text-amber-700">
-             {stats?.due_tomorrow ?? 0}
-          </span>
-          <p className="text-[10px] text-[#78716C] mt-0.5">{t.review.tomorrow}</p>
-        </div>
-        <div className="card-washi rounded-2xl p-3.5 text-center border border-[#EFEAE2]">
-          <span className="text-base font-bold text-rose-700">
-            {stats?.overdue ?? 0}
-          </span>
-          <p className="text-[10px] text-[#78716C] mt-0.5">{t.review.overdue}</p>
-        </div>
-      </div>
+      <dl className="grid grid-cols-3 border-y border-[#E4DBCC] dark:border-[#2D2A23] divide-x divide-[#E4DBCC] dark:divide-[#2D2A23]">
+        {[
+          { label: t.review.today, value: stats?.due_today ?? queue.length, tone: 'text-ink dark:text-[#F1ECE2]' },
+          { label: t.review.tomorrow, value: stats?.due_tomorrow ?? 0, tone: 'text-ink dark:text-[#F1ECE2]' },
+          { label: t.review.overdue, value: stats?.overdue ?? 0, tone: (stats?.overdue ?? 0) > 0 ? 'text-rose-700 dark:text-rose-400' : 'text-ink dark:text-[#F1ECE2]' },
+        ].map((item) => (
+          <div key={item.label} className="py-3 px-3 first:pl-0">
+            <dt className="text-xs text-muted dark:text-[#A8A091]">{item.label}</dt>
+            <dd className={`font-display text-2xl font-medium tabular-nums mt-0.5 ${item.tone}`}>{item.value}</dd>
+          </div>
+        ))}
+      </dl>
 
       {weakWords.length > 0 && (
-        <div className="card-washi rounded-2xl p-4 border border-rose-100 bg-rose-50/30 space-y-3 dark:bg-rose-950/40 dark:border-rose-800/50">
+        <section className="space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xs font-bold text-rose-900">{t.ai.weakLabel(currentLevel)}</h2>
-              <p className="text-[10px] text-rose-700/80">{t.ai.weakDesc}</p>
+              <h2 className="text-[15px] font-semibold text-ink dark:text-[#F1ECE2]">{t.ai.weakLabel(currentLevel)}</h2>
+              <p className="text-xs text-muted dark:text-[#A8A091]">{t.ai.weakDesc}</p>
             </div>
             <span className="text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full dark:bg-rose-950/40 dark:text-rose-300">{weakWords.length}</span>
           </div>
 
           <button
             onClick={startWeaknessReview}
-            className="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-xs active:scale-[0.99]"
+            className="w-full h-11 px-4 border border-ink/80 dark:border-[#F1ECE2]/60 text-ink dark:text-[#F1ECE2] hover:bg-[#ECE4D6] dark:hover:bg-[#26231D] font-semibold rounded-xl text-sm flex items-center justify-center gap-2 transition-colors"
           >
-            <Zap className="w-4 h-4 fill-white" />
+            <Zap className="w-4 h-4" />
             <span>{t.review.practiceWeaknessBtn(weakWords.length)}</span>
           </button>
 
-          <div className="space-y-1.5">
+          <div className="divide-y divide-[#E4DBCC] dark:divide-[#2D2A23] border-y border-[#E4DBCC] dark:border-[#2D2A23]">
             {weakWords.map((mistake) => (
               <div
                 key={mistake.id}
@@ -756,7 +736,7 @@ export const ReviewPage: React.FC = () => {
                     )
                   )
                 }
-                className="flex items-center justify-between rounded-xl bg-white/90 dark:bg-slate-900 border border-rose-100 dark:border-rose-950/60 hover:border-rose-300 dark:hover:border-rose-800 px-3 py-2 cursor-pointer group transition-all"
+                className="flex items-center justify-between py-2.5 cursor-pointer group"
                 title={t.studySession.detailAndConjugation}
               >
                 <div className="min-w-0 pr-2">
@@ -787,7 +767,7 @@ export const ReviewPage: React.FC = () => {
               </div>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
       {/* Kotoba Detail & Conjugation Modal */}

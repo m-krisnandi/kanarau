@@ -124,12 +124,12 @@ const JlptDictionaryView: React.FC = () => {
   const remainingCount = filteredResults.length - visibleCount;
 
   return (
-    <div className="space-y-4 pb-24 max-w-md mx-auto">
-      {/* Header */}
-      <div className="pt-1 text-center">
-        <h1 className="text-xl font-bold text-[#1E1B18] tracking-tight">{t.jisho.title}</h1>
-        <p className="text-xs text-[#78716C] mt-0.5">{t.jisho.subtitle}</p>
-      </div>
+    <div className="space-y-4 pt-4 pb-24 max-w-md mx-auto">
+      <header>
+        <p className="eyebrow">JLPT N5 – N1</p>
+        <h1 className="font-display text-[2rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-1">{t.jisho.title}</h1>
+        <p className="text-sm text-muted dark:text-[#A8A091] mt-1">{t.jisho.subtitle}</p>
+      </header>
 
       {/* Level Filter Pills: Semua | N5 | N4 | N3 | N2 | N1 */}
       <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 scrollbar-none">
@@ -142,7 +142,7 @@ const JlptDictionaryView: React.FC = () => {
               className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                 isSelected
                   ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-white text-stone-600 border border-stone-200 hover:border-indigo-300 hover:text-indigo-600 dark:bg-[#151D2E] dark:border-slate-700 dark:text-slate-200'
+                  : 'bg-white text-stone-600 border border-stone-200 hover:border-indigo-300 hover:text-indigo-600 dark:bg-[#1B1915] dark:border-slate-700 dark:text-slate-200'
               }`}
             >
               {lvl === 'all' ? t.jisho.all : lvl}
@@ -158,7 +158,7 @@ const JlptDictionaryView: React.FC = () => {
           value={query}
           onChange={(e) => handleSearch(e.target.value)}
           placeholder={t.jisho.placeholder}
-          className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#EFEAE2] rounded-xl text-sm focus:outline-hidden focus:border-indigo-500 shadow-xs placeholder:text-[#A8A29E] font-jp dark:bg-[#151D2E] dark:border-[#232F46]"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E4DBCC] rounded-xl text-sm focus:outline-hidden focus:border-indigo-500 shadow-xs placeholder:text-[#A8A29E] font-jp dark:bg-[#1B1915] dark:border-[#2D2A23]"
         />
         <Search className="w-4 h-4 text-[#A8A29E] absolute left-3.5 top-3.5" />
         {loading && (
@@ -167,11 +167,11 @@ const JlptDictionaryView: React.FC = () => {
       </div>
 
       {/* Type Filter Buttons (Semua / Kotoba / Kanji) */}
-      <div className="flex bg-[#EFEAE2] p-1 rounded-xl dark:bg-slate-800/60">
+      <div className="flex bg-[#E4DBCC] p-1 rounded-xl dark:bg-slate-800/60">
         <button
           onClick={() => setFilterType('all')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-            filterType === 'all' ? 'bg-white text-[#1E1B18] shadow-xs dark:bg-[#151D2E] dark:text-slate-100' : 'text-[#78716C] hover:text-[#1E1B18]'
+            filterType === 'all' ? 'bg-white text-[#1E1B18] shadow-xs dark:bg-[#1B1915] dark:text-slate-100' : 'text-[#78716C] hover:text-[#1E1B18]'
           }`}
         >
           {t.jisho.all}
@@ -179,7 +179,7 @@ const JlptDictionaryView: React.FC = () => {
         <button
           onClick={() => setFilterType('kotoba')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-            filterType === 'kotoba' ? 'bg-white text-[#1E1B18] shadow-xs dark:bg-[#151D2E] dark:text-slate-100' : 'text-[#78716C] hover:text-[#1E1B18]'
+            filterType === 'kotoba' ? 'bg-white text-[#1E1B18] shadow-xs dark:bg-[#1B1915] dark:text-slate-100' : 'text-[#78716C] hover:text-[#1E1B18]'
           }`}
         >
           {t.jisho.kotobaTab}
@@ -187,7 +187,7 @@ const JlptDictionaryView: React.FC = () => {
         <button
           onClick={() => setFilterType('kanji')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-            filterType === 'kanji' ? 'bg-white text-[#1E1B18] shadow-xs dark:bg-[#151D2E] dark:text-slate-100' : 'text-[#78716C] hover:text-[#1E1B18]'
+            filterType === 'kanji' ? 'bg-white text-[#1E1B18] shadow-xs dark:bg-[#1B1915] dark:text-slate-100' : 'text-[#78716C] hover:text-[#1E1B18]'
           }`}
         >
           {t.jisho.kanjiTab}
@@ -207,7 +207,7 @@ const JlptDictionaryView: React.FC = () => {
       {/* Results List */}
       <div className="space-y-2">
         {filteredResults.length === 0 ? (
-          <div className="text-center py-12 text-[#A8A29E] bg-white/50 rounded-2xl border border-dashed border-[#EFEAE2] dark:bg-[#151D2E] dark:border-[#232F46]">
+          <div className="text-center py-12 text-[#A8A29E] bg-white/50 rounded-2xl border border-dashed border-[#E4DBCC] dark:bg-[#1B1915] dark:border-[#2D2A23]">
             <p className="text-sm font-medium">{t.jisho.noResults}</p>
             <p className="text-xs mt-1 text-stone-400">
               {selectedLevel !== 'all'
@@ -254,7 +254,7 @@ const JlptDictionaryView: React.FC = () => {
                         {rawK.jlpt_level}
                       </span>
                     )}
-                    <span className="text-[10px] font-bold text-[#78716C] bg-[#FAF8F5] px-2 py-0.5 rounded-full border border-[#EFEAE2] dark:bg-slate-800/60">
+                    <span className="text-[10px] font-bold text-[#78716C] bg-[#F5F0E7] px-2 py-0.5 rounded-full border border-[#E4DBCC] dark:bg-slate-800/60">
                       {t.jisho.kotobaTab}
                     </span>
                   </div>
@@ -303,7 +303,7 @@ const JlptDictionaryView: React.FC = () => {
         <div className="pt-2 pb-4 text-center">
           <button
             onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-            className="w-full py-2.5 px-4 bg-white hover:bg-stone-50 active:bg-stone-100 border border-stone-200 text-stone-700 hover:text-indigo-600 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer flex items-center justify-center space-x-1.5 dark:bg-[#151D2E] dark:border-slate-700 dark:text-slate-200"
+            className="w-full py-2.5 px-4 bg-white hover:bg-stone-50 active:bg-stone-100 border border-stone-200 text-stone-700 hover:text-indigo-600 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer flex items-center justify-center space-x-1.5 dark:bg-[#1B1915] dark:border-slate-700 dark:text-slate-200"
           >
             <span>
               {t.jisho.loadMore

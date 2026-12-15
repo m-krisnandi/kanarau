@@ -109,12 +109,13 @@ export const CourseDictionaryView: React.FC = () => {
 
   return (
     <div className="pb-24 max-w-md mx-auto">
-      <header className="pt-2 pb-4">
-        <h1 className="text-2xl font-bold tracking-tight text-[#1E1B18] dark:text-slate-100">{copy.title}</h1>
-        <p className="text-[13px] text-[#78716C] dark:text-slate-400 mt-1">{copy.subtitle(courseName)}</p>
+      <header className="pt-4 pb-4">
+        <p className="eyebrow">{courseName}</p>
+        <h1 className="font-display text-[2rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-1">{copy.title}</h1>
+        <p className="text-sm text-muted dark:text-[#A8A091] mt-1">{copy.subtitle(courseName)}</p>
       </header>
 
-      <div className="sticky top-14 z-10 -mx-3 px-3 sm:-mx-4 sm:px-4 pt-1 pb-3 bg-[#FAF8F5]/95 dark:bg-[#0B0F19]/95 backdrop-blur-sm">
+      <div className="sticky top-14 z-10 -mx-3 px-3 sm:-mx-4 sm:px-4 pt-1 pb-3 bg-paper dark:bg-[#12110E]">
         <label className="relative block">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A8A29E] dark:text-slate-500" />
           <input
@@ -122,7 +123,7 @@ export const CourseDictionaryView: React.FC = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={copy.placeholder}
-            className="w-full h-11 pl-10 pr-3 rounded-xl bg-white dark:bg-[#151D2E] border border-[#E7E0D5] dark:border-[#232F46] text-[15px] text-[#1E1B18] dark:text-slate-100 placeholder:text-[#A8A29E] dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+            className="w-full h-11 pl-10 pr-3 rounded-xl bg-white dark:bg-[#1B1915] border border-[#E7E0D5] dark:border-[#2D2A23] text-[15px] text-[#1E1B18] dark:text-slate-100 placeholder:text-[#A8A29E] dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
           />
         </label>
         <div className="flex gap-1.5 overflow-x-auto scrollbar-none mt-2.5 -mx-1 px-1">
@@ -135,8 +136,8 @@ export const CourseDictionaryView: React.FC = () => {
                 onClick={() => setLevel(lv)}
                 className={`shrink-0 h-8 px-3 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#1E1B18] text-[#FAF8F5] dark:bg-slate-100 dark:text-[#0B0F19]'
-                    : 'text-[#57534E] dark:text-slate-400 hover:bg-[#EFEAE2] dark:hover:bg-slate-800'
+                    ? 'bg-[#1E1B18] text-[#F5F0E7] dark:bg-slate-100 dark:text-[#12110E]'
+                    : 'text-[#57534E] dark:text-slate-400 hover:bg-[#E4DBCC] dark:hover:bg-slate-800'
                 }`}
               >
                 {lv ? formatCourseLevel(activeTrack, lv, language) : copy.all}
@@ -168,11 +169,11 @@ export const CourseDictionaryView: React.FC = () => {
         grouped.map((group) => (
           <section key={group.level} className="mb-4">
             {!level && (
-              <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#A8A29E] dark:text-slate-500 px-1 pt-2 pb-1.5">
+              <h2 className="eyebrow px-1 pt-3 pb-1.5">
                 {formatCourseLevel(activeTrack, group.level, language)}
               </h2>
             )}
-            <ul className="divide-y divide-[#EFEAE2] dark:divide-[#1E293B] border-y border-[#EFEAE2] dark:border-[#1E293B]">
+            <ul className="divide-y divide-[#E4DBCC] dark:divide-[#26231D] border-y border-[#E4DBCC] dark:border-[#26231D]">
               {group.items.map((item) => {
                 const open = openId === item.id;
                 const hasDetail = Boolean(item.example_sentence || item.notes);
@@ -198,7 +199,7 @@ export const CourseDictionaryView: React.FC = () => {
                           type="button"
                           onClick={() => playUniversalAudio(item.target_text, ttsLang)}
                           aria-label={copy.listen}
-                          className="w-9 h-9 rounded-full flex items-center justify-center text-[#78716C] dark:text-slate-400 hover:bg-[#EFEAE2] dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                          className="w-9 h-9 rounded-full flex items-center justify-center text-[#78716C] dark:text-slate-400 hover:bg-[#E4DBCC] dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
                         >
                           <Volume2 className="w-4 h-4" />
                         </button>

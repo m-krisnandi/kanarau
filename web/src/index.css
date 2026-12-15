@@ -2,34 +2,192 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Kanarau design tokens — "paper & ink".
+ * Warm paper surfaces, blue-black fountain-pen ink as the single accent,
+ * a marigold highlighter for progress, green ticks and red-pen corrections.
+ * The legacy indigo/violet/sky utilities used across the app are remapped to
+ * the ink scale so the whole UI speaks with one accent colour.
+ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+  --font-display: 'Newsreader', 'Shippori Mincho', 'Noto Sans Myanmar', Georgia, serif;
+
+  --color-white: #FFFDF9;
+
+  --color-paper: #F4EFE6;
+  --color-surface: #FFFDF9;
+  --color-line: #E4DBCC;
+  --color-ink: #1F1C17;
+  --color-muted: #6F675B;
+
+  --color-warm-50: #F4EFE6;
+  --color-warm-200: #E4DBCC;
+  --color-warm-800: #2A261F;
+  --color-warm-900: #1F1C17;
+
+  --color-indigo-50: oklch(0.972 0.010 258);
+  --color-indigo-100: oklch(0.940 0.022 258);
+  --color-indigo-200: oklch(0.880 0.042 258);
+  --color-indigo-300: oklch(0.790 0.066 258);
+  --color-indigo-400: oklch(0.690 0.088 258);
+  --color-indigo-500: oklch(0.560 0.100 258);
+  --color-indigo-600: oklch(0.465 0.098 258);
+  --color-indigo-700: oklch(0.400 0.088 258);
+  --color-indigo-800: oklch(0.340 0.072 258);
+  --color-indigo-900: oklch(0.290 0.056 258);
+  --color-indigo-950: oklch(0.215 0.040 258);
+
+  --color-violet-50: var(--color-indigo-50);
+  --color-violet-100: var(--color-indigo-100);
+  --color-violet-200: var(--color-indigo-200);
+  --color-violet-300: var(--color-indigo-300);
+  --color-violet-400: var(--color-indigo-400);
+  --color-violet-500: var(--color-indigo-500);
+  --color-violet-600: var(--color-indigo-600);
+  --color-violet-700: var(--color-indigo-700);
+  --color-violet-800: var(--color-indigo-800);
+  --color-violet-900: var(--color-indigo-900);
+  --color-violet-950: var(--color-indigo-950);
+
+  --color-purple-50: var(--color-indigo-50);
+  --color-purple-100: var(--color-indigo-100);
+  --color-purple-200: var(--color-indigo-200);
+  --color-purple-300: var(--color-indigo-300);
+  --color-purple-400: var(--color-indigo-400);
+  --color-purple-500: var(--color-indigo-500);
+  --color-purple-600: var(--color-indigo-600);
+  --color-purple-700: var(--color-indigo-700);
+  --color-purple-800: var(--color-indigo-800);
+  --color-purple-900: var(--color-indigo-900);
+  --color-purple-950: var(--color-indigo-950);
+
+  --color-sky-50: var(--color-indigo-50);
+  --color-sky-100: var(--color-indigo-100);
+  --color-sky-200: var(--color-indigo-200);
+  --color-sky-300: var(--color-indigo-300);
+  --color-sky-400: var(--color-indigo-400);
+  --color-sky-500: var(--color-indigo-500);
+  --color-sky-600: var(--color-indigo-600);
+  --color-sky-700: var(--color-indigo-700);
+  --color-sky-800: var(--color-indigo-800);
+  --color-sky-900: var(--color-indigo-900);
+  --color-sky-950: var(--color-indigo-950);
+
+  --color-blue-50: var(--color-indigo-50);
+  --color-blue-100: var(--color-indigo-100);
+  --color-blue-200: var(--color-indigo-200);
+  --color-blue-300: var(--color-indigo-300);
+  --color-blue-400: var(--color-indigo-400);
+  --color-blue-500: var(--color-indigo-500);
+  --color-blue-600: var(--color-indigo-600);
+  --color-blue-700: var(--color-indigo-700);
+  --color-blue-800: var(--color-indigo-800);
+  --color-blue-900: var(--color-indigo-900);
+  --color-blue-950: var(--color-indigo-950);
+
+  --color-cyan-50: var(--color-indigo-50);
+  --color-cyan-100: var(--color-indigo-100);
+  --color-cyan-500: var(--color-indigo-500);
+  --color-cyan-600: var(--color-indigo-600);
+  --color-teal-50: var(--color-indigo-50);
+  --color-teal-100: var(--color-indigo-100);
+  --color-teal-200: var(--color-indigo-200);
+  --color-teal-300: var(--color-indigo-300);
+  --color-teal-400: var(--color-indigo-400);
+  --color-teal-500: var(--color-indigo-500);
+  --color-teal-600: var(--color-indigo-600);
+  --color-teal-700: var(--color-indigo-700);
+  --color-teal-800: var(--color-indigo-800);
+  --color-teal-900: var(--color-indigo-900);
+  --color-teal-950: var(--color-indigo-950);
+  --color-pink-500: var(--color-rose-500);
+
+  /* Warm graphite instead of blue-grey slate (used mostly by dark mode) */
+  --color-slate-50: #F6F3EE;
+  --color-slate-100: #EDE8E0;
+  --color-slate-200: #DDD6CA;
+  --color-slate-300: #C4BBAC;
+  --color-slate-400: #A39A8B;
+  --color-slate-500: #807868;
+  --color-slate-600: #5F584C;
+  --color-slate-700: #463F35;
+  --color-slate-800: #2F2A23;
+  --color-slate-900: #1F1B16;
+  --color-slate-950: #14120E;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --animate-fade-in: fade-in 220ms var(--ease-out-quart);
+  --animate-slide-down: slide-down 260ms var(--ease-out-quart);
+  --animate-rise: rise 420ms var(--ease-out-quart) both;
+  --animate-slide-left: slide-left 300ms var(--ease-out-quart);
+  --animate-slide-up: slide-up 300ms var(--ease-out-quart);
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-down {
+    from { opacity: 0; transform: translateY(-100%); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-left {
+    from { transform: translateX(100%); }
+    to { transform: none; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 @layer base {
   :root {
-    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
     --font-jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-    --font-mincho: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+    --font-mincho: var(--font-display);
     --font-myanmar: 'Noto Sans Myanmar', 'Padauk', 'Myanmar Text', sans-serif;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF8F5;
-    color: #1E1B18;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   html.dark body {
-    background-color: #0B0F19;
-    color: #F8FAFC;
+    background-color: #12110E;
+    color: #F1ECE2;
+  }
+
+  ::selection {
+    background: var(--color-amber-200);
+    color: var(--color-ink);
   }
 
   .font-jp {
     font-family: var(--font-jp);
   }
 
-  .font-mincho {
-    font-family: var(--font-mincho);
+  /* Display face for headings and numerals (was a Japanese mincho) */
+  .font-mincho,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
   }
 
   .font-myanmar {
@@ -42,116 +200,142 @@
   }
 }
 
-/* Glass & Card styles */
+/* Surfaces */
 .glass-nav {
-  /* Near-opaque so scrolled content never reads through the navigation */
-  background: #FDFBF8;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  /* Opaque so scrolled content never reads through the navigation */
+  background: var(--color-paper);
 }
 
 html.dark .glass-nav {
-  background: #0B0F19;
-  border-bottom-color: #1E293B !important;
+  background: #12110E;
+  border-color: #2D2A23 !important;
 }
 
 .card-washi {
-  background: #FFFFFF;
-  border: 1px solid #EFEAE2;
-  box-shadow: 0 2px 10px rgba(40, 30, 20, 0.03);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
 }
 
 .card-washi-hover {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.2s var(--ease-out-quart), transform 0.2s var(--ease-out-quart);
 }
 .card-washi-hover:hover {
-  border-color: #D6CEBE;
-  box-shadow: 0 6px 20px rgba(40, 30, 20, 0.06);
-  transform: translateY(-1px);
+  border-color: #CFC3AF;
+}
+
+/* Marigold highlighter stroke behind a word — the brand's one decorative gesture */
+.marker {
+  background-image: linear-gradient(transparent 58%, color-mix(in oklch, var(--color-amber-300) 75%, transparent) 58%, color-mix(in oklch, var(--color-amber-300) 75%, transparent) 92%, transparent 92%);
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html.dark .marker {
+  background-image: linear-gradient(transparent 58%, color-mix(in oklch, var(--color-amber-500) 45%, transparent) 58%, color-mix(in oklch, var(--color-amber-500) 45%, transparent) 92%, transparent 92%);
+}
+
+/* Small-caps eyebrow label */
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+html.dark .eyebrow {
+  color: #A39A8B;
+}
+/* Burmese stacks vowels above and below the line; small Tailwind text sizes set line-heights too tight for it */
+html[lang="my"] :where(.text-xs, .text-sm, .text-\[10px\], .text-\[11px\], .text-\[13px\], .text-\[15px\]) {
+  line-height: 1.7;
+}
+
+html[lang="my"] .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* Dark Mode Overrides for Cards & Inputs */
 html.dark .card-washi {
-  background-color: #151D2E !important;
-  border-color: #232F46 !important;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+  background-color: #1B1915 !important;
+  border-color: #2D2A23 !important;
 }
 
 html.dark .card-washi-hover:hover {
-  border-color: #384A6E !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  border-color: #4A443A !important;
 }
 
 html.dark .text-\[\#1E1B18\] {
-  color: #F8FAFC !important;
+  color: #F1ECE2 !important;
 }
 
 html.dark .text-\[\#57534E\],
 html.dark .text-\[\#78716C\],
 html.dark .text-\[\#44403C\] {
-  color: #94A3B8 !important;
+  color: #A8A091 !important;
 }
 
-html.dark .bg-\[\#FAF8F5\],
+html.dark .bg-\[\#F5F0E7\],
 html.dark .bg-\[\#F5F2EB\],
 html.dark .bg-white {
-  background-color: #151D2E !important;
+  background-color: #1B1915 !important;
 }
 
-html.dark .border-\[\#EFEAE2\],
+html.dark .border-\[\#E4DBCC\],
 html.dark .border-\[\#E5DFD5\] {
-  border-color: #232F46 !important;
+  border-color: #2D2A23 !important;
 }
 
 html.dark .bg-stone-50,
 html.dark .bg-stone-100 {
-  background-color: #0F172A !important;
+  background-color: #16140F !important;
 }
 
 html.dark .bg-stone-200 {
-  background-color: #1E293B !important;
+  background-color: #26231D !important;
 }
 
 html.dark .border-stone-100,
 html.dark .border-stone-200,
 html.dark .border-stone-300 {
-  border-color: #232F46 !important;
+  border-color: #2D2A23 !important;
 }
 
 html.dark .text-stone-900,
 html.dark .text-stone-800,
 html.dark .text-stone-700 {
-  color: #F8FAFC !important;
+  color: #F1ECE2 !important;
 }
 
 html.dark .text-stone-600,
 html.dark .text-stone-500 {
-  color: #94A3B8 !important;
+  color: #A8A091 !important;
 }
 
 html.dark .text-stone-400,
 html.dark .text-stone-300 {
-  color: #64748B !important;
+  color: #847C6E !important;
 }
 
 html.dark input:not([type="checkbox"]):not([type="radio"]),
 html.dark select,
 html.dark textarea {
-  background-color: #0B0F19 !important;
-  color: #F8FAFC !important;
-  border-color: #232F46 !important;
+  background-color: #12110E !important;
+  color: #F1ECE2 !important;
+  border-color: #2D2A23 !important;
 }
 
-html.dark .bg-\[\#EFEAE2\]\/60 {
-  background-color: rgba(35, 47, 70, 0.6) !important;
+html.dark .bg-\[\#E4DBCC\]\/60 {
+  background-color: rgba(45, 42, 35, 0.6) !important;
 }
 
 html.dark .bg-\[\#EAE4D9\] {
-  background-color: #232F46 !important;
+  background-color: #2D2A23 !important;
 }
 
 html.dark .text-\[\#8C827A\] {
-  color: #94A3B8 !important;
+  color: #A8A091 !important;
 }
 
 /* Scrollbar */
@@ -170,7 +354,7 @@ html.dark .text-\[\#8C827A\] {
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: #232F46;
+  background: #2D2A23;
 }
 
 /* AI Markdown Rich Text Styling */
@@ -181,7 +365,7 @@ html.dark ::-webkit-scrollbar-thumb {
 }
 
 html.dark .ai-markdown-content {
-  color: #CBD5E1;
+  color: #D9D2C5;
 }
 
 .ai-markdown-content h1,
@@ -198,8 +382,8 @@ html.dark .ai-markdown-content {
 html.dark .ai-markdown-content h1,
 html.dark .ai-markdown-content h2,
 html.dark .ai-markdown-content h3 {
-  color: #F8FAFC;
-  border-bottom-color: #232F46;
+  color: #F1ECE2;
+  border-bottom-color: #2D2A23;
 }
 
 .ai-markdown-content h1 {
@@ -208,14 +392,14 @@ html.dark .ai-markdown-content h3 {
 
 .ai-markdown-content h2 {
   font-size: 1.05rem;
-  border-bottom: 1px solid #EFEAE2;
+  border-bottom: 1px solid #E4DBCC;
   padding-bottom: 0.25rem;
 }
 
 .ai-markdown-content h3 {
   font-size: 1.05rem;
   color: #1E1B18;
-  border-bottom: 1.5px solid #EFEAE2;
+  border-bottom: 1.5px solid #E4DBCC;
   padding-bottom: 0.35rem;
   display: block;
 }
@@ -234,7 +418,7 @@ html.dark .ai-markdown-content h3 {
 }
 
 html.dark .ai-markdown-content strong {
-  color: #F8FAFC;
+  color: #F1ECE2;
 }
 
 .ai-markdown-content ul,
@@ -263,25 +447,20 @@ html.dark .ai-markdown-content strong {
 }
 
 html.dark .ai-markdown-content hr {
-  border-top-color: #232F46;
+  border-top-color: #2D2A23;
 }
 
-/* Highlighted Callout Box for Japanese Example Sentences */
+/* Example-sentence callout: a soft highlighter wash, no side stripe */
 .ai-markdown-content blockquote {
-  border-left: 3.5px solid #4F46E5;
-  background: linear-gradient(to right, rgba(238, 242, 255, 0.8), rgba(245, 243, 255, 0.45));
+  background: color-mix(in oklch, var(--color-amber-100) 55%, transparent);
   padding: 0.65rem 0.85rem;
   margin: 0.65rem 0;
-  border-radius: 0 0.75rem 0.75rem 0;
+  border-radius: 0.75rem;
   font-style: normal;
-  border-top: 1px solid rgba(224, 231, 255, 0.5);
-  border-right: 1px solid rgba(224, 231, 255, 0.5);
-  border-bottom: 1px solid rgba(224, 231, 255, 0.5);
 }
 
 html.dark .ai-markdown-content blockquote {
-  background: linear-gradient(to right, rgba(79, 70, 229, 0.15), rgba(99, 102, 241, 0.08));
-  border-color: rgba(99, 102, 241, 0.3);
+  background: color-mix(in oklch, var(--color-amber-500) 12%, transparent);
 }
 
 .ai-markdown-content blockquote p {
@@ -292,7 +471,7 @@ html.dark .ai-markdown-content blockquote {
 }
 
 html.dark .ai-markdown-content blockquote p {
-  color: #94A3B8;
+  color: #A8A091;
 }
 
 .ai-markdown-content blockquote p strong {
@@ -304,7 +483,7 @@ html.dark .ai-markdown-content blockquote p {
 }
 
 html.dark .ai-markdown-content blockquote p strong {
-  color: #F8FAFC;
+  color: #F1ECE2;
 }
 
 .ai-markdown-content blockquote p:last-child {
@@ -324,7 +503,7 @@ html.dark .ai-markdown-content blockquote p strong {
 }
 
 html.dark .ai-markdown-content table {
-  border-color: #232F46;
+  border-color: #2D2A23;
 }
 
 .ai-markdown-content th {
@@ -337,36 +516,36 @@ html.dark .ai-markdown-content table {
 }
 
 html.dark .ai-markdown-content th {
-  background-color: #1E293B;
-  color: #F8FAFC;
-  border-color: #232F46;
+  background-color: #26231D;
+  color: #F1ECE2;
+  border-color: #2D2A23;
 }
 
 .ai-markdown-content td {
   padding: 0.45rem 0.7rem;
-  border: 1px solid #EFEAE2;
+  border: 1px solid #E4DBCC;
   background-color: #FFFFFF;
 }
 
 html.dark .ai-markdown-content td {
-  background-color: #151D2E;
-  color: #CBD5E1;
-  border-color: #232F46;
+  background-color: #1B1915;
+  color: #D9D2C5;
+  border-color: #2D2A23;
 }
 
 .ai-markdown-content tr:nth-child(even) td {
-  background-color: #FAF8F5;
+  background-color: #F5F0E7;
 }
 
 html.dark .ai-markdown-content tr:nth-child(even) td {
-  background-color: #0F172A;
+  background-color: #16140F;
 }
 
 /* Common UI tags */
 .ai-markdown-content code {
   font-family: var(--font-jp, monospace);
-  background-color: #F5F2EB;
-  color: #4338CA;
+  background-color: #ECE4D6;
+  color: #284876;
   padding: 0.15rem 0.4rem;
   border-radius: 0.35rem;
   font-size: 0.82rem;
@@ -374,8 +553,8 @@ html.dark .ai-markdown-content tr:nth-child(even) td {
 }
 
 html.dark .ai-markdown-content code {
-  background-color: #1E293B;
-  color: #818CF8;
+  background-color: #26231D;
+  color: #799DD2;
 }
 
 button, [role="button"], [type="button"], [type="submit"], [type="reset"],

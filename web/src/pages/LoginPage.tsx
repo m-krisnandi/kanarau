@@ -112,15 +112,15 @@ export const LoginPage: React.FC = () => {
 
         <div className="flex items-center space-x-2">
           {/* Language Switcher Pills */}
-          <div className="flex items-center bg-stone-100 dark:bg-[#1E293B] p-0.5 rounded-xl border border-stone-200/80 dark:border-[#232F46]">
+          <div className="flex items-center">
             {LANGUAGE_OPTIONS.map((opt) => (
               <button
                 key={opt.code}
                 onClick={() => setLanguage(opt.code)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`px-2 py-1 text-xs font-semibold transition-colors ${
                   language === opt.code
-                    ? 'bg-white dark:bg-[#0B0F19] text-indigo-700 dark:text-indigo-400 shadow-2xs'
-                    : 'text-stone-500 dark:text-zinc-400 hover:text-stone-800 dark:hover:text-zinc-200'
+                    ? 'text-ink dark:text-[#F1ECE2] underline decoration-amber-400 decoration-2 underline-offset-[6px]'
+                    : 'text-muted dark:text-[#A8A091] hover:text-ink dark:hover:text-[#F1ECE2]'
                 }`}
                 title={opt.name}
               >
@@ -132,10 +132,10 @@ export const LoginPage: React.FC = () => {
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
-            className="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] dark:hover:bg-[#28354D] text-stone-600 dark:text-zinc-300 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-muted dark:text-[#A8A091] hover:bg-[#ECE4D6] dark:hover:bg-[#26231D] transition-colors"
             title="Toggle theme"
           >
-            {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-stone-600" />}
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
         </div>
       </div>
@@ -143,22 +143,17 @@ export const LoginPage: React.FC = () => {
       {/* Auth Card */}
       <div className="w-full max-w-sm mx-auto space-y-6 my-auto">
         {/* Brand */}
-        <div className="text-center space-y-1.5">
-          <span className="text-4xl font-extrabold font-jp tracking-tight text-indigo-700 dark:text-indigo-400">
-            仮習う
+        <div className="space-y-2">
+          <span className="font-display text-[2.5rem] font-semibold tracking-tight leading-none text-ink dark:text-[#F1ECE2]">
+            kanarau<span className="text-amber-500">.</span>
           </span>
-          <h2 className="text-lg font-bold text-stone-900 dark:text-white">
-            Kanarau
-          </h2>
-          <p className="text-xs text-stone-500 dark:text-zinc-400">
-            {t.login.tagline}
-          </p>
+          <p className="text-sm text-muted dark:text-[#A8A091] leading-relaxed">{t.login.tagline}</p>
         </div>
 
         {/* Card Form */}
-        <div className="bg-white dark:bg-[#151D2E] p-6 rounded-2xl border border-stone-200 dark:border-[#232F46] shadow-sm space-y-5">
+        <div className="bg-surface dark:bg-[#1B1915] p-6 rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] space-y-5">
           {/* Tabs */}
-          <div className="flex border-b border-stone-100 dark:border-[#232F46]">
+          <div className="flex border-b border-stone-100 dark:border-[#2D2A23]">
             <button
               type="button"
               onClick={() => {
@@ -167,7 +162,7 @@ export const LoginPage: React.FC = () => {
               }}
               className={`flex-1 pb-3 text-sm font-bold border-b-2 transition-all cursor-pointer ${
                 !isRegister
-                  ? 'border-indigo-600 text-indigo-700 dark:text-indigo-400'
+                  ? 'border-ink text-ink dark:border-[#F1ECE2] dark:text-[#F1ECE2]'
                   : 'border-transparent text-stone-400 dark:text-zinc-500 hover:text-stone-700 dark:hover:text-zinc-300'
               }`}
             >
@@ -181,7 +176,7 @@ export const LoginPage: React.FC = () => {
               }}
               className={`flex-1 pb-3 text-sm font-bold border-b-2 transition-all cursor-pointer ${
                 isRegister
-                  ? 'border-indigo-600 text-indigo-700 dark:text-indigo-400'
+                  ? 'border-ink text-ink dark:border-[#F1ECE2] dark:text-[#F1ECE2]'
                   : 'border-transparent text-stone-400 dark:text-zinc-500 hover:text-stone-700 dark:hover:text-zinc-300'
               }`}
             >
@@ -207,7 +202,7 @@ export const LoginPage: React.FC = () => {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-[#232F46] bg-white dark:bg-[#0B0F19] text-stone-900 dark:text-white text-sm focus:outline-hidden focus:border-indigo-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-[#2D2A23] bg-white dark:bg-[#12110E] text-stone-900 dark:text-white text-sm focus:outline-hidden focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 transition-colors"
                   placeholder={t.login.fullName}
                 />
               </div>
@@ -222,8 +217,8 @@ export const LoginPage: React.FC = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-[#232F46] bg-white dark:bg-[#0B0F19] text-stone-900 dark:text-white text-sm focus:outline-hidden focus:border-indigo-500 transition-colors"
-                placeholder={isRegister ? "nama@email.com" : (language === 'my' ? 'အီးမေးလ် သို့မဟုတ် admin' : language === 'en' ? 'Email or username (e.g. admin)' : 'Email atau username (misal: admin)')}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-[#2D2A23] bg-white dark:bg-[#12110E] text-stone-900 dark:text-white text-sm focus:outline-hidden focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 transition-colors"
+                placeholder={isRegister ? "nama@email.com" : 'nama@email.com'}
                 autoCapitalize="none"
                 autoCorrect="off"
               />
@@ -257,7 +252,7 @@ export const LoginPage: React.FC = () => {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-[#232F46] bg-white dark:bg-[#0B0F19] text-stone-900 dark:text-white text-sm focus:outline-hidden focus:border-indigo-500 transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-[#2D2A23] bg-white dark:bg-[#12110E] text-stone-900 dark:text-white text-sm focus:outline-hidden focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 transition-colors"
                 placeholder="••••••••"
               />
             </div>
@@ -265,7 +260,7 @@ export const LoginPage: React.FC = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold rounded-xl shadow-md transition-all active:scale-[0.99] flex items-center justify-center space-x-2 text-sm cursor-pointer"
+              className="w-full h-12 bg-indigo-700 hover:bg-indigo-800 dark:bg-indigo-300 dark:hover:bg-indigo-200 dark:text-[#12110E] disabled:opacity-50 text-white font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 text-[15px]"
             >
               {isRegister ? <UserPlus className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}
               <span>{isLoading ? t.login.processing : isRegister ? t.login.registerBtn : t.login.loginBtn}</span>
@@ -277,8 +272,8 @@ export const LoginPage: React.FC = () => {
       {/* Forgot Password Modal */}
       {showForgotModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
-          <div className="bg-white dark:bg-[#151D2E] rounded-2xl border border-stone-200 dark:border-[#232F46] max-w-sm w-full p-6 shadow-2xl space-y-4 animate-slide-up">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-[#232F46]">
+          <div className="bg-white dark:bg-[#1B1915] rounded-2xl border border-stone-200 dark:border-[#2D2A23] max-w-sm w-full p-6 shadow-2xl space-y-4 animate-slide-up">
+            <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-[#2D2A23]">
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                   <KeyRound className="w-4 h-4" />
@@ -290,7 +285,7 @@ export const LoginPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowForgotModal(false)}
-                className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] text-stone-500 dark:text-zinc-400 flex items-center justify-center text-xs cursor-pointer transition-colors"
+                className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-[#26231D] text-stone-500 dark:text-zinc-400 flex items-center justify-center text-xs cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -324,7 +319,7 @@ export const LoginPage: React.FC = () => {
                   required
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
-                  className="w-full px-3 py-2 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-[#232F46] rounded-xl focus:outline-hidden focus:border-indigo-500 text-stone-900 dark:text-white"
+                  className="w-full px-3 py-2 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-[#2D2A23] rounded-xl focus:outline-hidden focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 text-stone-900 dark:text-white"
                   placeholder="nama@email.com"
                 />
               </div>
@@ -338,7 +333,7 @@ export const LoginPage: React.FC = () => {
                   required
                   value={forgotNewPassword}
                   onChange={(e) => setForgotNewPassword(e.target.value)}
-                  className="w-full px-3 py-2 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-[#232F46] rounded-xl focus:outline-hidden focus:border-indigo-500 text-stone-900 dark:text-white"
+                  className="w-full px-3 py-2 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-[#2D2A23] rounded-xl focus:outline-hidden focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 text-stone-900 dark:text-white"
                   placeholder="••••••••"
                 />
               </div>
@@ -352,7 +347,7 @@ export const LoginPage: React.FC = () => {
                   required
                   value={forgotConfirmPassword}
                   onChange={(e) => setForgotConfirmPassword(e.target.value)}
-                  className="w-full px-3 py-2 bg-stone-50 dark:bg-[#0B0F19] border border-stone-200 dark:border-[#232F46] rounded-xl focus:outline-hidden focus:border-indigo-500 text-stone-900 dark:text-white"
+                  className="w-full px-3 py-2 bg-stone-50 dark:bg-[#12110E] border border-stone-200 dark:border-[#2D2A23] rounded-xl focus:outline-hidden focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 text-stone-900 dark:text-white"
                   placeholder="••••••••"
                 />
               </div>
@@ -361,7 +356,7 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowForgotModal(false)}
-                  className="flex-1 py-2.5 bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] text-stone-700 dark:text-zinc-300 font-bold rounded-xl text-xs cursor-pointer transition-colors"
+                  className="flex-1 py-2.5 bg-stone-100 hover:bg-stone-200 dark:bg-[#26231D] text-stone-700 dark:text-zinc-300 font-bold rounded-xl text-xs cursor-pointer transition-colors"
                 >
                   {t.login.backToLogin}
                 </button>
@@ -378,10 +373,6 @@ export const LoginPage: React.FC = () => {
         </div>
       )}
 
-      {/* Footer copyright note */}
-      <div className="text-center py-2 text-[11px] text-stone-400 dark:text-zinc-500 font-mono">
-        Kanarau v1.0.0 · SRS System
-      </div>
     </div>
   );
 };

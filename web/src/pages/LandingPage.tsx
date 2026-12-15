@@ -1,416 +1,333 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Moon, Sun, Volume2 } from 'lucide-react';
 import { useTranslation } from '@/stores/languageStore';
 import { useThemeStore } from '@/stores/themeStore';
 import { LANGUAGE_OPTIONS } from '@/locales/translations';
-import {
-  BookOpen,
-  Sparkles,
-  Layers,
-  Headphones,
-  CheckCircle,
-  ArrowRight,
-  Sun,
-  Moon,
-  Clock,
-  Flame,
-  Award,
-  Volume2,
-  FileText,
-  ShieldCheck,
-  ChevronRight,
-  Calendar,
-} from 'lucide-react';
-import { playNaturalJapaneseVoice } from '@/utils/audioPlayer';
+import type { Language } from '@/locales/translations';
+import type { TrackCode } from '@/stores/courseStore';
+import { CourseGlyph } from '@/components/CourseGlyph';
+import { playUniversalAudio } from '@/utils/audioPlayer';
+
+interface CourseRow {
+  track: TrackCode;
+  name: string;
+  levels: string;
+  detail: string;
+  soon?: boolean;
+}
+
+interface LandingCopy {
+  login: string;
+  start: string;
+  haveAccount: string;
+  eyebrow: string;
+  titleBefore: string;
+  titleMark: string;
+  titleAfter: string;
+  lead: string;
+  specimenLabel: string;
+  coursesTitle: string;
+  coursesLead: string;
+  soon: string;
+  courses: CourseRow[];
+  howTitle: string;
+  steps: { title: string; body: string }[];
+  tutorNote: string;
+  closingTitle: string;
+  closingBody: string;
+  closingCta: string;
+  footer: string;
+}
+
+const COPY: Record<Language, LandingCopy> = {
+  id: {
+    login: 'Masuk',
+    start: 'Mulai gratis',
+    haveAccount: 'Saya sudah punya akun',
+    eyebrow: 'Jepang · Indonesia · Myanmar',
+    titleBefore: 'Belajar bahasa baru, ',
+    titleMark: 'sepuluh menit',
+    titleAfter: ' sehari.',
+    lead: 'Satu pelajaran kecil setiap hari, lalu Kanarau mengingatkan kata yang hampir kamu lupa tepat pada waktunya. Tanpa jadwal rumit, tanpa hafalan massal.',
+    specimenLabel: 'Sapaan pertamamu',
+    coursesTitle: 'Pilih kursusmu',
+    coursesLead: 'Bahasa pengantar bisa Indonesia, Inggris, atau Myanmar.',
+    soon: 'Segera',
+    courses: [
+      { track: 'JA', name: 'Bahasa Jepang', levels: 'JLPT N5 – N1', detail: 'Kosakata, kanji, tata bahasa, membaca, dan mendengar dengan target ujian JLPT.' },
+      { track: 'ID', name: 'Bahasa Indonesia', levels: 'BIPA 1 – 7', detail: 'Dari salam dan angka sampai diskusi formal dan teks akademik.' },
+      { track: 'MY', name: 'Bahasa Myanmar', levels: 'Aksara + Level 1 – 4', detail: 'Mulai dari huruf dan bunyi, lalu percakapan sehari-hari.' },
+      { track: 'EN', name: 'Bahasa Inggris', levels: 'TOEIC · IELTS', detail: 'Persiapan ujian dengan materi terpisah untuk TOEIC dan IELTS.', soon: true },
+    ],
+    howTitle: 'Cara kerjanya',
+    steps: [
+      { title: 'Satu pelajaran per hari', body: 'Delapan sampai tiga puluh kata dan kalimat, lengkap dengan audio dan contoh pemakaian.' },
+      { title: 'Kuis singkat', body: 'Pilih arti yang benar. Kalau salah, jawaban yang tepat langsung ditunjukkan.' },
+      { title: 'Ulang sebelum lupa', body: 'Kartu muncul lagi sesuai jadwal pengulangan berjarak, jadi hafalan bertahan lama.' },
+    ],
+    tutorNote: 'Bingung dengan satu kalimat? Tanyakan ke tutor AI, jawabannya dalam bahasamu sendiri.',
+    closingTitle: 'Hari pertama hanya butuh sepuluh menit.',
+    closingBody: 'Gratis, cukup daftar dengan email.',
+    closingCta: 'Buat akun',
+    footer: 'Kanarau — belajar bahasa sedikit demi sedikit.',
+  },
+  en: {
+    login: 'Log in',
+    start: 'Start free',
+    haveAccount: 'I already have an account',
+    eyebrow: 'Japanese · Indonesian · Burmese',
+    titleBefore: 'Learn a new language, ',
+    titleMark: 'ten minutes',
+    titleAfter: ' a day.',
+    lead: 'One small lesson every day, then Kanarau brings back the words you are about to forget, right on time. No complicated plans, no cramming.',
+    specimenLabel: 'Your first hello',
+    coursesTitle: 'Pick a course',
+    coursesLead: 'Learn through English, Indonesian, or Burmese.',
+    soon: 'Soon',
+    courses: [
+      { track: 'JA', name: 'Japanese', levels: 'JLPT N5 – N1', detail: 'Vocabulary, kanji, grammar, reading and listening, aimed at the JLPT.' },
+      { track: 'ID', name: 'Indonesian', levels: 'BIPA 1 – 7', detail: 'From greetings and numbers to formal discussion and academic texts.' },
+      { track: 'MY', name: 'Burmese', levels: 'Alphabet + Levels 1 – 4', detail: 'Start with letters and sounds, then everyday conversation.' },
+      { track: 'EN', name: 'English', levels: 'TOEIC · IELTS', detail: 'Exam preparation with separate material for TOEIC and IELTS.', soon: true },
+    ],
+    howTitle: 'How it works',
+    steps: [
+      { title: 'One lesson a day', body: 'Eight to thirty words and phrases, with audio and example sentences.' },
+      { title: 'A short quiz', body: 'Pick the right meaning. If you miss, the right answer is shown straight away.' },
+      { title: 'Review before you forget', body: 'Cards come back on a spaced-repetition schedule, so they stick.' },
+    ],
+    tutorNote: 'Stuck on a sentence? Ask the AI tutor and get the answer in your own language.',
+    closingTitle: 'Day one takes ten minutes.',
+    closingBody: 'Free — just sign up with your email.',
+    closingCta: 'Create an account',
+    footer: 'Kanarau — a language, a little at a time.',
+  },
+  my: {
+    login: 'ဝင်ရန်',
+    start: 'အခမဲ့ စတင်ရန်',
+    haveAccount: 'အကောင့် ရှိပြီးသားပါ',
+    eyebrow: 'ဂျပန် · အင်ဒိုနီးရှား · မြန်မာ',
+    titleBefore: 'ဘာသာစကားအသစ်ကို တစ်နေ့ ',
+    titleMark: 'ဆယ်မိနစ်',
+    titleAfter: 'ဖြင့် လေ့လာပါ။',
+    lead: 'နေ့စဉ် သင်ခန်းစာ အသေးလေး တစ်ခု လေ့လာပါ။ မေ့ခါနီး စကားလုံးများကို Kanarau က အချိန်မီ ပြန်သတိပေးပါမည်။',
+    specimenLabel: 'သင်၏ ပထမဆုံး နှုတ်ခွန်းဆက်စကား',
+    coursesTitle: 'သင်တန်း ရွေးပါ',
+    coursesLead: 'မြန်မာ၊ အင်္ဂလိပ် သို့မဟုတ် အင်ဒိုနီးရှား ဘာသာဖြင့် လေ့လာနိုင်သည်။',
+    soon: 'မကြာမီ',
+    courses: [
+      { track: 'JA', name: 'ဂျပန်ဘာသာ', levels: 'JLPT N5 – N1', detail: 'JLPT စာမေးပွဲအတွက် ဝေါဟာရ၊ ခန်းဂျီ၊ သဒ္ဒါ၊ ဖတ်ခြင်းနှင့် နားထောင်ခြင်း။' },
+      { track: 'ID', name: 'အင်ဒိုနီးရှားဘာသာ', levels: 'BIPA 1 – 7', detail: 'နှုတ်ခွန်းဆက်ခြင်းမှ စ၍ တရားဝင် ဆွေးနွေးခြင်းနှင့် ပညာရပ်ဆိုင်ရာ စာများအထိ။' },
+      { track: 'MY', name: 'မြန်မာဘာသာ', levels: 'အက္ခရာ + အဆင့် ၁ – ၄', detail: 'အက္ခရာနှင့် အသံမှ စတင်ပြီး နေ့စဉ် စကားပြောအထိ။' },
+      { track: 'EN', name: 'အင်္ဂလိပ်ဘာသာ', levels: 'TOEIC · IELTS', detail: 'TOEIC နှင့် IELTS အတွက် သီးခြား စာမေးပွဲ ပြင်ဆင်မှု။', soon: true },
+    ],
+    howTitle: 'အလုပ်လုပ်ပုံ',
+    steps: [
+      { title: 'တစ်နေ့ သင်ခန်းစာ တစ်ခု', body: 'အသံနှင့် ဥပမာ စာကြောင်းများပါဝင်သော စကားလုံးနှင့် စာစု ၈ မှ ၃၀ အထိ။' },
+      { title: 'မေးခွန်း အတိုလေး', body: 'အဓိပ္ပာယ် မှန်ကို ရွေးပါ။ မှားပါက အဖြေမှန်ကို ချက်ချင်း ပြပေးသည်။' },
+      { title: 'မမေ့ခင် ပြန်နွှေး', body: 'ကတ်များသည် အချိန်ဇယားအတိုင်း ပြန်ပေါ်လာသဖြင့် ကြာကြာ မှတ်မိသည်။' },
+    ],
+    tutorNote: 'စာကြောင်းတစ်ကြောင်း နားမလည်ဘူးလား။ AI ဆရာကို မေးပြီး သင့်ဘာသာဖြင့် အဖြေရယူပါ။',
+    closingTitle: 'ပထမနေ့သည် ဆယ်မိနစ်သာ ကြာသည်။',
+    closingBody: 'အခမဲ့ — အီးမေးလ်ဖြင့် စာရင်းသွင်းရုံသာ။',
+    closingCta: 'အကောင့် ဖွင့်ရန်',
+    footer: 'Kanarau — ဘာသာစကားကို တစ်နေ့ နည်းနည်းချင်း။',
+  },
+};
+
+// Same greeting in the three scripts the app teaches — the page's typographic centrepiece
+const SPECIMENS: { text: string; reading: string; lang: string; track: TrackCode; meaning: Record<Language, string>; font: string }[] = [
+  { text: 'こんにちは', reading: 'konnichiwa', lang: 'ja', track: 'JA', meaning: { id: 'Jepang', en: 'Japanese', my: 'ဂျပန်' }, font: 'font-mincho' },
+  { text: 'Selamat pagi', reading: 'se·la·mat pa·gi', lang: 'id', track: 'ID', meaning: { id: 'Indonesia', en: 'Indonesian', my: 'အင်ဒိုနီးရှား' }, font: 'font-display' },
+  { text: 'မင်္ဂလာပါ', reading: 'min·ga·la·ba', lang: 'my', track: 'MY', meaning: { id: 'Myanmar', en: 'Burmese', my: 'မြန်မာ' }, font: 'font-myanmar' },
+];
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
-  const { t, language, setLanguage } = useTranslation();
+  const { language, setLanguage } = useTranslation();
   const { theme, toggleTheme } = useThemeStore();
-  const isDark = theme === "dark";
-  const [selectedOption, setSelectedOption] = React.useState<number | null>(0);
-
-  const quizOptions = [
-    t.landing.previewOption1,
-    t.landing.previewOption2,
-    t.landing.previewOption3,
-    t.landing.previewOption4,
-  ];
-
-  const handlePlaySampleAudio = (text: string) => {
-    playNaturalJapaneseVoice(text, undefined, undefined, 1.0);
-  };
+  const c = COPY[language] || COPY.id;
+  const goRegister = () => navigate('/login?tab=register');
 
   return (
-    <div className="min-h-screen bg-warm-50 dark:bg-[#0B0F19] text-warm-900 dark:text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
-      {/* ─── Top Navigation Bar ─── */}
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-warm-50/90 dark:bg-[#0B0F19]/90 border-b border-warm-200/80 dark:border-[#1E293B] px-4 py-3">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          {/* Brand */}
-          <div className="flex items-center space-x-2.5 shrink-0">
-            <span className="text-2xl font-extrabold font-jp tracking-tight text-indigo-700 dark:text-indigo-400 whitespace-nowrap">
-              仮習う
-            </span>
-            <span className="hidden sm:inline font-extrabold text-sm text-stone-900 dark:text-white tracking-tight">
-              Kanarau
-            </span>
-          </div>
+    <div className="min-h-screen bg-paper dark:bg-[#12110E] text-ink dark:text-[#F1ECE2] flex flex-col">
+      <header className="sticky top-0 z-40 bg-paper/95 dark:bg-[#12110E]/95 border-b border-[#E4DBCC] dark:border-[#2D2A23]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+          <span className="font-display text-[1.375rem] font-semibold tracking-tight leading-none shrink-0">
+            kanarau<span className="text-amber-500">.</span>
+          </span>
 
-          {/* Right Controls: Language Selector + Theme Toggle + Login / Register */}
-          <div className="flex items-center space-x-1.5 sm:space-x-3 min-w-0">
-            {/* Language Selector Pills */}
-            <div className="flex items-center bg-stone-100 dark:bg-[#1E293B] p-0.5 rounded-xl border border-stone-200 dark:border-[#232F46]">
+          <div className="flex items-center gap-1 sm:gap-3 min-w-0">
+            <div className="flex items-center text-xs font-semibold" role="group" aria-label="Language">
               {LANGUAGE_OPTIONS.map((opt) => (
                 <button
                   key={opt.code}
+                  type="button"
                   onClick={() => setLanguage(opt.code)}
-                  className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                    language === opt.code
-                      ? 'bg-white dark:bg-[#0B0F19] text-indigo-700 dark:text-indigo-400 shadow-2xs'
-                      : 'text-stone-500 dark:text-zinc-400 hover:text-stone-800 dark:hover:text-zinc-200'
-                  }`}
+                  aria-pressed={language === opt.code}
                   title={opt.name}
+                  className={`px-1.5 sm:px-2 py-1 rounded-md whitespace-nowrap transition-colors ${
+                    language === opt.code
+                      ? 'text-ink dark:text-[#F1ECE2] underline decoration-amber-400 decoration-2 underline-offset-[6px]'
+                      : 'text-muted dark:text-[#A8A091] hover:text-ink dark:hover:text-[#F1ECE2]'
+                  }`}
                 >
                   <span className="sm:hidden">{opt.code.toUpperCase()}</span>
                   <span className="hidden sm:inline">{opt.nativeName}</span>
                 </button>
               ))}
             </div>
-
-            {/* Dark/Light Mode */}
             <button
+              type="button"
               onClick={toggleTheme}
-              className="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] dark:hover:bg-[#28354D] text-stone-600 dark:text-zinc-300 transition-colors cursor-pointer"
-              title="Toggle theme"
+              aria-label="Toggle theme"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-muted dark:text-[#A8A091] hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
             >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-stone-600" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-
-            {/* Auth Action Buttons */}
             <button
+              type="button"
               onClick={() => navigate('/login')}
-              className="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap text-stone-700 dark:text-zinc-200 hover:bg-stone-200/70 dark:hover:bg-[#1E293B] transition-colors cursor-pointer"
+              className="px-2 sm:px-3 h-8 rounded-lg text-sm font-semibold whitespace-nowrap hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
             >
-              {t.landing.loginBtn}
+              {c.login}
             </button>
-
             <button
-              onClick={() => navigate('/login?tab=register')}
-              className="hidden sm:inline-flex items-center space-x-1 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-all cursor-pointer active:scale-98"
+              type="button"
+              onClick={goRegister}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-9 rounded-lg text-sm font-semibold bg-indigo-700 hover:bg-indigo-800 text-white dark:bg-indigo-300 dark:text-[#12110E] dark:hover:bg-indigo-200"
             >
-              <span>{t.landing.startFreeBtn}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              {c.start}
             </button>
           </div>
         </div>
       </header>
 
-      {/* ─── Hero Section ─── */}
-      <section className="py-12 sm:py-16 px-4">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          {/* Hero Chip */}
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-            <span>{t.landing.heroBadge}</span>
-          </div>
-
-          {/* Headline */}
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-stone-900 dark:text-white font-mincho leading-tight max-w-3xl mx-auto">
-            {t.landing.heroTitle}
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-sm sm:text-base text-stone-600 dark:text-zinc-300 max-w-2xl mx-auto leading-relaxed">
-            {t.landing.heroSubtitle}
-          </p>
-
-          {/* CTAs */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              onClick={() => navigate('/login?tab=register')}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md flex items-center justify-center space-x-2 transition-all active:scale-98 cursor-pointer"
-            >
-              <span>{t.landing.startFreeBtn}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={() => navigate('/login')}
-              className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white dark:bg-[#151D2E] hover:bg-stone-50 dark:hover:bg-[#1E293B] text-stone-800 dark:text-zinc-200 border border-stone-200 dark:border-[#232F46] font-bold text-sm shadow-2xs transition-all cursor-pointer"
-            >
-              {t.landing.loginBtn}
-            </button>
-          </div>
-
-          {/* Key Metrics Chips */}
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-semibold text-stone-600 dark:text-zinc-400">
-            <span className="flex items-center space-x-1.5 px-3 py-1.5 bg-white dark:bg-[#151D2E] rounded-xl border border-stone-200/80 dark:border-[#232F46] shadow-2xs">
-              <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{t.landing.curriculumStats}</span>
-            </span>
-            <span className="flex items-center space-x-1.5 px-3 py-1.5 bg-white dark:bg-[#151D2E] rounded-xl border border-stone-200/80 dark:border-[#232F46] shadow-2xs">
-              <CheckCircle className="w-3.5 h-3.5 text-indigo-600" />
-              <span>{t.landing.activeLevels}</span>
-            </span>
-            <span className="flex items-center space-x-1.5 px-3 py-1.5 bg-white dark:bg-[#151D2E] rounded-xl border border-stone-200/80 dark:border-[#232F46] shadow-2xs">
-              <Clock className="w-3.5 h-3.5 text-amber-600" />
-              <span>{t.landing.dailyMethod}</span>
-            </span>
-          </div>
-
-          {/* Interactive Card Preview */}
-          <div className="pt-8 max-w-md mx-auto text-left">
-            <div className="card-washi rounded-3xl p-6 bg-white dark:bg-[#151D2E] border-2 border-indigo-100 dark:border-indigo-950/80 shadow-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-stone-100 dark:border-[#1E293B] pb-3">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                  {t.landing.previewCardTitle}
-                </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                  {t.landing.previewCardBadge}
-                </span>
-              </div>
-
-              {/* Main Word */}
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="flex items-baseline space-x-2">
-                    <h3 className="text-3xl font-extrabold text-stone-900 dark:text-white font-jp">
-                      知能
-                    </h3>
-                    <span className="text-sm font-bold text-indigo-600 dark:text-indigo-400 font-jp">
-                      {t.landing.previewReading}
-                    </span>
-                  </div>
-                  <p className="text-xs text-stone-700 dark:text-zinc-300 font-medium mt-1">
-                    {t.landing.previewMeaning}
-                  </p>
-                </div>
-
-                <button
-                  onClick={() => handlePlaySampleAudio('知能')}
-                  className="w-10 h-10 rounded-2xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
-                   title={t.common.audioListen}
-                >
-                  <Volume2 className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Example Sentence */}
-              <div className="p-3 bg-stone-50 dark:bg-[#0B0F19] rounded-xl border border-stone-100 dark:border-[#1E293B] space-y-1 text-xs">
-                <p className="font-bold text-stone-800 dark:text-zinc-200 font-jp">
-                  {t.landing.previewSentence}
-                </p>
-                <p className="text-[11px] text-stone-500 dark:text-zinc-400">
-                  {t.landing.previewSentenceTrans}
-                </p>
-              </div>
-
-              {/* Interactive 4-Choice Drill */}
-              <div className="space-y-2 pt-1">
-                <div className="flex items-center justify-between text-[11px] font-bold text-stone-600 dark:text-zinc-400">
-                  <span>{t.landing.previewQuizPrompt}</span>
-                  <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60">
-                    JLPT N2
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  {quizOptions.map((opt, idx) => {
-                    const isCorrect = idx === 0;
-                    const isSelected = selectedOption === idx;
-
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setSelectedOption(idx)}
-                        className={`p-2.5 rounded-xl border text-left font-medium transition-all duration-150 cursor-pointer flex items-center justify-between ${
-                          isSelected
-                            ? isCorrect
-                              ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-800 dark:text-emerald-200 ring-2 ring-emerald-500/20"
-                              : "bg-rose-50 dark:bg-rose-950/40 border-rose-400 text-rose-800 dark:text-rose-200"
-                            : "bg-stone-50/80 hover:bg-stone-100 dark:bg-[#0B0F19] dark:hover:bg-[#1E293B] border-stone-200 dark:border-[#1E293B] text-stone-700 dark:text-zinc-300"
-                        }`}
-                      >
-                        <span className="truncate">{opt}</span>
-                        {isSelected && isCorrect && (
-                          <CheckCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 ml-1.5" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Intelligent Auto-Evaluation Note */}
-                <div className="flex items-center space-x-2 px-3 py-2 bg-indigo-50/70 dark:bg-indigo-950/30 rounded-xl border border-indigo-100 dark:border-indigo-900/40 text-[11px] text-indigo-900 dark:text-indigo-200">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <p className="leading-tight">
-                    {t.landing.previewFeedbackCorrect}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 4 Pillars of JLPT Section ─── */}
-      <section className="py-12 bg-white dark:bg-[#121824] border-y border-stone-200/80 dark:border-[#1E293B] px-4">
-        <div className="max-w-5xl mx-auto space-y-8">
-          <div className="text-center space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white font-mincho">
-              {t.landing.pillarsTitle}
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-500 dark:text-zinc-400 max-w-xl mx-auto">
-              {t.landing.pillarsSubtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Pillar 1 */}
-            <div className="p-5 rounded-2xl bg-stone-50 dark:bg-[#182234] border border-stone-200/80 dark:border-[#232F46] space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center justify-center font-bold">
-                <BookOpen className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-base text-stone-900 dark:text-white">
-                {t.landing.pillar1Title}
-              </h3>
-              <p className="text-xs text-stone-600 dark:text-zinc-400 leading-relaxed">
-                {t.landing.pillar1Desc}
-              </p>
-            </div>
-
-            {/* Pillar 2 */}
-            <div className="p-5 rounded-2xl bg-stone-50 dark:bg-[#182234] border border-stone-200/80 dark:border-[#232F46] space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-base text-stone-900 dark:text-white">
-                {t.landing.pillar2Title}
-              </h3>
-              <p className="text-xs text-stone-600 dark:text-zinc-400 leading-relaxed">
-                {t.landing.pillar2Desc}
-              </p>
-            </div>
-
-            {/* Pillar 3 */}
-            <div className="p-5 rounded-2xl bg-stone-50 dark:bg-[#182234] border border-stone-200/80 dark:border-[#232F46] space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold">
-                <FileText className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-base text-stone-900 dark:text-white">
-                {t.landing.pillar3Title}
-              </h3>
-              <p className="text-xs text-stone-600 dark:text-zinc-400 leading-relaxed">
-                {t.landing.pillar3Desc}
-              </p>
-            </div>
-
-            {/* Pillar 4 */}
-            <div className="p-5 rounded-2xl bg-stone-50 dark:bg-[#182234] border border-stone-200/80 dark:border-[#232F46] space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold">
-                <Headphones className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-base text-stone-900 dark:text-white">
-                {t.landing.pillar4Title}
-              </h3>
-              <p className="text-xs text-stone-600 dark:text-zinc-400 leading-relaxed">
-                {t.landing.pillar4Desc}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Platform Features Grid ─── */}
-      <section className="py-12 px-4 max-w-5xl mx-auto space-y-8">
-        <div className="text-center space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white font-mincho">
-            {t.landing.featuresTitle}
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-5 bg-white dark:bg-[#151D2E] rounded-2xl border border-stone-200 dark:border-[#232F46] shadow-xs space-y-2.5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-              <Clock className="w-4 h-4" />
-            </div>
-            <h4 className="font-bold text-sm text-stone-900 dark:text-white">
-              {t.landing.feature1Title}
-            </h4>
-            <p className="text-xs text-stone-500 dark:text-zinc-400 leading-relaxed">
-              {t.landing.feature1Desc}
-            </p>
-          </div>
-
-          <div className="p-5 bg-white dark:bg-[#151D2E] rounded-2xl border border-stone-200 dark:border-[#232F46] shadow-xs space-y-2.5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <h4 className="font-bold text-sm text-stone-900 dark:text-white">
-              {t.landing.feature2Title}
-            </h4>
-            <p className="text-xs text-stone-500 dark:text-zinc-400 leading-relaxed">
-              {t.landing.feature2Desc}
-            </p>
-          </div>
-
-          <div className="p-5 bg-white dark:bg-[#151D2E] rounded-2xl border border-stone-200 dark:border-[#232F46] shadow-xs space-y-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-              <CheckCircle className="w-4 h-4" />
-            </div>
-            <h4 className="font-bold text-sm text-stone-900 dark:text-white">
-              {t.landing.feature3Title}
-            </h4>
-            <p className="text-xs text-stone-500 dark:text-zinc-400 leading-relaxed">
-              {t.landing.feature3Desc}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Bottom CTA Banner ─── */}
-      <section className="py-12 px-4 max-w-4xl mx-auto w-full">
-        <div className="relative overflow-hidden rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-950 text-white text-center space-y-6 shadow-2xl border border-indigo-800/40">
-          {/* Subtle background glow effect */}
-          <div className="absolute -top-24 -left-24 w-72 h-72 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 space-y-4">
-            <span className="text-2xl sm:text-3xl font-extrabold font-jp tracking-tight block text-indigo-300">
-              仮習う Kanarau
-            </span>
-            <h3 className="text-2xl sm:text-4xl font-extrabold font-mincho text-white max-w-xl mx-auto leading-tight">
-              {t.landing.ctaTitle}
-            </h3>
-            <p className="text-xs sm:text-base text-indigo-100 max-w-lg mx-auto leading-relaxed">
-              {t.landing.ctaSubtitle}
-            </p>
-            <div className="pt-3 flex justify-center">
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-14 sm:pb-24 grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
+          <div className="animate-rise">
+            <p className="eyebrow">{c.eyebrow}</p>
+            <h1 className="font-display font-medium text-[2.5rem] sm:text-[3.5rem] leading-[1.05] tracking-tight mt-4">
+              {c.titleBefore}
+              <span className="marker">{c.titleMark}</span>
+              {c.titleAfter}
+            </h1>
+            <p className="mt-5 text-base sm:text-lg text-muted dark:text-[#A8A091] leading-relaxed max-w-[34rem]">{c.lead}</p>
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
               <button
-                onClick={() => navigate('/login?tab=register')}
-                className="px-8 py-3.5 rounded-2xl bg-white hover:bg-indigo-50 text-indigo-950 font-bold text-sm shadow-xl hover:shadow-2xl transition-all active:scale-98 cursor-pointer flex items-center space-x-2.5"
+                type="button"
+                onClick={goRegister}
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white dark:bg-indigo-300 dark:text-[#12110E] dark:hover:bg-indigo-200 font-semibold text-[15px] transition-colors"
               >
-                <span>{t.landing.ctaButton}</span>
-                <ArrowRight className="w-4 h-4 text-indigo-900" />
+                {c.start}
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/login')}
+                className="text-sm font-semibold text-ink dark:text-[#F1ECE2] underline decoration-[#CFC3AF] dark:decoration-[#4A443A] underline-offset-4 hover:decoration-amber-400 py-2"
+              >
+                {c.haveAccount}
               </button>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ─── Footer ─── */}
-      <footer className="mt-auto py-6 border-t border-stone-200 dark:border-[#1E293B] px-4 text-xs text-stone-500 dark:text-zinc-500 text-center space-y-2">
-        <div className="flex items-center justify-center space-x-4">
-           <span>{t.landing.footerSystem}</span>
-          <span>·</span>
-           <span>SRS</span>
-          <span>·</span>
-          <span>v1.0.0</span>
+          {/* Specimen: one greeting, three scripts */}
+          <figure className="animate-rise [animation-delay:120ms]">
+            <figcaption className="eyebrow mb-3">{c.specimenLabel}</figcaption>
+            <ul className="border-t border-ink/80 dark:border-[#F1ECE2]/60">
+              {SPECIMENS.map((s) => (
+                <li key={s.text} className="flex items-center gap-4 py-5 border-b border-[#E4DBCC] dark:border-[#2D2A23]">
+                  <div className="flex-1 min-w-0">
+                    <p className={`${s.font} text-[2rem] sm:text-[2.5rem] leading-tight font-medium truncate`} lang={s.lang}>
+                      {s.text}
+                    </p>
+                    <p className="text-xs text-muted dark:text-[#A8A091] mt-1">
+                      <span className="italic">{s.reading}</span> · {s.meaning[language]}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => playUniversalAudio(s.text, s.lang)}
+                    aria-label={`Play ${s.text}`}
+                    className="w-10 h-10 rounded-full border border-[#E4DBCC] dark:border-[#2D2A23] flex items-center justify-center text-muted hover:text-ink dark:hover:text-[#F1ECE2] hover:border-[#CFC3AF] transition-colors shrink-0"
+                  >
+                    <Volume2 className="w-4 h-4" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </figure>
+        </section>
+
+        {/* Courses */}
+        <section className="border-t border-[#E4DBCC] dark:border-[#2D2A23]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16">
+            <div>
+              <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-tight">{c.coursesTitle}</h2>
+              <p className="mt-3 text-muted dark:text-[#A8A091]">{c.coursesLead}</p>
+            </div>
+            <ul className="divide-y divide-[#E4DBCC] dark:divide-[#2D2A23] border-y border-[#E4DBCC] dark:border-[#2D2A23]">
+              {c.courses.map((course) => (
+                <li key={course.track} className={`flex gap-4 py-5 ${course.soon ? 'opacity-70' : ''}`}>
+                  <CourseGlyph track={course.track} size="lg" tone={course.soon ? 'paper' : 'ink'} />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <h3 className="font-semibold text-lg">{course.name}</h3>
+                      <span className="text-sm text-muted dark:text-[#A8A091]">{course.levels}</span>
+                      {course.soon && (
+                        <span className="text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-200 text-ink dark:bg-amber-400/80">
+                          {c.soon}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm text-muted dark:text-[#A8A091] mt-1 leading-relaxed">{course.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section className="bg-[#ECE4D6]/60 dark:bg-[#1B1915]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+            <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-tight">{c.howTitle}</h2>
+            <ol className="mt-10 grid sm:grid-cols-3 gap-10 sm:gap-8">
+              {c.steps.map((step, i) => (
+                <li key={step.title}>
+                  <span className="font-display text-5xl font-medium text-amber-500 leading-none">{i + 1}</span>
+                  <h3 className="font-semibold text-lg mt-3">{step.title}</h3>
+                  <p className="text-sm text-muted dark:text-[#A8A091] mt-2 leading-relaxed">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-12 pt-6 border-t border-[#DCD2C1] dark:border-[#2D2A23] text-[15px] max-w-2xl">{c.tutorNote}</p>
+          </div>
+        </section>
+
+        {/* Closing */}
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+          <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-tight max-w-2xl leading-[1.1]">{c.closingTitle}</h2>
+          <p className="mt-4 text-muted dark:text-[#A8A091]">{c.closingBody}</p>
+          <button
+            type="button"
+            onClick={goRegister}
+            className="mt-8 inline-flex items-center gap-2 h-12 px-6 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white dark:bg-indigo-300 dark:text-[#12110E] dark:hover:bg-indigo-200 font-semibold text-[15px] transition-colors"
+          >
+            {c.closingCta}
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </section>
+      </main>
+
+      <footer className="border-t border-[#E4DBCC] dark:border-[#2D2A23]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-xs text-muted dark:text-[#A8A091] flex flex-wrap justify-between gap-2">
+          <span>{c.footer}</span>
+          <span>© {new Date().getFullYear()}</span>
         </div>
-        <p className="text-[11px] opacity-75">
-           {t.landing.footerTagline}
-        </p>
       </footer>
     </div>
   );

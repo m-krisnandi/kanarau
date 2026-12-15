@@ -28,7 +28,7 @@ import {
   X,
   ChevronRight,
   ArrowLeft,
-  Sparkles,
+  MessageCircleQuestion,
   HelpCircle,
   FileText,
   Lightbulb,
@@ -492,7 +492,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
             className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all shadow-2xs ${
               activeCategory === 'all'
                 ? 'bg-violet-600 text-white shadow-xs'
-                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#EFEAE2]'
+                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#E4DBCC]'
             }`}
           >
             {t.modules.choukai.allQuestions(levelQuestions.length)}
@@ -502,7 +502,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
             className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all shadow-2xs ${
               activeCategory === 'kadai'
                 ? 'bg-violet-600 text-white shadow-xs'
-                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#EFEAE2]'
+                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#E4DBCC]'
             }`}
           >
             課題理解 Kadai Rikai
@@ -512,7 +512,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
             className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all shadow-2xs ${
               activeCategory === 'point'
                 ? 'bg-violet-600 text-white shadow-xs'
-                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#EFEAE2]'
+                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#E4DBCC]'
             }`}
           >
             ポイント理解 Point Rikai
@@ -522,7 +522,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
             className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all shadow-2xs ${
               activeCategory === 'sokuji'
                 ? 'bg-violet-600 text-white shadow-xs'
-                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#EFEAE2]'
+                : 'bg-white hover:bg-stone-50 text-[#78716C] border border-[#E4DBCC]'
             }`}
           >
             即時応答 Sokuji Outou
@@ -568,7 +568,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                     ? 'bg-stone-50/80 border-dashed border-stone-300 opacity-75 hover:border-stone-400'
                     : isToday
                     ? 'card-washi-hover border-violet-300 ring-2 ring-violet-500/10 bg-white'
-                    : 'card-washi-hover border-[#EFEAE2] bg-white'
+                    : 'card-washi-hover border-[#E4DBCC] bg-white'
                 }`}
               >
                 <div className="flex items-start justify-between">
@@ -645,7 +645,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                     className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 mt-1 ${
                       isLocked
                         ? 'bg-stone-100 border-stone-200 text-stone-400'
-                        : 'bg-[#FAF8F5] border-[#EFEAE2] text-[#78716C]'
+                        : 'bg-[#F5F0E7] border-[#E4DBCC] text-[#78716C]'
                     }`}
                   >
                     {isLocked ? <Lock className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -682,7 +682,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
             onClick={handleAskAiAboutChoukai}
             className="inline-flex items-center space-x-1 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-full border border-indigo-200 transition-colors shadow-2xs"
           >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+            <MessageCircleQuestion className="w-3.5 h-3.5 text-indigo-600" />
             <span>{t.modules.choukai.askAiBtn}</span>
           </button>
         </div>
@@ -817,7 +817,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                 onTouchEnd={handleScrubEnd}
                 className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-violet-600 focus:outline-hidden transition-all"
                 style={{
-                  background: `linear-gradient(to right, #7C3AED 0%, #7C3AED ${
+                  background: `linear-gradient(to right, #355990 0%, #355990 ${
                     audioDuration > 0 ? (audioCurrentTime / audioDuration) * 100 : 0
                   }%, #E7E5E4 ${
                     audioDuration > 0 ? (audioCurrentTime / audioDuration) * 100 : 0
@@ -838,7 +838,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
           </div>
 
           {/* Prompt Question */}
-          <div className="p-3 bg-white rounded-xl border border-[#EFEAE2] text-left">
+          <div className="p-3 bg-white rounded-xl border border-[#E4DBCC] text-left">
             <span className="text-[10px] font-bold text-[#A8A29E] uppercase tracking-wider block">
               {t.modules.choukai.promptLabel}
             </span>
@@ -871,8 +871,8 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                     : isWrongSelected
                     ? 'border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold shadow-xs'
                     : isAnswered
-                    ? 'bg-white/60 border-[#EFEAE2] text-[#A8A29E] opacity-60'
-                    : 'bg-white hover:bg-[#FAF8F5] border-[#EFEAE2] text-[#1E1B18] shadow-2xs'
+                    ? 'bg-white/60 border-[#E4DBCC] text-[#A8A29E] opacity-60'
+                    : 'bg-white hover:bg-[#F5F0E7] border-[#E4DBCC] text-[#1E1B18] shadow-2xs'
                 }`}
               >
                 <div className="flex items-center space-x-3">
@@ -909,8 +909,8 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
 
         {/* Detailed Explanation & Transcript when Answered */}
         {isAnswered && (
-          <div className="card-washi rounded-2xl p-5 border border-[#EFEAE2] bg-white space-y-4 shadow-sm animate-slide-up">
-            <div className="flex items-center justify-between border-b border-[#F2ECE3] pb-2.5">
+          <div className="card-washi rounded-2xl p-5 border border-[#E4DBCC] bg-white space-y-4 shadow-sm animate-slide-up">
+            <div className="flex items-center justify-between border-b border-[#ECE4D6] pb-2.5">
               <div className="flex items-center space-x-2">
                 <span className={`inline-flex items-center space-x-1 text-xs font-bold px-2.5 py-1 rounded-full ${
                   isChoiceCorrect
@@ -938,7 +938,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
 
             {/* Transcript Drawer */}
             {showScript && (
-              <div className="p-3.5 bg-stone-50 dark:bg-[#0B0F19] rounded-xl border border-stone-200 dark:border-slate-800 text-xs space-y-2 animate-fade-in">
+              <div className="p-3.5 bg-stone-50 dark:bg-[#12110E] rounded-xl border border-stone-200 dark:border-slate-800 text-xs space-y-2 animate-fade-in">
                 <span className="font-bold text-[#1E1B18] dark:text-slate-100 block uppercase tracking-wider text-[10px]">
                   {t.modules.choukai.transcriptTitle}
                 </span>
@@ -955,7 +955,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
                         className={`p-2.5 rounded-xl transition-all border ${
                           isTurnActive
                             ? 'bg-violet-50 dark:bg-violet-950/60 border-violet-300 dark:border-violet-700 shadow-2xs'
-                            : 'bg-white dark:bg-[#151D2E] border-stone-200/70 dark:border-slate-800'
+                            : 'bg-white dark:bg-[#1B1915] border-stone-200/70 dark:border-slate-800'
                         }`}
                       >
                         <div className="flex items-start space-x-2">
@@ -1016,7 +1016,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
             </div>
 
             {/* ACTION CARD: Lanjut Soal Berikutnya / Kembali ke Daftar */}
-            <div className="pt-3 border-t border-[#F2ECE3] flex flex-col sm:flex-row gap-2">
+            <div className="pt-3 border-t border-[#ECE4D6] flex flex-col sm:flex-row gap-2">
               {nextQuestion ? (
                 <button
                   onClick={handleNextQuestion}
@@ -1038,7 +1038,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
               <div className="flex gap-2">
                 <button
                   onClick={handleResetCurrentQuestion}
-                  className="py-3 px-3.5 rounded-xl border border-[#E5E0D8] hover:bg-[#FAF8F5] text-[#57534E] font-bold text-xs flex items-center justify-center space-x-1 transition-all"
+                  className="py-3 px-3.5 rounded-xl border border-[#E5E0D8] hover:bg-[#F5F0E7] text-[#57534E] font-bold text-xs flex items-center justify-center space-x-1 transition-all"
                   title={t.modules.choukai.retryTitle}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -1047,7 +1047,7 @@ INSTRUKSI WAJIB UNTUK AI SENSEI:
 
                 <button
                   onClick={handleBackToList}
-                  className="py-3 px-3.5 rounded-xl border border-[#E5E0D8] hover:bg-[#FAF8F5] text-[#57534E] font-bold text-xs flex items-center justify-center space-x-1 transition-all"
+                  className="py-3 px-3.5 rounded-xl border border-[#E5E0D8] hover:bg-[#F5F0E7] text-[#57534E] font-bold text-xs flex items-center justify-center space-x-1 transition-all"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>{t.modules.choukai.questionList}</span>

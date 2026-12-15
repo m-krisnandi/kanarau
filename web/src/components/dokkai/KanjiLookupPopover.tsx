@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Volume2, Copy, Check, Plus, X, ChevronRight, BookOpen, Sparkles } from 'lucide-react';
+import { Volume2, Copy, Check, Plus, X, ChevronRight, BookOpen, MessageCircleQuestion } from 'lucide-react';
 import { playNaturalJapaneseVoice } from '@/utils/audioPlayer';
 import { useTranslation } from '@/stores/languageStore';
 import type { QuickLookupEntry } from '@/utils/quickLookupDictionary';
@@ -171,7 +171,7 @@ export const KanjiLookupPopover: React.FC<KanjiLookupPopoverProps> = ({
                 className="inline-flex items-center space-x-1 text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/60 dark:text-purple-300 px-2.5 py-1 rounded-full border border-purple-200 dark:border-purple-800 transition-colors cursor-pointer"
                 title={language === 'my' ? 'AI အား မေးမြန်းပါ' : language === 'en' ? 'Ask AI' : 'Tanya AI'}
               >
-                <Sparkles className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                <MessageCircleQuestion className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                 <span>AI</span>
               </button>
             )}

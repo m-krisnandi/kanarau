@@ -14,20 +14,7 @@ import { DokkaiPracticeView } from '@/components/dokkai/DokkaiPracticeView';
 import { ChoukaiPracticeView } from '@/components/choukai/ChoukaiPracticeView';
 import { TanyaAiModal } from '@/components/TanyaAiModal';
 import { getUserKey, mergeTrackDeckProgress } from '@/utils/userProgressHelper';
-import {
-  ArrowLeft,
-  ChevronDown,
-  ChevronRight,
-  Lock,
-  Play,
-  List,
-  BookOpen,
-  ArrowUpDown,
-  AlertCircle,
-  Layers,
-  FileText,
-  Headphones,
-} from 'lucide-react';
+import { ChevronDown, ChevronRight, Lock, Play, List, ArrowUpDown, AlertCircle, Check } from 'lucide-react';
 import { formatCourseLevel } from '@/utils/courseLevel';
 
 export const BelajarPage: React.FC = () => {
@@ -298,211 +285,119 @@ export const BelajarPage: React.FC = () => {
     );
   };
 
+  const pickL = (id: string, en: string, my: string) => (language === 'my' ? my : language === 'en' ? en : id);
+  const trackTitle =
+    activeTrack === 'ID'
+      ? pickL('Bahasa Indonesia', 'Indonesian', 'အင်ဒိုနီးရှားဘာသာ')
+      : activeTrack === 'MY'
+      ? pickL('Bahasa Myanmar', 'Burmese', 'မြန်မာဘာသာ')
+      : activeTrack === 'EN'
+      ? pickL('Bahasa Inggris', 'English', 'အင်္ဂလိပ်ဘာသာ')
+      : pickL('Bahasa Jepang', 'Japanese', 'ဂျပန်ဘာသာ');
+  const deckCountLabel = pickL(`${decks.length} pelajaran`, `${decks.length} lessons`, `သင်ခန်းစာ ${decks.length} ခု`);
+  const trackQuery = activeTrack === 'JA' ? '' : `&track=${activeTrack}`;
+
   const renderDeckCard = (deck: Deck) => {
     const isLocked = deck.day_number > maxUnlockedDay && deck.day_number < 90;
     const isToday = deck.day_number === currentTodayDay;
-    const progress = deck.progress_percent || 0;
+    const progress = Math.min(100, deck.progress_percent || 0);
+    const isDone = progress >= 100;
 
     return (
-      <div
-        key={deck.id}
-        onClick={() => handleOpenDeck(deck)}
-        className={`card-washi rounded-2xl p-3.5 border transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between ${
-          isLocked
-            ? 'bg-[#F7F5F0]/60 border-[#E5DFD5] opacity-75'
-            : isToday
-            ? 'bg-white border-indigo-200 ring-1 ring-indigo-200/50 shadow-xs hover:border-indigo-300 dark:bg-[#151D2E] dark:border-indigo-800/50'
-            : 'bg-white border-[#EFEAE2] hover:border-amber-300 dark:bg-[#151D2E] dark:border-[#232F46]'
-        }`}
-      >
-        <div className="flex items-start justify-between">
-          <div className="flex items-start space-x-3">
-            <div
-              className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                isLocked
-                  ? 'bg-[#EAE4D9] text-[#8C827A]'
-                  : isToday
-                  ? 'bg-indigo-50 text-indigo-600 border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300'
-                  : 'bg-amber-50 text-amber-700 border border-amber-100 dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300'
-              }`}
-            >
-              {isLocked ? (
-                <Lock className="w-4 h-4" />
-              ) : (
-                <BookOpen className="w-4 h-4" />
+      <li key={deck.id}>
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => handleOpenDeck(deck)}
+          onKeyDown={(e) => e.key === 'Enter' && handleOpenDeck(deck)}
+          className={`flex items-center gap-3 py-3 pr-1 transition-colors cursor-pointer ${isLocked ? 'opacity-55' : 'hover:bg-[#F5F0E7]/70 dark:hover:bg-[#26231D]/60'}`}
+        >
+          <span
+            className={`w-9 text-center font-display text-xl leading-none tabular-nums shrink-0 ${
+              isToday ? 'text-indigo-700 dark:text-indigo-300 font-semibold' : 'text-muted dark:text-[#847C6E]'
+            }`}
+          >
+            {String(deck.day_number).padStart(2, '0')}
+          </span>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2">
+              <h3 className={`text-[15px] truncate ${isToday ? 'font-semibold' : 'font-medium'} text-ink dark:text-[#F1ECE2]`}>{deck.name}</h3>
+              {isToday && (
+                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-200 text-ink dark:bg-amber-400/80 shrink-0">
+                  {t.belajar.todayBadge}
+                </span>
               )}
             </div>
-
-            <div className="space-y-0.5">
-              <div className="flex items-center space-x-2">
-                <h3 className="font-bold text-sm text-[#1E1B18]">
-                  {deck.name}
-                </h3>
-                {isToday && (
-                  <span className="text-[9px] font-extrabold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-sm border border-indigo-100 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300">
-                    {t.belajar.todayBadge}
-                  </span>
-                )}
+            <div className="flex items-center gap-2 mt-1">
+              <div className="h-1 flex-1 max-w-28 rounded-full bg-[#ECE4D6] dark:bg-[#26231D] overflow-hidden">
+                <div className={`h-full rounded-full ${isDone ? 'bg-emerald-500' : 'bg-amber-400'}`} style={{ width: `${progress}%` }} />
               </div>
-              <p className="text-[11px] text-[#78716C]">
-                {t.belajar.targetsSummary(
-                  deck.kotoba_count || 0,
-                  progress.toFixed(0),
-                  3
-                )}
-              </p>
+              <span className="text-[11px] text-muted dark:text-[#A8A091] tabular-nums">
+                {pickL(`${deck.kotoba_count || 0} kata`, `${deck.kotoba_count || 0} words`, `${deck.kotoba_count || 0} လုံး`)} · {progress.toFixed(0)}%
+              </span>
             </div>
           </div>
-
-          <div className="flex items-center space-x-1">
-            {!isLocked && (
+          {isLocked ? (
+            <Lock className="w-4 h-4 text-muted shrink-0" />
+          ) : (
+            <>
               <button
+                type="button"
                 onClick={(e) => handlePreviewDeck(e, deck)}
                 title={t.belajar.viewWordList}
-                className="w-7 h-7 rounded-lg hover:bg-[#FAF8F5] text-[#78716C] hover:text-indigo-600 flex items-center justify-center transition-colors cursor-pointer"
+                aria-label={t.belajar.viewWordList}
+                className="w-8 h-8 rounded-lg text-muted hover:text-ink hover:bg-[#ECE4D6] dark:hover:bg-[#2D2A23] dark:hover:text-[#F1ECE2] flex items-center justify-center shrink-0"
               >
                 <List className="w-4 h-4" />
               </button>
-            )}
-            <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[#A8A29E]">
-              {isLocked ? (
-                <Lock className="w-3.5 h-3.5" />
-              ) : (
-                <ChevronRight className="w-4 h-4" />
-              )}
-            </div>
-          </div>
+              {isDone ? <Check className="w-4 h-4 text-emerald-600 shrink-0" /> : <ChevronRight className="w-4 h-4 text-[#CFC3AF] dark:text-[#4A443A] shrink-0" />}
+            </>
+          )}
         </div>
-
-        <div className="mt-2.5 w-full bg-[#EFEAE2] h-1 rounded-full overflow-hidden dark:bg-slate-800/60">
-          <div
-            className={`h-full rounded-full transition-all ${
-              isToday
-                ? 'bg-indigo-500'
-                : progress > 50
-                ? 'bg-emerald-500'
-                : progress > 0
-                ? 'bg-amber-500'
-                : 'bg-transparent'
-            }`}
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-      </div>
+      </li>
     );
   };
 
+  const JA_TABS: { key: 'goi' | 'bunpo' | 'dokkai' | 'choukai'; label: string; jp: string }[] = [
+    { key: 'goi', label: pickL('Kosakata', 'Vocabulary', 'ဝေါဟာရ'), jp: '語彙' },
+    { key: 'bunpo', label: pickL('Tata bahasa', 'Grammar', 'သဒ္ဒါ'), jp: '文法' },
+    { key: 'dokkai', label: pickL('Membaca', 'Reading', 'ဖတ်ခြင်း'), jp: '読解' },
+    { key: 'choukai', label: pickL('Mendengar', 'Listening', 'နားထောင်'), jp: '聴解' },
+  ];
+
   return (
-    <div className="space-y-4 pb-24 max-w-md mx-auto">
-      {/* Top Header Bar */}
-      <div className="flex items-center justify-between pt-1 px-1">
-        <button
-          onClick={() => navigate('/')}
-          className="flex items-center space-x-1.5 text-xs font-bold text-[#44403C] hover:text-[#1E1B18] transition-colors cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span className="font-mincho text-sm">{t.common.back}</span>
-        </button>
-
-        <span className="text-base font-bold font-mincho text-[#1E1B18] dark:text-slate-100">
-          {activeTrack === 'JA' ? t.belajar.pageTitle(currentLevel) : levelLabel}
-        </span>
-
-        <div className="w-16" />
-      </div>
-
-      {activeTrack === 'JA' ? (
-        /* 4 JLPT Pillars Tab Navigation Bar */
-        <div className="p-1 bg-[#EFEAE2]/60 dark:bg-[#1E293B]/60 rounded-2xl border border-[#E5DFD5] dark:border-[#2A374E] grid grid-cols-4 gap-1 shadow-inner">
-          {/* Tab 1: Goi */}
-          <button
-            onClick={() => handleTabChange('goi')}
-            className={`py-2 px-1 rounded-xl text-center transition-all flex flex-col items-center justify-center space-y-0.5 cursor-pointer ${
-              activeTab === 'goi'
-                ? 'bg-white dark:bg-[#151D2E] text-indigo-700 dark:text-indigo-300 font-bold shadow-xs'
-                : 'text-[#78716C] dark:text-slate-400 hover:text-[#1E1B18] dark:hover:text-slate-200'
-            }`}
-          >
-            <div className="flex items-center space-x-1">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span className="text-xs">語彙</span>
-            </div>
-            <span className="text-[10px] tracking-tight">Goi</span>
-          </button>
-
-          {/* Tab 2: Bunpo */}
-          <button
-            onClick={() => handleTabChange('bunpo')}
-            className={`py-2 px-1 rounded-xl text-center transition-all flex flex-col items-center justify-center space-y-0.5 cursor-pointer ${
-              activeTab === 'bunpo'
-                ? 'bg-white dark:bg-[#151D2E] text-indigo-700 dark:text-indigo-300 font-bold shadow-xs'
-                : 'text-[#78716C] dark:text-slate-400 hover:text-[#1E1B18] dark:hover:text-slate-200'
-            }`}
-          >
-            <div className="flex items-center space-x-1">
-              <Layers className="w-3.5 h-3.5" />
-              <span className="text-xs">文法</span>
-            </div>
-            <span className="text-[10px] tracking-tight">Bunpo ★</span>
-          </button>
-
-          {/* Tab 3: Dokkai */}
-          <button
-            onClick={() => handleTabChange('dokkai')}
-            className={`py-2 px-1 rounded-xl text-center transition-all flex flex-col items-center justify-center space-y-0.5 cursor-pointer ${
-              activeTab === 'dokkai'
-                ? 'bg-white dark:bg-[#151D2E] text-emerald-700 dark:text-emerald-300 font-bold shadow-xs'
-                : 'text-[#78716C] dark:text-slate-400 hover:text-[#1E1B18] dark:hover:text-slate-200'
-            }`}
-          >
-            <div className="flex items-center space-x-1">
-              <FileText className="w-3.5 h-3.5" />
-              <span className="text-xs">読解</span>
-            </div>
-            <span className="text-[10px] tracking-tight">Dokkai</span>
-          </button>
-
-          {/* Tab 4: Choukai */}
-          <button
-            onClick={() => handleTabChange('choukai')}
-            className={`py-2 px-1 rounded-xl text-center transition-all flex flex-col items-center justify-center space-y-0.5 cursor-pointer ${
-              activeTab === 'choukai'
-                ? 'bg-white dark:bg-[#151D2E] text-violet-700 dark:text-violet-300 font-bold shadow-xs'
-                : 'text-[#78716C] dark:text-slate-400 hover:text-[#1E1B18] dark:hover:text-slate-200'
-            }`}
-          >
-            <div className="flex items-center space-x-1">
-              <Headphones className="w-3.5 h-3.5" />
-              <span className="text-xs">聴解</span>
-            </div>
-            <span className="text-[10px] tracking-tight">Choukai</span>
-          </button>
+    <div className="space-y-6 pt-4 pb-24 max-w-md mx-auto">
+      <header>
+        <p className="eyebrow">{activeTrack === 'JA' ? 'JLPT' : trackTitle}</p>
+        <div className="flex items-baseline justify-between gap-3 mt-1">
+          <h1 className="font-display text-[2rem] leading-tight font-medium text-ink dark:text-[#F1ECE2]">
+            {activeTrack === 'JA' ? `${trackTitle} ${currentLevel}` : levelLabel}
+          </h1>
+          {activeTrack !== 'JA' && <span className="text-sm text-muted dark:text-[#A8A091] shrink-0">{deckCountLabel}</span>}
         </div>
-      ) : (
-        <div className="p-3 bg-indigo-50/70 dark:bg-indigo-950/40 rounded-2xl border border-indigo-200/80 dark:border-indigo-800/60 flex items-center justify-between shadow-2xs">
-          <div className="flex items-center space-x-2.5">
-            <span className="text-xl">{activeTrack === 'ID' ? '🇮🇩' : activeTrack === 'MY' ? '🇲🇲' : '🇬🇧'}</span>
-            <div>
-              <h3 className="font-extrabold text-xs text-indigo-950 dark:text-indigo-200">
-                {language === 'my'
-                  ? (activeTrack === 'ID' ? 'အင်ဒိုနီးရှားဘာသာစကား သင်ရိုးညွှန်းတမ်း (BIPA)' : activeTrack === 'MY' ? 'မြန်မာဘာသာစကား သင်ရိုးညွှန်းတမ်း' : 'အင်္ဂလိပ်ဘာသာစကား သင်ရိုးညွှန်းတမ်း')
-                  : language === 'en'
-                  ? (activeTrack === 'ID' ? 'Indonesian Language Curriculum (BIPA)' : activeTrack === 'MY' ? 'Burmese Language Curriculum' : 'English Proficiency Track')
-                  : (activeTrack === 'ID' ? 'Kurikulum Bahasa Indonesia (BIPA)' : activeTrack === 'MY' ? 'Kurikulum Bahasa Myanmar (Burmese)' : 'Kurikulum Bahasa Inggris')}
-              </h3>
-              <p className="text-[10px] text-indigo-700 dark:text-indigo-300">
-                {language === 'my'
-                  ? `${levelLabel} · အဆင့်လိုက်သင်ခန်းစာများနှင့် သဘာဝကျသော အသံထွက်`
-                  : language === 'en'
-                  ? `${levelLabel} · Step-by-Step Modules & Native Audio`
-                  : `${levelLabel} · Modul Bertahap & Audio Pengucapan`}
-              </p>
-            </div>
-          </div>
-          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-600 text-white whitespace-nowrap shrink-0">
-            {decks.length} {language === 'my' ? 'ခု' : language === 'en' ? 'Decks' : 'Deck'}
-          </span>
-        </div>
+      </header>
+
+      {activeTrack === 'JA' && (
+        <nav className="grid grid-cols-4 border-b border-[#E4DBCC] dark:border-[#2D2A23] -mt-2" aria-label="Sections">
+          {JA_TABS.map((tab) => {
+            const active = activeTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => handleTabChange(tab.key)}
+                aria-current={active ? 'page' : undefined}
+                className={`relative pb-2.5 pt-1 flex flex-col items-center gap-0.5 transition-colors ${
+                  active ? 'text-ink dark:text-[#F1ECE2]' : 'text-muted dark:text-[#847C6E] hover:text-ink dark:hover:text-[#F1ECE2]'
+                }`}
+              >
+                <span className="font-jp text-xs">{tab.jp}</span>
+                <span className={`text-[13px] ${active ? 'font-semibold' : 'font-medium'}`}>{tab.label}</span>
+                <span className={`absolute -bottom-px left-2 right-2 h-[3px] rounded-t-full bg-amber-400 transition-opacity ${active ? 'opacity-100' : 'opacity-0'}`} />
+              </button>
+            );
+          })}
+        </nav>
       )}
 
       {/* Locked Alert Banner */}
@@ -538,142 +433,97 @@ export const BelajarPage: React.FC = () => {
 
       {/* TAB CONTENT 1: GOI */}
       {activeTab === 'goi' && (
-        <div className="space-y-4">
-          {/* Header Action: Sort order */}
-           <div className="flex items-center justify-between px-1 gap-2">
-             <span className="text-xs font-bold text-[#78716C] uppercase tracking-wider font-mono">
-               {activeTrack === 'JA'
-                 ? t.belajar.curriculumTitle(currentLevel)
-                 : language === 'my'
-                 ? `နေ့စဉ် ဝေါဟာရ သင်ရိုးညွှန်းတမ်း ( ${levelLabel} )`
-                 : language === 'en'
-                 ? `Daily Vocabulary Curriculum ( ${levelLabel} )`
-                 : `Kurikulum Kosakata Harian ( ${levelLabel} )`}
-             </span>
-             <div className="flex items-center gap-2 shrink-0">
-               {standardDecks.length > 0 && (
-                 <>
-                   <button
-                     onClick={() => {
-                       const firstDeck = standardDecks.find((d) => d.day_number === currentTodayDay) || standardDecks[0];
-                       if (firstDeck) navigate(`/study-session/${firstDeck.id}?mode=diagnostic`);
-                     }}
-                     className="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-1 rounded-lg cursor-pointer dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300"
-                   >
-                     {t.studySession.diagnosticMode}
-                   </button>
-                   <button
-                     onClick={() => {
-                       const firstDeck = standardDecks.find((d) => d.day_number === currentTodayDay) || standardDecks[0];
-                       if (firstDeck) navigate(`/study-session/${firstDeck.id}?mode=exam`);
-                     }}
-                     className="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-1 rounded-lg cursor-pointer dark:bg-rose-950/40 dark:border-rose-800/50 dark:text-rose-300"
-                   >
-                     {t.studySession.examMode}
-                   </button>
-                 </>
-               )}
-               <button
-                 onClick={() => setSortAsc(!sortAsc)}
-                 className="flex items-center space-x-1 text-xs text-[#78716C] hover:text-[#1E1B18] transition-colors cursor-pointer"
-               >
-                 <ArrowUpDown className="w-3.5 h-3.5" />
-                 <span>{sortAsc ? t.belajar.sortOldest : t.belajar.sortNewest}</span>
-               </button>
-             </div>
-           </div>
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <h2 className="eyebrow">{activeTrack === 'JA' ? t.belajar.curriculumTitle(currentLevel) : pickL('Pelajaran harian', 'Daily lessons', 'နေ့စဉ် သင်ခန်းစာ')}</h2>
+            <div className="flex items-center gap-1 text-xs font-semibold">
+              {standardDecks.length > 0 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const firstDeck = standardDecks.find((d) => d.day_number === currentTodayDay) || standardDecks[0];
+                      if (firstDeck) navigate(`/study-session/${firstDeck.id}?mode=diagnostic${trackQuery}`);
+                    }}
+                    className="px-2 py-1 rounded-md text-indigo-700 dark:text-indigo-300 hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
+                  >
+                    {t.studySession.diagnosticMode}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const firstDeck = standardDecks.find((d) => d.day_number === currentTodayDay) || standardDecks[0];
+                      if (firstDeck) navigate(`/study-session/${firstDeck.id}?mode=exam${trackQuery}`);
+                    }}
+                    className="px-2 py-1 rounded-md text-indigo-700 dark:text-indigo-300 hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
+                  >
+                    {t.studySession.examMode}
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => setSortAsc(!sortAsc)}
+                title={sortAsc ? t.belajar.sortOldest : t.belajar.sortNewest}
+                aria-label={sortAsc ? t.belajar.sortOldest : t.belajar.sortNewest}
+                className="w-7 h-7 rounded-md flex items-center justify-center text-muted hover:text-ink hover:bg-[#ECE4D6] dark:hover:bg-[#26231D] dark:hover:text-[#F1ECE2]"
+              >
+                <ArrowUpDown className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
 
           {loading ? (
-            <div className="text-center py-12 text-[#78716C] text-sm font-mincho">
-              {t.belajar.loadingCurriculum}
+            <div className="space-y-3" aria-busy="true">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="h-14 rounded-lg bg-[#ECE4D6]/70 dark:bg-[#1B1915] animate-pulse" />
+              ))}
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-1">
               {(sortAsc ? weekGroups : [...weekGroups].reverse()).map((wg) => {
                 const isOpen = !!openWeeks[wg.weekNum];
                 return (
-                  <div key={wg.weekNum} className="space-y-2">
-                    <div
+                  <section key={wg.weekNum} className="border-t border-[#E4DBCC] dark:border-[#2D2A23]">
+                    <button
+                      type="button"
                       onClick={() => toggleWeek(wg.weekNum)}
-                      className={`card-washi rounded-2xl p-3.5 border cursor-pointer flex flex-col space-y-1.5 shadow-2xs transition-colors ${
-                        wg.isActive
-                          ? "border-indigo-200/90 bg-indigo-50/30 hover:border-indigo-300 dark:bg-indigo-950/40 dark:border-indigo-800/50"
-                          : "border-[#EFEAE2] hover:border-stone-300"
-                      }`}
+                      aria-expanded={isOpen}
+                      className="w-full flex items-center gap-3 py-3 text-left"
                     >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2">
-                          <span
-                            className={`w-5 h-5 rounded-md flex items-center justify-center ${
-                              wg.isActive
-                                ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300"
-                                : "bg-stone-100 text-stone-700 dark:bg-slate-800/60 dark:text-slate-200"
-                            }`}
-                          >
-                            {isOpen ? (
-                              <ChevronDown className="w-3.5 h-3.5" />
-                            ) : (
-                              <ChevronRight className="w-3.5 h-3.5" />
-                            )}
-                          </span>
-                          <span className="font-bold text-sm text-[#1E1B18] font-mincho">
-                             {`${t.common.week} ${wg.weekNum} · ${t.common.day} ${wg.startDay}–${wg.endDay}`}
-                          </span>
-                        </div>
-                        <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                            wg.isCompleted
-                              ? "text-emerald-700 bg-emerald-50 border-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800/50 dark:text-emerald-300"
-                              : wg.isActive
-                              ? "text-indigo-700 bg-indigo-50 border-indigo-200 dark:bg-indigo-950/40 dark:border-indigo-800/50 dark:text-indigo-300"
-                              : "text-stone-600 bg-stone-50 border-stone-200 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-200"
-                          }`}
-                        >
-                          {wg.isCompleted
-                            ? t.belajar.completedBadge
-                            : wg.isActive
-                            ? t.belajar.activeNowBadge
-                            : t.belajar.upcomingBadge}
+                      <ChevronDown className={`w-4 h-4 text-muted shrink-0 transition-transform ${isOpen ? '' : '-rotate-90'}`} />
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-[15px] font-semibold text-ink dark:text-[#F1ECE2]">
+                          {`${t.common.week} ${wg.weekNum}`}
+                          <span className="font-normal text-muted dark:text-[#A8A091]"> · {pickL('hari', 'days', 'နေ့')} {wg.startDay}–{wg.endDay}</span>
                         </span>
-                      </div>
-
-                      <div className="flex items-center justify-between text-[11px] text-[#78716C] px-1">
-                        <span>
-                          {t.belajar.wordsMastered(wg.totalWords, wg.percent.toFixed(2))}
+                        <span className="block text-xs text-muted dark:text-[#A8A091] mt-0.5 tabular-nums">
+                          {activeTrack === 'JA' ? t.belajar.wordsMastered(wg.totalWords, wg.percent.toFixed(0)) : pickL(`${wg.totalWords} kata · ${wg.percent.toFixed(0)}% dikuasai`, `${wg.totalWords} words · ${wg.percent.toFixed(0)}% learned`, `စကားလုံး ${wg.totalWords} · ${wg.percent.toFixed(0)}%`)}
                         </span>
-                      </div>
-
-                      <div className="w-full bg-[#EFEAE2] h-1 rounded-full overflow-hidden dark:bg-slate-800/60">
-                        <div
-                          className={`h-full rounded-full transition-all ${
-                            wg.isCompleted
-                              ? "bg-emerald-600"
-                              : wg.isActive
-                              ? "bg-indigo-600"
-                              : "bg-stone-400"
-                          }`}
-                          style={{ width: `${Math.min(100, Math.max(0, wg.percent))}%` }}
-                        />
-                      </div>
-                    </div>
+                      </span>
+                      <span
+                        className={`text-[11px] font-semibold shrink-0 ${
+                          wg.isCompleted ? 'text-emerald-700 dark:text-emerald-400' : wg.isActive ? 'text-ink dark:text-[#F1ECE2]' : 'text-muted dark:text-[#847C6E]'
+                        }`}
+                      >
+                        {wg.isCompleted ? pickL('Selesai', 'Done', 'ပြီးပြီ') : wg.isActive ? pickL('Sekarang', 'Current', 'ယခု') : pickL('Nanti', 'Upcoming', 'နောက်တွင်')}
+                      </span>
+                    </button>
 
                     {isOpen && (
-                      <div className="space-y-2 pl-2 animate-slide-down">
+                      <ul className="divide-y divide-[#E4DBCC]/70 dark:divide-[#2D2A23]/70 pb-2 animate-fade-in">
                         {sortDecks(wg.decks).map((deck) => renderDeckCard(deck))}
-                      </div>
+                      </ul>
                     )}
-                  </div>
+                  </section>
                 );
               })}
 
-              {/* Foundation / Special Decks */}
               {foundationDecks.length > 0 && (
-                <div className="pt-2 space-y-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 font-mono px-1">
-                    Fondasi & Kurikulum Tambahan
-                  </span>
-                  {foundationDecks.map((deck) => renderDeckCard(deck))}
-                </div>
+                <section className="border-t border-[#E4DBCC] dark:border-[#2D2A23] pt-3">
+                  <h2 className="eyebrow">{pickL('Fondasi & materi tambahan', 'Foundations & extras', 'အခြေခံနှင့် အပိုသင်ခန်းစာ')}</h2>
+                  <ul className="divide-y divide-[#E4DBCC]/70 dark:divide-[#2D2A23]/70 mt-1">{foundationDecks.map((deck) => renderDeckCard(deck))}</ul>
+                </section>
               )}
             </div>
           )}
@@ -683,8 +533,8 @@ export const BelajarPage: React.FC = () => {
       {/* Preview Kotoba Modal for a Deck */}
       {activeDeckModal && (
         <div onClick={(e) => { if (e.target === e.currentTarget) setActiveDeckModal(null); }} className="fixed inset-0 z-50 overflow-hidden flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 backdrop-blur-[2px]">
-          <div onClick={(e) => e.stopPropagation()} className="bg-[#FAF8F5] rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden border border-[#EFEAE2] shadow-2xl animate-slide-up dark:bg-slate-800/60">
-            <div className="p-4 border-b border-[#EFEAE2] flex items-center justify-between bg-white dark:bg-[#151D2E] dark:border-[#232F46]">
+          <div onClick={(e) => e.stopPropagation()} className="bg-[#F5F0E7] rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden border border-[#E4DBCC] shadow-2xl animate-slide-up dark:bg-slate-800/60">
+            <div className="p-4 border-b border-[#E4DBCC] flex items-center justify-between bg-white dark:bg-[#1B1915] dark:border-[#2D2A23]">
               <div>
                 <h3 className="font-bold text-base font-mincho text-[#1E1B18]">
                   {activeDeckModal.name}
@@ -697,16 +547,16 @@ export const BelajarPage: React.FC = () => {
               <div className="flex items-center space-x-2">
                 <button
                   onClick={() => {
-                    navigate(`/study-session/${activeDeckModal.id}`);
+                    navigate(`/study-session/${activeDeckModal.id}${activeTrack === 'JA' ? '' : `?track=${activeTrack}`}`);
                   }}
-                  className="px-3 py-1.5 bg-[#1E1B18] text-white text-xs font-bold rounded-xl flex items-center space-x-1.5 shadow-sm cursor-pointer active:scale-95"
+                  className="px-3 h-9 bg-indigo-700 hover:bg-indigo-800 text-white dark:bg-indigo-300 dark:text-[#12110E] text-xs font-semibold rounded-lg flex items-center gap-1.5"
                 >
-                  <Play className="w-3.5 h-3.5 fill-white" />
+                  <Play className="w-3.5 h-3.5 fill-current" />
                   <span>{t.belajar.previewModal.start}</span>
                 </button>
                 <button
                   onClick={() => setActiveDeckModal(null)}
-                  className="w-8 h-8 rounded-full bg-[#EFEAE2]/60 hover:bg-[#E2DDD5] text-[#57534E] flex items-center justify-center text-xs font-bold cursor-pointer dark:bg-slate-800/60"
+                  className="w-8 h-8 rounded-full bg-[#E4DBCC]/60 hover:bg-[#E2DDD5] text-[#57534E] flex items-center justify-center text-xs font-bold cursor-pointer dark:bg-slate-800/60"
                 >
                   ✕
                 </button>
@@ -746,7 +596,7 @@ export const BelajarPage: React.FC = () => {
                           });
                         }
                       }}
-                      className="card-washi rounded-xl p-3 border border-[#EFEAE2] hover:border-indigo-300 cursor-pointer flex items-center justify-between"
+                      className="card-washi rounded-xl p-3 border border-[#E4DBCC] hover:border-indigo-300 cursor-pointer flex items-center justify-between"
                     >
                       <div>
                         <div className="flex items-baseline space-x-2">

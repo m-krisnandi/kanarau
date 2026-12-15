@@ -11,11 +11,11 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Kanarau 仮習う',
+        name: 'Kanarau',
         short_name: 'Kanarau',
-        description: 'Japanese vocabulary learning app for JLPT preparation',
-        theme_color: '#4F46E5',
-        background_color: '#FAFAF9',
+        description: 'Belajar bahasa Jepang, Indonesia, dan Myanmar setiap hari',
+        theme_color: '#F4EFE6',
+        background_color: '#F4EFE6',
         display: 'standalone',
         orientation: 'portrait',
         scope: '/',
@@ -55,8 +55,11 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:8085',
+        // Point at another backend (e.g. staging) with VITE_PROXY_TARGET=https://... npm run dev
+        target: process.env.VITE_PROXY_TARGET || 'http://localhost:8085',
         changeOrigin: true,
+        // Same-origin from the browser's point of view, so drop Origin to avoid backend CORS rejections
+        configure: (proxy) => proxy.on('proxyReq', (req) => req.removeHeader('origin')),
       },
     },
   },

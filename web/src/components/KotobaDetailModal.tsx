@@ -289,10 +289,10 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-[#121824] border border-[#EFEAE2] dark:border-[#232F46] text-stone-900 dark:text-[#F8FAFC] w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-slide-up max-h-[92vh] flex flex-col"
+        className="bg-white dark:bg-[#171511] border border-[#E4DBCC] dark:border-[#2D2A23] text-stone-900 dark:text-[#F1ECE2] w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-slide-up max-h-[92vh] flex flex-col"
       >
         {/* Top Minimal Bar */}
-        <div className="px-5 pt-3.5 pb-2 flex items-center justify-between border-b border-[#EFEAE2] dark:border-[#232F46]/70">
+        <div className="px-5 pt-3.5 pb-2 flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#2D2A23]/70">
           <div className="flex items-center space-x-2">
             <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/70">
               JLPT {currentKotoba.jlpt_level}
@@ -306,7 +306,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
               stopAudio();
               onClose();
             }}
-            className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-[#1E293B] dark:hover:bg-[#28354D] text-stone-500 hover:text-stone-800 dark:text-zinc-400 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-[#26231D] dark:hover:bg-[#34302A] text-stone-500 hover:text-stone-800 dark:text-zinc-400 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
              aria-label={t.common.close}
           >
             <X className="w-3.5 h-3.5" />
@@ -357,7 +357,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
                 </button>
               </div>
 
-              <div className="bg-stone-50 dark:bg-[#182234] p-3.5 rounded-2xl border border-stone-200/80 dark:border-[#232F46] space-y-1.5">
+              <div className="bg-stone-50 dark:bg-[#1E1C17] p-3.5 rounded-2xl border border-stone-200/80 dark:border-[#2D2A23] space-y-1.5">
                 <p className="font-jp text-base leading-relaxed text-stone-900 dark:text-zinc-100">
                   {renderSentenceWithRuby()}
                 </p>
@@ -377,7 +377,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
                 {t.kotobaDetail.relevantWords(getLocalizedRelationType(relevantItem.relationType, language))}
               </span>
 
-              <div className="bg-stone-50 dark:bg-[#182234] p-3 rounded-2xl border border-stone-200/80 dark:border-[#232F46] space-y-0.5">
+              <div className="bg-stone-50 dark:bg-[#1E1C17] p-3 rounded-2xl border border-stone-200/80 dark:border-[#2D2A23] space-y-0.5">
                 <div className="flex items-baseline space-x-2">
                   <span className="font-jp font-bold text-sm sm:text-base text-stone-900 dark:text-white">
                     {relevantItem.word}
@@ -395,7 +395,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
 
           {/* Conjugation Table Box */}
           {conjugations.forms.length > 0 && (
-            <div className="bg-stone-50 dark:bg-[#182234] rounded-2xl p-3.5 border border-stone-200/80 dark:border-[#232F46] divide-y divide-stone-200/70 dark:divide-[#232F46]/60 text-xs">
+            <div className="bg-stone-50 dark:bg-[#1E1C17] rounded-2xl p-3.5 border border-stone-200/80 dark:border-[#2D2A23] divide-y divide-stone-200/70 dark:divide-[#2D2A23]/60 text-xs">
               {conjugations.forms.map((item, idx) => (
                 <div key={idx} className="py-2 first:pt-0 last:pb-0 flex items-center justify-between">
                   <span className="text-stone-500 dark:text-zinc-400 font-medium">
@@ -411,7 +411,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
 
           {/* Kanji breakdown section */}
           {showKanjiBreakdown && kanjiChars.length > 0 && (
-            <div className="space-y-1.5 pt-1 bg-stone-50 dark:bg-[#182234] p-3 rounded-2xl border border-stone-200/80 dark:border-[#232F46]">
+            <div className="space-y-1.5 pt-1 bg-stone-50 dark:bg-[#1E1C17] p-3 rounded-2xl border border-stone-200/80 dark:border-[#2D2A23]">
               <span className="text-[11px] font-bold text-stone-400 dark:text-zinc-400 uppercase tracking-wider block">
                 {t.kotobaDetail.kanjiInWord}
               </span>
@@ -423,7 +423,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
                       stopAudio();
                       onViewKanji?.(char);
                     }}
-                    className="flex items-center space-x-1.5 px-3 py-1.5 bg-white dark:bg-[#1E293B] hover:bg-stone-100 dark:hover:bg-[#28354D] text-stone-700 dark:text-zinc-200 hover:text-stone-900 dark:hover:text-white rounded-xl text-xs font-jp border border-stone-200 dark:border-[#232F46] transition-all cursor-pointer"
+                    className="flex items-center space-x-1.5 px-3 py-1.5 bg-white dark:bg-[#26231D] hover:bg-stone-100 dark:hover:bg-[#34302A] text-stone-700 dark:text-zinc-200 hover:text-stone-900 dark:hover:text-white rounded-xl text-xs font-jp border border-stone-200 dark:border-[#2D2A23] transition-all cursor-pointer"
                   >
                     <Layers className="w-3.5 h-3.5 text-stone-400 dark:text-zinc-400" />
                     <span className="font-bold text-sm text-sky-600 dark:text-sky-400">{char}</span>
@@ -439,7 +439,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
             <button
               onClick={() => playAudio(selectedVoice)}
               disabled={isPlaying}
-              className="px-6 py-2.5 bg-sky-50 dark:bg-[#1E293B] hover:bg-sky-100 dark:hover:bg-[#28354D] text-sky-700 dark:text-sky-300 font-bold text-sm rounded-xl border border-sky-200 dark:border-sky-500/30 flex items-center justify-center space-x-2 transition-all shadow-xs active:scale-95 cursor-pointer w-full sm:w-auto"
+              className="px-6 py-2.5 bg-sky-50 dark:bg-[#26231D] hover:bg-sky-100 dark:hover:bg-[#34302A] text-sky-700 dark:text-sky-300 font-bold text-sm rounded-xl border border-sky-200 dark:border-sky-500/30 flex items-center justify-center space-x-2 transition-all shadow-xs active:scale-95 cursor-pointer w-full sm:w-auto"
             >
               <Volume2 className={`w-4 h-4 text-sky-600 dark:text-sky-400 ${isPlaying ? 'animate-pulse' : ''}`} />
               <span className="text-stone-800 dark:text-zinc-100">{t.kotobaDetail.listenPronunciation}</span>
@@ -455,7 +455,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
                 className={`px-4 py-1.5 rounded-full text-xs font-jp font-semibold transition-all cursor-pointer ${
                   selectedVoice === 'female'
                     ? 'bg-sky-600 text-white shadow-xs ring-2 ring-sky-400/40'
-                    : 'bg-stone-100 dark:bg-[#1E293B] text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-200 hover:bg-stone-200 dark:hover:bg-[#28354D] border border-stone-200/60 dark:border-transparent'
+                    : 'bg-stone-100 dark:bg-[#26231D] text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-200 hover:bg-stone-200 dark:hover:bg-[#34302A] border border-stone-200/60 dark:border-transparent'
                 }`}
               >
                 {t.kotobaDetail.voiceFemale}
@@ -468,7 +468,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
                 className={`px-4 py-1.5 rounded-full text-xs font-jp font-semibold transition-all cursor-pointer ${
                   selectedVoice === 'child'
                     ? 'bg-sky-600 text-white shadow-xs ring-2 ring-sky-400/40'
-                    : 'bg-stone-100 dark:bg-[#1E293B] text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-200 hover:bg-stone-200 dark:hover:bg-[#28354D] border border-stone-200/60 dark:border-transparent'
+                    : 'bg-stone-100 dark:bg-[#26231D] text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-200 hover:bg-stone-200 dark:hover:bg-[#34302A] border border-stone-200/60 dark:border-transparent'
                 }`}
               >
                 {t.kotobaDetail.voiceChild}
@@ -481,7 +481,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
                 className={`px-4 py-1.5 rounded-full text-xs font-jp font-semibold transition-all cursor-pointer ${
                   selectedVoice === 'male'
                     ? 'bg-sky-600 text-white shadow-xs ring-2 ring-sky-400/40'
-                    : 'bg-stone-100 dark:bg-[#1E293B] text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-200 hover:bg-stone-200 dark:hover:bg-[#28354D] border border-stone-200/60 dark:border-transparent'
+                    : 'bg-stone-100 dark:bg-[#26231D] text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-200 hover:bg-stone-200 dark:hover:bg-[#34302A] border border-stone-200/60 dark:border-transparent'
                 }`}
               >
                 {t.kotobaDetail.voiceMale}
@@ -490,7 +490,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
           </div>
 
           {/* Divider Line */}
-          <div className="pt-2 border-t border-stone-200 dark:border-[#232F46]/70" />
+          <div className="pt-2 border-t border-stone-200 dark:border-[#2D2A23]/70" />
 
           {/* Action Buttons: Lihat per kanji & Tutup (Bagikan tipsmu removed) */}
           <div className="space-y-2 pt-1">
@@ -504,7 +504,7 @@ export const KotobaDetailModal: React.FC<Props> = ({ kotoba, onClose, onViewKanj
                     setShowKanjiBreakdown(!showKanjiBreakdown);
                   }
                 }}
-                className="w-full py-2.5 bg-stone-50 dark:bg-transparent hover:bg-stone-100 dark:hover:bg-[#1E293B]/60 text-stone-700 dark:text-zinc-300 hover:text-stone-900 dark:hover:text-white rounded-xl text-sm font-semibold border border-stone-200 dark:border-[#334155] flex items-center justify-center space-x-2 transition-all active:scale-[0.99] cursor-pointer"
+                className="w-full py-2.5 bg-stone-50 dark:bg-transparent hover:bg-stone-100 dark:hover:bg-[#26231D]/60 text-stone-700 dark:text-zinc-300 hover:text-stone-900 dark:hover:text-white rounded-xl text-sm font-semibold border border-stone-200 dark:border-[#334155] flex items-center justify-center space-x-2 transition-all active:scale-[0.99] cursor-pointer"
               >
                 <PenTool className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                 <span>{t.kotobaDetail.viewPerKanji}</span>

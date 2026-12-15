@@ -14,7 +14,7 @@ import { MarkdownView } from './MarkdownView';
 import {
   X,
   Send,
-  Sparkles,
+  MessageCircleQuestion,
   Bot,
   User,
   Volume2,
@@ -416,27 +416,21 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#FAF8F5] dark:bg-[#151D2E] rounded-t-3xl sm:rounded-2xl max-w-lg w-full h-[88vh] flex flex-col overflow-hidden border border-[#EFEAE2] dark:border-[#232F46] shadow-2xl"
+        className="bg-[#F5F0E7] dark:bg-[#1B1915] rounded-t-3xl sm:rounded-2xl max-w-lg w-full h-[88vh] flex flex-col overflow-hidden border border-[#E4DBCC] dark:border-[#2D2A23] shadow-2xl"
       >
         {/* Header */}
-        <div className="p-4 border-b border-[#EFEAE2] dark:border-[#232F46] bg-white dark:bg-[#121824] flex items-center justify-between shrink-0">
+        <div className="p-4 border-b border-[#E4DBCC] dark:border-[#2D2A23] bg-white dark:bg-[#171511] flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-2.5">
             <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
-              <Sparkles className="w-4 h-4 fill-white" />
+              <MessageCircleQuestion className="w-4 h-4 fill-white" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
                 <h3 className="font-bold text-sm text-[#1E1B18] dark:text-slate-100 font-mincho">
                   {t.ai.title}
                 </h3>
-                <span className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 px-2 py-0.5 rounded-full border border-indigo-100 dark:border-indigo-800">
-                  {targetLanguage === 'id'
-                    ? `🇮🇩 ${levelLabel}`
-                    : targetLanguage === 'my'
-                    ? `🇲🇲 ${levelLabel}`
-                    : targetLanguage === 'en'
-                    ? `🇬🇧 ${levelLabel}`
-                    : `${t.common.level} ${currentLevel}`}
+                <span className="text-[11px] font-semibold text-muted dark:text-[#A8A091]">
+                  {targetLanguage === 'ja' ? `JLPT ${currentLevel}` : levelLabel}
                 </span>
               </div>
               <p className="text-[11px] text-[#78716C] dark:text-zinc-400">
@@ -451,7 +445,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
               stopAudio();
               onClose();
             }}
-            className="w-8 h-8 rounded-full bg-[#EFEAE2]/60 hover:bg-[#E2DDD5] dark:bg-[#1E293B] dark:hover:bg-[#28354D] text-[#57534E] dark:text-zinc-300 hover:text-[#1E1B18] flex items-center justify-center text-xs font-bold transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#E4DBCC]/60 hover:bg-[#E2DDD5] dark:bg-[#26231D] dark:hover:bg-[#34302A] text-[#57534E] dark:text-zinc-300 hover:text-[#1E1B18] flex items-center justify-center text-xs font-bold transition-colors cursor-pointer"
              aria-label={t.common.close}
           >
             <X className="w-4 h-4" />
@@ -459,7 +453,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
         </div>
 
         {/* Dynamic Level & Weakness-based Suggestion Chips - Clean Flex Layout */}
-        <div className="bg-[#FAF8F5] dark:bg-[#151D2E] px-3.5 py-2.5 border-b border-[#EFEAE2] dark:border-[#232F46] shrink-0 space-y-2">
+        <div className="bg-[#F5F0E7] dark:bg-[#1B1915] px-3.5 py-2.5 border-b border-[#E4DBCC] dark:border-[#2D2A23] shrink-0 space-y-2">
           <div className="flex items-center space-x-1.5 text-[10px] font-bold text-[#A8A29E] dark:text-zinc-400 uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
             <span>
@@ -486,7 +480,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                 key={i}
                 type="button"
                 onClick={() => handleSend(prompt)}
-                className="text-[11px] font-medium text-[#44403C] dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 bg-white dark:bg-[#1E293B] hover:bg-indigo-50/50 dark:hover:bg-indigo-900/40 border border-[#EFEAE2] dark:border-[#28354D] hover:border-indigo-200 dark:hover:border-indigo-600 px-3 py-1 rounded-full text-left shadow-2xs transition-colors cursor-pointer"
+                className="text-[11px] font-medium text-[#44403C] dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 bg-white dark:bg-[#26231D] hover:bg-indigo-50/50 dark:hover:bg-indigo-900/40 border border-[#E4DBCC] dark:border-[#34302A] hover:border-indigo-200 dark:hover:border-indigo-600 px-3 py-1 rounded-full text-left shadow-2xs transition-colors cursor-pointer"
               >
                 {prompt}
               </button>
@@ -497,7 +491,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
         {/* Message Container */}
         <div
           ref={messagesContainerRef}
-          className="p-4 overflow-y-auto space-y-3.5 flex-1 bg-gradient-to-b from-[#FAF8F5] to-white dark:from-[#151D2E] dark:to-[#121824]"
+          className="p-4 overflow-y-auto space-y-3.5 flex-1 bg-gradient-to-b from-[#F5F0E7] to-white dark:from-[#1B1915] dark:to-[#171511]"
         >
           {messages.map((msg) => {
             const isUser = msg.role === 'user';
@@ -526,7 +520,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                   className={`max-w-[85%] rounded-2xl p-4 text-xs sm:text-sm leading-relaxed shadow-2xs relative group ${
                     isUser
                       ? 'bg-indigo-600 text-white rounded-tr-xs'
-                      : 'bg-white dark:bg-[#1A2234] border border-[#EFEAE2] dark:border-[#232F46] text-[#292524] dark:text-slate-100 rounded-tl-xs'
+                      : 'bg-white dark:bg-[#1F1D18] border border-[#E4DBCC] dark:border-[#2D2A23] text-[#292524] dark:text-slate-100 rounded-tl-xs'
                   }`}
                 >
                   {isUser ? (
@@ -539,7 +533,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
 
                   {/* Actions for Assistant reply */}
                   {!isUser && (
-                    <div className="pt-2.5 mt-3 border-t border-[#F2ECE3] dark:border-[#28354D] flex items-center justify-between text-[11px] text-[#A8A29E] dark:text-zinc-400">
+                    <div className="pt-2.5 mt-3 border-t border-[#ECE4D6] dark:border-[#34302A] flex items-center justify-between text-[11px] text-[#A8A29E] dark:text-zinc-400">
                       <span>{msg.timestamp}</span>
                       <div className="flex items-center space-x-2">
                         {/* Audio speaker shown for Japanese or non-Japanese speech */}
@@ -555,7 +549,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                             className={`inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                               playingId === msg.id
                                 ? 'bg-indigo-600 text-white shadow-xs'
-                                : 'bg-[#F4F1EA] dark:bg-[#232F46] hover:bg-indigo-50 dark:hover:bg-indigo-900/40 text-[#57534E] dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-300'
+                                : 'bg-[#F4F1EA] dark:bg-[#2D2A23] hover:bg-indigo-50 dark:hover:bg-indigo-900/40 text-[#57534E] dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-300'
                             }`}
                           >
                             <Volume2
@@ -570,7 +564,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                           type="button"
                           onClick={() => handleCopy(msg.id, msg.content)}
                            title={t.common.copyText}
-                          className="p-1 hover:bg-[#FAF8F5] dark:hover:bg-[#232F46] rounded-md text-[#78716C] dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                          className="p-1 hover:bg-[#F5F0E7] dark:hover:bg-[#2D2A23] rounded-md text-[#78716C] dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
                         >
                           {copiedId === msg.id ? (
                             <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -597,8 +591,8 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
               <div className="w-7 h-7 rounded-xl bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
                 <Bot className="w-3.5 h-3.5" />
               </div>
-              <div className="bg-white dark:bg-[#1A2234] border border-[#EFEAE2] dark:border-[#232F46] rounded-2xl rounded-tl-xs p-3.5 text-xs text-[#78716C] dark:text-zinc-400 shadow-2xs flex items-center space-x-2">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 animate-spin" />
+              <div className="bg-white dark:bg-[#1F1D18] border border-[#E4DBCC] dark:border-[#2D2A23] rounded-2xl rounded-tl-xs p-3.5 text-xs text-[#78716C] dark:text-zinc-400 shadow-2xs flex items-center space-x-2">
+                <MessageCircleQuestion className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 animate-spin" />
                 <span>{t.common.loading}</span>
               </div>
             </div>
@@ -606,7 +600,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
         </div>
 
         {/* Input Bar */}
-        <div className="p-3 bg-white dark:bg-[#121824] border-t border-[#EFEAE2] dark:border-[#232F46] shrink-0">
+        <div className="p-3 bg-white dark:bg-[#171511] border-t border-[#E4DBCC] dark:border-[#2D2A23] shrink-0">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -635,7 +629,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
                   : t.ai.placeholder(currentLevel)
               }
               disabled={loading}
-              className="flex-1 px-4 py-2.5 bg-[#FAF8F5] dark:bg-[#151D2E] rounded-xl border border-[#EFEAE2] dark:border-[#232F46] text-xs sm:text-sm text-[#1E1B18] dark:text-slate-100 placeholder:text-[#A8A29E] dark:placeholder:text-zinc-500 focus:outline-hidden focus:border-indigo-500 focus:bg-white dark:focus:bg-[#151D2E] transition-all shadow-inner"
+              className="flex-1 px-4 py-2.5 bg-[#F5F0E7] dark:bg-[#1B1915] rounded-xl border border-[#E4DBCC] dark:border-[#2D2A23] text-xs sm:text-sm text-[#1E1B18] dark:text-slate-100 placeholder:text-[#A8A29E] dark:placeholder:text-zinc-500 focus:outline-hidden focus:border-indigo-500 focus:bg-white dark:focus:bg-[#1B1915] transition-all shadow-inner"
             />
             <button
               type="submit"

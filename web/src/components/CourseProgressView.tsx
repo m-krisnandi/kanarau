@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Flame, Clock, BookOpen, Trophy, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { progressApi, courseApi } from '@/services/api';
 import type { OverallStats, MonthlyCalendar } from '@/types';
 import { StudyCalendar } from '@/components/StudyCalendar';
@@ -118,36 +118,30 @@ export const CourseProgressView: React.FC = () => {
   );
   const completion = totalItems > 0 ? Math.round((weightedDone / totalItems) * 100) : 0;
 
-  const badges = [
-    { icon: <Flame className="w-5 h-5 text-amber-500" />, label: copy.streak, value: String(stats?.current_streak ?? 0) },
-    { icon: <Clock className="w-5 h-5 text-indigo-500" />, label: copy.time, value: `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m` },
-    { icon: <BookOpen className="w-5 h-5 text-emerald-600" />, label: copy.cards, value: String(stats?.total_cards_learned ?? 0) },
-    { icon: <Trophy className="w-5 h-5 text-rose-500" />, label: copy.completion, value: `${completion}%` },
+  const ledger = [
+    { label: copy.streak, value: String(stats?.current_streak ?? 0) },
+    { label: copy.time, value: `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m` },
+    { label: copy.cards, value: String(stats?.total_cards_learned ?? 0) },
+    { label: copy.completion, value: `${completion}%` },
   ];
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-[#1E1B18] dark:text-slate-100">{copy.title}</h1>
-        <p className="text-sm text-[#78716C] dark:text-slate-400 mt-1">
+    <div className="pt-4 pb-24 space-y-7">
+      <header>
+        <p className="eyebrow">
           {trackName} · {formatCourseLevel(activeTrack, activeLevel, language)}
         </p>
-      </div>
+        <h1 className="font-display text-[2rem] leading-tight font-medium text-ink dark:text-[#F1ECE2] mt-1">{copy.title}</h1>
+      </header>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {badges.map((b) => (
-          <div
-            key={b.label}
-            className="card-washi rounded-2xl p-4 border border-[#EFEAE2] dark:border-[#232F46] dark:bg-[#151D2E] flex items-center gap-3"
-          >
-            {b.icon}
-            <div className="min-w-0">
-              <div className="text-lg font-bold text-[#1E1B18] dark:text-slate-100">{b.value}</div>
-              <div className="text-xs text-[#78716C] dark:text-slate-400 truncate">{b.label}</div>
-            </div>
+      <dl className="grid grid-cols-2 border-t border-ink/80 dark:border-[#F1ECE2]/50">
+        {ledger.map((item, i) => (
+          <div key={item.label} className={`py-4 border-b border-[#E4DBCC] dark:border-[#2D2A23] ${i % 2 === 0 ? 'pr-4 border-r' : 'pl-4'}`}>
+            <dt className="text-xs font-medium text-muted dark:text-[#A8A091]">{item.label}</dt>
+            <dd className="mt-1 font-display text-[1.75rem] leading-none font-medium text-ink dark:text-[#F1ECE2] tabular-nums">{item.value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
 
       <StudyCalendar
         calendar={calendar}
@@ -168,28 +162,28 @@ export const CourseProgressView: React.FC = () => {
         }}
       />
 
-      <div className="card-washi rounded-2xl border border-[#EFEAE2] dark:border-[#232F46] dark:bg-[#151D2E] overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#EFEAE2] dark:border-[#232F46] font-semibold text-[#1E1B18] dark:text-slate-100">
+      <div>
+        <div className="eyebrow pb-2">
           {copy.decks}
         </div>
         {!loading && decks.length === 0 ? (
-          <p className="px-5 py-6 text-sm text-[#78716C] dark:text-slate-400">{copy.empty}</p>
+          <p className="py-6 text-sm text-[#78716C] dark:text-slate-400">{copy.empty}</p>
         ) : (
-          <ul className="divide-y divide-[#EFEAE2] dark:divide-[#232F46]">
+          <ul className="divide-y divide-[#E4DBCC] dark:divide-[#2D2A23] border-y border-[#E4DBCC] dark:border-[#2D2A23]">
             {decks.map((d) => {
               const pct = Math.min(100, Math.round(d.progress_percent || 0));
               return (
                 <li key={d.id}>
                   <button
                     type="button"
-                    onClick={() => navigate(`/study-session/${d.id}`)}
-                    className="w-full text-left px-5 py-3 flex items-center gap-4 hover:bg-[#FAF8F5] dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                    onClick={() => navigate(`/study-session/${d.id}?track=${activeTrack}`)}
+                    className="w-full text-left py-3 flex items-center gap-4 hover:bg-[#F5F0E7] dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
                   >
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-medium text-[#1E1B18] dark:text-slate-100 truncate">{d.deck_name}</div>
                       <div className="text-xs text-[#78716C] dark:text-slate-400">{copy.items(d.total_kotoba || 0)}</div>
-                      <div className="mt-2 h-1.5 rounded-full bg-[#EFEAE2] dark:bg-slate-700 overflow-hidden">
-                        <div className="h-full bg-emerald-500" style={{ width: `${pct}%` }} />
+                      <div className="mt-2 h-1.5 rounded-full bg-[#E4DBCC] dark:bg-slate-700 overflow-hidden">
+                        <div className={`h-full ${pct >= 100 ? 'bg-emerald-500' : 'bg-amber-400'}`} style={{ width: `${pct}%` }} />
                       </div>
                     </div>
                     <span className="text-xs font-semibold text-[#57534E] dark:text-slate-300 w-10 text-right">{pct}%</span>
