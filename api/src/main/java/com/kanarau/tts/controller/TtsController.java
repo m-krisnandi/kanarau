@@ -21,12 +21,23 @@ import java.util.concurrent.TimeUnit;
 @RestController
 public class TtsController {
 
+    private static final int MAX_TEXT_LENGTH = 300;
     private static final String CACHE_DIR = "/tmp/kanarau_tts_cache";
+
     private static String getScriptPath() {
-        File localScript = new File("/Users/user/Documents/ALUESA/SOLIDPACE/kanarau/api/src/main/resources/scripts/edge_tts_synth.py");
-        if (localScript.exists()) {
-            return localScript.getAbsolutePath();
+        // Look for bundled script in local directory or fall back to /tmp
+        File[] candidatePaths = {
+            new File("src/main/resources/scripts/edge_tts_synth.py"),
+            new File("api/src/main/resources/scripts/edge_tts_synth.py"),
+            new File("/tmp/edge_tts_synth.py")
+        };
+
+        for (File candidate : candidatePaths) {
+            if (candidate.exists() && candidate.length() > 0) {
+                return candidate.getAbsolutePath();
+            }
         }
+
         File tempScript = new File("/tmp/edge_tts_synth.py");
         if (!tempScript.exists() || tempScript.length() == 0) {
             String scriptContent = """
@@ -71,6 +82,11 @@ if __name__ == '__main__':
         }
 
         String cleanText = text.trim();
+        // Prevent Resource Exhaustion / Denial of Service
+        if (cleanText.length() > MAX_TEXT_LENGTH) {
+            return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).build();
+        }
+
         String normalizedLang = lang != null ? lang.trim().toLowerCase() : "ja";
         byte[] audioBytes = getOrSynthesizeAudio(cleanText, voice, normalizedLang);
 

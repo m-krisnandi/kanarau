@@ -24,9 +24,9 @@ kanarau:
     timezone: ${JLPT_TIMEZONE:Asia/Jakarta}
   jwt:
     secret: ${JWT_SECRET:kanarau-dev-secret-key-that-is-at-least-256-bits-long-for-hs256-signing}
-    expiration-ms: 31536000000  # 365 days (1 year persistent session)
+    expiration-ms: 31536000000  # 365 days (1 year persistent session for dev)
   cors:
-    allowed-origins: ${KANARAU_CORS_ORIGINS:http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173,https://*.vercel.app}
+    allowed-origins: ${KANARAU_CORS_ORIGINS:http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173}
 
 # Server
 server:
@@ -83,9 +83,14 @@ spring:
   flyway:
     locations: classpath:db/migration
 
+server:
+  error:
+    include-message: never
+    include-binding-errors: never
+
 kanarau:
   jwt:
     secret: ${JWT_SECRET}
-    expiration-ms: ${JWT_EXPIRATION_MS:31536000000}  # 365 days
+    expiration-ms: ${JWT_EXPIRATION_MS:2592000000}  # 30 days default in production
   cors:
-    allowed-origins: ${KANARAU_CORS_ORIGINS:http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173,https://*.vercel.app}
+    allowed-origins: ${KANARAU_CORS_ORIGINS:https://kanarau.pdfumi.com,http://localhost:5173,http://localhost:3000}
