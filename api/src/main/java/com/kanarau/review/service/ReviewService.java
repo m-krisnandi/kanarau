@@ -1,5 +1,6 @@
 package com.kanarau.review.service;
 
+import com.kanarau.common.text.MeaningText;
 import com.kanarau.auth.repository.UserRepository;
 import com.kanarau.kotoba.dto.KotobaResponse;
 import com.kanarau.kotoba.entity.Kotoba;
@@ -171,17 +172,17 @@ public class ReviewService {
         if (k == null) return "";
         if ("en".equalsIgnoreCase(lang)) {
             if (k.getMeaningEn() != null && !k.getMeaningEn().isBlank()) {
-                return k.getMeaningEn();
+                return MeaningText.dedupe(k.getMeaningEn());
             }
         } else if ("my".equalsIgnoreCase(lang)) {
             if (k.getMeaningMy() != null && !k.getMeaningMy().isBlank()) {
-                return k.getMeaningMy();
+                return MeaningText.dedupe(k.getMeaningMy());
             }
             if (k.getMeaningEn() != null && !k.getMeaningEn().isBlank()) {
-                return k.getMeaningEn();
+                return MeaningText.dedupe(k.getMeaningEn());
             }
         }
-        return k.getMeaningId() != null ? k.getMeaningId() : "";
+        return k.getMeaningId() != null ? MeaningText.dedupe(k.getMeaningId()) : "";
     }
 
     private List<String> generateChoices(String correct, String questionToExclude, List<String> allPool, Random random, String lang) {

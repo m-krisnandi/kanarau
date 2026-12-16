@@ -43,6 +43,8 @@ export const ReviewPage: React.FC = () => {
   const [cardStartTime, setCardStartTime] = useState<number>(Date.now());
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
+  // Reading is hidden while recalling a kanji word; one tap reveals it for the current card only.
+  const [revealedIndex, setRevealedIndex] = useState<number | null>(null);
   const [isFinished, setIsFinished] = useState(false);
   const [earnedXp, setEarnedXp] = useState<number>(0);
   const [loading, setLoading] = useState(true);
@@ -465,10 +467,20 @@ export const ReviewPage: React.FC = () => {
           <h1 className="text-4xl sm:text-5xl font-bold font-jp text-[#1E1B18] tracking-wide select-none">
             {currentCard?.question}
           </h1>
-          {currentCard?.kotoba.hiragana && (
-            <p className="text-xs font-jp text-indigo-600 font-semibold">
-              {currentCard?.kotoba.hiragana}
-            </p>
+          {currentCard?.kotoba.hiragana && currentCard.kotoba.hiragana !== currentCard.question && (
+            isAnswered || revealedIndex === currentIndex || !/[\u4e00-\u9faf]/.test(currentCard.question) ? (
+              <p className="text-sm font-jp text-indigo-600 font-semibold">
+                {currentCard.kotoba.hiragana}
+              </p>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setRevealedIndex(currentIndex)}
+                className="mx-auto text-xs font-semibold text-muted underline underline-offset-2 hover:text-ink cursor-pointer py-1"
+              >
+                {language === 'my' ? 'ဖတ်နည်း ပြပါ' : language === 'en' ? 'Show reading' : 'Lihat cara baca'}
+              </button>
+            )
           )}
         </div>
 

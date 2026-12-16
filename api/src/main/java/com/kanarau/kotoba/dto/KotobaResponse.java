@@ -3,6 +3,7 @@ package com.kanarau.kotoba.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.kanarau.common.model.JlptLevel;
 import com.kanarau.kanji.dto.KanjiResponse;
+import com.kanarau.common.text.MeaningText;
 import com.kanarau.kotoba.entity.Kotoba;
 
 import java.util.Collections;
@@ -52,10 +53,10 @@ public record KotobaResponse(
                 k.getId(),
                 k.getKanji(),
                 k.getHiragana(),
-                activeMeaning,
-                k.getMeaningId(),
-                k.getMeaningEn(),
-                k.getMeaningMy(),
+                MeaningText.dedupe(activeMeaning),
+                MeaningText.dedupe(k.getMeaningId()),
+                MeaningText.dedupe(k.getMeaningEn()),
+                MeaningText.dedupe(k.getMeaningMy()),
                 k.getNotes(),
                 k.getExampleSentence(),
                 k.getExampleTranslation(),

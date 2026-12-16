@@ -1,5 +1,6 @@
 package com.kanarau.deck.service;
 
+import com.kanarau.common.text.MeaningText;
 import com.kanarau.common.exception.ApiException;
 import com.kanarau.common.model.JlptLevel;
 import com.kanarau.deck.dto.DeckResponse;
@@ -220,17 +221,17 @@ public class DeckService {
         if (k == null) return "";
         if ("en".equalsIgnoreCase(lang)) {
             if (k.getMeaningEn() != null && !k.getMeaningEn().isBlank()) {
-                return k.getMeaningEn();
+                return MeaningText.dedupe(k.getMeaningEn());
             }
         } else if ("my".equalsIgnoreCase(lang)) {
             if (k.getMeaningMy() != null && !k.getMeaningMy().isBlank()) {
-                return k.getMeaningMy();
+                return MeaningText.dedupe(k.getMeaningMy());
             }
             if (k.getMeaningEn() != null && !k.getMeaningEn().isBlank()) {
-                return k.getMeaningEn();
+                return MeaningText.dedupe(k.getMeaningEn());
             }
         }
-        return k.getMeaningId() != null ? k.getMeaningId() : "";
+        return k.getMeaningId() != null ? MeaningText.dedupe(k.getMeaningId()) : "";
     }
 
     private List<String> generateChoices(String correct, String questionToExclude, List<String> allPool, Random random, String lang) {
