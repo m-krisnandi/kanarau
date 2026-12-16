@@ -15,6 +15,18 @@ if (typeof window !== 'undefined') {
   });
 }
 
+// When a new service worker takes over (skipWaiting + clientsClaim), reload once so an open
+// tab or installed PWA does not keep running the previous build until the user reopens it.
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    window.location.reload();
+  });
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <App />
