@@ -36,7 +36,7 @@ interface TargetOption {
 
 const MY_LANG_OPTIONS: LanguageOption[] = [
   { code: 'my', name: 'Burmese', nativeName: 'မြန်မာဘာသာ', flag: '🇲🇲' },
-  { code: 'id', name: 'Bahasa Indonesia', nativeName: 'Bahasa Indonesia', flag: '🇮🇩' },
+  { code: 'id', name: 'Bahasa Indonesia', nativeName: 'Indonesia', flag: '🇮🇩' },
   { code: 'en', name: 'English', nativeName: 'English', flag: '🇬🇧' },
 ];
 
