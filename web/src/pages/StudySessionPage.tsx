@@ -1090,7 +1090,7 @@ export const StudySessionPage: React.FC = () => {
                   <span className="text-xs font-semibold text-amber-800 dark:text-amber-300 block mb-0.5">
                     {hintDetails.primaryClue.label}
                   </span>
-                  <span className="font-semibold text-ink dark:text-[#F1ECE2] text-sm leading-snug block">
+                  <span className="font-semibold text-ink dark:text-[#F1ECE2] text-base leading-snug block">
                     {hintDetails.primaryClue.value}
                   </span>
                 </div>
@@ -1115,12 +1115,12 @@ export const StudySessionPage: React.FC = () => {
                       <span>Audio</span>
                     </button>
                   </div>
-                  <p className="font-jp text-xs sm:text-sm text-[#1E1B18] dark:text-stone-100 font-medium leading-relaxed">
+                  <p className="font-jp text-lg sm:text-xl text-[#1E1B18] dark:text-stone-100 font-medium leading-loose">
                     {hintDetails.exampleSentence}
                   </p>
                   {hintDetails.exampleTranslation && (
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs text-[#57534E] dark:text-stone-300 leading-normal italic">
+                      <p className="text-sm text-[#57534E] dark:text-stone-300 leading-normal italic">
                         "{hintDetails.exampleTranslation}"
                       </p>
                       <button
@@ -1138,7 +1138,7 @@ export const StudySessionPage: React.FC = () => {
 
               {/* Tags: Part of speech and Kanji clues */}
               {(hintDetails.partOfSpeech || (hintDetails.kanjiClues && hintDetails.kanjiClues.length > 0)) && (
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[12px]">
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-sm">
                   {hintDetails.partOfSpeech && (
                     <div className="flex items-center space-x-1 text-amber-900 bg-amber-100/70 px-2 py-0.5 rounded-md border border-amber-200/70 dark:bg-amber-950/40 dark:border-amber-800/50 dark:text-amber-300">
                       <span className="font-bold text-amber-800">{t.studySession.hintPartOfSpeech}:</span>
