@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { reviewApi, deckApi, progressApi, courseApi } from '@/services/api';
+import { reviewApi, deckApi, progressApi, courseApi, studyApi } from '@/services/api';
 import type { QuizCard, QuizAnswer, ReviewStats, Kotoba } from '@/types';
 import { rateByTime } from '@/utils';
 import { Play, Check, X, ArrowLeft, BookOpen, Zap, ChevronRight } from 'lucide-react';
@@ -10,7 +10,7 @@ import { KotobaDetailModal } from '@/components/KotobaDetailModal';
 import { KanjiDetailView } from '@/components/KanjiDetailView';
 import { useMistakesStore } from '@/stores/mistakesStore';
 import { useAuthStore } from '@/stores/authStore';
-import { recordReviewCompletion, getUserKey, mergeDeckProgress, mergeTrackDeckProgress } from '@/utils/userProgressHelper';
+import { recordReviewCompletion, getUserKey, mergeDeckProgress, mergeTrackDeckProgress, cacheTrackXp } from '@/utils/userProgressHelper';
 import { useCourseStore } from '@/stores/courseStore';
 import { formatCourseLevel } from '@/utils/courseLevel';
 import { calculateUserLevel } from '@/utils/levelHelper';
@@ -21,6 +21,7 @@ function levelBelongsToTrack(level: string | undefined, track: string): boolean 
   if (track === 'JA') return /^N[1-5]$/.test(lvl) || lvl === '';
   if (track === 'ID') return lvl.startsWith('BIPA');
   if (track === 'MY') return lvl === 'FOUNDATION' || lvl.startsWith('MLT');
+  if (track === 'EN') return /^(TOEIC|IELTS|CEFR)-/.test(lvl);
   return lvl.startsWith(track);
 }
 
@@ -363,12 +364,26 @@ export const ReviewPage: React.FC = () => {
         recordReviewCompletion(userKey, finalAnswers.length, Date.now() - reviewSessionStartTimeRef.current);
       } catch {}
       if (isCourseTrack) {
-        // Course item ids are not Japanese kotoba ids, so don't submit them to the JLPT SRS endpoint.
-        useAuthStore.setState((state) =>
-          state.user
-            ? { ...state, user: { ...state.user, total_xp: (state.user.total_xp || 0) + initialCalculatedXp } }
-            : state
-        );
+        // Course item ids are not Japanese kotoba ids, so they must not reach the JLPT SRS
+        // endpoint. Record the review as a deck-less session (deck_id 0) so the XP and streak
+        // land on this course's own stats instead of the Japanese total.
+        const correct = finalAnswers.filter((a) => a.is_correct).length;
+        try {
+          const res = await studyApi.submitSession({
+            deck_id: 0,
+            track_code: activeTrack,
+            total_cards: finalAnswers.length,
+            correct_count: correct,
+            accuracy_percent: finalAnswers.length ? Math.round((correct / finalAnswers.length) * 100) : 0,
+            total_time_ms: Date.now() - reviewSessionStartTimeRef.current,
+            xp_gained: initialCalculatedXp,
+            answers: [],
+          });
+          const totalAfter = Number((res?.data as { total_xp?: number } | undefined)?.total_xp || 0);
+          if (totalAfter > 0) cacheTrackXp(getUserKey(useAuthStore.getState().user), activeTrack, totalAfter);
+        } catch (err) {
+          console.error('Failed to record course review', err);
+        }
         return;
       }
       try {

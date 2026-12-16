@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Volume2, MessageCircleQuestion, BookOpen, Layers } from 'lucide-react';
 import { playUniversalAudio, stopAudio } from '@/utils/audioPlayer';
 import type { Language } from '@/locales/translations';
+import { formatCourseLevel } from '@/utils/courseLevel';
 
 export interface CourseCardDetailItem {
   id: number | string;
@@ -15,6 +16,8 @@ export interface CourseCardDetailItem {
   track_code?: string;
   level_code?: string;
 }
+
+const TRACK_BY_TARGET: Record<string, string> = { id: 'ID', my: 'MY', en: 'EN', ja: 'JA' };
 
 interface CourseCardDetailModalProps {
   item: CourseCardDetailItem | null;
@@ -117,7 +120,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
         <div className="px-5 pt-3.5 pb-2.5 flex items-center justify-between border-b border-[#E4DBCC] dark:border-[#2D2A23]/70">
           <div className="flex items-center space-x-2">
             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/70 flex items-center gap-1">
-              <span>{item.level_code || 'BIPA'}</span>
+              <span>{formatCourseLevel(TRACK_BY_TARGET[targetLanguage] || '', item.level_code, myLanguage) || TRACK_BY_TARGET[targetLanguage] || ''}</span>
             </span>
             <span className="text-xs font-medium text-stone-500 dark:text-zinc-400">
               {localizedType}
@@ -368,7 +371,7 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
                       const prompt = isMy
                         ? `အင်ဒိုနီးရှားစကားလုံး "${item.target_text}" နှင့် ဥပမာဝါကျ "${item.example_target || item.target_text}" ၏ ဝါကျဖွဲ့စည်းပုံ (Subject, Verb, Object, Modifier) ကို မြန်မာဘာသာ (S-O-V) နှင့် အစီအစဉ် ပြောင်းပြန်ဖြစ်ပုံကို အသေးစိတ် ခွဲခြမ်းပြပေးပါ။ (JLPT သို့မဟုတ် ဂျပန်စာ မပါဝင်ရပါ)`
                         : isEn
-                        ? `Explain the SVO vs SOV word order for Indonesian word "${item.target_text}" and sentence "${item.example_target || item.target_text}" compared to Burmese. Do not mention JLPT.`
+                        ? `Break down the Indonesian word "${item.target_text}" and the sentence "${item.example_target || item.target_text}": subject, predicate, object and adverbials (S-P-O-K), and how the word order compares with English. Do not mention JLPT.`
                         : `Jelaskan analisis pola kalimat S-P-O kosakata "${item.target_text}" dan kalimat "${item.example_target || item.target_text}" beserta perbandingannya dengan bahasa berpola SOV.`;
                       const displayText = isMy
                         ? `"${item.target_text}" ဝါကျဖွဲ့စည်းပုံ (S-V-O vs S-O-V) ခွဲခြမ်းစိတ်ဖြာချက်`
@@ -393,6 +396,29 @@ export const CourseCardDetailModal: React.FC<CourseCardDetailModalProps> = ({
                 </div>
               )}
             </div>
+          )}
+
+          {/* English exam course: the notes carry the exam tip; offer a tutor follow-up */}
+          {targetLanguage === 'en' && onAskAi && (
+            <button
+              type="button"
+              onClick={() => {
+                const lvl = formatCourseLevel('EN', item.level_code, myLanguage);
+                const prompt = isMy
+                  ? `${lvl} အင်္ဂလိပ် "${item.target_text}" ကို မြန်မာဘာသာဖြင့် ရှင်းပြပါ- အဓိပ္ပာယ်၊ စကားတွဲ၊ စာမေးပွဲတွင် မေးလေ့ရှိပုံနှင့် ဥပမာဝါကျ ၂ ကြောင်း။`
+                  : isEn
+                  ? `Explain the English "${item.target_text}" for ${lvl}: meaning, collocations, how it is tested, and 2 example sentences.`
+                  : `Jelaskan "${item.target_text}" untuk ${lvl}: arti, kolokasi, cara biasanya diuji, dan 2 contoh kalimat beserta terjemahannya.`;
+                const displayText = isMy ? `"${item.target_text}" ကို မေးရန်` : isEn ? `Ask about "${item.target_text}"` : `Tanya "${item.target_text}"`;
+                stopAudio();
+                onClose();
+                onAskAi(prompt, displayText);
+              }}
+              className="w-full py-2.5 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+            >
+              <MessageCircleQuestion className="w-4 h-4" />
+              <span>{isMy ? 'AI ဆရာကို ဆက်မေးရန်' : isEn ? 'Ask the AI tutor about this' : 'Tanya tutor AI soal ini'}</span>
+            </button>
           )}
 
           {/* S-O-V vs S-P-O Breakdown for Myanmar Track */}

@@ -64,6 +64,8 @@ public class StudyService {
         String track = (req.trackCode() != null && !req.trackCode().isBlank())
                 ? req.trackCode().trim().toUpperCase()
                 : "JA";
+        // deck_id 0 marks a mixed review of a course level (no single deck to mark complete).
+        boolean isDeckSession = req.deckId() == null || req.deckId() > 0;
         Long deckId = req.deckId() != null ? req.deckId() : 1L;
 
         // 1. Record session with trackCode and realistic start time based on actual duration
@@ -75,8 +77,10 @@ public class StudyService {
         session.setFinishedAt(Instant.now());
         studySessionRepository.save(session);
 
-        // 2. Process each answer into SRS if kotoba
-        if (req.answers() != null) {
+        // 2. Process each answer into SRS if kotoba. user_progress is keyed by Japanese kotoba id
+        //    only; course cards (ID/MY/EN) carry course_items ids, which overlap with kotoba ids and
+        //    would otherwise schedule unrelated Japanese words for review.
+        if (req.answers() != null && "JA".equals(track)) {
             for (QuizAnswerDto a : req.answers()) {
                 try {
                     recordSingleAnswer(userId, a);
@@ -85,7 +89,7 @@ public class StudyService {
         }
 
         // 3. Persistent course deck progress (for non-JA or course decks >= 1000)
-        if (!"JA".equals(track) || deckId >= 1000) {
+        if (isDeckSession && (!"JA".equals(track) || deckId >= 1000)) {
             try {
                 CourseDeckProgress cdp = courseDeckProgressRepository.findByUserIdAndDeckId(userId, deckId)
                         .orElseGet(() -> new CourseDeckProgress(userId, track, deckId, 100, true));

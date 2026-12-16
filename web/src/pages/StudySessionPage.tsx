@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { deckApi, studyApi, courseApi } from '@/services/api';
-import type { QuizCard, QuizAnswer, SessionResult } from '@/types';
-import { rateByTime } from '@/utils';
+import type { QuizCard, QuizAnswer, SessionResult, CourseCardDto } from '@/types';
+import { rateByTime, shuffle } from '@/utils';
 import { playUniversalAudio } from '@/utils/audioPlayer';
 import { useCourseStore } from '@/stores/courseStore';
 import { TanyaAiModal } from '@/components/TanyaAiModal';
@@ -125,14 +125,21 @@ export const StudySessionPage: React.FC = () => {
           );
 
           try {
-            const deckRes = await deckApi.get(id);
-            if (deckRes?.data?.name) {
-              setDeckTitle(deckRes.data.name);
+            if (track !== 'JA') {
+              // Course decks live under /courses; /decks/:id is the Japanese catalogue.
+              if (isExamMode) {
+                setDeckTitle(formatCourseLevel(track, activeLevel, language) || String(activeLevel));
+              } else {
+                const decks = await courseApi.getDecks(track, activeLevel, language);
+                const found = decks?.data?.find((d) => String(d.id) === String(id));
+                setDeckTitle(found ? found.title || found.title_target : formatCourseLevel(track, activeLevel, language));
+              }
             } else {
-              setDeckTitle(`DAY ${id} ${currentLevel}`);
+              const deckRes = await deckApi.get(id);
+              setDeckTitle(deckRes?.data?.name || `DAY ${id} ${currentLevel}`);
             }
           } catch {
-            setDeckTitle(`DAY ${id} ${currentLevel}`);
+            setDeckTitle(track !== 'JA' ? formatCourseLevel(track, activeLevel, language) : `DAY ${id} ${currentLevel}`);
           }
           setLoading(false);
           return;
@@ -143,11 +150,22 @@ export const StudySessionPage: React.FC = () => {
             courseApi.getCards(track, id, language),
             courseApi.getDecks(track, activeLevel, language),
           ]);
-          const courseCards = cardsRes.status === 'fulfilled' && cardsRes.value?.data
-            ? cardsRes.value.data.filter(
-                (c) => c.meaning && c.meaning.trim().toLowerCase() !== c.target_text.trim().toLowerCase()
-              )
-            : [];
+          const usable = (list: CourseCardDto[]) =>
+            list.filter((c) => c.meaning && c.meaning.trim().toLowerCase() !== c.target_text.trim().toLowerCase());
+          let courseCards = cardsRes.status === 'fulfilled' && cardsRes.value?.data ? usable(cardsRes.value.data) : [];
+          // Diagnostic and exam modes test the whole level, not just today's deck: sample
+          // evenly across every deck so each topic is represented.
+          const levelDecks = decksRes.status === 'fulfilled' ? decksRes.value?.data || [] : [];
+          if (isExamMode && levelDecks.length > 1) {
+            const perDeck = studyMode === 'exam' ? 3 : 2;
+            const all = await Promise.allSettled(levelDecks.map((d) => courseApi.getCards(track, d.id, language)));
+            const sampled: CourseCardDto[] = [];
+            for (const r of all) {
+              if (r.status !== 'fulfilled' || !r.value?.data) continue;
+              sampled.push(...shuffle(usable(r.value.data)).slice(0, perDeck));
+            }
+            if (sampled.length > 0) courseCards = shuffle(sampled);
+          }
           if (courseCards.length > 0) {
             const mappedCards: QuizCard[] = courseCards.map((c) => ({
               id: c.id,
@@ -177,7 +195,9 @@ export const StudySessionPage: React.FC = () => {
             setInitialCards(mappedCards);
             setDeckTotalCards(mappedCards.length);
 
-            if (decksRes.status === 'fulfilled' && decksRes.value?.data) {
+            if (isExamMode && levelDecks.length > 1) {
+              setDeckTitle(formatCourseLevel(track, activeLevel, language) || String(activeLevel));
+            } else if (decksRes.status === 'fulfilled' && decksRes.value?.data) {
               const foundDeck = decksRes.value.data.find((d) => String(d.id) === String(id));
               if (foundDeck) {
                 setDeckTitle(foundDeck.title || foundDeck.title_target);
@@ -293,8 +313,9 @@ export const StudySessionPage: React.FC = () => {
         correctAnswer: currentCard.correct_answer,
       });
 
-      // Append retry card to queue so user must get it right before finishing
-      if (rawCurrentCard) {
+      // Append retry card to queue so user must get it right before finishing. Tests
+      // (diagnostic/exam) ask each question once so the score reflects the level.
+      if (rawCurrentCard && !isExamMode) {
         const retryCard: QuizCard = {
           ...rawCurrentCard,
           id: `${rawCurrentCard.id}_retry_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -372,7 +393,11 @@ export const StudySessionPage: React.FC = () => {
     }
 
     const totalTimeMs = effectiveAnswers.reduce((sum, a) => sum + (a.response_time_ms || 3000), 0);
-    const numericDeckId = (deckId && !isNaN(Number(deckId))) ? Number(deckId) : 1;
+    // A course diagnostic/exam mixes every deck of the level, so it must not mark the deck it
+    // was launched from as completed: deck_id 0 records XP and streak only.
+    const numericDeckId = track !== 'JA' && isExamMode
+      ? 0
+      : (deckId && !isNaN(Number(deckId))) ? Number(deckId) : 1;
 
     const finalAnswers = firstAttempts.length > 0 ? firstAttempts : effectiveAnswers;
 
@@ -416,7 +441,7 @@ export const StudySessionPage: React.FC = () => {
       console.error('Failed to submit session to backend', err);
       setTotalXpAfterSession(xpGained);
     }
-  }, [answers, initialCards.length, cards.length, deckId, studyMode, track]);
+  }, [answers, initialCards.length, cards.length, deckId, studyMode, track, isExamMode]);
 
   const handleNext = useCallback(() => {
     if (currentIndex < cards.length - 1) {
@@ -527,6 +552,14 @@ export const StudySessionPage: React.FC = () => {
         ? `Explain the Burmese (${formatCourseLevel(track, activeLevel, language)}) word/letter "${word}". Provide romanized pronunciation, meaning, and SOV sentence pattern. Do not mention JLPT.`
         : `မြန်မာစကားလုံး "${word}" ၏ အဓိပ္ပာယ်၊ အသံထွက်နှင့် သုံးစွဲပုံကို ရှင်းပြပါ။`;
       display = language === 'id' ? `Tanya bahasa Myanmar: ${word}` : `Ask Burmese: ${word}`;
+    } else if (targetLanguage === 'en') {
+      const lvl = formatCourseLevel(track, activeLevel, language);
+      prompt = language === 'my'
+        ? `${lvl} အင်္ဂလိပ် "${word}" ကို မြန်မာဘာသာဖြင့် ရှင်းပြပါ- အဓိပ္ပာယ်၊ အသုံးများသော စကားတွဲ၊ စာမေးပွဲတွင် မေးလေ့ရှိပုံနှင့် ဥပမာဝါကျ ၂ ကြောင်း (ဘာသာပြန်နှင့်)။`
+        : language === 'en'
+        ? `Explain the English "${word}" for ${lvl}: meaning, common collocations, how it is tested in this exam, and 2 example sentences.`
+        : `Jelaskan "${word}" untuk ${lvl} dalam bahasa Indonesia: arti, kolokasi umum, cara biasanya diuji di ujian ini, dan 2 contoh kalimat beserta terjemahannya.`;
+      display = language === 'my' ? `${lvl} - "${word}" ကို မေးရန်` : language === 'en' ? `Ask about "${word}" (${lvl})` : `Tanya "${word}" (${lvl})`;
     } else {
       prompt = language === 'my'
         ? `JLPT ${cardLevel} ဝေါဟာရ "${word}" (${reading}) အကြောင်းကို အကျဉ်းချုပ်ရှင်းပြပါ။ သုံးစွဲပုံ အဓိပ္ပာယ်၊ JLPT အဓိကအချက်များ၊ လက်တွေ့ကျသော ဥပမာစာကြောင်း ၁ ကြောင်းနှင့် စာမေးပွဲလှည့်ကွက်များကို ရှင်းပြပါ။`
@@ -566,7 +599,21 @@ export const StudySessionPage: React.FC = () => {
       prompt = language === 'id'
         ? `Saya menjawab soal bahasa Myanmar (${formatCourseLevel(track, activeLevel, language)}) "${word}". Pilihan saya "${selectedChoice}", jawaban benar "${currentCard.correct_answer}". Jelaskan singkat letak kekeliruan dan cara mengingatnya.`
         : `I answered a Burmese (${formatCourseLevel(track, activeLevel, language)}) question about "${word}". I chose "${selectedChoice}", correct answer is "${currentCard.correct_answer}". Explain why it is wrong.`;
-      display = `Koreksi Pilihan: "${selectedChoice}" vs "${currentCard.correct_answer}"`;
+      display = language === 'id'
+        ? `Kenapa keliru "${selectedChoice}"? Jawaban benar: "${currentCard.correct_answer}"`
+        : `Why is "${selectedChoice}" wrong? Correct answer: "${currentCard.correct_answer}"`;
+    } else if (targetLanguage === 'en') {
+      const lvl = formatCourseLevel(track, activeLevel, language);
+      prompt = language === 'my'
+        ? `${lvl} မေးခွန်း "${word}" တွင် ကျွန်ုပ်က "${selectedChoice}" ကို ရွေးခဲ့သော်လည်း အဖြေမှန်မှာ "${currentCard.correct_answer}" ဖြစ်သည်။ ဘာကြောင့် မှားသလဲ၊ ကွာခြားချက်နှင့် မှတ်သားနည်းကို မြန်မာဘာသာဖြင့် တိုတိုရှင်းပြပါ။`
+        : language === 'en'
+        ? `In a ${lvl} question about "${word}" I chose "${selectedChoice}", but the correct answer is "${currentCard.correct_answer}". Briefly explain why my choice is wrong, the difference, and a tip to remember it for the exam.`
+        : `Di soal ${lvl} tentang "${word}", saya memilih "${selectedChoice}", padahal jawaban benarnya "${currentCard.correct_answer}". Jelaskan singkat kenapa pilihan saya salah, perbedaannya, dan trik mengingatnya untuk ujian.`;
+      display = language === 'my'
+        ? `အဘယ်ကြောင့် မှားယွင်းသနည်း "${selectedChoice}"? အဖြေမှန် - "${currentCard.correct_answer}"`
+        : language === 'en'
+        ? `Why is "${selectedChoice}" wrong? Correct answer: "${currentCard.correct_answer}"`
+        : `Kenapa keliru "${selectedChoice}"? Jawaban benar: "${currentCard.correct_answer}"`;
     } else {
       prompt = language === 'my'
         ? `ကျွန်ုပ်သည် JLPT ${cardLevel} မေးခွန်း "${word}" (အသံထွက်: ${reading}, အဓိပ္ပာယ်: "${meaning}") ကို ဖြေဆိုခဲ့သည်။ ကျွန်ုပ်၏ ရွေးချယ်မှုမှာ "${selectedChoice}" ဖြစ်ပြီး မှန်ကန်သောအဖြေမှာ "${currentCard.correct_answer}" ဖြစ်သည်။ ကျွန်ုပ်ရွေးချယ်မှု အဘယ်ကြောင့် မှားယွင်းရသနည်း၊ အဓိပ္ပာယ်ကွဲပြားပုံနှင့် စာမေးပွဲအတွက် မှတ်သားနည်းကို တိုတိုရှင်းရှင်း ရှင်းပြပါ။ (ကျေးဇူးပြု၍ furigana/hiragana မှန်ကန်မှုရှိစေရန် သတိပြုပါ)`
@@ -674,10 +721,36 @@ export const StudySessionPage: React.FC = () => {
                 : language === 'en'
                 ? `${missed} word${missed > 1 ? 's' : ''} you missed will come back sooner in review.`
                 : `${missed} kata yang sempat salah akan muncul lebih cepat di sesi ulang.`;
+            // A diagnostic answers "is this level right for me?", so say it plainly.
+            const levelName = track === 'JA' ? `JLPT ${currentLevel}` : formatCourseLevel(track, activeLevel, language);
+            const verdict =
+              studyMode !== 'diagnostic'
+                ? null
+                : sessionAccuracy >= 85
+                ? language === 'my'
+                  ? `${levelName} ကို ကောင်းကောင်း ကျွမ်းကျင်နေပြီ။ နောက်အဆင့်သို့ တက်ရန် စဉ်းစားပါ။`
+                  : language === 'en'
+                  ? `You already know most of ${levelName}. Consider moving up a level.`
+                  : `Kamu sudah menguasai sebagian besar ${levelName}. Pertimbangkan naik ke level berikutnya.`
+                : sessionAccuracy >= 50
+                ? language === 'my'
+                  ? `${levelName} သည် သင့်အတွက် သင့်တော်သော အဆင့် ဖြစ်သည်။ နေ့စဉ်သင်ခန်းစာများကို ဆက်လုပ်ပါ။`
+                  : language === 'en'
+                  ? `${levelName} is the right level for you. Keep going with the daily lessons.`
+                  : `${levelName} pas untukmu. Lanjutkan pelajaran harian.`
+                : language === 'my'
+                ? `${levelName} သည် ယခုအချိန်တွင် ခက်နေနိုင်သည်။ အောက်အဆင့်မှ စတင်ရန် စဉ်းစားပါ။`
+                : language === 'en'
+                ? `${levelName} may be too hard for now. Consider starting one level lower.`
+                : `${levelName} mungkin masih terlalu sulit. Pertimbangkan mulai dari satu level di bawahnya.`;
             return (
               <section className="pt-6 pb-6 border-b border-line dark:border-[#2D2A23]">
                 <h1 className="font-display text-2xl font-semibold text-ink dark:text-[#F1ECE2]">
-                  {t.studySession.sessionFinished}
+                  {studyMode === 'diagnostic'
+                    ? t.studySession.diagnosticMode
+                    : studyMode === 'exam'
+                    ? t.studySession.examMode
+                    : t.studySession.sessionFinished}
                 </h1>
                 <div className="mt-4 flex items-end gap-4">
                   <span className={`font-display text-6xl font-semibold leading-none tabular-nums ${scoreTone}`}>
@@ -685,6 +758,7 @@ export const StudySessionPage: React.FC = () => {
                   </span>
                   <span className="pb-1 text-sm text-muted dark:text-[#A8A091] leading-snug">{firstTryLabel}</span>
                 </div>
+                {verdict && <p className="mt-3 text-[15px] font-semibold text-ink dark:text-[#F1ECE2]">{verdict}</p>}
                 <p className="mt-3 text-sm text-ink/80 dark:text-[#F1ECE2]/80">{missedLabel}</p>
 
                 <div className="mt-5">
