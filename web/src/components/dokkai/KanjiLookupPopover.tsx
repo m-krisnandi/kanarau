@@ -6,6 +6,8 @@ import type { QuickLookupEntry } from '@/utils/quickLookupDictionary';
 
 interface KanjiLookupPopoverProps {
   entry: QuickLookupEntry;
+  /** True while the reading and meaning are still being fetched. */
+  loading?: boolean;
   onClose: () => void;
   onOpenDetail?: (entry: QuickLookupEntry) => void;
   onAskAi?: (word: string) => void;
@@ -14,6 +16,7 @@ interface KanjiLookupPopoverProps {
 
 export const KanjiLookupPopover: React.FC<KanjiLookupPopoverProps> = ({
   entry,
+  loading = false,
   onClose,
   onOpenDetail,
   onAskAi,
@@ -109,17 +112,19 @@ export const KanjiLookupPopover: React.FC<KanjiLookupPopoverProps> = ({
           </div>
         </div>
 
-        {/* Reading Badge Pill */}
-        <div className="flex items-center space-x-2">
-          <span className="px-3 py-1 rounded-full text-xs font-bold font-jp bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
-            {entry.reading}
-          </span>
-          {entry.romaji && (
-            <span className="text-xs text-stone-400 font-mono">
-              {entry.romaji}
+        {/* Reading Badge Pill: hidden when the reading is just the kanji again (nothing to add) */}
+        {(entry.reading !== entry.term || loading) && (
+          <div className="flex items-center space-x-2">
+            <span className="px-3 py-1 rounded-full text-xs font-bold font-jp bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
+              {entry.reading !== entry.term ? entry.reading : '…'}
             </span>
-          )}
-        </div>
+            {entry.romaji && (
+              <span className="text-xs text-stone-400 font-mono">
+                {entry.romaji}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Kanji Readings Info if single kanji */}
         {entry.kanjiInfo && (

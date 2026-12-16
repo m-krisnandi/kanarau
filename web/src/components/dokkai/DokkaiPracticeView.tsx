@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import type { DokkaiPassage, DokkaiQuestionItem } from '@/types/jlptModules';
 import type { JLPTModuleLevel } from '@/types/jlptModules';
 import { DOKKAI_PASSAGES } from '@/data/dokkaiData';
@@ -19,6 +19,7 @@ import {
   getDokkaiTrack,
 } from '@/utils/audioPlayer';
 import { findQuickLookupEntry, type QuickLookupEntry } from '@/utils/quickLookupDictionary';
+import { askGemini } from '@/services/geminiService';
 import { KanjiLookupPopover } from './KanjiLookupPopover';
 import { KotobaDetailModal } from '@/components/KotobaDetailModal';
 import { KanjiDetailView } from '@/components/KanjiDetailView';
@@ -76,6 +77,8 @@ export const DokkaiPracticeView: React.FC<DokkaiPracticeViewProps> = ({ currentL
 
   // Quick Kanji/Word Lookup Popover state
   const [lookupEntry, setLookupEntry] = useState<QuickLookupEntry | null>(null);
+  const [lookupLoading, setLookupLoading] = useState(false);
+  const lookupToken = useRef(0);
   const [activeKotoba, setActiveKotoba] = useState<Kotoba | null>(null);
   const [activeKanjiChar, setActiveKanjiChar] = useState<string | null>(null);
 
@@ -406,8 +409,9 @@ export const DokkaiPracticeView: React.FC<DokkaiPracticeViewProps> = ({ currentL
       return;
     }
 
-    // 5. Default entry with audio pronounce
-    setLookupEntry({
+    // 5. Not in any local dictionary: show a placeholder right away, then ask the AI for the
+    //    reading (hiragana) and meaning so kanji words never show up without a way to read them.
+    const fallback: QuickLookupEntry = {
       term: clean,
       reading: clean,
       meanings: {
@@ -415,7 +419,37 @@ export const DokkaiPracticeView: React.FC<DokkaiPracticeViewProps> = ({ currentL
         en: ["Tap the speaker button above to hear audio pronunciation"],
         my: ["ဤစာလုံး၏ အသံထွက်ကို နားထောင်ရန် အထက်ပါ စပီကာခလုတ်ကို နှိပ်ပါ"],
       },
-    });
+    };
+    const token = ++lookupToken.current;
+    setLookupEntry(fallback);
+    if (!/[\u4E00-\u9FFF\u3400-\u4DBF]/.test(clean)) return;
+    setLookupLoading(true);
+    try {
+      const answer = await askGemini(
+        `Give the hiragana reading and a short meaning of the Japanese word "${clean}" as used in a JLPT text.\n` +
+          `Reply with ONE line of JSON only, no markdown, no extra text:\n` +
+          `{"reading":"<hiragana>","id":"<arti singkat dalam Bahasa Indonesia>","en":"<short English meaning>","my":"<short meaning in Burmese script>"}`
+      );
+      const m = /\{[\s\S]*?\}/.exec(answer);
+      if (m && token === lookupToken.current) {
+        const j = JSON.parse(m[0]) as { reading?: string; id?: string; en?: string; my?: string };
+        if (j.reading && /^[\u3040-\u309F\u30A0-\u30FFー・\s]+$/.test(j.reading)) {
+          setLookupEntry({
+            term: clean,
+            reading: j.reading.trim(),
+            meanings: {
+              id: [j.id || j.en || fallback.meanings.id[0]!],
+              en: [j.en || j.id || fallback.meanings.en![0]!],
+              my: [j.my || j.en || fallback.meanings.my![0]!],
+            },
+          });
+        }
+      }
+    } catch {
+      // keep the placeholder entry
+    } finally {
+      if (token === lookupToken.current) setLookupLoading(false);
+    }
   };
 
   const handlePassageSelect = () => {
@@ -1268,7 +1302,8 @@ INSTRUKSI MUTLAK UNTUK AI SENSEI:
       {lookupEntry && (
         <KanjiLookupPopover
           entry={lookupEntry}
-          onClose={() => setLookupEntry(null)}
+          loading={lookupLoading}
+          onClose={() => { lookupToken.current++; setLookupLoading(false); setLookupEntry(null); }}
           onOpenDetail={(entry) => {
             if (entry.rawKotoba) {
               setActiveKotoba(entry.rawKotoba);
