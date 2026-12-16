@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: 'Kanarau',
         short_name: 'Kanarau',
-        description: 'Belajar bahasa Jepang, Indonesia, dan Myanmar setiap hari',
+        description: 'Belajar bahasa Jepang, Indonesia, Myanmar, dan Inggris setiap hari',
         theme_color: '#F4EFE6',
         background_color: '#F4EFE6',
         display: 'standalone',
