@@ -10,20 +10,11 @@ import { KotobaDetailModal } from '@/components/KotobaDetailModal';
 import { KanjiDetailView } from '@/components/KanjiDetailView';
 import { useMistakesStore } from '@/stores/mistakesStore';
 import { useAuthStore } from '@/stores/authStore';
-import { recordReviewCompletion, getUserKey, mergeDeckProgress, mergeTrackDeckProgress, cacheTrackXp } from '@/utils/userProgressHelper';
+import { recordReviewCompletion, getUserKey, mergeDeckProgress, mergeTrackDeckProgress, cacheTrackXp, getTrackUserXp } from '@/utils/userProgressHelper';
 import { useCourseStore } from '@/stores/courseStore';
-import { formatCourseLevel } from '@/utils/courseLevel';
+import { formatCourseLevel, levelBelongsToTrack } from '@/utils/courseLevel';
 import { calculateUserLevel } from '@/utils/levelHelper';
 
-/** Whether a recorded mistake level (N2, BIPA-3, MLT-1, ...) belongs to the given course track. */
-function levelBelongsToTrack(level: string | undefined, track: string): boolean {
-  const lvl = (level || '').toUpperCase();
-  if (track === 'JA') return /^N[1-5]$/.test(lvl) || lvl === '';
-  if (track === 'ID') return lvl.startsWith('BIPA');
-  if (track === 'MY') return lvl === 'FOUNDATION' || lvl.startsWith('MLT');
-  if (track === 'EN') return /^(TOEIC|IELTS|CEFR)-/.test(lvl);
-  return lvl.startsWith(track);
-}
 
 function shuffle<T>(items: T[]): T[] {
   const arr = [...items];
@@ -329,6 +320,17 @@ export const ReviewPage: React.FC = () => {
 
     if (isCorrect) {
       useMistakesStore.getState().resolveMistake(currentCard.kotoba.kanji || currentCard.kotoba.hiragana);
+    } else if (isCourseTrack) {
+      // Courses have no server-side SRS: the weak-word list is what brings a miss back.
+      useMistakesStore.getState().recordMistake({
+        kotobaId: currentCard.kotoba.id,
+        kanji: currentCard.kotoba.kanji || currentCard.question,
+        hiragana: currentCard.kotoba.hiragana,
+        meaning: currentCard.kotoba.meaning,
+        level: activeLevel,
+        wrongAnswer: choice,
+        correctAnswer: currentCard.correct_answer,
+      });
     }
 
     const answer: QuizAnswer = {
@@ -552,70 +554,56 @@ export const ReviewPage: React.FC = () => {
     const correct = displayedAnswers.filter((a) => a.is_correct).length;
     const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
     const user = useAuthStore.getState().user;
-    const userLvl = calculateUserLevel(user?.total_xp ?? 0, language);
+    // Course reviews earn XP on the course's own track, so show that track's level.
+    const trackXp = isCourseTrack ? getTrackUserXp(user, activeTrack) : user?.total_xp ?? 0;
+    const userLvl = calculateUserLevel(trackXp, language);
+    const pick = (id: string, en: string, my: string) => (language === 'my' ? my : language === 'en' ? en : id);
+    const scoreTone =
+      accuracy >= 80
+        ? 'text-emerald-700 dark:text-emerald-400'
+        : accuracy >= 50
+        ? 'text-amber-700 dark:text-amber-400'
+        : 'text-rose-700 dark:text-rose-400';
+    const summary = isCourseTrack
+      ? correct === total
+        ? pick('Semua benar. Kata-kata ini sudah melekat.', 'All correct. These words are sticking.', 'အားလုံးမှန်ပါသည်။ စကားလုံးများ မှတ်မိနေပြီ။')
+        : pick(
+            `${total - correct} kata yang salah tetap ada di daftar ulang sampai kamu menjawabnya dengan benar.`,
+            `${total - correct} missed word${total - correct > 1 ? 's stay' : ' stays'} on your review list until you get ${total - correct > 1 ? 'them' : 'it'} right.`,
+            `မှားခဲ့သော စကားလုံး ${total - correct} လုံးကို မှန်အောင်ဖြေနိုင်သည်အထိ ပြန်လေ့ကျင့်စာရင်းတွင် ထားပါမည်။`
+          )
+      : t.review.completedDesc;
 
     return (
-      <div className="space-y-5 pb-24 text-center max-w-md mx-auto pt-6 animate-fade-in">
-        <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-3xl mx-auto flex items-center justify-center shadow-md">
-          <Zap className="w-8 h-8 fill-white" />
-        </div>
-
-        <div className="space-y-1">
-          <h2 className="text-xl font-bold font-mincho text-[#1E1B18]">{t.review.completedTitle}</h2>
-          <p className="text-xs text-[#78716C]">
-            {t.review.completedDesc}
-          </p>
-        </div>
-
-        {/* EXP Badge */}
-        <div className="card-washi rounded-2xl p-4 border border-amber-200/80 bg-gradient-to-br from-amber-50/70 via-white to-amber-50/30 max-w-xs mx-auto shadow-xs">
-          <div className="flex items-center justify-center space-x-1.5 text-amber-700">
-            <Zap className="w-5 h-5 fill-amber-500 text-amber-500 animate-pulse" />
-            <span className="text-2xl font-black font-mincho">+{earnedXp} EXP</span>
+      <div className="max-w-md mx-auto pb-24 pt-4 animate-fade-in">
+        <section className="pb-6 border-b border-line dark:border-[#2D2A23]">
+          <p className="eyebrow">{currentLevel}</p>
+          <h1 className="mt-1 font-display text-2xl font-semibold text-ink dark:text-[#F1ECE2]">{t.review.completedTitle}</h1>
+          <div className="mt-4 flex items-end gap-4">
+            <span className={`font-display text-6xl font-semibold leading-none tabular-nums ${scoreTone}`}>{accuracy}%</span>
+            <span className="pb-1 text-sm text-muted dark:text-[#A8A091] leading-snug">
+              {pick(`${correct} dari ${total} benar`, `${correct} of ${total} correct`, `${total} ခုတွင် ${correct} ခု မှန်`)}
+            </span>
           </div>
-          <p className="text-xs text-amber-800/80 font-medium mt-1">
-            {language === 'my'
-              ? 'ပြန်လည်လေ့လာမှုမှ ရရှိသော EXP'
-              : language === 'en'
-              ? 'EXP earned from review session'
-              : 'EXP berhasil didapatkan dari sesi review'}
-          </p>
-        </div>
+          <p className="mt-3 text-sm text-ink/80 dark:text-[#F1ECE2]/80">{summary}</p>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 gap-3 max-w-xs mx-auto">
-          <div className="card-washi rounded-2xl p-3.5 border border-[#E4DBCC]">
-            <div className="text-2xl font-extrabold text-indigo-700 font-mincho">{accuracy}%</div>
-            <p className="text-xs text-[#78716C] mt-1">{t.review.accuracy}</p>
-          </div>
-          <div className="card-washi rounded-2xl p-3.5 border border-[#E4DBCC]">
-            <div className="text-2xl font-extrabold text-emerald-700 font-mincho">{correct}/{total}</div>
-            <p className="text-xs text-[#78716C] mt-1">
-              {language === 'my' ? 'မှန်ကန်သော ကတ်' : language === 'en' ? 'Cards Correct' : 'Kartu Benar'}
+          <div className="mt-5">
+            <div className="flex items-baseline justify-between text-sm">
+              <span className="font-semibold text-ink dark:text-[#F1ECE2]">
+                Lv. {userLvl.level} <span className="font-normal text-muted dark:text-[#A8A091]">· {userLvl.title}</span>
+              </span>
+              <span className="font-semibold text-ink dark:text-[#F1ECE2] tabular-nums">
+                <span className="marker">+{earnedXp} {t.common.exp}</span>
+              </span>
+            </div>
+            <div className="mt-2 h-1.5 rounded-full bg-[#ECE4D6] dark:bg-[#26231D] overflow-hidden">
+              <div className="h-full rounded-full bg-amber-400 transition-[width] duration-700" style={{ width: `${userLvl.progressPercent}%` }} />
+            </div>
+            <p className="mt-1.5 text-xs text-muted dark:text-[#A8A091] tabular-nums">
+              {userLvl.totalXp} {t.common.exp} · {userLvl.progressPercent}% {pick('menuju level berikutnya', 'to the next level', 'နောက်အဆင့်သို့')}
             </p>
           </div>
-        </div>
-
-        {/* Level Progress */}
-        <div className="card-washi rounded-2xl p-4 border border-[#E4DBCC] max-w-xs mx-auto text-left space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold text-[#1E1B18]">
-            <span className="flex items-center space-x-1.5">
-              <span className="text-amber-500">Lv.{userLvl.level}</span>
-              <span className="text-[#78716C]">·</span>
-              <span className="text-[#57534E]">{userLvl.title}</span>
-            </span>
-            <span className="text-indigo-700 font-extrabold">{userLvl.totalXp} EXP</span>
-          </div>
-          <div className="w-full bg-[#E4DBCC] h-2 rounded-full overflow-hidden dark:bg-slate-800/60">
-            <div
-              className="bg-gradient-to-r from-indigo-500 to-purple-600 h-full rounded-full transition-all duration-500"
-              style={{ width: `${userLvl.progressPercent}%` }}
-            />
-          </div>
-          <p className="text-[12px] text-[#A8A29E] text-right font-medium">
-            {userLvl.progressPercent}% {language === 'my' ? 'နောက်အဆင့်သို့' : language === 'en' ? 'to next level' : 'menuju level berikutnya'}
-          </p>
-        </div>
+        </section>
 
         <button
           onClick={() => {
@@ -623,7 +611,7 @@ export const ReviewPage: React.FC = () => {
             setIsFinished(false);
             navigate('/');
           }}
-          className="w-full max-w-xs mx-auto py-3.5 bg-[#1E1B18] hover:bg-black text-white font-bold rounded-xl text-xs shadow-md cursor-pointer active:scale-98 transition-all"
+          className="mt-6 w-full h-12 rounded-xl font-semibold text-[15px] text-white bg-indigo-700 hover:bg-indigo-800 dark:bg-indigo-300 dark:text-[#12110E] dark:hover:bg-indigo-200 transition-colors"
         >
           {t.review.backToDashboard}
         </button>

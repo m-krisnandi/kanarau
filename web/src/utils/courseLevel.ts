@@ -36,3 +36,13 @@ export function formatCourseLevel(track: string | null | undefined, level: strin
 
   return code;
 }
+
+/** Whether a recorded mistake level (N2, BIPA-3, MLT-1, ...) belongs to the given course track. */
+export function levelBelongsToTrack(level: string | undefined, track: string): boolean {
+  const lvl = (level || '').toUpperCase();
+  if (track === 'JA') return /^N[1-5]$/.test(lvl) || lvl === '';
+  if (track === 'ID') return lvl.startsWith('BIPA');
+  if (track === 'MY') return lvl === 'FOUNDATION' || lvl.startsWith('MLT');
+  if (track === 'EN') return /^(TOEIC|IELTS|CEFR)-/.test(lvl);
+  return lvl.startsWith(track);
+}

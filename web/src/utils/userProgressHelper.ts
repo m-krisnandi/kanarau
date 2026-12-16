@@ -696,10 +696,13 @@ export function getTrackUserXp(
   }
 
   const userKey = getUserKey(user);
+  // The server's per-course total (also used by the leaderboard) is the source of truth;
+  // the card-count estimate is only for a device that has never received it.
+  const cached = getCachedTrackXp(userKey, normalizedTrack);
+  if (cached > 0) return cached;
   const localLearned = getTrackLocalTotalCardsLearned(userKey, normalizedTrack);
   const apiCards = stats?.total_cards_learned || 0;
-  const cards = Math.max(apiCards, localLearned);
-  return Math.max(cards * 10, getCachedTrackXp(userKey, normalizedTrack));
+  return Math.max(apiCards, localLearned) * 10;
 }
 
 /**
@@ -723,9 +726,7 @@ export function getCachedTrackXp(userKey: string, track: string): number {
 export function cacheTrackXp(userKey: string, track: string, xp: number): void {
   if (!Number.isFinite(xp) || xp <= 0) return;
   try {
-    const key = trackXpKey(userKey, track);
-    const prev = Number(localStorage.getItem(key)) || 0;
-    localStorage.setItem(key, String(Math.max(prev, Math.round(xp))));
+    localStorage.setItem(trackXpKey(userKey, track), String(Math.round(xp)));
   } catch {
     /* storage unavailable */
   }

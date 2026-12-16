@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronRight, MessageCircleQuestion, RotateCcw, Trophy, Check, ArrowRight } from 'lucide-react';
 import { useAuthStore } from '@/stores/authStore';
 import { useReviewStore } from '@/stores/reviewStore';
+import { useMistakesStore } from '@/stores/mistakesStore';
 import { useTranslation } from '@/stores/languageStore';
-import { reviewApi, progressApi, courseApi } from '@/services/api';
+import { reviewApi, progressApi, courseApi, leaderboardApi } from '@/services/api';
 import type { OverallStats, DayStats } from '@/types';
 import { useCourseStore } from '@/stores/courseStore';
 import { TanyaAiModal } from '@/components/TanyaAiModal';
@@ -19,17 +20,19 @@ import {
   computeTrackLocalStreak,
   getLocalDailyActivity,
   getTrackUserXp,
+  cacheTrackXp,
   mergeTrackDeckProgress,
   mergeTrackOverallStats,
   mergeTrackCalendarDays,
 } from '@/utils/userProgressHelper';
-import { formatCourseLevel } from '@/utils/courseLevel';
+import { formatCourseLevel, levelBelongsToTrack } from '@/utils/courseLevel';
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const currentLevel = useAuthStore((state) => state.currentLevel) || user?.current_level || 'N2';
   const { pendingCount, setPendingCount } = useReviewStore();
+  const courseMistakes = useMistakesStore((state) => state.mistakes);
   const { t, language } = useTranslation();
   const { activeTrack, activeLevel, targetLanguage, setModalOpen } = useCourseStore();
   const levelLabel = formatCourseLevel(activeTrack, activeLevel, language);
@@ -144,6 +147,14 @@ export const DashboardPage: React.FC = () => {
           progressApi.getOverallStats(activeTrack),
           progressApi.getCalendar(undefined, undefined, activeTrack),
         ]);
+        if (activeTrack !== 'JA') {
+          // Course XP lives in per-track stats; the leaderboard entry is the cheapest read of it.
+          try {
+            const lb = await leaderboardApi.getLeaderboard(activeTrack);
+            const xp = Number(lb?.data?.current_user_entry?.total_xp || 0);
+            if (xp > 0) cacheTrackXp(userKey, activeTrack, xp);
+          } catch {}
+        }
         const mergedStats = mergeTrackOverallStats(statsRes?.data || null, userKey, activeTrack);
         setOverallStats(mergedStats);
 
@@ -497,16 +508,21 @@ export const DashboardPage: React.FC = () => {
   ];
   const currentStepIndex = jaSteps.findIndex((s) => !s.done);
 
+  // Courses have no server SRS queue; their review list is the words missed in this course.
+  const courseDueCount = isJapanese
+    ? pendingCount
+    : courseMistakes.filter((m) => levelBelongsToTrack(m.level, activeTrack)).length;
+
   const secondaryRows = [
     {
       key: 'review',
       icon: RotateCcw,
       title: pick('Ulang kartu', 'Review cards', 'ကတ်များ ပြန်နွှေး'),
       meta:
-        pendingCount > 0
-          ? pick(`${pendingCount} kartu menunggu`, `${pendingCount} cards due`, `ကတ် ${pendingCount} ခု စောင့်နေသည်`)
+        courseDueCount > 0
+          ? pick(`${courseDueCount} kata perlu diulang`, `${courseDueCount} words to review`, `ပြန်လေ့ကျင့်ရန် စကားလုံး ${courseDueCount} လုံး`)
           : pick('Semua sudah diulang', 'All caught up', 'အားလုံး ပြီးပါပြီ'),
-      emphasis: pendingCount > 0,
+      emphasis: courseDueCount > 0,
       onClick: () => navigate('/review'),
       hidden: isJapanese,
     },
