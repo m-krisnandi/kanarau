@@ -1053,10 +1053,18 @@ export const StudySessionPage: React.FC = () => {
                 {currentCard.kotoba.hiragana}
               </p>
             )}
+            {/* The audio must be the Japanese word. When the question is a meaning, playing it with a
+                Japanese voice is garbled (and would give the answer away), so it appears after answering. */}
+            {(questionIsJapanese || isAnswered) && (
             <div className="flex items-center justify-center space-x-2 mt-2.5">
               <button
                 type="button"
-                onClick={() => playUniversalAudio(currentCard?.question || '', targetLanguage)}
+                onClick={() =>
+                  playUniversalAudio(
+                    (questionIsJapanese ? currentCard?.question : currentCard?.correct_answer) || '',
+                    targetLanguage
+                  )
+                }
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line dark:border-[#2D2A23] text-xs font-semibold text-ink dark:text-[#F1ECE2] hover:bg-paper dark:hover:bg-[#12110E] transition-colors cursor-pointer active:scale-95"
                 title="Dengarkan Pengucapan / Listen"
               >
@@ -1064,6 +1072,7 @@ export const StudySessionPage: React.FC = () => {
                 <span>Audio</span>
               </button>
             </div>
+            )}
             <p className="text-xs text-[#78716C] mt-2 font-medium">
               {directionLabel}
             </p>
