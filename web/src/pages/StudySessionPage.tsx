@@ -938,6 +938,8 @@ export const StudySessionPage: React.FC = () => {
     (currentCard?.kotoba as any)?.item_type === 'ALPHABET';
 
   const hasKanji = (text?: string) => !!text && /[\u4e00-\u9faf]/.test(text);
+  // On the Japanese course a question without kana/kanji is a meaning (shown smaller). Other courses always show the target word large.
+  const questionIsJapanese = track !== 'JA' || /[\u3040-\u30ff\u4e00-\u9faf]/.test(currentCard?.question || '');
 
   const directionLabel = isAlphabetItem
     ? language === 'my'
@@ -1029,12 +1031,23 @@ export const StudySessionPage: React.FC = () => {
 
           {/* Center Huge Question Word */}
           <div className="py-2">
-            <h1 className="text-4xl sm:text-5xl font-bold font-jp text-[#1E1B18] tracking-wide select-none leading-[1.35]">
+            {/* Japanese words are shown large; a meaning used as the question is a phrase, so it is
+                set smaller (and shrinks further when long) instead of filling the card. */}
+            <h1
+              className={`font-bold text-[#1E1B18] select-none ${
+                questionIsJapanese
+                  ? 'text-4xl sm:text-5xl font-jp tracking-wide leading-[1.35]'
+                  : (currentCard?.question?.length || 0) > 36
+                  ? 'text-xl sm:text-2xl leading-snug'
+                  : 'text-2xl sm:text-3xl leading-snug'
+              }`}
+            >
               {currentCard?.question}
             </h1>
             {currentCard?.kotoba?.hiragana &&
               currentCard.kotoba.hiragana !== currentCard.question &&
               currentCard.direction !== 'kanji_to_hiragana' &&
+              questionIsJapanese &&
               !isAlphabetItem && (
               <p className="text-sm font-medium text-muted dark:text-[#A8A091] font-jp mt-2">
                 {currentCard.kotoba.hiragana}
@@ -1076,7 +1089,7 @@ export const StudySessionPage: React.FC = () => {
            </div>}
 
           {/* Expanded Rich Amber Hint Box */}
-          {showHint && !isExamMode && hintDetails && (
+          {(showHint || isAnswered) && !isExamMode && hintDetails && (
             <div className="mt-3 pt-4 border-t border-line dark:border-[#2D2A23] text-left text-xs animate-fade-in space-y-3">
               {/* Hint Title Header */}
               <div className="eyebrow flex items-center gap-1.5">
