@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { useParams, useNavigate, useSearchParams, Navigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { deckApi, studyApi, courseApi } from '@/services/api';
 import type { QuizCard, QuizAnswer, SessionResult, CourseCardDto } from '@/types';
 import { rateByTime, shuffle } from '@/utils';
@@ -90,10 +90,6 @@ export const StudySessionPage: React.FC = () => {
   }, [resumedToast]);
 
   useEffect(() => {
-    if (track !== 'JA') {
-      setLoading(false);
-      return;
-    }
     async function loadCards() {
       try {
         const id = deckId || '1';
@@ -352,7 +348,7 @@ export const StudySessionPage: React.FC = () => {
   };
 
   const finishSession = useCallback(async (sessionAnswers: QuizAnswer[] = answers) => {
-    if (track !== 'JA' || isSubmitting) return;
+    if (isSubmitting) return;
     setIsFinished(true);
     setIsSubmitting(true);
     setSubmitError(null);
@@ -384,7 +380,7 @@ export const StudySessionPage: React.FC = () => {
 
     const totalTimeMs = effectiveAnswers.reduce((sum, a) => sum + (a.response_time_ms || 3000), 0);
     // A course diagnostic/exam mixes every deck of the level, so it must not mark the deck it
-    // was launched from as completed: deck_id 0 records XP and streak only.
+    // was launched from as completed: deck_id 0 records server score and streak only.
     const numericDeckId = track !== 'JA' && isExamMode
       ? 0
       : (deckId && !isNaN(Number(deckId))) ? Number(deckId) : 1;
@@ -611,10 +607,6 @@ export const StudySessionPage: React.FC = () => {
     setAiInitialDisplay(display);
     setAiModalOpen(true);
   };
-
-  if (track !== 'JA') {
-    return <Navigate to={`/exercises?deck=${encodeURIComponent(deckId || '')}`} replace />;
-  }
 
   // Learning a course through its own language turns every quiz into "X → X".
   if (track !== 'JA' && language === targetLanguage) {

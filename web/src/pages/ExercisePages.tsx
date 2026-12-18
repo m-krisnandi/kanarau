@@ -18,24 +18,10 @@ const skillIcons: Record<string, React.ComponentType<{ className?: string }>> = 
 
 function reviewLabel(module: ModuleSummary) {
   if (module.origin === 'LEGACY') return 'Legacy · unreviewed';
-  return module.reviewStatus === 'APPROVED' ? 'Original · approved in content review' : `Original · ${module.reviewStatus.toLowerCase()}`;
+  return module.reviewStatus === 'APPROVED'
+    ? 'Original · historical review approval recorded'
+    : 'Original · published without human review';
 }
-
-const ieltsResources = [
-  { name: 'Cambridge IELTS — authentic practice material', label: 'Official publisher', url: 'https://www.cambridge.org/us/cambridgeenglish/catalog/cambridge-english-exams-ielts' },
-  { name: 'British Council — Academic Writing practice', label: 'Official IELTS partner', url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/writing' },
-  { name: 'British Council — Speaking preparation', label: 'Official IELTS partner', url: 'https://takeielts.britishcouncil.org/prepare/speaking' },
-  { name: 'IDP — Speaking band descriptors', label: 'Official IELTS partner', url: 'https://ielts.idp.com/prepare/article-understanding-the-ielts-speaking-band-descriptors' },
-  { name: 'BBC Learning English', label: 'General English foundation · third party', url: 'https://www.bbc.co.uk/learningenglish/' },
-  { name: 'IELTS Liz — Reading question types', label: 'Strategy supplement · not official IELTS', url: 'https://ieltsliz.com/ielts-reading-question-types/' },
-];
-
-const IeltsResourceHub = () => <section className="rounded-2xl border border-line bg-surface p-4 dark:bg-[#1B1915]">
-  <p className="eyebrow">IELTS source guide</p>
-  <h2 className="mt-1 font-display text-2xl">Build skills here. Use authentic mocks too.</h2>
-  <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">Kanarau practice does not replace Cambridge authentic papers. Use official sources for format and assessment criteria, BBC for general English input, and third-party strategy sites as supplements. Licensed books and audio are linked, not copied.</p>
-  <ul className="mt-4 grid gap-2 md:grid-cols-2">{ieltsResources.map((resource) => <li key={resource.url}><a href={resource.url} target="_blank" rel="noreferrer" className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-line p-3 hover:border-amber-500"><span><span className="block text-sm font-semibold">{resource.name}</span><span className="mt-0.5 block text-xs text-muted">{resource.label}</span></span><ArrowRight className="h-4 w-4 shrink-0" /></a></li>)}</ul>
-</section>;
 
 export const ExerciseCatalogPage: React.FC<{ fixedSkill?: string; embedded?: boolean }> = ({ fixedSkill, embedded = false }) => {
   const { activeTrack, activeLevel } = useCourseStore();
@@ -43,7 +29,6 @@ export const ExerciseCatalogPage: React.FC<{ fixedSkill?: string; embedded?: boo
   const [params, setParams] = useSearchParams();
   const view = params.get('view') === 'mock' ? 'mock' : 'practice';
   const family = params.get('family') || 'ALL';
-  const deck = params.get('deck');
   const [modules, setModules] = useState<ModuleSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +43,7 @@ export const ExerciseCatalogPage: React.FC<{ fixedSkill?: string; embedded?: boo
   }, [activeTrack, activeLevel]);
   const families = [...new Set(modules.map((module) => module.examFamily))].sort();
   const filtered = modules.filter((module) => (family === 'ALL' || module.examFamily === family) &&
-    (!fixedSkill || module.skill === fixedSkill) && (!deck || module.moduleKey === `legacy-course-${deck}`) &&
+    (!fixedSkill || module.skill === fixedSkill) &&
     (view === 'mock' ? module.kind === 'FULL_MOCK' : module.kind !== 'FULL_MOCK'));
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(params);
@@ -71,10 +56,9 @@ export const ExerciseCatalogPage: React.FC<{ fixedSkill?: string; embedded?: boo
       <nav className="flex gap-1" aria-label="Exercise views">{(['practice', 'mock'] as const).map((item) => <button key={item} type="button" onClick={() => update('view', item)} aria-current={view === item ? 'page' : undefined} className={`min-h-11 border-b-2 px-4 text-sm font-semibold ${view === item ? 'border-amber-500 text-ink dark:text-white' : 'border-transparent text-muted'}`}>{item === 'practice' ? 'Skill Practice' : 'Timed Mock'}</button>)}</nav>
       {families.length > 1 && <select aria-label="Exam family" value={family} onChange={(event) => update('family', event.target.value)} className="min-h-11 rounded-lg border border-line bg-surface px-3 text-sm dark:bg-[#1B1915]"><option value="ALL">All families</option>{families.map((item) => <option key={item}>{item}</option>)}</select>}
     </div>
-    {!embedded && activeTrack === 'EN' && (family === 'ALL' || family === 'IELTS_ACADEMIC') && <IeltsResourceHub />}
     {loading && <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-muted"><LoaderCircle className="h-5 w-5 animate-spin" />Loading published practice…</div>}
     {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{error}</div>}
-    {!loading && !error && filtered.length === 0 && <div className="rounded-2xl border border-dashed border-line p-8 text-center"><BookOpen className="mx-auto h-7 w-7 text-muted" /><h2 className="mt-3 font-display text-2xl">No published {view === 'mock' ? 'complete mocks' : 'modules'} in this view</h2><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">{deck ? 'This legacy deck has not been migrated to a server-scored module yet. The word list remains available, but the old browser-scored quiz is retired.' : 'Drafts and unapproved original content stay invisible. Missing content is not replaced with an empty or misleading simulation.'}</p></div>}
+    {!loading && !error && filtered.length === 0 && <div className="rounded-2xl border border-dashed border-line p-8 text-center"><BookOpen className="mx-auto h-7 w-7 text-muted" /><h2 className="mt-3 font-display text-2xl">No {view === 'mock' ? 'timed mocks' : 'skill practice'} available yet</h2><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">This practice is being prepared in Kanarau. Your lessons remain available while new content is prepared.</p></div>}
     <div className="grid gap-3 md:grid-cols-2">{filtered.map((module) => {
       const Icon = skillIcons[module.skill] || BookOpen;
       return <Link key={module.id} to={`/exercises/${module.id}`} className="group rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-amber-500 dark:bg-[#1B1915]">

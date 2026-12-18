@@ -163,7 +163,7 @@ export const CourseProgressView: React.FC = () => {
                 <li key={d.id}>
                   <button
                     type="button"
-                    onClick={() => navigate(`/exercises?deck=${d.id}`)}
+                    onClick={() => navigate(`/study-session/${d.id}?track=${activeTrack}`)}
                     className="w-full text-left py-3 flex items-center gap-4 hover:bg-[#F5F0E7] dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
                   >
                     <div className="flex-1 min-w-0">

@@ -154,7 +154,7 @@ export const DashboardPage: React.FC = () => {
   const handleQuickLaunch = () => {
     if (activeTrack !== 'JA') {
       navigate(cycleInfo.activeDeckId && !cycleInfo.isGoiDoneInCycle
-        ? `/exercises?deck=${cycleInfo.activeDeckId}`
+        ? `/study-session/${cycleInfo.activeDeckId}?track=${activeTrack}`
         : '/exercises');
       return;
     }
@@ -292,9 +292,9 @@ export const DashboardPage: React.FC = () => {
       icon: BookOpen,
       title: pick('Latihan keterampilan', 'Skill practice', 'ကျွမ်းကျင်မှု လေ့ကျင့်ခန်းများ'),
       meta: pick(
-        'Grammar, membaca, listening, writing, dan speaking',
-        'Grammar, reading, listening, writing, and speaking',
-        'သဒ္ဒါ၊ ဖတ်ခြင်း၊ နားထောင်ခြင်း၊ ရေးခြင်းနှင့် ပြောခြင်း'
+        'Grammar, membaca, dan listening',
+        'Grammar, reading, and listening',
+        'သဒ္ဒါ၊ ဖတ်ခြင်းနှင့် နားထောင်ခြင်း'
       ),
       emphasis: false,
       onClick: () => navigate('/exercises'),

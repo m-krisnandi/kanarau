@@ -10,13 +10,16 @@ import { KotobaDetailModal } from '@/components/KotobaDetailModal';
 import { CourseCardDetailModal, type CourseCardDetailItem } from '@/components/CourseCardDetailModal';
 import { KanjiDetailView } from '@/components/KanjiDetailView';
 import { ExerciseCatalogPage } from '@/pages/ExercisePages';
+import { BunpoPracticeView } from '@/components/bunpo/BunpoPracticeView';
+import { DokkaiPracticeView } from '@/components/dokkai/DokkaiPracticeView';
+import { ChoukaiPracticeView } from '@/components/choukai/ChoukaiPracticeView';
 import { TanyaAiModal } from '@/components/TanyaAiModal';
 import { ChevronDown, ChevronRight, Lock, Play, List, ArrowUpDown, AlertCircle, Check } from 'lucide-react';
 import { formatCourseLevel } from '@/utils/courseLevel';
 
-type SkillTab = 'goi' | 'bunpo' | 'dokkai' | 'choukai' | 'writing' | 'speaking';
+type SkillTab = 'goi' | 'bunpo' | 'dokkai' | 'choukai';
 
-const skillTabs: SkillTab[] = ['goi', 'bunpo', 'dokkai', 'choukai', 'writing', 'speaking'];
+const skillTabs: SkillTab[] = ['goi', 'bunpo', 'dokkai', 'choukai'];
 
 export const BelajarPage: React.FC = () => {
   const navigate = useNavigate();
@@ -156,11 +159,7 @@ export const BelajarPage: React.FC = () => {
       );
       return;
     }
-    if (activeTrack !== 'JA') {
-      navigate(`/exercises?deck=${deck.id}`);
-      return;
-    }
-    navigate(`/study-session/${deck.id}?track=${activeTrack}`);
+    navigate(`/study-session/${deck.id}${activeTrack === 'JA' ? '' : `?track=${activeTrack}`}`);
   };
 
   const handlePreviewDeck = async (e: React.MouseEvent, deck: Deck) => {
@@ -268,6 +267,7 @@ export const BelajarPage: React.FC = () => {
       ? pickL('Bahasa Inggris', 'English', 'အင်္ဂလိပ်ဘာသာ')
       : pickL('Bahasa Jepang', 'Japanese', 'ဂျပန်ဘာသာ');
   const deckCountLabel = pickL(`${decks.length} pelajaran`, `${decks.length} lessons`, `သင်ခန်းစာ ${decks.length} ခု`);
+  const trackQuery = activeTrack === 'JA' ? '' : `&track=${activeTrack}`;
 
   const renderDeckCard = (deck: Deck) => {
     const isLocked = deck.day_number > maxUnlockedDay && deck.day_number < 90;
@@ -335,8 +335,6 @@ export const BelajarPage: React.FC = () => {
     { key: 'bunpo', label: pickL('Tata bahasa', 'Grammar', 'သဒ္ဒါ'), jp: '文法', skill: 'GRAMMAR' },
     { key: 'dokkai', label: pickL('Membaca', 'Reading', 'ဖတ်ခြင်း'), jp: '読解', skill: 'READING' },
     { key: 'choukai', label: pickL('Mendengar', 'Listening', 'နားထောင်'), jp: '聴解', skill: 'LISTENING' },
-    { key: 'writing', label: pickL('Menulis', 'Writing', 'ရေးခြင်း'), jp: '作文', skill: 'WRITING' },
-    { key: 'speaking', label: pickL('Berbicara', 'Speaking', 'ပြောခြင်း'), jp: '会話', skill: 'SPEAKING' },
   ];
 
   return (
@@ -352,7 +350,7 @@ export const BelajarPage: React.FC = () => {
       </header>
 
       {(
-        <nav className="flex overflow-x-auto border-b border-[#E4DBCC] dark:border-[#2D2A23] -mt-2" aria-label="Language skills">
+        <nav className="grid grid-cols-4 border-b border-[#E4DBCC] dark:border-[#2D2A23] -mt-2" aria-label="Language skills">
           {SKILL_TABS.map((tab) => {
             const active = activeTab === tab.key;
             return (
@@ -361,7 +359,7 @@ export const BelajarPage: React.FC = () => {
                 type="button"
                 onClick={() => handleTabChange(tab.key)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative min-h-14 min-w-24 flex-1 pb-2.5 pt-1 flex flex-col items-center justify-center gap-0.5 transition-colors ${
+                className={`relative min-h-14 min-w-0 pb-2.5 pt-1 flex flex-col items-center justify-center gap-0.5 transition-colors ${
                   active ? 'text-ink dark:text-[#F1ECE2]' : 'text-muted dark:text-[#847C6E] hover:text-ink dark:hover:text-[#F1ECE2]'
                 }`}
               >
@@ -390,13 +388,11 @@ export const BelajarPage: React.FC = () => {
         </div>
       )}
 
-      {activeTab !== 'goi' && (
-        <section className="space-y-3">
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-950 dark:border-amber-900 dark:bg-amber-950/25 dark:text-amber-100">
-            Only published server-scored modules appear here. Legacy browser results and unreviewed drafts are not converted into verified progress, exam scores, or pass predictions.
-          </div>
-          <ExerciseCatalogPage fixedSkill={SKILL_TABS.find((tab) => tab.key === activeTab)?.skill} embedded />
-        </section>
+      {activeTrack === 'JA' && activeTab === 'bunpo' && <BunpoPracticeView currentLevel={currentLevel} />}
+      {activeTrack === 'JA' && activeTab === 'dokkai' && <DokkaiPracticeView currentLevel={currentLevel} />}
+      {activeTrack === 'JA' && activeTab === 'choukai' && <ChoukaiPracticeView currentLevel={currentLevel} />}
+      {activeTrack !== 'JA' && activeTab !== 'goi' && (
+        <ExerciseCatalogPage fixedSkill={SKILL_TABS.find((tab) => tab.key === activeTab)?.skill} embedded />
       )}
 
       {/* TAB CONTENT 1: GOI */}
@@ -409,17 +405,23 @@ export const BelajarPage: React.FC = () => {
                 <>
                   <button
                     type="button"
-                    onClick={() => navigate('/exercises')}
+                    onClick={() => {
+                      const firstDeck = standardDecks.find((d) => d.day_number === currentTodayDay) || standardDecks[0];
+                      if (firstDeck) navigate(`/study-session/${firstDeck.id}?mode=diagnostic${trackQuery}`);
+                    }}
                     className="min-h-9 px-2 py-1 rounded-md text-indigo-700 dark:text-indigo-300 hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
                   >
-                    {pickL('Latihan terverifikasi', 'Verified practice', 'Server-scored practice')}
+                    {t.studySession.diagnosticMode}
                   </button>
                   <button
                     type="button"
-                    onClick={() => navigate('/exercises?view=mock')}
+                    onClick={() => {
+                      const firstDeck = standardDecks.find((d) => d.day_number === currentTodayDay) || standardDecks[0];
+                      if (firstDeck) navigate(`/study-session/${firstDeck.id}?mode=exam${trackQuery}`);
+                    }}
                     className="min-h-9 px-2 py-1 rounded-md text-indigo-700 dark:text-indigo-300 hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
                   >
-                    {pickL('Simulasi berwaktu', 'Timed mocks', 'Timed practice')}
+                    {t.studySession.examMode}
                   </button>
                 </>
               )}

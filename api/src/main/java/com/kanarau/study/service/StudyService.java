@@ -6,7 +6,13 @@ import com.kanarau.common.exception.ApiException;
 import com.kanarau.common.model.ReviewResponse;
 import com.kanarau.common.model.StudyDirection;
 import com.kanarau.common.text.MeaningText;
+import com.kanarau.course.entity.CourseDeck;
+import com.kanarau.course.entity.CourseDeckProgress;
+import com.kanarau.course.entity.CourseItem;
 import com.kanarau.course.entity.UserTrackStats;
+import com.kanarau.course.repository.CourseDeckProgressRepository;
+import com.kanarau.course.repository.CourseDeckRepository;
+import com.kanarau.course.repository.CourseItemRepository;
 import com.kanarau.course.repository.UserTrackStatsRepository;
 import com.kanarau.kotoba.entity.Kotoba;
 import com.kanarau.kotoba.repository.KotobaRepository;
@@ -27,6 +33,7 @@ import java.text.Normalizer;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Stream;
 
 @Service
 public class StudyService {
@@ -40,6 +47,9 @@ public class StudyService {
     private final com.kanarau.progress.service.ProgressService progressService;
     private final UserTrackStatsRepository userTrackStatsRepository;
     private final KotobaRepository kotobaRepository;
+    private final CourseDeckRepository courseDeckRepository;
+    private final CourseDeckProgressRepository courseDeckProgressRepository;
+    private final CourseItemRepository courseItemRepository;
 
     public StudyService(StudySessionRepository studySessionRepository,
                         UserProgressRepository userProgressRepository,
@@ -48,7 +58,10 @@ public class StudyService {
                         SrsAlgorithm srsAlgorithm,
                         com.kanarau.progress.service.ProgressService progressService,
                         UserTrackStatsRepository userTrackStatsRepository,
-                        KotobaRepository kotobaRepository) {
+                        KotobaRepository kotobaRepository,
+                        CourseDeckRepository courseDeckRepository,
+                        CourseDeckProgressRepository courseDeckProgressRepository,
+                        CourseItemRepository courseItemRepository) {
         this.studySessionRepository = studySessionRepository;
         this.userProgressRepository = userProgressRepository;
         this.reviewLogRepository = reviewLogRepository;
@@ -57,6 +70,9 @@ public class StudyService {
         this.progressService = progressService;
         this.userTrackStatsRepository = userTrackStatsRepository;
         this.kotobaRepository = kotobaRepository;
+        this.courseDeckRepository = courseDeckRepository;
+        this.courseDeckProgressRepository = courseDeckProgressRepository;
+        this.courseItemRepository = courseItemRepository;
     }
 
     @Transactional
@@ -65,7 +81,7 @@ public class StudyService {
         String track = req.trackCode() == null || req.trackCode().isBlank()
                 ? "JA" : req.trackCode().trim().toUpperCase(Locale.ROOT);
         if (!"JA".equals(track)) {
-            throw ApiException.badRequest("Gunakan exercise attempts untuk sesi non-Jepang");
+            return submitCourseSession(userId, req, track);
         }
         if (req.answers() == null || req.answers().isEmpty()) {
             throw ApiException.badRequest("Sesi harus memiliki jawaban");
@@ -129,6 +145,113 @@ public class StudyService {
                 "total_cards", firstAnswers.size(),
                 "correct_count", correctCount
         );
+    }
+
+    private Map<String, Object> submitCourseSession(Long userId, SubmitSessionRequest req, String track) {
+        if (!Set.of("EN", "ID", "MY").contains(track)) {
+            throw ApiException.badRequest("Track kursus tidak valid");
+        }
+        userRepository.findByIdForUpdate(userId)
+                .orElseThrow(() -> ApiException.unauthorized("Pengguna tidak ditemukan"));
+        if (req.answers() == null || req.answers().isEmpty()) {
+            throw ApiException.badRequest("Sesi harus memiliki jawaban");
+        }
+
+        long deckId = req.deckId() != null ? req.deckId() : 1L;
+        if (deckId < 0) throw ApiException.badRequest("Deck tidak valid");
+        if (deckId > 0) {
+            CourseDeck deck = courseDeckRepository.findById(deckId)
+                    .orElseThrow(() -> ApiException.badRequest("Deck kursus tidak ditemukan"));
+            if (!track.equals(deck.getTrackCode())) {
+                throw ApiException.badRequest("Deck tidak sesuai track kursus");
+            }
+            if (courseItemRepository.countByDeckIdAndActiveTrue(deckId) == 0) {
+                throw ApiException.badRequest("Deck belum memiliki materi aktif");
+            }
+        }
+
+        Map<Long, QuizAnswerDto> firstAnswers = new LinkedHashMap<>();
+        for (QuizAnswerDto answer : req.answers()) {
+            if (answer == null || answer.kotobaId() == null || answer.selectedAnswer() == null) {
+                throw ApiException.badRequest("Course item dan jawaban wajib diisi");
+            }
+            if (!String.valueOf(answer.kotobaId()).equals(answer.cardId())) {
+                throw ApiException.badRequest("Card ID tidak sesuai course item");
+            }
+            firstAnswers.putIfAbsent(answer.kotobaId(), answer);
+        }
+
+        Map<Long, CourseItem> items = new HashMap<>();
+        for (CourseItem item : courseItemRepository.findAllById(firstAnswers.keySet())) {
+            items.put(item.getId(), item);
+        }
+        if (items.size() != firstAnswers.size()) {
+            throw ApiException.badRequest("Course item tidak ditemukan");
+        }
+
+        int correctCount = 0;
+        for (QuizAnswerDto answer : firstAnswers.values()) {
+            CourseItem item = items.get(answer.kotobaId());
+            if (!item.isActive() || !track.equals(item.getTrackCode())
+                    || (deckId > 0 && deckId != item.getDeckId())) {
+                throw ApiException.badRequest("Course item tidak sesuai sesi");
+            }
+            if (isCourseAnswerCorrect(item, answer.selectedAnswer())) correctCount++;
+        }
+
+        StudySession session = new StudySession(userId, deckId, track);
+        long fallbackDuration = firstAnswers.size() * 15_000L;
+        long durationMs = req.totalTimeMs() > 0 ? req.totalTimeMs() : fallbackDuration;
+        durationMs = Math.max(1000, Math.min(MAX_DURATION_MS, durationMs));
+        session.setStartedAt(Instant.now().minusMillis(durationMs));
+        for (int i = 0; i < firstAnswers.size(); i++) session.incrementStudied();
+        for (int i = 0; i < correctCount; i++) session.incrementCorrect();
+        session.setFinishedAt(Instant.now());
+        studySessionRepository.save(session);
+
+        int xpGained = 0;
+        if (deckId > 0) {
+            long itemCount = courseItemRepository.countByDeckIdAndActiveTrue(deckId);
+            int coverage = (int) Math.min(100, Math.round(firstAnswers.size() * 100.0 / itemCount));
+            CourseDeckProgress deckProgress = courseDeckProgressRepository.findByUserIdAndDeckId(userId, deckId)
+                    .orElseGet(() -> new CourseDeckProgress(userId, track, deckId, 0, false));
+            boolean wasCompleted = Boolean.TRUE.equals(deckProgress.getCompleted());
+            boolean completed = wasCompleted || coverage == 100;
+            deckProgress.setProgressPercent(Math.max(deckProgress.getProgressPercent(), coverage));
+            deckProgress.setCompleted(completed);
+            deckProgress.setUpdatedAt(Instant.now());
+            courseDeckProgressRepository.save(deckProgress);
+            if (!wasCompleted && completed) xpGained = Math.min(1000, correctCount * 10);
+        }
+
+        UserTrackStats trackStats = userTrackStatsRepository.findByUserIdAndTrackCode(userId, track)
+                .orElseGet(() -> new UserTrackStats(userId, track));
+        trackStats.addVerifiedXp(xpGained);
+        int trackStreak = progressService.computeStreak(userId, track);
+        trackStats.setStreak(trackStreak);
+        trackStats.setLongestStreak(Math.max(trackStats.getLongestStreak(), trackStreak));
+        trackStats.setLastStudiedDate(LocalDate.now());
+        trackStats.setUpdatedAt(Instant.now());
+        userTrackStatsRepository.save(trackStats);
+
+        return Map.of(
+                "xp_gained", xpGained,
+                "streak", trackStreak,
+                "total_xp", trackStats.getTotalXp(),
+                "verified_xp", trackStats.getVerifiedXp(),
+                "track_code", track,
+                "total_cards", firstAnswers.size(),
+                "correct_count", correctCount
+        );
+    }
+
+    private boolean isCourseAnswerCorrect(CourseItem item, String selectedAnswer) {
+        String selected = normalize(MeaningText.dedupe(selectedAnswer));
+        return Stream.of(item.getMeaningId(), item.getMeaningEn(), item.getMeaningMy())
+                .filter(Objects::nonNull)
+                .map(MeaningText::dedupe)
+                .map(this::normalize)
+                .anyMatch(selected::equals);
     }
 
     public Map<String, Object> awardModuleXp(Long userId, com.kanarau.study.dto.ModuleXpRequest req) {
