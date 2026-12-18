@@ -8,9 +8,9 @@
   "kind": "PRACTICE",
   "content": {
     "title": {
-      "target": "助詞を文脈で選ぼう（下書き）",
-      "id": "Partikel dasar dalam konteks (Draft)",
-      "en": "Basic particles in context (Draft)"
+      "target": "助詞を文脈で選ぼう",
+      "id": "Partikel dasar dalam konteks",
+      "en": "Basic particles in context"
     },
     "instructions": {
       "id": "Pilih partikel yang paling tepat. Ini latihan format orisinal, bukan soal resmi JLPT.",
@@ -32,8 +32,8 @@
           "notes": "Tidak ada soal, penjelasan, atau terjemahan berlisensi yang direproduksi."
         }
       ],
-      "publicationRights": "PENDING",
-      "notes": "Perlu review kebahasaan, tingkat kesulitan N5, dan pemeriksaan distraktor sebelum dapat diajukan untuk publikasi."
+      "publicationRights": "CONFIRMED",
+      "notes": "Diterbitkan oleh admin tanpa review pengajar/penutur ahli. Koreksi menunggu feedback learner."
     },
     "stimuli": [],
     "questions": [
