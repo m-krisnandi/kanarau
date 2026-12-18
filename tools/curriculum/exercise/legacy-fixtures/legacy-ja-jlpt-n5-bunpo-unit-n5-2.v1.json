@@ -1,0 +1,93 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n5-bunpo-unit-n5-2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N5",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 2: Bentuk Te, Permohonan & Izin Santun",
+      "en": "Unit 2: Te-Form, Requests & Polite Permissions",
+      "my": "ယူနစ် ၂ - Te-Form၊ တောင်းဆိုမှုနှင့် ခွင့်ပြုချက်များ"
+    },
+    "instructions": {
+      "id": "Menguasai pembentukan bentuk Te untuk meminta tolong, meminta izin, dan larangan sopan.\n\nPatterns: 〜てください · 〜ないでください · 〜てもいいですか · 〜てはいけません",
+      "en": "Mastering the Te-form for requests, asking permissions, and polite prohibitions.\n\nPatterns: 〜てください · 〜ないでください · 〜てもいいですか · 〜てはいけません",
+      "my": "အကူအညီတောင်းခြင်း၊ ခွင့်ပြုချက်တောင်းခြင်းနှင့် ယဉ်ကျေးစွာတားမြစ်ခြင်းအတွက် Te-form ကို ကျွမ်းကျင်စွာအသုံးချခြင်း။\n\nPatterns: 〜てください · 〜ないでください · 〜てもいいですか · 〜てはいけません"
+    },
+    "timeLimitSeconds": 60,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "すみません、この漢字の読み方を____ください。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜てください (Permohonan Santun)\n\nDigunakan untuk meminta bantuan atau memohon tindakan orang lain secara sopan.\n\nConnection: Kata Kerja bentuk-Te + ください\n\nDistractor notes: Bentuk Te dari 「教えます」 adalah 「教えて」.\n\nComplete sentence: すみません、この漢字の読み方を教えてください。\n\nTranslation: Permisi, tolong ajarkan cara membaca kanji ini.",
+          "en": "Pattern 〜てください (Polite Request)\n\nUsed to request assistance or politely ask someone to perform an action.\n\nConnection: Verb Te-form + ください\n\nDistractor notes: The Te-form of 「教えます」 is 「教えて」.\n\nComplete sentence: すみません、この漢字の読み方を教えてください。\n\nTranslation: Excuse me, please teach me how to read this kanji.",
+          "my": "〜てください ပုံစံ (ယဉ်ကျေးစွာ တောင်းဆိုခြင်း)\n\nအခြားသူထံမှ အကူအညီတောင်းခံရာတွင် သို့မဟုတ် တစ်စုံတစ်ခု ပြုလုပ်ပေးရန် ယဉ်ကျေးစွာ ပြောဆိုရာတွင် သုံးသည်။\n\nConnection: ကြိယာ Te-ပုံစံ + ください\n\nDistractor notes: 「教えます」 ၏ Te-ပုံစံမှာ 「教えて」 ဖြစ်သည်။\n\nComplete sentence: すみません、この漢字の読み方を教えてください。\n\nTranslation: ခွင့်ပြုပါခင်ဗျာ၊ ဤခန်းဂျီးဖတ်နည်းကို ကျေးဇူးပြု၍ သင်ပြပေးပါ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "教えて"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "教える"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "教えた"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "教えないで"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

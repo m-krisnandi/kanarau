@@ -1,0 +1,237 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-bunpo-unit-n2-7",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 7: Landasan, Perantara & Ruang Lingkup Luas",
+      "en": "Unit 7: Basis, Medium & Broad Scope",
+      "my": "ယူနစ် ၇ - အခြေခံအချက်၊ ကြားခံနှင့် ကျယ်ပြန့်သော နယ်ပယ်"
+    },
+    "instructions": {
+      "id": "Pola menyatakan dasar pijakan suatu keputusan dan rentang waktu atau media perantara resmi.\n\nPatterns: 〜をもとに（して） · 〜に基づいて · 〜にわたって · 〜を通じて / 〜を通して",
+      "en": "Patterns expressing the foundation for decisions, extended spans, and formal intermediaries.\n\nPatterns: 〜をもとに（して） · 〜に基づいて · 〜にわたって · 〜を通じて / 〜を通して",
+      "my": "ဆုံးဖြတ်ချက်တစ်ခု၏ အခြေခံနှင့် ကာလအပိုင်းအခြား သို့မဟုတ် တရားဝင် ကြားခံကို ဖော်ပြသည့် ပုံစံများ။\n\nPatterns: 〜をもとに（して） · 〜に基づいて · 〜にわたって · 〜を通じて / 〜を通して"
+    },
+    "timeLimitSeconds": 240,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "この小説は、著者の実際の体験____書かれたフィクションである。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜をもとに（して）\n\nMengambil suatu materi, ide, atau fakta mentah sebagai sumber inspirasi untuk melahirkan karya baru.\n\nConnection: Kata Benda + をもとに（して）\n\nDistractor notes: Sering dipakai untuk karya seni, film, desain, atau novel.\n\nComplete sentence: この小説は、著者の実際の体験をもとにして書かれたフィクションである。\n\nTranslation: Novel ini merupakan kisah fiksi yang ditulis berdasarkan pengalaman nyata sang pengarang.",
+          "en": "Pattern 〜をもとに（して）\n\nUsing raw materials, real experiences, or motifs as an inspirational foundation to create something new.\n\nConnection: Noun + をもとに（して）\n\nDistractor notes: Commonly applied to creative works, films, design concepts, or literature.\n\nComplete sentence: この小説は、著者の実際の体験をもとにして書かれたフィクションである。\n\nTranslation: This novel is a fictional work written based upon the author's real-life experiences.",
+          "my": "〜をもとに（して） ပုံစံ\n\nလက်တွေ့ အချက်အလက်၊ စိတ်ကူး သို့မဟုတ် အတွေ့အကြုံကို ကုန်ကြမ်းအဖြစ် အခြေခံကာ အသစ်တစ်ခုကို ဖန်တီးရာတွင် သုံးသည်။\n\nConnection: နာမ် + をもとに（して）\n\nDistractor notes: ရုပ်ရှင်၊ ဝတ္ထု၊ ဒီဇိုင်း သို့မဟုတ် အနုပညာဖန်တီးမှုများတွင် အများဆုံး တွဲသုံးသည်။\n\nComplete sentence: この小説は、著者の実際の体験をもとにして書かれたフィクションである。\n\nTranslation: ဤဝတ္ထုသည် စာရေးသူ၏ လက်တွေ့ဘဝ အတွေ့အကြုံများကို အခြေခံ၍ ရေးသားထားသော စိတ်ကူးယဉ် ဝတ္ထုတစ်ပုဒ် ဖြစ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "をもとにして"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "に沿って"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "を通じて"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "をめぐって"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "裁判は法と客観的な証拠____、公平に行われなければならない。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜に基づいて\n\nMenjadikan norma, hukum, data resmi, atau aturan sebagai pedoman mutlak tindakan.\n\nConnection: Kata Benda + に基づいて / に基づく + Kata Benda\n\nDistractor notes: Lebih formal dan kaku dibanding 「〜をもとに」.\n\nComplete sentence: 裁判は法と客観的な証拠に基づいて、公平に行われなければならない。\n\nTranslation: Pengadilan harus diselenggarakan secara adil dengan berlandaskan hukum dan bukti objektif.",
+          "en": "Pattern 〜に基づいて\n\nUsing official laws, hard data, or strict regulations as an absolute baseline guideline for action.\n\nConnection: Noun + に基づいて / に基づく + Noun\n\nDistractor notes: More formal, authoritative, and rigid than 「〜をもとに」.\n\nComplete sentence: 裁判は法と客観的な証拠に基づいて、公平に行われなければならない。\n\nTranslation: Trials must be conducted fairly, grounded strictly in law and objective evidence.",
+          "my": "〜に基づいて ပုံစံ\n\nဥပဒေ၊ တရားဝင်အချက်အလက် သို့မဟုတ် တင်းကျပ်သော စည်းမျဉ်းများကို မူဝါဒအဖြစ် အတိအကျ အခြေခံရာတွင် သုံးသည်။\n\nConnection: နာမ် + に基づいて / に基づく + နာမ်\n\nDistractor notes: 「〜をもとに」 ထက် ပိုမိုတရားဝင်ပြီး ဥပဒေနှင့် စည်းမျဉ်းများအတွက် အဓိက သုံးသည်။\n\nComplete sentence: 裁判は法と客観的な証拠に基づいて、公平に行われなければならない。\n\nTranslation: တရားစီရင်ရေးကို ဥပဒေနှင့် ဓမ္မဓိဋ္ဌာန်ကျသော သက်သေအထောက်အထားများအပေါ် အခြေခံ၍ တရားမျှတစွာ ဆောင်ရွက်ရမည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "に基づいて"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "にわたって"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "を契機に"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "に際して"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "会議は5時間____熱心に議論され、ついに合意に達した。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜にわたって\n\nMenunjukkan bahwa aksi atau fenomena membentang luas di seluruh rentang waktu atau area tersebut.\n\nConnection: Kata Benda (Rentang Waktu / Lokasi / Bidang) + にわたって\n\nDistractor notes: Menekankan skala besar dan rentang keseluruhan.\n\nComplete sentence: 会議は5時間にわたって熱心に議論され、ついに合意に達した。\n\nTranslation: Rapat diperdebatkan secara antusias selama rentang waktu 5 jam penuh, dan akhirnya mencapai mufakat.",
+          "en": "Pattern 〜にわたって\n\nIndicates that an action or phenomenon spans broadly across the entirety of that time period or physical area.\n\nConnection: Noun (Time span / Geographic range / Scope) + にわたって\n\nDistractor notes: Emphasizes broad scale, extensive reach, and full duration.\n\nComplete sentence: 会議は5時間にわたって熱心に議論され、ついに合意に達した。\n\nTranslation: The meeting was earnestly debated over a span of 5 full hours, and finally reached consensus.",
+          "my": "〜にわたって ပုံစံ\n\nလုပ်ဆောင်ချက် သို့မဟုတ် အဖြစ်အပျက်တစ်ခုသည် ထိုအချိန်ကာလ သို့မဟုတ် ဧရိယာတစ်ခုလုံးကို အပြည့်အဝ လွှမ်းခြုံဖြစ်ပွားခဲ့ကြောင်း ဖော်ပြသည်။\n\nConnection: နာမ် (အချိန်ကာလ / ပထဝီဝင်နယ်ပယ် / ကဏ္ဍ) + にわたって\n\nDistractor notes: အချိန်ကာလ သို့မဟုတ် နယ်ပယ် အတိုင်းအတာ၏ ကျယ်ပြန့်မှုကို အလေးပေးသည်။\n\nComplete sentence: 会議は5時間にわたって熱心に議論され、ついに合意に達した。\n\nTranslation: အစည်းအဝေးတွင် ၅ နာရီကြာမြင့်စွာ စိတ်အားထက်သန်စွာ အငြင်းပွားဆွေးနွေးခဲ့ကြပြီး နောက်ဆုံးတွင် သဘောတူညီမှု ရရှိခဲ့သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "にわたって"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "を通じて"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "に基づいて"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "にすぎず"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "ボランティア活動____、多くの仲間と貴重な人生経験を得た。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜を通じて / 〜を通して\n\nMenggunakan suatu perantara, relasi, atau media untuk mendapatkan hal positif.\n\nConnection: Kata Benda + を通じて / を通して\n\nDistractor notes: Sering dipakai dalam esai pengalaman diri atau wawancara kerja.\n\nComplete sentence: ボランティア活動を通じて、多くの仲間と貴重な人生経験を得た。\n\nTranslation: Melalui aktivitas sukarelawan, saya mendapatkan banyak sahabat dan pengalaman hidup yang berharga.",
+          "en": "Pattern 〜を通じて / 〜を通して\n\nUsing a relationship, intermediary activity, or medium to attain a positive result or insight.\n\nConnection: Noun + を通じて / を通して\n\nDistractor notes: Widely utilized in personal reflection essays or job interview self-introductions.\n\nComplete sentence: ボランティア活動を通じて、多くの仲間と貴重な人生経験を得た。\n\nTranslation: Through volunteer activities, I gained many companions and invaluable life experiences.",
+          "my": "〜を通じて / 〜を通して ပုံစံ\n\nကြားခံ ဆက်ဆံရေး၊ လှုပ်ရှားမှု သို့မဟုတ် ကြားခံအရာတစ်ခုမှတစ်ဆင့် အကျိုးကျေးဇူးတစ်ခုခုကို ရရှိသည့်အခါ သုံးသည်။\n\nConnection: နာမ် + を通じて / を通して\n\nDistractor notes: ကိုယ်ရေးအတွေ့အကြုံ စာစီစာကုံးများနှင့် အလုပ်အင်တာဗျူးများတွင် အလွန်အသုံးများသည်။\n\nComplete sentence: ボランティア活動を通じて、多くの仲間と貴重な人生経験を得た。\n\nTranslation: စေတနာ့ဝန်ထမ်း လှုပ်ရှားမှုများမှတစ်ဆင့် မိတ်ဆွေများစွာနှင့် တန်ဖိုးမဖြတ်နိုင်သော ဘဝအတွေ့အကြုံများကို ရရှိခဲ့သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "を通じて"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "にわたって"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "をもとに"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "をめぐって"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

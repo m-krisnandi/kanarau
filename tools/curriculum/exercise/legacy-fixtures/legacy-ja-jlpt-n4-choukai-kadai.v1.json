@@ -1,0 +1,113 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n4-choukai-kadai",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N4",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N4: 課題理解 (Aksi yang Harus Dilakukan)",
+      "en": "N4: Task Understanding (Required Action)",
+      "my": "N4: 課題理解 (လုပ်ဆောင်ရမည့် လုပ်ငန်းစဉ်)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_n4_1",
+          "locale": "ja",
+          "script": "局員：いらっしゃいませ。このお荷物ですね。\n男：はい、北海道の友達に送りたいです。\n局員：わかりました。まずこちらの伝票に、送り先の住所とあなたの名前を書いてください。\n男：書きました。切手は必要ですか。\n局員：切手はこちらでお貼りしますので大丈夫です。ただ、壊れやすい物が入っていますか。\n男：はい、ガラスのコップが入っています。\n局員：それでしたら、こちらの「割れ物注意」の赤いシールを荷物の右上に貼ってください。\n男：はい、わかりました。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_n4_1",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Kadai Rikai N4: Pengiriman Paket di Kantor Pos\n\nDi kantor pos, seorang pria dan petugas pos membicarakan pengiriman paket barang mudah pecah.",
+          "en": "Kadai Rikai N4: Parcel Delivery at Post Office\n\nAt the post office, a man and a postal clerk discuss sending a fragile parcel.",
+          "my": "Kadai Rikai N4 - စာတိုက်တွင် ပါဆယ်ထုပ် ပို့ဆောင်ခြင်း\n\nစာတိုက်တွင် အမျိုးသားနှင့် စာတိုက်ဝန်ထမ်းတို့ ကွဲလွယ်သောပစ္စည်းပါဆယ်ထုပ် ပို့ဆောင်ခြင်းကို ဆွေးနွေးနေကြသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_n4_1",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "男の人は荷物に何を貼らなければなりませんか。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Petugas pos akan menempelkan perangko, namun meminta pria menempelkan stiker merah perhatian barang pecah belah pada paket (pilihan 1).\n\nBedakan aksi petugas vs instruksi yang harus dilakukan pengirim.\nKosakata: 「割れ物 (waremono - barang pecah belah)」, 「貼る (haru - menempelkan)」.\n\nDialogue translation:\nPetugas Pos: Selamat datang. Mau mengirim paket ini ya.\nPria: Ya, saya mau kirim ke teman di Hokkaido.\nPetugas Pos: Baik. Pertama tolong tulis alamat tujuan dan nama Anda di slip pengiriman ini.\nPria: Sudah saya tulis. Apakah perlu perangko?\nPetugas Pos: Perangko akan kami tempelkan di sini jadi tidak apa-apa. Tapi, apakah ada barang yang mudah pecah di dalamnya?\nPria: Ya, ada gelas kaca di dalamnya.\nPetugas Pos: Kalau begitu, tolong tempelkan stiker merah \"Perhatian Barang Pecah Belah\" ini di bagian kanan atas paket.\nPria: Baik, saya mengerti.",
+          "en": "The clerk handles the stamps, but asks the man to place the red \"Fragile Item\" sticker on the parcel (Option 1).\n\nDistinguish clerk action vs sender instruction.\nKey vocabulary: 「割れ物 (fragile)」, 「貼る (to stick/affix)」.\n\nDialogue translation:\nPost Clerk: Welcome. You'd like to ship this package, correct?\nMan: Yes, I would like to send it to a friend in Hokkaido.\nPost Clerk: Understood. First, please write the destination address and your name on this shipping slip.\nMan: I've written it. Are stamps required?\nPost Clerk: We will attach the postage stamps here, so that is fine. However, are there any fragile items inside?\nMan: Yes, there are glass cups inside.\nPost Clerk: In that case, please affix this red \"Fragile: Handle with Care\" sticker onto the upper right of the parcel.\nMan: All right, understood.",
+          "my": "စာတိုက်ဝန်ထမ်းက တံဆိပ်ခေါင်းကို ကပ်ပေးမည်ဖြစ်သော်လည်း ပါဆယ်ထုပ်ပေါ်တွင် \"ကွဲလွယ်သောပစ္စည်း\" အနီရောင်စတစ်ကာကို အမျိုးသားအား ကပ်ခိုင်းသည် (ရွေးချယ်မှု ၁)။\n\nဝန်ထမ်း၏လုပ်ဆောင်ချက်နှင့် ပို့သူလုပ်ရမည့်အချက်ကို ခွဲခြားမှတ်သားပါ။\nအဓိကဝေါဟာရ - 「割れ物 (ကွဲလွယ်သောပစ္စည်း)」၊ 「貼る (ကပ်သည်)」။\n\nDialogue translation:\nစာတိုက်ဝန်ထမ်း- မင်္ဂလာပါခင်ဗျာ။ ဒီပါဆယ်ထုပ် ပို့မလို့လားခင်ဗျာ။\nအမျိုးသား- ဟုတ်ကဲ့၊ ဟော့ကိုင်းဒိုးက သူငယ်ချင်းဆီ ပို့ချင်လို့ပါ။\nစာတိုက်ဝန်ထမ်း- ဟုတ်ကဲ့ နားလည်ပါပြီ။ ပထမဆုံး ဒီပို့ဆောင်ရေးစလစ်မှာ လက်ခံမယ့်လိပ်စာနဲ့ လူကြီးမင်းရဲ့နာမည်ကို ရေးပေးပါခင်ဗျာ။\nအမျိုးသား- ရေးပြီးပါပြီ။ တံဆိပ်ခေါင်း ကပ်ဖို့လိုပါသလား။\nစာတိုက်ဝန်ထမ်း- တံဆိပ်ခေါင်းကို ဒီကပဲ ကပ်ပေးမှာမို့ ရပါတယ်။ ဒါပေမဲ့ အထဲမှာ ကွဲလွယ်တဲ့ပစ္စည်းများ ပါပါသလားခင်ဗျာ။\nအမျိုးသား- ဟုတ်ကဲ့၊ ဖန်ခွက်တွေ ပါပါတယ်ခင်ဗျာ။\nစာတိုက်ဝန်ထမ်း- ဒါဆိုရင် ဒီ \"ကွဲလွယ်သောပစ္စည်း သတိပြုရန်\" အနီရောင်စတစ်ကာကို ပါဆယ်ထုပ်ရဲ့ ညာဘက်အပေါ်ထောင့်မှာ ကပ်ပေးပါခင်ဗျာ။\nအမျိုးသား- ဟုတ်ကဲ့၊ နားလည်ပါပြီ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "「割れ物注意」の赤いシール。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "新しい郵便切手。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "友達の顔写真。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "速達の青いシール。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

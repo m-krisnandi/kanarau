@@ -1,0 +1,237 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-bunpo-unit-n1-7",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 7: Keunikan Khas, Prasyarat Mutlak & Titik Puncak",
+      "en": "Unit 7: Distinctive Uniqueness, Absolute Prerequisite & Zenith",
+      "my": "ယူနစ် ၇ - သီးသန့် ထူးခြားချက်၊ မရှိမဖြစ် လိုအပ်ချက်နှင့် အထွတ်အထိပ်"
+    },
+    "instructions": {
+      "id": "Pola menonjolkan keunikan sejati yang tiada duanya, prasyarat tanpa alternatif, dan titik akhir.\n\nPatterns: 〜ならでは（の） · 〜なくしては · 〜に至る / 〜に至っては · 〜極まる / 〜極まりない",
+      "en": "Patterns highlighting peerless uniqueness, non-negotiable prerequisites, and climax endpoints.\n\nPatterns: 〜ならでは（の） · 〜なくしては · 〜に至る / 〜に至っては · 〜極まる / 〜極まりない",
+      "my": "တုနှိုင်းမဲ့ သီးသန့် ထူးခြားချက်၊ အစားထိုးမရသော လိုအပ်ချက်နှင့် နောက်ဆုံးအခြေအနေကို ဖော်ပြသည့် ပုံစံများ။\n\nPatterns: 〜ならでは（の） · 〜なくしては · 〜に至る / 〜に至っては · 〜極まる / 〜極まりない"
+    },
+    "timeLimitSeconds": 240,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "四季折々の繊細な移ろいを巧みに捉えた料理は、日本の伝統文化____の魅力である。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜ならでは（の）\n\nMemuji kualitas unggul atau keunikan istimewa yang hanya bisa terwujud oleh subjek tersebut dan mustahil ada di tempat lain.\n\nConnection: Kata Benda + ならでは（の + Kata Benda）\n\nDistractor notes: Selalu bermakna positif, memuji orisinalitas tinggi.\n\nComplete sentence: 四季折々の繊細な移ろいを巧みに捉えた料理は、日本の伝統文化ならではの魅力である。\n\nTranslation: Hidangan yang piawai menangkap perubahan halus empat musim adalah pesona khas yang hanya ada pada kebudayaan tradisional Jepang.",
+          "en": "Pattern 〜ならでは（の）\n\nPraises an outstanding unique quality that can only be realized by that particular subject and nowhere else.\n\nConnection: Noun + ならでは（の + Noun）\n\nDistractor notes: Always holds a positive connotation, praising exceptional originality.\n\nComplete sentence: 四季折々の繊細な移ろいを巧みに捉えた料理は、日本の伝統文化ならではの魅力である。\n\nTranslation: Cuisine that skillfully captures the delicate transitions of the four seasons is a unique charm found only in traditional Japanese culture.",
+          "my": "〜ならでは（の） ပုံစံ\n\nထိုအရာတွင်သာ သီးသန့်ရှိပြီး အခြားမည်သည့်နေရာတွင်မျှ မတွေ့နိုင်သော ထူးကဲသည့် အရည်အသွေး သို့မဟုတ် ဆွဲဆောင်မှုကို ချီးကျူးရာတွင် သုံးသည်။\n\nConnection: နာမ် + ならでは（の + နာမ်）\n\nDistractor notes: အထူးကောင်းမွန်သော မူရင်းအရည်အသွေးကို ချီးကျူးသည့် ကောင်းသော သဘောတွင်သာ အမြဲသုံးသည်။\n\nComplete sentence: 四季折々の繊細な移ろいを巧みに捉えた料理は、日本の伝統文化ならではの魅力である。\n\nTranslation: ရာသီလေးခု၏ သိမ်မွေ့သော အပြောင်းအလဲများကို ကျွမ်းကျင်စွာ ထင်ဟပ်စေသော ဟင်းလျာများသည် ဂျပန်ရိုးရာ ယဉ်ကျေးမှုတွင်သာ ရှိသည့် ထူးခြားသော ဆွဲဆောင်မှု ဖြစ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "ならでは"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "ならではで"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "なくしては"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "といえども"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "国民一人ひとりの弛まぬ理解と協力____、この財政難の克服はあり得ない。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜なくしては\n\nMenyatakan bahwa faktor tersebut adalah syarat mutlak tanpa alternatif; jika tidak ada, hasil yang diharapkan mustahil tercapai.\n\nConnection: Kata Benda + なくしては（…ない）\n\nDistractor notes: Klausa kedua selalu negatif mutlak: あり得ない, 不可能だ, できない.\n\nComplete sentence: 国民一人ひとりの弛まぬ理解と協力なくしては、この財政難の克服はあり得ない。\n\nTranslation: Tanpa adanya pemahaman dan kerja sama tanpa henti dari setiap warga negara, mengatasi kesulitan finansial ini adalah hal yang mustahil.",
+          "en": "Pattern 〜なくしては\n\nAsserts that this element is an indispensable absolute condition; without it, the desired result cannot possibly be achieved.\n\nConnection: Noun + なくしては（…ない）\n\nDistractor notes: The second clause is always strictly negative: あり得ない (impossible), 不可能だ, できない.\n\nComplete sentence: 国民一人ひとりの弛まぬ理解と協力なくしては、この財政難の克服はあり得ない。\n\nTranslation: Without the tireless understanding and cooperation of every citizen, overcoming this fiscal crisis is impossible.",
+          "my": "〜なくしては ပုံစံ\n\nထိုအရာသည် မရှိမဖြစ် လိုအပ်သော အခြေအနေဖြစ်ပြီး ၎င်းမပါဘဲ လိုလားသော ရလဒ်ကို ရရှိရန် လုံးဝမဖြစ်နိုင်ကြောင်း ဖော်ပြသည်။\n\nConnection: နာမ် + なくしては（…ない）\n\nDistractor notes: ဒုတိယဝါကျတွင် အငြင်းသဘောဆောင်သော あり得ない (လုံးဝမဖြစ်နိုင်)၊ 不可能だ စသည်တို့ အမြဲလိုက်ရသည်။\n\nComplete sentence: 国民一人ひとりの弛まぬ理解と協力なくしては、この財政難の克服はあり得ない。\n\nTranslation: နိုင်ငံသားတိုင်း၏ မဆုတ်မနစ်သော နားလည်မှုနှင့် ပူးပေါင်းဆောင်ရွက်မှု မရှိဘဲ ဤဘဏ္ဍာရေး အကျပ်အတည်းကို ကျော်လွှားနိုင်ရန် လုံးဝမဖြစ်နိုင်ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "なくしては"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "に至っては"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "極まりなく"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "と相まって"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "発端は些細な誤解であったが、ついに裁判で争う事態____発展してしまった。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜に至る\n\nMenunjukkan bahwa suatu proses atau eskalasi telah berkembang hingga mencapai titik akhir atau tahap kritis.\n\nConnection: Kata Kerja bentuk Kamus / Kata Benda + に至る（にいたる）\n\nDistractor notes: Sering dipakai dalam bentuk: 〜に至っては (bila sudah sampai tahap ekstrim tersebut).\n\nComplete sentence: 発端は些細な誤解であったが、ついに裁判で争う事態に至るまで発展してしまった。\n\nTranslation: Bermula dari kesalahpahaman sepele, masalah berkembang hingga akhirnya berujung pada sengketa di pengadilan.",
+          "en": "Pattern 〜に至る\n\nShows that a process or dispute has escalated all the way to a serious final stage or critical turning point.\n\nConnection: Verb Dictionary form / Noun + に至る\n\nDistractor notes: Often utilized as: 〜に至っては (when things have reached such an extreme stage).\n\nComplete sentence: 発端は些細な誤解であったが、ついに裁判で争う事態に至るまで発展してしまった。\n\nTranslation: Starting from a trivial misunderstanding, the matter escalated all the way to legal disputes in court.",
+          "my": "〜に至る ပုံစံ\n\nအငြင်းပွားမှု သို့မဟုတ် လုပ်ငန်းစဉ်တစ်ခုသည် ကြီးထွားလာကာ နောက်ဆုံး စိုးရိမ်ရသော အဆင့်အထိ ရောက်ရှိသွားခြင်းကို ဖော်ပြသည်။\n\nConnection: ကြိယာ အဘိဓာန်ပုံစံ / နာမ် + に至る\n\nDistractor notes: အသုံးများသော ပုံစံ- 〜に至っては (ထိုကဲ့သို့ အစွန်းရောက်အဆင့်သို့ ရောက်လာသည့်အခါ)။\n\nComplete sentence: 発端は些細な誤解であったが、ついに裁判で争う事態に至るまで発展してしまった。\n\nTranslation: အစပထမတွင် အသေးအမွှား နားလည်မှုလွဲမှားခြင်းမှ စတင်ခဲ့သော်လည်း နောက်ဆုံးတွင် တရားရုံး၌ အငြင်းပွားရသည့် အခြေအနေအထိ ရောက်ရှိသွားခဲ့သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "に至るまで"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "に相まって"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "を皮切りに"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "極まりなく"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "大観衆の前で堂々と虚偽の釈明を行うとは、不誠実____態度である。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜極まる\n\nBentuk sinonim dari 「〜極まりない」, menyatakan puncak kondisi yang tak tertandingi (biasanya negatif/kritik).\n\nConnection: Kata Sifat-na (tanpa な) + 極まる（きわまる）\n\nDistractor notes: Nuansa bahasa tulis sangat kaku dan formal.\n\nComplete sentence: 大観衆の前で堂々と虚偽の釈明を行うとは、不誠実極まる態度である。\n\nTranslation: Memberikan penjelasan dusta secara terang-terangan di hadapan khalayak ramai adalah sikap yang teramat sangat tidak tulus.",
+          "en": "Pattern 〜極まる\n\nSynonymous with 「〜極まりない」, expressing an unsurpassable peak condition, typically for negative criticism.\n\nConnection: な-Adj (without な) + 極まる\n\nDistractor notes: Extremely rigid and formal literary nuance.\n\nComplete sentence: 大観衆の前で堂々と虚偽の釈明を行うとは、不誠実極まる態度である。\n\nTranslation: Giving a blatant false explanation in front of a large audience is an attitude of the utmost insincerity.",
+          "my": "〜極まる ပုံစံ\n\n「〜極まりない」 နှင့် အဓိပ္ပာယ်တူပြီး အဆိုးဆုံး သို့မဟုတ် အမြင့်ဆုံး အခြေအနေကို ဝေဖန်ဖော်ပြရာတွင် သုံးသည်။\n\nConnection: な-နာမဝိသေသန (な မပါ) + 極まる\n\nDistractor notes: အလွန်လေးနက် တင်းကျပ်သော စာပေအသုံးအနှုန်း ဖြစ်သည်။\n\nComplete sentence: 大観衆の前で堂々と虚偽の釈明を行うとは、不誠実極まる態度である。\n\nTranslation: ပရိသတ်အများအပြားရှေ့တွင် မုသားရှင်းလင်းချက်ကို ပြောင်ပြောင်တင်းတင်း ပေးခြင်းသည် အလွန်အမင်း ရိုးသားမှုကင်းမဲ့သော သဘောထားဖြစ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "極まる"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "に至る"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "まじき"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "に堪えない"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

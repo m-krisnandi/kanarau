@@ -1,0 +1,113 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n5-choukai-kadai",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N5",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N5: 課題理解 (Aksi yang Harus Dilakukan)",
+      "en": "N5: Task Understanding (Required Action)",
+      "my": "N5: 課題理解 (လုပ်ဆောင်ရမည့် လုပ်ငန်းစဉ်)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_n5_1",
+          "locale": "ja",
+          "script": "母：たけし、今から近くのスーパーに行って、牛乳を2本買ってきてくれない？\n男の子：うん、いいよ。パンも買ってくる？\n母：パンはまだあるからいいわ。あ、でも、卵がもう1個もないから、卵も1パックお願いね。\n男の子：わかった。牛乳2本と卵1パックね。行ってきます！"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_n5_1",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Kadai Rikai N5: Belanja di Supermarket\n\nDi rumah, ibu dan anak laki-lakinya berbicara tentang barang yang harus dibeli di supermarket.",
+          "en": "Kadai Rikai N5: Supermarket Shopping\n\nAt home, a mother and her son discuss items to buy at the supermarket.",
+          "my": "Kadai Rikai N5 - ကုန်တိုက်တွင် ဈေးဝယ်ခြင်း\n\nအိမ်တွင် မိခင်နှင့်သားတို့သည် ကုန်တိုက်တွင် ဝယ်ယူရမည့်ပစ္စည်းများကို ဆွေးနွေးနေကြသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_n5_1",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "男の子は、何を買ってきますか。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Ibu meminta membeli 2 botol susu dan 1 pak telur. Roti tidak perlu dibeli karena masih ada. Jawaban yang benar adalah pilihan 1.\n\nHitungan barang: 2 botol (2本 - nihon), 1 pak (1パック - wan pakku).\nBarang yang dibatalkan: roti (pan).\n\nDialogue translation:\nIbu: Takeshi, bisakah kamu pergi ke supermarket dekat sini sekarang dan membeli 2 botol susu?\nAnak Laki-laki: Ya, boleh. Beli roti juga tidak?\nIbu: Roti masih ada jadi tidak usah. Ah, tapi telur sudah habis sama sekali, jadi tolong beli telur 1 pak juga ya.\nAnak Laki-laki: Mengerti. Susu 2 botol dan telur 1 pak ya. Berangkat dulu!",
+          "en": "The mother requests 2 bottles of milk and 1 pack of eggs. Bread is not needed because there is still some left. Correct answer is option 1.\n\nCounter words: 2 bottles (2本 - nihon), 1 pack (1パック - wan pakku).\nCancelled item: bread (pan).\n\nDialogue translation:\nMother: Takeshi, could you go to the supermarket nearby right now and buy 2 cartons of milk?\nBoy: Sure, okay. Should I buy bread too?\nMother: We still have bread, so no need. Ah, but we are completely out of eggs, so please get 1 carton of eggs as well.\nBoy: Got it. 2 cartons of milk and 1 carton of eggs. I'm heading out!",
+          "my": "မိခင်က နို့ ၂ ဘူးနှင့် ကြက်ဥ ၁ ကတ် ဝယ်ရန်ပြောသည်။ ပေါင်မုန့်ကျန်ရှိသေးသဖြင့် မဝယ်ရန်ပြောသည်။ မှန်ကန်သောရွေးချယ်မှုမှာ ရွေးချယ်မှု ၁ ဖြစ်သည်။\n\nအရေအတွက်ပြစကားလုံးများ - နို့ ၂ ဘူး (2本)၊ ကြက်ဥ ၁ ကတ် (1パック)။\nဖျက်သိမ်းလိုက်သောပစ္စည်း - ပေါင်မုန့်။\n\nDialogue translation:\nမိခင်- တာကဲရှီ၊ အခု အနီးအနားက စူပါမားကတ်ကို သွားပြီး နို့ ၂ ဘူး ဝယ်ပေးနိုင်မလား။\nကောင်လေး- ဟုတ်ကဲ့၊ ရပါတယ်။ ပေါင်မုန့်ရော ဝယ်ရမလား။\nမိခင်- ပေါင်မုန့်က ရှိသေးလို့ မလိုဘူး။ ဒါပေမဲ့ ကြက်ဥက လုံးဝကုန်နေပြီမို့ ကြက်ဥ ၁ ကတ်လည်း ဝယ်ခဲ့ပေးပါနော်။\nကောင်လေး- ဟုတ်ကဲ့ နားလည်ပါပြီ။ နို့ ၂ ဘူးနဲ့ ကြက်ဥ ၁ ကတ်နော်။ သွားလိုက်ပါဦးမယ်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "牛乳2本と卵1パック。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "牛乳2本とパン。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "卵1パックとパン。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "牛乳1本と卵2パック。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

@@ -17,6 +17,7 @@ public record KotobaResponse(
         @JsonProperty("meaning_id") String meaningId,
         @JsonProperty("meaning_en") String meaningEn,
         @JsonProperty("meaning_my") String meaningMy,
+        @JsonProperty("meaning_my_review_status") String meaningMyReviewStatus,
         String notes,
         @JsonProperty("example_sentence") String exampleSentence,
         @JsonProperty("example_sentence_meaning") String exampleSentenceMeaning,
@@ -39,10 +40,11 @@ public record KotobaResponse(
         }
 
         String activeMeaning = k.getMeaningId();
+        boolean myanmarQuarantined = "QUARANTINED".equals(k.getMeaningMyReviewStatus());
         if ("en".equalsIgnoreCase(lang) && k.getMeaningEn() != null && !k.getMeaningEn().isBlank()) {
             activeMeaning = k.getMeaningEn();
         } else if ("my".equalsIgnoreCase(lang)) {
-            if (k.getMeaningMy() != null && !k.getMeaningMy().isBlank()) {
+            if (!myanmarQuarantined && k.getMeaningMy() != null && !k.getMeaningMy().isBlank()) {
                 activeMeaning = k.getMeaningMy();
             } else if (k.getMeaningEn() != null && !k.getMeaningEn().isBlank()) {
                 activeMeaning = k.getMeaningEn();
@@ -56,7 +58,8 @@ public record KotobaResponse(
                 MeaningText.dedupe(activeMeaning),
                 MeaningText.dedupe(k.getMeaningId()),
                 MeaningText.dedupe(k.getMeaningEn()),
-                MeaningText.dedupe(k.getMeaningMy()),
+                myanmarQuarantined ? null : MeaningText.dedupe(k.getMeaningMy()),
+                k.getMeaningMyReviewStatus(),
                 k.getNotes(),
                 k.getExampleSentence(),
                 k.getExampleTranslation(),

@@ -18,8 +18,10 @@ spring:
 
 # JWT & CORS Configuration
 kanarau:
+  assets:
+    storage-path: ${KANARAU_ASSET_STORAGE_PATH:./var/assets}
   jlpt:
-    # Empty = next first Sunday of July/December; set JLPT_EXAM_DATE to pin an announced date
+    # Empty = no countdown; set JLPT_EXAM_DATE only to an officially announced date
     exam-date: ${JLPT_EXAM_DATE:}
     exam-level: ${JLPT_EXAM_LEVEL:N2}
     timezone: ${JLPT_TIMEZONE:Asia/Jakarta}

@@ -1,0 +1,113 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n5-choukai-point",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N5",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N5: ポイント理解 (Alasan & Informasi Waktu)",
+      "en": "N5: Point Understanding (Reason & Time)",
+      "my": "N5: ポイント理解 (အကြောင်းရင်းနှင့် အချိန်အချက်အလက်)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_n5_2",
+          "locale": "ja",
+          "script": "女：もしもし、田中さん。明日の映画、何時に会いますか。\n男：映画は午後2時からだから、1時半はどうですか。\n女：1時半ですね。どこで会いましょうか。駅の改札口ですか。\n男：明日は雨が降るそうだから、駅の中の本屋さんの前はどうですか。\n女：いいですね。じゃあ、明日の午後1時半に駅の本屋さんの前で会いましょう。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_n5_2",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Point Rikai N5: Janji Bertemu di Stasiun\n\nMelalui telepon, seorang wanita dan pria membicarakan janji temu nonton film besok.",
+          "en": "Point Rikai N5: Meeting Appointment at the Station\n\nOver the phone, a woman and a man talk about their movie meeting tomorrow.",
+          "my": "Point Rikai N5 - ဘူတာတွင် တွေ့ဆုံရန် ချိန်းဆိုခြင်း\n\nဖုန်းဖြင့် အမျိုးသမီးနှင့် အမျိုးသားတို့ မနက်ဖြန် ရုပ်ရှင်ကြည့်ရန် ချိန်းဆိုမှုကို ဆွေးနွေးနေကြသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_n5_2",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "二人は、明日何時にどこで会いますか。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Karena film mulai pukul 14:00 dan besok hujan, mereka sepakat bertemu pukul 13:30 (午後1時半) di depan toko buku stasiun (pilihan 1).\n\nWaktu: film jam 2, janji temu jam 1:30 siang (午後1時半).\nLokasi diubah ke depan toko buku stasiun karena faktor hujan.\n\nDialogue translation:\nWanita: Halo, Tanaka-san. Film besok, jam berapa kita bertemu?\nPria: Karena film mulai jam 2 siang, bagaimana kalau jam 1:30?\nWanita: Jam 1:30 ya. Di mana kita bertemu? Di gerbang tiket stasiun?\nPria: Karena besok katanya hujan, bagaimana kalau di depan toko buku di dalam stasiun?\nWanita: Ide bagus. Kalau begitu besok jam 1:30 siang di depan toko buku stasiun ya.",
+          "en": "Since the movie starts at 2:00 PM and rain is expected, they agree to meet at 1:30 PM (午後1時半) in front of the station bookstore (Option 1).\n\nTime: movie at 2 PM, meeting at 1:30 PM (午後1時半).\nLocation changed to the bookstore front due to rain.\n\nDialogue translation:\nWoman: Hello, Tanaka-san. What time shall we meet for the movie tomorrow?\nMan: The movie starts at 2:00 PM, so how about 1:30 PM?\nWoman: 1:30 PM, got it. Where should we meet? At the station ticket gate?\nMan: They say it will rain tomorrow, so how about in front of the bookstore inside the station?\nWoman: Sounds good. Let's meet tomorrow at 1:30 PM in front of the station bookstore then.",
+          "my": "ရုပ်ရှင်မှာ နေ့လယ် ၂ နာရီတွင်စတင်ပြီး မိုးရွာမည်ဖြစ်သဖြင့် ၁ နာရီခွဲ (午後1時半) တွင် ဘူတာစာအုပ်ဆိုင်ရှေ့၌ တွေ့ဆုံရန် သဘောတူခဲ့သည် (ရွေးချယ်မှု ၁)။\n\nအချိန် - ရုပ်ရှင် ၂ နာရီ၊ ချိန်းဆိုချိန် နေ့လယ် ၁ နာရီခွဲ (午後1時半)။\nမိုးရွာမည်ဖြစ်သဖြင့် ဘူတာရုံစာအုပ်ဆိုင်ရှေ့သို့ နေရာပြောင်းလဲခဲ့သည်။\n\nDialogue translation:\nအမျိုးသမီး- ဟဲလို၊ တာနာကာစံ။ မနက်ဖြန် ရုပ်ရှင်ကြည့်ဖို့ ဘယ်အချိန် တွေ့ကြမလဲ။\nအမျိုးသား- ရုပ်ရှင်က နေ့လယ် ၂ နာရီမှာ စမှာမို့ ၁ နာရီခွဲ ဘယ်လိုလဲခင်ဗျာ။\nအမျိုးသမီး- ၁ နာရီခွဲနော်။ ဘယ်မှာတွေ့ကြမလဲ။ ဘူတာလက်မှတ်ဖြတ်ပေါက်မှာလား။\nအမျိုးသား- မနက်ဖြန် မိုးရွာမယ်လို့ ပြောထားလို့ ဘူတာရုံထဲက စာအုပ်ဆိုင်ရှေ့မှာ တွေ့ရင် ဘယ်လိုလဲခင်ဗျာ။\nအမျိုးသမီး- ကောင်းသားပဲ။ ဒါဆို မနက်ဖြန် နေ့လယ် ၁ နာရီခွဲ ဘူတာရုံစာအုပ်ဆိုင်ရှေ့မှာ တွေ့ကြမယ်နော်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "午後1時半に、駅の本屋さんの前。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "午後2時に、駅の改札口。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "午後1時半に、駅の改札口。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "午後2時に、映画館の前。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

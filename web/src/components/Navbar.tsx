@@ -11,7 +11,6 @@ import { CourseSwitcherModal } from './CourseSwitcherModal';
 import { CourseGlyph } from './CourseGlyph';
 import { useCourseStore } from '@/stores/courseStore';
 import { progressApi } from '@/services/api';
-import { getUserKey, computeTrackLocalStreak } from '@/utils/userProgressHelper';
 import { formatCourseLevel } from '@/utils/courseLevel';
 
 const JLPT_LEVEL_OPTIONS: { level: JLPTLevel; label: Record<Language, string> }[] = [
@@ -47,24 +46,28 @@ export const Navbar: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [levelMenuOpen, setLevelMenuOpen] = useState(false);
   const [levelToast, setLevelToast] = useState<string | null>(null);
-  const userKey = getUserKey(user);
-  const [streak, setStreak] = useState<number>(() => computeTrackLocalStreak(userKey, activeTrack, user?.streak));
+  const [streak, setStreak] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
+    setStreak(0);
     async function loadRealStreak() {
       try {
         const res = await progressApi.getOverallStats(activeTrack);
-        setStreak(computeTrackLocalStreak(userKey, activeTrack, res?.data?.current_streak));
+        if (!cancelled) setStreak(res?.data?.current_streak ?? 0);
       } catch {
-        setStreak(computeTrackLocalStreak(userKey, activeTrack));
+        if (!cancelled) setStreak(0);
       }
     }
     loadRealStreak();
 
     const handleProgressUpdate = () => void loadRealStreak();
     window.addEventListener('kanarau_progress_updated', handleProgressUpdate);
-    return () => window.removeEventListener('kanarau_progress_updated', handleProgressUpdate);
-  }, [user, userKey, activeTrack]);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('kanarau_progress_updated', handleProgressUpdate);
+    };
+  }, [user?.id, activeTrack]);
 
   const handleSelectLevel = (lvl: JLPTLevel) => {
     setLevel(lvl);

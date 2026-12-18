@@ -1,0 +1,113 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n3-choukai-point",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N3",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N3: ポイント理解 (Alasan Utama Pembicara)",
+      "en": "N3: Point Understanding (Speaker Main Reason)",
+      "my": "N3: ポイント理解 (ပြောသူ၏ အဓိက အကြောင်းရင်း)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_n3_2",
+          "locale": "ja",
+          "script": "店員：いらっしゃいませ。京都までの新幹線ですね。\n男：はい。せっかくの家族旅行なので、グリーン車にしようか迷っているんですが、普通車とどれくらい違いますか。\n店員：グリーン車は座席が広くて静かですが、お一人様あたり3,000円ほど高くなります。ただ、こちらの普通車の指定席でも、最前列なら足元が十分広くて荷物もゆったり置けますよ。\n男：あ、最前列が空いているんですか。それなら家族4人分だと1万円以上浮きますし、足元が広ければ十分満足です。普通車の指定席にしてください。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_n3_2",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Point Rikai N3: Memilih Tiket Kereta Liburan\n\nDi agen perjalanan, seorang pria memilih jenis kursi Shinkansen untuk liburan keluarga.",
+          "en": "Point Rikai N3: Selecting Vacation Shinkansen Ticket\n\nAt a travel agency, a man chooses the Shinkansen seat category for a family trip.",
+          "my": "Point Rikai N3 - ခရီးသွား ရှင်ကန်းဆန် ရထားလက်မှတ် ရွေးချယ်ခြင်း\n\nခရီးသွားအေဂျင်စီတွင် အမျိုးသားတစ်ဦး မိသားစုခရီးစဉ်အတွက် ရှင်ကန်းဆန်ထိုင်ခုံအမျိုးအစားကို ရွေးချယ်နေသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_n3_2",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "男の人は、どうして最終的にグリーン車ではなく普通車の指定席を選びましたか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Pria memilih kursi reserved biasa baris depan karena ruang kaki luas dan menghemat lebih dari 10.000 yen untuk 4 anggota keluarga (pilihan 2).\n\nKenyamanan vs hemat biaya: baris depan kursi biasa sudah sangat lega dan jauh lebih hemat.\nOpsi kelas eksekutif Green Car dibatalkan karena harganya lebih tinggi.\n\nDialogue translation:\nPetugas: Selamat datang. Tiket Shinkansen ke Kyoto ya.\nPria (Pelanggan): Ya. Karena ini liburan keluarga, saya bingung apakah mau naik Green Car (kelas eksekutif), perbedaannya seberapa ya?\nPetugas: Green Car kursinya lebih luas dan tenang, tapi per orang sekitar 3.000 yen lebih mahal. Namun, untuk kursi reguler reserved (shiteiseki) ini, baris paling depan ruang kakinya cukup luas dan bagasi bisa ditaruh dengan leluasa.\nPria: Wah, baris paling depan masih kosong ya. Kalau begitu untuk 4 orang kami bisa hemat lebih dari 10.000 yen, dan ruang kaki luas sudah cukup puas. Tolong tiket kursi reserved biasa saja.",
+          "en": "The man chooses regular front-row reserved seats because they offer ample legroom and save over 10,000 yen for 4 family members (Option 2).\n\nComfort vs budget: front-row standard seats are spacious and cost-effective.\nGreen Car executive class is declined due to extra cost.\n\nDialogue translation:\nClerk: Welcome. Shinkansen tickets to Kyoto, correct?\nMan (Customer): Yes. Since this is a family vacation, I'm debating whether to book the Green Car (executive class). How much difference is there?\nClerk: Green Car seats are wider and quieter, but cost roughly 3,000 yen more per passenger. However, in standard reserved cars, the front-row seats offer plenty of legroom and ample space for luggage.\nMan: Oh, the front row is still available? If so, for a family of four we save over 10,000 yen, and generous legroom is plenty satisfying for us. Please give us the standard reserved seats.",
+          "my": "အမျိုးသားသည် ရှေ့ဆုံးတန်းရိုးရိုးသီးသန့်ခုံတွင် ခြေထောက်ချရန် နေရာကျယ်ဝန်းပြီး မိသားစု ၄ ဦးအတွက် ငွေ ၁ သောင်းကျော် သက်သာသောကြောင့် ရွေးချယ်ခဲ့သည် (ရွေးချယ်မှု ၂)။\n\nသက်တောင့်သက်သာရှိမှုနှင့် ကုန်ကျစရိတ် - ရှေ့ဆုံးတန်းရိုးရိုးခုံသည် နေရာကျယ်ပြီး ကုန်ကျစရိတ်သက်သာသည်။\nGreen Car အထူးတန်းကို ကုန်ကျစရိတ်များသဖြင့် ပယ်ဖျက်ခဲ့သည်။\n\nDialogue translation:\nဝန်ထမ်း- မင်္ဂလာပါရှင်။ ကျိုတိုအထိ ရှင်းကန်းဆန်း ရထားလက်မှတ်နော်။\nအမျိုးသား (ဖောက်သည်)- ဟုတ်ကဲ့။ မိသားစုခရီးစဉ်မို့ Green Car အထူးတန်း ဝယ်ရမလား စဉ်းစားနေလို့ပါ။ သာမန်ရထားတွဲနဲ့ ဘယ်လောက် ကွာခြားသလဲခင်ဗျာ။\nဝန်ထမ်း- Green Car က ထိုင်ခုံကျယ်ပြီး တိတ်ဆိတ်ပေမယ့် တစ်ဦးကို ယန်း ၃,၀၀၀ ဝန်းကျင် ပိုဈေးကြီးပါတယ်။ ဒါပေမဲ့ ရိုးရိုးသီးသန့်ထိုင်ခုံတွဲမှာလည်း ရှေ့ဆုံးတန်းဆိုရင် ခြေထောက်ချဖို့ နေရာကျယ်ဝန်းပြီး ခရီးဆောင်အိတ်ကိုလည်း သက်တောင့်သက်သာ ထားနိုင်ပါတယ်ရှင်။\nအမျိုးသား- ဟာ၊ ရှေ့ဆုံးတန်းက အလွတ်ရှိနေတာလားခင်ဗျာ။ ဒါဆို မိသားစု ၄ ယောက်အတွက် ယန်း ၁ သောင်းကျော် သက်သာပြီး ခြေထောက်ဆန့်ဖို့ နေရာကျယ်ရင်ပဲ လုံလောက်ပါပြီ။ ရိုးရိုးသီးသန့်ခုံပဲ ပေးပါခင်ဗျာ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "グリーン車が満席で予約できなかったから。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "普通車の最前列なら足元が広く、料金も節約できるから。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "旅行の出発時間が予定より早まったから。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "家族が静かな車両を嫌がったから。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

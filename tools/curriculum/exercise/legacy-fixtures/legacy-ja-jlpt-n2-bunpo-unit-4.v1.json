@@ -1,0 +1,333 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-bunpo-unit-4",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 4: Batasan, Kondisi & Nuansa Perasaan",
+      "en": "Unit 4: Limits, Conditions & Emotional Nuances",
+      "my": "ယူနစ် ၄ - ကန့်သတ်ချက်များ၊ အခြေအနေနှင့် စိတ်ခံစားမှု သဘောသဘာဝ"
+    },
+    "instructions": {
+      "id": "Pola yang menguji nuansa kondisi khusus, kecenderungan rasa, dan ketuntasan suatu aksi.\n\nPatterns: 〜に限って · 〜さえ〜ば · 〜げ · 〜気味 · 〜抜く · 〜切る",
+      "en": "Patterns testing special condition nuances, feelings/inclinations, and action completion.\n\nPatterns: 〜に限って · 〜さえ〜ば · 〜げ · 〜気味 · 〜抜く · 〜切る",
+      "my": "ထူးခြားသော အခြေအနေ၊ စိတ်ခံစားမှု အလားအလာနှင့် လုပ်ဆောင်ချက် ပြီးမြောက်မှုကို စစ်ဆေးသော ပုံစံများ။\n\nPatterns: 〜に限って · 〜さえ〜ば · 〜げ · 〜気味 · 〜抜く · 〜切る"
+    },
+    "timeLimitSeconds": 360,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "傘を持っていない日____、決まって土砂降りの雨が降る。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜に限って\n\nMengungkapkan kejengkelan karena kebetulan yang sial justru terjadi tepat pada saat kondisi sedang tidak siap.\n\nConnection: Kata Benda + に限って\n\nDistractor notes: Sering dipasangkan dengan kata 「よりによって」 atau 「決まって」.\n\nComplete sentence: 傘を持っていない日に限って、決まって土砂降りの雨が降る。\n\nTranslation: Justru pada hari saya tidak membawa payung, selalu saja turun hujan lebat.",
+          "en": "Pattern 〜に限って\n\nExpresses annoyance when an unlucky coincidence happens specifically at the most inconvenient moment.\n\nConnection: Noun + に限って\n\nDistractor notes: Frequently paired with expressions like 「よりによって」(of all things) or 「決まって」(invariably).\n\nComplete sentence: 傘を持っていない日に限って、決まって土砂降りの雨が降る。\n\nTranslation: On the very days when I don't carry an umbrella, it invariably pours heavily.",
+          "my": "〜に限って ပုံစံ\n\nမပြင်ဆင်ထားသည့် အချိန်မှရွေးပြီး ကံဆိုးစွာ တိုက်ဆိုင်မှုဖြစ်ပေါ်လာသည့်အပေါ် စိတ်ပျက်မကျေနပ်မှုကို ဖော်ပြသည်။\n\nConnection: နာမ် + に限って\n\nDistractor notes: 「よりによって」(ဒီအချိန်မှရွေးပြီး) သို့မဟုတ် 「決まって」(ပုံမှန်အတိုင်း) ကဲ့သို့သော စကားများနှင့် တွဲသုံးလေ့ရှိသည်။\n\nComplete sentence: 傘を持っていない日に限って、決まって土砂降りの雨が降る。\n\nTranslation: ထီးမပါလာသည့် နေ့မှရွေးပြီး မိုးသည်းထန်စွာ အမြဲရွာတတ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "に限って"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "に際して"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "にほかならず"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "を契機に"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "健康で____、どんな困難でも必ず乗り越えられると信じている。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜さえ〜ば\n\nMenegaskan bahwa hanya dengan satu syarat minimal itu saja terpenuhi, kondisi lain sudah tidak menjadi masalah.\n\nConnection: Kata Benda + さえ + Bentuk Pengandaian (ば / なら)\n\nDistractor notes: Pola wajib: partikel 「さえ」 di depan, akhiran pengandaian 「ば/なら」 di belakang.\n\nComplete sentence: 健康でありさえすれば、どんな困難でも必ず乗り越えられると信じている。\n\nTranslation: Asalkan memiliki kesehatan, saya yakin kesulitan apa pun pasti bisa dilalui.",
+          "en": "Pattern 〜さえ〜ば\n\nEmphasizes that if this single prerequisite is met, everything else will be fine or manageable.\n\nConnection: Noun + さえ + Conditional form (ば / なら)\n\nDistractor notes: Mandatory structure: particle 「さえ」 in front, conditional ending 「ば/なら」 at the back.\n\nComplete sentence: 健康でありさえすれば、どんな困難でも必ず乗り越えられると信じている。\n\nTranslation: As long as one has good health, I believe any hardship can certainly be overcome.",
+          "my": "〜さえ〜ば ပုံစံ\n\nအဓိက အခြေခံလိုအပ်ချက်တစ်ခုသာ ပြည့်စုံပါက ကျန်ရှိသော အရာအားလုံး အဆင်ပြေသွားမည်ဖြစ်ကြောင်း အလေးပေးဖော်ပြသည်။\n\nConnection: နာမ် + さえ + အခြေအနေပြပုံစံ (ば / なら)\n\nDistractor notes: မဖြစ်မနေ သဒ္ဒါပုံစံ- ရှေ့တွင် 「さえ」 နှင့် နောက်တွင် 「ば/なら」 တို့ အစုံလိုက် လိုက်ရပါမည်။\n\nComplete sentence: 健康でありさえすれば、どんな困難でも必ず乗り越えられると信じている。\n\nTranslation: ကျန်းမာရေးသာ ကောင်းမွန်နေပါက မည်သို့သော အခက်အခဲကိုမဆို ကျော်လွှားနိုင်မည်ဟု ယုံကြည်ပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "ありさえすれば"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "あるどころか"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "ある一方なら"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "ある反面なら"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "最近仕事のプレッシャーで睡眠不足____なので、今週末はゆっくり休みたい。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜気味\n\nMerasa ada sedikit gejala atau kecenderungan negatif fisik/mental (風邪気味 = agak masuk angin, 疲れ気味 = agak letih).\n\nConnection: Kata Benda / Kata Kerja bentuk Masu (tanpa ます) + 気味（ぎみ）\n\nDistractor notes: Beda dengan 「〜っぽい」 yang sifatnya kasual, 「〜気味」 spesifik pada gejala kondisi tubuh/mental.\n\nComplete sentence: 最近仕事のプレッシャーで睡眠不足気味なので、今週末はゆっくり休みたい。\n\nTranslation: Akhir-akhir ini karena tekanan pekerjaan saya agak kurang tidur, jadi akhir pekan ini ingin istirahat total.",
+          "en": "Pattern 〜気味\n\nFeeling a slight physical or mental tendency or symptom of a negative state (e.g. slight cold, slight fatigue).\n\nConnection: Noun / Verb Masu-stem (without ます) + 気味（ぎみ）\n\nDistractor notes: Unlike the casual and personality-focused 「〜っぽい」, 「〜気味」 is specific to internal physical/mental states.\n\nComplete sentence: 最近仕事のプレッシャーで睡眠不足気味なので、今週末はゆっくり休みたい。\n\nTranslation: Lately I've been slightly sleep-deprived due to work pressure, so I want to rest thoroughly this weekend.",
+          "my": "〜気味 ပုံစံ\n\nကာယ သို့မဟုတ် စိတ်ပိုင်းဆိုင်ရာ အခြေအနေ မကောင်းသော အရိပ်အယောင် အနည်းငယ် ခံစားရသည့်အခါ (ဥပမာ- အအေးမိချင်သလို၊ မောပန်းချင်သလို) သုံးသည်။\n\nConnection: နာမ် / ကြိယာ Masu-stem (ます မပါ) + 気味（ぎみ）\n\nDistractor notes: အပြုအမူနှင့် သွင်ပြင်အတွက်သုံးသော 「〜っぽい」 နှင့်မတူဘဲ 「〜気味」 သည် ခန္ဓာကိုယ်နှင့် စိတ်၏ လက္ခဏာများအတွက်သာ သီးသန့်သုံးသည်။\n\nComplete sentence: 最近仕事のプレッシャーで睡眠不足気味なので、今週末はゆっくり休みたい。\n\nTranslation: မကြာသေးမီက အလုပ်ဖိစီးမှုကြောင့် အိပ်ရေးပျက်ချင်သလို ဖြစ်နေသဖြင့် ယခုသီတင်းပတ်ကုန်တွင် အေးအေးဆေးဆေး အနားယူချင်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "気味"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "げ"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "抜き"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "切り"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "どんなに苦しくても、自分で決めた道なら最後までやり____覚悟がある。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜抜く\n\nMelakukan aksi dengan mengerahkan seluruh daya upaya menembus kesulitan hingga tuntas ke garis akhir.\n\nConnection: Kata Kerja bentuk Masu (tanpa ます) + 抜く（ぬく）\n\nDistractor notes: Beda dengan 「やり切る」(menghabiskan kapasitas), 「やり抜く」 menekankan perjuangan menahan penderitaan.\n\nComplete sentence: どんなに苦しくても、自分で決めた道なら最後までやり抜く覚悟がある。\n\nTranslation: Bagaimanapun sulitnya, jika itu jalan yang kupilih sendiri, aku bertekad menyelesaikannya sampai tuntas hingga akhir.",
+          "en": "Pattern 〜抜く\n\nCarrying out an arduous action through all difficulties until the very finish line.\n\nConnection: Verb Masu-stem (without ます) + 抜く（ぬく）\n\nDistractor notes: Unlike 「やり切る」(finishing all capacity), 「やり抜く」 emphasizes enduring struggle and perseverance.\n\nComplete sentence: どんなに苦しくても、自分で決めた道なら最後までやり抜く覚悟がある。\n\nTranslation: No matter how painful it may be, if it is the path I chose myself, I am resolved to see it through to the bitter end.",
+          "my": "〜抜く ပုံစံ\n\nအခက်အခဲ ဒုက္ခအားလုံးကို ကြံ့ကြံ့ခံရင်း အစွမ်းကုန် ကြိုးစားကာ နောက်ဆုံးပန်းတိုင်အထိ ပြီးဆုံးအောင် ဆောင်ရွက်သည့်အခါ သုံးသည်။\n\nConnection: ကြိယာ Masu-stem (ます မပါ) + 抜く（ぬく）\n\nDistractor notes: စွမ်းဆောင်ရည် အကုန်ထုတ်သုံးသော 「やり切る」 နှင့်မတူဘဲ 「やり抜く」 သည် အခက်အခဲကို ကြိုးစားသည်းခံ ကျော်လွှားမှုကို အလေးပေးသည်။\n\nComplete sentence: どんなに苦しくても、自分で決めた道なら最後までやり抜く覚悟がある。\n\nTranslation: မည်မျှပင် ခက်ခဲပါစေ၊ မိမိကိုယ်တိုင် ရွေးချယ်ခဲ့သော လမ်းဖြစ်ပါက အဆုံးတိုင် အောင်မြင်အောင် ပြီးဆုံးစေရန် သန္နိဋ္ဌာန်ချထားသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "抜く"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "切る"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "得る"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "かねる"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "彼女は悲し____表情を一瞬浮かべたが、すぐに笑顔を作って立ち去った。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜げ\n\nBahasa tulis/estetik untuk menggambarkan suasana hati orang lain yang terpancar dari gestur atau raut muka.\n\nConnection: Kata Sifat-i (tanpa い) / Kata Sifat-na + げ（な / に）\n\nDistractor notes: Bentuk modifikasi ke kata benda adalah 「〜げな表情」.\n\nComplete sentence: 彼女は悲しげな表情を一瞬浮かべたが、すぐに笑顔を作って立ち去った。\n\nTranslation: Dia sempat menampakkan ekspresi wajah yang tampak sedih sejenak, namun segera tersenyum dan beranjak pergi.",
+          "en": "Pattern 〜げ\n\nA literary expression depicting another person's inner emotional appearance through their facial expressions or demeanor.\n\nConnection: い-Adj (without い) / な-Adj + げ（な / に）\n\nDistractor notes: Noun-modifying form is 「〜げな + Noun」, such as 「〜げな表情」.\n\nComplete sentence: 彼女は悲しげな表情を一瞬浮かべたが、すぐに笑顔を作って立ち去った。\n\nTranslation: She briefly showed a sorrowful expression, but immediately put on a smile and walked away.",
+          "my": "〜げ ပုံစံ\n\nအခြားသူ၏ စိတ်ခံစားချက်ကို သူ၏ အမူအရာ သို့မဟုတ် မျက်နှာရိပ်မှတစ်ဆင့် ခန့်မှန်းဖော်ပြသော စာပေအသုံးအနှုန်း ဖြစ်သည်။\n\nConnection: い-နာမဝိသေသန (い မပါ) / な-နာမဝိသေသန + げ（な / に）\n\nDistractor notes: နာမ်ကို အထူးပြုလိုပါက 「〜げな表情」(ဝမ်းနည်းရိပ်သန်းသော အမူအရာ) ဟု သုံးရသည်။\n\nComplete sentence: 彼女は悲しげな表情を一瞬浮かべたが、すぐに笑顔を作って立ち去った。\n\nTranslation: သူမသည် ဝမ်းနည်းရိပ်သန်းသော မျက်နှာအမူအရာကို ခဏတာ ပြသခဲ့သော်လည်း ချက်ချင်းပင် အပြုံးမျက်နှာပြုကာ ထွက်ခွာသွားခဲ့သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "げな"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "気味な"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "っぽい"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "がちな"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "フルマラソンを完走した後は、体力を使い____一歩も動けなかった。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜切る\n\nMelakukan sesuatu sampai 100% batas maksimalnya tanpa ada sisa (使い切る = habis total, 疲れ切る = sangat amat letih).\n\nConnection: Kata Kerja bentuk Masu (tanpa ます) + 切る\n\nDistractor notes: Biasa digunakan untuk energi, uang, atau rasa lelah total.\n\nComplete sentence: フルマラソンを完走した後は、体力を使い切って一歩も動けなかった。\n\nTranslation: Setelah menuntaskan lari maraton penuh, energiku benar-benar habis terkuras tuntas hingga tak sanggup melangkah selangkah pun.",
+          "en": "Pattern 〜切る\n\nDoing something completely to its 100% absolute limit with nothing remaining (e.g. use up completely, thoroughly exhausted).\n\nConnection: Verb Masu-stem (without ます) + 切る\n\nDistractor notes: Commonly used for physical stamina, monetary funds, or utter exhaustion.\n\nComplete sentence: フルマラソンを完走した後は、体力を使い切って一歩も動けなかった。\n\nTranslation: After finishing the full marathon, I had completely exhausted all my physical strength and could not take another step.",
+          "my": "〜切る ပုံစံ\n\nအရာတစ်ခုခုကို အကြွင်းမဲ့ (၁၀၀%) ကုန်ဆုံးအောင် လုပ်ဆောင်ခြင်း သို့မဟုတ် အကန့်အသတ်မရှိ ပြည့်ဝသွားခြင်းကို ဖော်ပြသည်။\n\nConnection: ကြိယာ Masu-stem (ます မပါ) + 切る\n\nDistractor notes: ခွန်အား၊ ငွေကြေး သို့မဟုတ် ပင်ပန်းနွမ်းနယ်မှု လုံးဝကုန်ခမ်းခြင်းများတွင် အဓိက သုံးသည်။\n\nComplete sentence: フルマラソンを完走した後は、体力を使い切って一歩も動けなかった。\n\nTranslation: မာရသွန်ပြိုင်ပွဲ အပြည့်အဝ ပြီးဆုံးပြီးနောက် ခွန်အားများ လုံးဝကုန်ခမ်းသွားသဖြင့် ခြေတစ်လှမ်းမျှပင် မလှမ်းနိုင်တော့ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "果たして"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "切って"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "抜いて"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "かねて"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

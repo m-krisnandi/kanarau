@@ -12,7 +12,10 @@ import java.util.List;
 @Repository
 public interface CourseItemRepository extends JpaRepository<CourseItem, Long> {
     List<CourseItem> findByDeckIdOrderBySortOrderAsc(Long deckId);
+    List<CourseItem> findByDeckIdAndActiveTrueOrderBySortOrderAsc(Long deckId);
+    long countByDeckIdAndActiveTrue(Long deckId);
     List<CourseItem> findByTrackCodeAndLevelCodeOrderBySortOrderAsc(String trackCode, String levelCode);
+    List<CourseItem> findByTrackCodeAndLevelCodeAndActiveTrueOrderBySortOrderAsc(String trackCode, String levelCode);
 
     /** Case-insensitive search over the target text, romanization and every localized meaning of one track. */
     @Query("""

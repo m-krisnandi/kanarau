@@ -5,14 +5,7 @@ import { progressApi, courseApi } from '@/services/api';
 import type { OverallStats, MonthlyCalendar } from '@/types';
 import { StudyCalendar } from '@/components/StudyCalendar';
 import { useTranslation } from '@/stores/languageStore';
-import { useAuthStore } from '@/stores/authStore';
 import { useCourseStore } from '@/stores/courseStore';
-import {
-  getUserKey,
-  mergeTrackDeckProgress,
-  mergeTrackOverallStats,
-  mergeTrackCalendarDays,
-} from '@/utils/userProgressHelper';
 import { formatCourseLevel } from '@/utils/courseLevel';
 
 const TRACK_NAMES: Record<string, Record<string, string>> = {
@@ -26,8 +19,8 @@ const COPY = {
     title: 'Progres Belajar',
     streak: 'Hari beruntun',
     time: 'Waktu belajar',
-    cards: 'Kartu dipelajari',
-    completion: 'Level selesai',
+    cards: 'Butir pernah dilatih',
+    completion: 'Cakupan latihan',
     decks: 'Materi di level ini',
     empty: 'Belum ada materi untuk level ini.',
     items: (n: number) => `${n} kata/frasa`,
@@ -36,8 +29,8 @@ const COPY = {
     title: 'Learning Progress',
     streak: 'Day streak',
     time: 'Study time',
-    cards: 'Cards learned',
-    completion: 'Level complete',
+    cards: 'Items practiced',
+    completion: 'Practice coverage',
     decks: 'Decks in this level',
     empty: 'No material for this level yet.',
     items: (n: number) => `${n} words/phrases`,
@@ -58,10 +51,8 @@ const COPY = {
 export const CourseProgressView: React.FC = () => {
   const navigate = useNavigate();
   const { language } = useTranslation();
-  const user = useAuthStore((state) => state.user);
   const { activeTrack, activeLevel } = useCourseStore();
 
-  const userKey = getUserKey(user);
   const copy = COPY[(language as keyof typeof COPY) in COPY ? (language as keyof typeof COPY) : 'en'];
   const trackName = TRACK_NAMES[activeTrack]?.[language] ?? activeTrack;
 
@@ -82,14 +73,10 @@ export const CourseProgressView: React.FC = () => {
       ]);
 
       const rawStats = statsRes.status === 'fulfilled' ? statsRes.value?.data ?? null : null;
-      setStats(mergeTrackOverallStats(rawStats, userKey, activeTrack));
+      setStats(rawStats);
 
       const calData = calRes.status === 'fulfilled' ? calRes.value?.data : null;
-      setCalendar(
-        calData
-          ? { ...calData, days: mergeTrackCalendarDays(calData.days || [], userKey, activeTrack) }
-          : null
-      );
+      setCalendar(calData);
 
       const rawDecks = (decksRes.status === 'fulfilled' ? decksRes.value?.data || [] : []).map((cd: any) => ({
         id: cd.id,
@@ -100,7 +87,7 @@ export const CourseProgressView: React.FC = () => {
         total_kotoba: cd.item_count,
         progress_percent: cd.progress_percent || 0,
       }));
-      setDecks(mergeTrackDeckProgress(rawDecks, userKey, activeTrack));
+      setDecks(rawDecks);
       setLoading(false);
     }
     void loadData();
@@ -108,7 +95,7 @@ export const CourseProgressView: React.FC = () => {
     const handleProgressUpdate = () => void loadData();
     window.addEventListener('kanarau_progress_updated', handleProgressUpdate);
     return () => window.removeEventListener('kanarau_progress_updated', handleProgressUpdate);
-  }, [year, month, userKey, activeTrack, activeLevel, language]);
+  }, [year, month, activeTrack, activeLevel, language]);
 
   const totalMinutes = stats?.total_study_time_minutes ?? 0;
   const totalItems = decks.reduce((sum, d) => sum + (d.total_kotoba || 0), 0);
@@ -176,7 +163,7 @@ export const CourseProgressView: React.FC = () => {
                 <li key={d.id}>
                   <button
                     type="button"
-                    onClick={() => navigate(`/study-session/${d.id}?track=${activeTrack}`)}
+                    onClick={() => navigate(`/exercises?deck=${d.id}`)}
                     className="w-full text-left py-3 flex items-center gap-4 hover:bg-[#F5F0E7] dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
                   >
                     <div className="flex-1 min-w-0">

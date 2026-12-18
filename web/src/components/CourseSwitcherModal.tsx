@@ -4,6 +4,7 @@ import { useLanguageStore } from '@/stores/languageStore';
 import type { Language } from '@/locales/translations';
 import { X, ArrowRight } from 'lucide-react';
 import { CourseGlyph } from './CourseGlyph';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 
 interface LanguageOption {
   code: Language;
@@ -305,6 +306,7 @@ export const CourseSwitcherModal: React.FC = () => {
   const [selectedTrack, setSelectedTrack] = useState<TrackCode>(activeTrack);
   const [selectedLevel, setSelectedLevel] = useState<string>(activeLevel);
   const [isApplying, setIsApplying] = useState(false);
+  const dialogRef = useDialogFocus<HTMLDivElement>(isModalOpen, () => setModalOpen(false));
 
   useEffect(() => {
     if (isModalOpen) {
@@ -372,9 +374,11 @@ export const CourseSwitcherModal: React.FC = () => {
       onClick={(e) => e.target === e.currentTarget && setModalOpen(false)}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="course-switcher-title"
+        tabIndex={-1}
         className="relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto bg-paper dark:bg-[#1B1915] rounded-t-3xl sm:rounded-2xl border border-[#E4DBCC] dark:border-[#2D2A23] flex flex-col animate-slide-up"
       >
         <div className="sticky top-0 z-20 flex items-start justify-between gap-3 px-5 pt-5 pb-3 mb-3 bg-paper dark:bg-[#1B1915] border-b border-[#E4DBCC] dark:border-[#2D2A23]">

@@ -1,0 +1,97 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n4-bunpo-unit-star-n4",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N4",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Spesial: Bank Soal Susun Bintang (Mondai 8 N4)",
+      "en": "Special: Star Arrangement Question Bank (Mondai 8 N4)",
+      "my": "အထူး - ကြယ်ပွင့် အစီအစဉ် မေးခွန်းများ (Mondai 8 N4)"
+    },
+    "instructions": {
+      "id": "Latihan menyusun partikel dan konjugasi kata kerja soal bintang Mondai 8 JLPT N4.\n\nPatterns: ★ Susun Kalimat Terpadu N4",
+      "en": "Targeted star questions practicing verb conjugations and particle links for N4.\n\nPatterns: ★ Susun Kalimat Terpadu N4",
+      "my": "ကြိယာပြောင်းလဲမှုများနှင့် ဝိဘတ်ဆက်သွယ်မှုများကို စနစ်တကျ လေ့ကျင့်နိုင်သော N4 ကြယ်ပွင့်မေးခွန်းများ။\n\nPatterns: ★ Susun Kalimat Terpadu N4"
+    },
+    "timeLimitSeconds": 60,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "ORDERING",
+        "prompt": {
+          "target": "毎日____ ____ __★__ ____ ようにしています。"
+        },
+        "answerKey": {
+          "correct": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "starPosition": 2
+        },
+        "explanation": {
+          "id": "★ Soal Bintang N4 (Pola 〜ようにする / 〜てから)\n\nPola 「〜ようにしている」 menunjukkan usaha konsisten untuk membiasakan rutinitas positif.\n\nConnection: [毎日寝る前に] -> [本を] -> [30分] -> [読む] + ようにしています\n\nDistractor notes: Bintang ★ berada di urutan ke-3 yaitu keterangan durasi 「30分」.\n\nComplete sentence: 毎日寝る前に本を30分読むようにしています。\n\nTranslation: Setiap hari sebelum tidur saya membiasakan diri membaca buku selama 30 menit.",
+          "en": "★ Star Question N4 (Pattern 〜ようにする / 〜てから)\n\nThe pattern 「〜ようにしている」 indicates consistent effort to maintain a good habit.\n\nConnection: [毎日寝る前に] -> [本を] -> [30分] -> [読む] + ようにしています\n\nDistractor notes: The star ★ is in slot 3: the duration 「30分」.\n\nComplete sentence: 毎日寝る前に本を30分読むようにしています。\n\nTranslation: Every day before going to bed, I make an effort to read a book for 30 minutes.",
+          "my": "★ N4 ကြယ်ပွင့် မေးခွန်း (〜ようにする / 〜てから ပုံစံ)\n\n「〜ようにしている」 သည် အလေ့အကျင့်ကောင်းတစ်ခုကို စွဲမြဲစွာ မွေးမြူကြိုးပမ်းနေခြင်းကို ဖော်ပြသည်။\n\nConnection: [毎日寝る前に] -> [本を] -> [30分] -> [読む] + ようにしています\n\nDistractor notes: ကြယ်ပွင့် ★ နေရာသည် အမှတ်စဉ် ၃ ဖြစ်သော ကြာချိန် 「30分」 ဖြစ်သည်။\n\nComplete sentence: 毎日寝る前に本を30分読むようにしています。\n\nTranslation: နေ့စဉ် အိပ်ရာမဝင်မီ စာအုပ်ကို မိနစ် ၃၀ ဖတ်ရန် အလေ့အကျင့် ပြုလုပ်ထားပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "寝る前に"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "本を"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "30分"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "読む"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

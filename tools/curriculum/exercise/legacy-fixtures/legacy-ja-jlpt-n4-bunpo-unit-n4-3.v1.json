@@ -1,0 +1,93 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n4-bunpo-unit-n4-3",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N4",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 3: Kalimat Pasif, Kausatif & Berbalas Budi",
+      "en": "Unit 3: Passive, Causative & Favor Exchanges",
+      "my": "ယူနစ် ၃ - Passive၊ Causative နှင့် အပြန်အလှန်ကူညီမှု"
+    },
+    "instructions": {
+      "id": "Struktur gramatikal relasi sosial: bentuk pasif (ukemi), kausatif (shieki), dan penerimaan bantuan.\n\nPatterns: 〜られる (Pasif) · 〜させる (Kausatif) · 〜てもらう · 〜てくれる",
+      "en": "Social interaction grammar: passive forms, causative constructions, and giving/receiving favors.\n\nPatterns: 〜られる (Pasif) · 〜させる (Kausatif) · 〜てもらう · 〜てくれる",
+      "my": "လူမှုဆက်ဆံရေး သဒ္ဒါတည်ဆောက်ပုံ - ခံရသူပြ (ukemi)၊ စေခိုင်းပြ (shieki) နှင့် အကူအညီပေးကမ်းမှုများ။\n\nPatterns: 〜られる (Pasif) · 〜させる (Kausatif) · 〜てもらう · 〜てくれる"
+    },
+    "timeLimitSeconds": 60,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "電車の中で、知らない人に足を____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜られる (Pasif)\n\nBentuk pasif penderitaan (Meiwaku no Ukemi) saat pembicara dirugikan oleh aksi orang lain.\n\nConnection: Kata Kerja Golongan 1: ganti vokal u -> a + れる (踏む -> 踏まれる)\n\nDistractor notes: 「踏みました」 artinya saya yang menginjak (salah subjek).\n\nComplete sentence: 電車の中で、知らない人に足を踏まれました。\n\nTranslation: Di dalam kereta, kaki saya terinjak oleh orang tak dikenal (saya merasa terganggu).",
+          "en": "Pattern 〜られる (Passive)\n\nAdversity passive (Meiwaku no Ukemi) used when the speaker suffers distress from someone else's action.\n\nConnection: Group 1 Verb: change vowel u -> a + れる (踏む -> 踏まれる)\n\nDistractor notes: 「踏みました」 means I stepped on someone (incorrect agent).\n\nComplete sentence: 電車の中で、知らない人に足を踏まれました。\n\nTranslation: On the train, my foot was stepped on by a stranger (causing distress/inconvenience).",
+          "my": "〜られる ပုံစံ (ခံပြကြိယာ)\n\nအခြားသူ၏ လုပ်ရပ်ကြောင့် မိမိတွင် စိတ်အနှောင့်အယှက် သို့မဟုတ် ထိခိုက်နစ်နာမှု ဖြစ်ရသည့် ခံပြပုံစံ (Meiwaku no Ukemi) ဖြစ်သည်။\n\nConnection: အုပ်စု ၁ ကြိယာ- u သရကို a သရသို့ ပြောင်း + れる (踏む -> 踏まれる)\n\nDistractor notes: 「踏みました」 သည် မိမိက နင်းခြင်းဖြစ်သဖြင့် ကတ္တားမှားယွင်းသွားမည်။\n\nComplete sentence: 電車の中で、知らない人に足を踏まれました。\n\nTranslation: ရထားပေါ်တွင် မသိသောသူတစ်ဦးက ကျွန်ုပ်၏ခြေထောက်ကို တက်နင်းသွားခဲ့သည် (စိတ်အနှောင့်အယှက် ဖြစ်ခဲ့ရသည်)။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "踏まれました"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "踏みました"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "踏ませました"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "踏んでくれました"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

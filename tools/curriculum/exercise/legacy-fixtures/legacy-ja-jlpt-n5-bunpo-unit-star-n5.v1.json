@@ -1,0 +1,97 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n5-bunpo-unit-star-n5",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N5",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Spesial: Bank Soal Susun Bintang (Mondai 8 N5)",
+      "en": "Special: Star Arrangement Question Bank (Mondai 8 N5)",
+      "my": "အထူး - ကြယ်ပွင့် အစီအစဉ် မေးခွန်းများ (Mondai 8 N5)"
+    },
+    "instructions": {
+      "id": "Kunci latihan soal bintang Mondai 8 JLPT N5 untuk pemula agar lancar menyusun urutan kata.\n\nPatterns: ★ Susun Kalimat Terpadu N5",
+      "en": "Targeted star questions for beginners to master particle ordering and word structure.\n\nPatterns: ★ Susun Kalimat Terpadu N5",
+      "my": "ဝိဘတ်နှင့် ဝါကျတည်ဆောက်ပုံ အစီအစဉ်မှန်ကန်စေရန် အစပြုသူများအတွက် ကြယ်ပွင့်မေးခွန်း လေ့ကျင့်ခန်းများ။\n\nPatterns: ★ Susun Kalimat Terpadu N5"
+    },
+    "timeLimitSeconds": 60,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "ORDERING",
+        "prompt": {
+          "target": "昨日____ ____ __★__ ____ 買いました。"
+        },
+        "answerKey": {
+          "correct": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "starPosition": 2
+        },
+        "explanation": {
+          "id": "★ Soal Bintang N5 (Susunan Kalimat Dasar)\n\nWaktu (昨日) + Tempat aksi (で) + Objek (日本語の辞書を) + Predikat (買いました).\n\nConnection: [昨日] -> [駅前の本屋で] -> [日本語の] -> [辞書を] + 買いました\n\nDistractor notes: Bintang ★ jatuh pada slot ke-3 yaitu 「日本語の」.\n\nComplete sentence: 昨日駅前の本屋で日本語の辞書を買いました。\n\nTranslation: Kemarin di toko buku depan stasiun saya membeli kamus bahasa Jepang.",
+          "en": "★ Star Question N5 (Basic Sentence Order)\n\nTime (昨日) + Location of action (で) + Direct object (日本語の辞書を) + Verb (買いました).\n\nConnection: [昨日] -> [駅前の本屋で] -> [日本語の] -> [辞書を] + 買いました\n\nDistractor notes: The star ★ is in slot 3: 「日本語の」.\n\nComplete sentence: 昨日駅前の本屋で日本語の辞書を買いました。\n\nTranslation: Yesterday at the bookstore in front of the station, I bought a Japanese dictionary.",
+          "my": "★ N5 ကြယ်ပွင့် မေးခွန်း (အခြေခံဝါကျ အစီအစဉ်)\n\nအချိန် (昨日) + ပြုလုပ်ရာနေရာ (で) + ကံပုဒ် (日本語の辞書を) + ကြိယာ (買いました)။\n\nConnection: [昨日] -> [駅前の本屋で] -> [日本語の] -> [辞書を] + 買いました\n\nDistractor notes: ကြယ်ပွင့် ★ နေရာသည် အမှတ်စဉ် ၃ ဖြစ်သော 「日本語の」 ဖြစ်သည်။\n\nComplete sentence: 昨日駅前の本屋で日本語の辞書を買いました。\n\nTranslation: မနေ့က ဘူတာရုံရှေ့ စာအုပ်ဆိုင်တွင် ဂျပန်စာအဘိဓာန်တစ်အုပ်ကို ဝယ်ယူခဲ့ပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "駅前の"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "本屋で"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "日本語の"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "辞書を"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

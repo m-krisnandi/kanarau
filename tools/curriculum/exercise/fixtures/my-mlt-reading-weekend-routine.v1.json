@@ -1,0 +1,99 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "my-mlt-reading-weekend-routine",
+  "trackCode": "MY",
+  "examFamily": "MLT_MB",
+  "levelCode": "FOUNDATION",
+  "skill": "READING",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "target": "ပင်မအဓိပ္ပာယ်ဖတ်ရှုခြင်း (မူကြမ်း)",
+      "id": "Membaca pemahaman dasar (Draft)",
+      "en": "Basic reading comprehension (Draft)"
+    },
+    "instructions": {
+      "target": "စာပိုဒ်ကိုဖတ်ပြီး အဖြေမှန်ကိုရွေးချယ်ပါ။",
+      "id": "Baca paragraf lalu pilih jawaban yang tepat. Ini latihan orisinal, bukan soal resmi MLT.",
+      "en": "Read the paragraph and choose the correct answer. This is original practice, not an official MLT item."
+    },
+    "timeLimitSeconds": 300,
+    "origin": "ORIGINAL",
+    "originalityDeclaration": "Wacana dan pertanyaan disusun khusus untuk Kanarau tanpa menyalin soal MLT atau bank soal berlisensi.",
+    "provenance": {
+      "authorship": "Draf awal berbantuan AI untuk Kanarau; belum direview penutur ahli bahasa Myanmar atau pengajar MLT.",
+      "formatReferences": [
+        "Latihan pemahaman bacaan singkat untuk informasi eksplisit; bukan klaim reproduksi format, panjang, atau tingkat resmi MLT."
+      ],
+      "contentSources": [
+        {
+          "name": "Wacana dan pertanyaan orisinal Kanarau",
+          "type": "ORIGINAL",
+          "license": "Hak publikasi belum dikonfirmasi"
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Seluruh teks Myanmar, terjemahan, tingkat kesulitan, dan kunci wajib diperiksa reviewer ahli sebelum pengajuan publikasi. Tidak ada estimasi skor resmi."
+    },
+    "stimuli": [
+      {
+        "clientKey": "weekend-routine",
+        "type": "PASSAGE",
+        "body": "မောင်မောင်သည် စနေနေ့တိုင်း စာကြည့်တိုက်သို့ သွားသည်။ သူသည် ရုပ်ရှင်ကြည့်ရခြင်းထက် စာဖတ်ရခြင်းကို ပိုနှစ်သက်သည်။",
+        "supportingText": {
+          "target": "အောက်ပါစာပိုဒ်ကိုဖတ်ပါ။",
+          "id": "Baca paragraf berikut.",
+          "en": "Read the following paragraph."
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "weekend-routine",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "မောင်မောင် စာကြည့်တိုက်သို့ ဘယ်အချိန်သွားသလဲ။",
+          "id": "Kapan Maung Maung pergi ke perpustakaan?",
+          "en": "When does Maung Maung go to the library?"
+        },
+        "answerKey": { "correct": ["B"] },
+        "explanation": {
+          "target": "စာပိုဒ်တွင် ‘စနေနေ့တိုင်း’ ဟုဖော်ပြထားသည်။",
+          "id": "Paragraf menyebut 『စနေနေ့တိုင်း』 yang berarti setiap hari Sabtu.",
+          "en": "The paragraph explicitly says ‘every Saturday’."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "တနင်္ဂနွေနေ့တိုင်း", "position": 1 },
+          { "key": "B", "text": "စနေနေ့တိုင်း", "position": 2 },
+          { "key": "C", "text": "နေ့တိုင်း", "position": 3 }
+        ]
+      },
+      {
+        "stimulusKey": "weekend-routine",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "မောင်မောင် ဘာကို ပိုနှစ်သက်သလဲ။",
+          "id": "Apa yang lebih disukai Maung Maung?",
+          "en": "What does Maung Maung prefer?"
+        },
+        "answerKey": { "correct": ["C"] },
+        "explanation": {
+          "target": "သူသည် ရုပ်ရှင်ကြည့်ရခြင်းထက် စာဖတ်ရခြင်းကို ပိုနှစ်သက်ကြောင်း ဖော်ပြထားသည်။",
+          "id": "Paragraf menyatakan bahwa ia lebih menyukai membaca daripada menonton film.",
+          "en": "The paragraph states that they prefer reading to watching films."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "ရုပ်ရှင်ကြည့်ခြင်း", "position": 1 },
+          { "key": "B", "text": "အိပ်ခြင်း", "position": 2 },
+          { "key": "C", "text": "စာဖတ်ခြင်း", "position": 3 }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

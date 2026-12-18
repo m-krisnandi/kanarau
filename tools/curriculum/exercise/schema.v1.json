@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kanarau.exercise.v1",
+  "title": "Kanarau reviewed exercise import",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "moduleKey", "trackCode", "examFamily", "levelCode", "skill", "kind", "content"],
+  "properties": {
+    "formatVersion": { "const": "kanarau.exercise.v1" },
+    "moduleKey": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,159}$" },
+    "trackCode": { "enum": ["JA", "EN", "ID", "MY"] },
+    "examFamily": { "enum": ["COURSE", "JLPT", "TOEIC_LR", "TOEIC_SW", "IELTS_ACADEMIC", "BIPA", "UKBI", "MLT_MB"] },
+    "levelCode": { "type": "string", "minLength": 1, "maxLength": 30 },
+    "skill": { "enum": ["VOCABULARY", "GRAMMAR", "READING", "LISTENING", "WRITING", "SPEAKING"] },
+    "sectionCode": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "kind": { "enum": ["PRACTICE", "SECTION", "FULL_MOCK"] },
+    "content": { "$ref": "#/$defs/content" }
+  },
+  "$defs": {
+    "localized": {
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "en": { "type": "string" },
+            "my": { "type": "string" },
+            "target": { "type": "string" },
+            "reading": { "type": "string" },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["key", "label"],
+                "properties": {
+                  "key": { "type": "string", "minLength": 1 },
+                  "label": { "$ref": "#/$defs/localized" }
+                }
+              }
+            }
+          },
+          "anyOf": [
+            { "required": ["id"] },
+            { "required": ["en"] },
+            { "required": ["my"] },
+            { "required": ["target"] },
+            { "required": ["items"] }
+          ]
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["authorship", "formatReferences", "contentSources", "publicationRights"],
+      "properties": {
+        "authorship": { "type": "string", "minLength": 1 },
+        "formatReferences": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "contentSources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "type", "license"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "type": { "enum": ["ORIGINAL", "PUBLIC_DOMAIN", "LICENSED", "LEGACY"] },
+              "license": { "type": "string", "minLength": 1 },
+              "notes": { "type": "string" }
+            }
+          }
+        },
+        "publicationRights": { "enum": ["PENDING", "CONFIRMED"] },
+        "notes": { "type": "string" },
+        "draftAudioScripts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["stimulusKey", "locale", "script"],
+            "properties": {
+              "stimulusKey": { "type": "string", "minLength": 1 },
+              "locale": { "type": "string", "minLength": 2 },
+              "script": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "draftVisuals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["stimulusKey", "description"],
+            "properties": {
+              "stimulusKey": { "type": "string" },
+              "description": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assetId", "role"],
+      "properties": {
+        "assetId": { "type": "integer", "minimum": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "position": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "stimulus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clientKey", "type", "assets"],
+      "properties": {
+        "clientKey": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["TEXT", "PASSAGE", "DIALOGUE", "IMAGE", "AUDIO"] },
+        "body": { "type": ["string", "null"] },
+        "supportingText": { "$ref": "#/$defs/localized" },
+        "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } }
+      }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "text", "position"],
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "text": { "$ref": "#/$defs/localized" },
+        "position": { "type": "integer", "minimum": 1 },
+        "mediaAssetId": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "required": ["criteria", "feedbackPolicy"],
+      "properties": {
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "description"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "description": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "feedbackPolicy": { "const": "QUALITATIVE_ONLY_NO_OFFICIAL_SCORE" },
+        "modelAnswer": { "type": "string" }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "interactionType", "prompt", "points", "options"],
+      "properties": {
+        "stimulusKey": { "type": ["string", "null"] },
+        "position": { "type": "integer", "minimum": 1 },
+        "interactionType": { "enum": ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "ORDERING", "MATCHING", "COMPLETION", "SHORT_ANSWER", "WRITING", "SPEAKING"] },
+        "prompt": { "$ref": "#/$defs/localized" },
+        "answerKey": { "type": ["object", "null"] },
+        "rubric": { "$ref": "#/$defs/rubric" },
+        "explanation": { "$ref": "#/$defs/localized" },
+        "points": { "type": "number", "exclusiveMinimum": 0 },
+        "sourceCourseItemId": { "type": ["integer", "null"], "minimum": 1 },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/option" } }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "instructions", "origin", "originalityDeclaration", "provenance", "stimuli", "questions", "childRevisionIds"],
+      "properties": {
+        "title": { "$ref": "#/$defs/localized" },
+        "instructions": { "$ref": "#/$defs/localized" },
+        "timeLimitSeconds": { "type": ["integer", "null"], "minimum": 1 },
+        "origin": { "enum": ["ORIGINAL", "LEGACY"] },
+        "originalityDeclaration": { "type": "string", "minLength": 1 },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "stimuli": { "type": "array", "items": { "$ref": "#/$defs/stimulus" } },
+        "questions": { "type": "array", "items": { "$ref": "#/$defs/question" } },
+        "childRevisionIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      },
+      "allOf": [{
+        "if": { "properties": { "origin": { "const": "ORIGINAL" } } },
+        "then": {
+          "properties": {
+            "provenance": {
+              "properties": {
+                "contentSources": {
+                  "items": { "properties": { "type": { "enum": ["ORIGINAL", "PUBLIC_DOMAIN", "LICENSED"] } } }
+                }
+              }
+            }
+          }
+        }
+      }]
+    }
+  }
+}

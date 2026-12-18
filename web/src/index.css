@@ -10,7 +10,7 @@
  * the ink scale so the whole UI speaks with one accent colour.
  */
 @theme {
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
   --font-display: 'Newsreader', 'Shippori Mincho', 'Noto Sans Myanmar', Georgia, serif;
 
   /* Type scale: nothing in the UI is smaller than 12px; small text gets generous leading. */

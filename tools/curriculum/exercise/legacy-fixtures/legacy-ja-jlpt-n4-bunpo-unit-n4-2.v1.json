@@ -1,0 +1,93 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n4-bunpo-unit-n4-2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N4",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 2: Derajat Berlebih, Kemudahan & Upaya",
+      "en": "Unit 2: Excess Degree, Facility & Conscious Effort",
+      "my": "ယူနစ် ၂ - အတိုင်းအတာလွန်ကဲမှု၊ လွယ်ကူမှုနှင့် ကြိုးပမ်းမှု"
+    },
+    "instructions": {
+      "id": "Pola menyatakan hal berlebihan, tingkat kesulitan, serta komitmen membiasakan diri.\n\nPatterns: 〜すぎる · 〜やすい／にくい · 〜ようにする · 〜はずだ",
+      "en": "Patterns expressing excessiveness, ease or difficulty, and behavioral commitments.\n\nPatterns: 〜すぎる · 〜やすい／にくい · 〜ようにする · 〜はずだ",
+      "my": "လွန်ကဲမှု၊ လုပ်ဆောင်ရလွယ်ကူ/ခက်ခဲမှုနှင့် အလေ့အကျင့်ပြုလုပ်ရန် ကြိုးပမ်းမှု သဒ္ဒါပုံစံများ။\n\nPatterns: 〜すぎる · 〜やすい／にくい · 〜ようにする · 〜はずだ"
+    },
+    "timeLimitSeconds": 60,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "昨日の夜、お酒を____すぎて、今朝頭が痛いです。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜すぎる\n\nMenyatakan tindakan melampaui batas wajar sehingga menimbulkan akibat negatif.\n\nConnection: Kata Kerja bentuk-Masu (tanpa masu) + すぎる\n\nDistractor notes: Hapus 「ます」 dari kata kerja 「飲みます」 menjadi 「飲み」.\n\nComplete sentence: 昨日の夜、お酒を飲みすぎて、今朝頭が痛いです。\n\nTranslation: Tadi malam saya terlalu banyak minum alkohol, sehingga pagi ini kepala saya pusing.",
+          "en": "Pattern 〜すぎる\n\nExpresses that an action exceeded reasonable limits, leading to an unfavorable outcome.\n\nConnection: Verb Masu-stem (without masu) + すぎる\n\nDistractor notes: Drop 「ます」 from the verb 「飲みます」 to get 「飲み」.\n\nComplete sentence: 昨日の夜、お酒を飲みすぎて、今朝頭が痛いです。\n\nTranslation: Last night I drank too much alcohol, so my head aches this morning.",
+          "my": "〜すぎる ပုံစံ\n\nလုပ်ဆောင်ချက်သည် သာမန်အတိုင်းအတာထက် ကျော်လွန်သွားကာ ဆိုးကျိုးဖြစ်ပေါ်စေသည့်အခါ သုံးသည်။\n\nConnection: ကြိယာ Masu-stem (masu မပါ) + すぎる\n\nDistractor notes: ကြိယာ 「飲みます」 မှ 「ます」 ကို ဖြုတ်ပြီး 「飲み」 အဖြစ် တွဲရမည်။\n\nComplete sentence: 昨日の夜、お酒を飲みすぎて、今朝頭が痛いです。\n\nTranslation: မနေ့ညက အရက် အလွန်အကျွံ သောက်မိခဲ့သဖြင့် ယနေ့နံနက်တွင် ခေါင်းကိုက်နေသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "飲み"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "飲む"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "飲んだ"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "飲ま"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

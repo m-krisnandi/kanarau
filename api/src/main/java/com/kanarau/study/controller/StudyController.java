@@ -53,13 +53,12 @@ public class StudyController {
     }
 
     @PostMapping("/answer")
-    public ResponseEntity<ApiResponse<Void>> submitAnswer(
+    public ResponseEntity<ApiResponse<Map<String, Object>>> submitAnswer(
             @RequestBody QuizAnswerDto req,
             Authentication auth
     ) {
         Long userId = getUserId(auth);
-        studyService.recordSingleAnswer(userId, req);
-        return ResponseEntity.ok(ApiResponse.ok(null));
+        return ResponseEntity.ok(ApiResponse.ok(studyService.recordSingleAnswer(userId, req)));
     }
 
     @PostMapping("/module-xp")

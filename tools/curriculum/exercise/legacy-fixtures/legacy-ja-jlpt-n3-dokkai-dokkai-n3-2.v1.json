@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n3-dokkai-dokkai-n3-2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N3",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Pemberitahuan Pemeliharaan Server Cloud Perusahaan",
+      "en": "Company Cloud Server Maintenance Notice",
+      "my": "ကုမ္ပဏီ Cloud Server ပြုပြင်ထိန်းသိမ်းမှု အသိပေးချက်"
+    },
+    "instructions": {
+      "id": "情報検索 (Pemeliharaan Sistem IT)\n\nPemberitahuan Resmi Divisi Sistem",
+      "en": "Information Search (IT Maintenance Notice)\n\nOfficial Systems Division Notice",
+      "my": "情報検索 (IT စနစ် ပြုပြင်ထိန်းသိမ်းမှု အသိပေးချက်)\n\nစနစ်ဌာနခွဲ တရားဝင် အသိပေးချက်"
+    },
+    "timeLimitSeconds": 240,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n3_2",
+        "type": "PASSAGE",
+        "body": "【重要】クラウドサーバー定期更新に伴う一時停止のお知らせ\n\n平素は社内クラウドをご利用いただき誠にありがとうございます。\nシステムの安定性向上とセキュリティ強化のため、下記の日程で定期更新作業を実施いたします。\n\n■ 停止日時：\n11月15日（日）午前1:00 〜 午前5:00（予定）\n\n■ 影響範囲：\n・社内共有ドライブへのアクセス不可\n・リモートワーク用ポータルのログイン停止\n\n※ 注意事項：\n作業開始の30分前までに、編集中のファイルを必ず保存して閉じてください。\n万が一作業が午前5:00より延長する場合は、午前4:30までに社内緊急連絡掲示板にてお知らせいたします。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n3_2",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "作業が予定の時間（午前5:00）より長引く可能性がある場合、社員はどうやってそれを知ることができますか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Pada bagian catatan (※ 注意事項) tertulis: 「万が一作業が午前5:00より延長する場合は、午前4:30までに社内緊急連絡掲示板にてお知らせいたします」. Pilihan 2 paling akurat.\n\nPassage translation:\n[PENTING] Pemberitahuan Penghentian Sementara Terkait Pembaruan Server Cloud\n\nTerima kasih atas kerja samanya.\nGuna meningkatkan keandalan sistem dan pembaruan patch keamanan, server penyimpanan cloud perusahaan akan dihentikan sementara pada:\n\n- Waktu Penghentian: Minggu, 15 November pukul 01:00 - 05:00 subuh (4 jam).\n- Layanan Terdampak: Sinkronisasi file cloud, drive bersama, dan akses dokumen daring.\n\nSelama rentang waktu ini, seluruh file cloud tidak dapat diakses. Pastikan dokumen penting yang dibutuhkan saat akhir pekan telah diunduh ke komputer lokal Anda sebelum hari Jumat pukul 18:00.\n\nVocabulary:\n平素 (へいそ): selama ini / sehari-hari\n安定性 (あんていせい): kestabilan performa\n掲示板 (けいじばん): papan pengumuman",
+          "en": "In the notice section (※ Notes), it states: \"In the unlikely event that work extends past 5:00 AM, an announcement will be posted on the internal emergency bulletin board by 4:30 AM.\" Option 2 is most accurate.\n\nPassage translation:\n[IMPORTANT] Notice of Temporary Downtime for Regular Cloud Server Updates\n\nThank you for your everyday cooperation.\nTo enhance system reliability and apply critical security patches, the company cloud storage server will be temporarily suspended:\n\n- Downtime: Sunday, November 15, from 1:00 AM to 5:00 AM (4 hours).\n- Affected Services: Cloud file sync, shared drives, and online document access.\n\nDuring this window, cloud files cannot be accessed. Please ensure that critical documents required over the weekend are downloaded to your local computer drive before Friday at 6:00 PM.\n\nVocabulary:\n平素 (へいそ): regular / ordinary times / continuous support\n安定性 (あんていせい): stability / reliability\n掲示板 (けいじばん): bulletin board / notice board",
+          "my": "မှတ်ချက်အပိုင်း (※ သတိပြုရန်) တွင် ဖော်ပြထားသည်- \"လုပ်ငန်းသည် နံနက် ၅:၀၀ ထက် ကျော်လွန်သွားပါက နံနက် ၄:၃၀ မတိုင်မီ ရုံးတွင်း အရေးပေါ်ဆက်သွယ်ရေး ကြော်ငြာသင်ပုန်းတွင် အသိပေးကြေညာပါမည်\"။ ရွေးချယ်မှု ၂ သည် အတိကျဆုံးဖြစ်သည်။\n\nPassage translation:\n[အရေးကြီး] Cloud Server ပုံမှန် အဆင့်မြှင့်တင်ခြင်းကြောင့် ယာယီရပ်ဆိုင်းမည့် အသိပေးချက်\n\nနေ့စဉ် ပူးပေါင်းပါဝင်ဆောင်ရွက်မှုအတွက် ကျေးဇူးတင်ရှိပါသည်။\nစနစ်၏ စိတ်ချရမှုကို မြှင့်တင်ရန်အတွက် ကုမ္ပဏီ၏ Cloud Storage Server ကို အောက်ပါအတိုင်း ယာယီရပ်ဆိုင်းမည်ဖြစ်ပါသည်-\n\n- ရပ်ဆိုင်းမည့်အချိန်- နိုဝင်ဘာ ၁၅ ရက် (တနင်္ဂနွေနေ့) နံနက် ၀၁:၀၀ မှ ၀၅:၀၀ နာရီထိ (၄ နာရီကြာ)။\n- သက်ရောက်မည့် ဝန်ဆောင်မှုများ- Cloud ဖိုင်များ ချိတ်ဆက်ခြင်း၊ မျှဝေထားသော drive များ ဖွင့်ဖတ်ခြင်း။\n\nဤအချိန်အတွင်း Cloud ပေါ်ရှိ ဖိုင်များကို ဝင်ရောက်ကြည့်ရှု၍ မရနိုင်ပါ။ အရေးကြီးစာရွက်စာတမ်းများကို သောကြာနေ့ ညနေ ၆:၀၀ မတိုင်မီ မိမိတို့၏ ကွန်ပျူတာအတွင်း ကြိုတင်ဒေါင်းလုဒ်ဆွဲထားကြပါရန်။\n\nVocabulary:\n平素 (へいそ): ပုံမှန်အားဖြင့် / နေ့စဉ်နှင့်အမျှ\n安定性 (あんていせい): တည်ငြိမ်မှု / ခိုင်ခံ့မှု\n掲示板 (けいじばん): ကြော်ငြာသင်ပုန်း"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "午前5:00ちょうどに送られるメールを確認する。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "午前4:30までに社内の緊急連絡掲示板に掲載されるお知らせを見る。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "日曜日の昼12:00まで何もしないで待つ。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "IT管理担当者に直接電話をかけて確認する。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

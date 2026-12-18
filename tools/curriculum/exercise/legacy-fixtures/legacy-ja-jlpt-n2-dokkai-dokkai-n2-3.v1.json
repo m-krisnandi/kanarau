@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-dokkai-dokkai-n2-3",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Peringatan Batas Waktu Penggantian Biaya Perjalanan Dinas",
+      "en": "Reminder: Deadline for Business Travel Expense Reimbursement",
+      "my": "လုပ်ငန်းခရီးစရိတ် တောင်းခံမှု နောက်ဆုံးရက် သတိပေးချက်"
+    },
+    "instructions": {
+      "id": "短文 (Pemberitahuan Internal Keuangan)\n\nSurel Kebijakan Keuangan Internal",
+      "en": "Short Passage (Internal Finance Notice)\n\nInternal Financial Policy Email",
+      "my": "短文 (ဘဏ္ဍာရေးဌာန တွင်းအသိပေးချက်)\n\nဘဏ္ဍာရေးမူဝါဒ တွင်းအီးမေးလ်"
+    },
+    "timeLimitSeconds": 180,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n2_3",
+        "type": "PASSAGE",
+        "body": "全社員の皆様へ\n\n今期の決算処理に伴い、9月度および10月前半に発生した国内・海外出張の旅費精算についてご案内いたします。\n\n領収書を添付した交通費精算申請書は、原則として【10月31日（金）17:00】までに社内ワークフローにて申請を完了させてください。期日を過ぎた場合、今期中の経費としての処理が認められず、精算金の支払いが翌々月以降に大幅に遅れる場合がございます。\n\nまた、電子マネーの利用履歴明細を添付する場合、乗車区間と日付が鮮明に印字されていることを必ずご確認ください。\n\n経理部 出納課",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n2_3",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "交通費の精算申請が10月31日の17時を過ぎてしまった場合、どうなりますか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf ke-2 tertulis: 「期日を過ぎた場合、今期中の経費としての処理が認められず、精算金の支払いが翌々月以降に大幅に遅れる場合がございます」.\n\nPassage translation:\nKepada Seluruh Karyawan:\n\nSehubungan dengan penutupan buku anggaran periode ini, berikut kami ingatkan batas akhir pengajuan penggantian biaya perjalanan dinas dan transportasi:\n\n- Batas Pengajuan: Jumat, 30 Oktober pukul 17:00.\n- Dokumen yang Dibutuhkan: Formulir klaim daring, struk/tiket asli, dan laporan hasil dinas.\n\nPengajuan yang melewati tenggat waktu tidak akan dapat diproses dalam periode anggaran ini dan pembayarannya akan ditunda hingga bulan berikutnya. Bagi karyawan yang baru kembali dari perjalanan dinas, harap segera menyelesaikan prosedur administrasi.\n\nVocabulary:\n決算 (けっさん): tutup buku keuangan / laporan rugi-laba\n精算 (せいさん): klaim pembayaran / pelunasan pengeluaran\n領収書 (りょうしゅうしょ): kuitansi / nota bukti pembayaran resmi\n鮮明 (せんめい): jelas, tajam, terbaca terang",
+          "en": "Paragraph 2 states: \"If the deadline passes, expense processing for the current period will not be approved, and reimbursement payment may be substantially delayed until the month after next or later.\"\n\nPassage translation:\nTo All Employees:\n\nIn connection with the fiscal period-end closing, please be reminded of the strict deadline for submitting business travel and transportation expense reimbursements:\n\n- Submission Deadline: Friday, October 30, at 5:00 PM.\n- Required Documents: Online claim form, original receipts/tickets, and business trip report.\n\nSubmissions received after the deadline cannot be processed within this budget cycle and reimbursement will be postponed to the following month. Employees returning from business trips are urged to complete administrative filings promptly.\n\nVocabulary:\n決算 (けっさん): financial settlement / fiscal closing\n精算 (せいさん): expense settlement / fare adjustment\n領収書 (りょうしゅうしょ): receipt / proof of payment\n鮮明 (せんめい): clear, vivid, legible",
+          "my": "ဒုတိယစာပိုဒ်တွင် ဖော်ပြထားသည်- \"သတ်မှတ်ရက် ကျော်လွန်ပါက ယခုကာလအတွက် ကုန်ကျစရိတ်စာရင်းအဖြစ် လက်ခံမည်မဟုတ်ဘဲ ပြန်လည်ထုတ်ပေးမည့်ငွေ ပေးချေမှုသည် နောက်လဆန်းပိုင်းအထိ သိသာစွာ ကြန့်ကြာနိုင်သည်\"။\n\nPassage translation:\nဝန်ထမ်းများအားလုံးသို့-\n\nဘဏ္ဍာရေးကာလ စာရင်းပိတ်သိမ်းခြင်းနှင့်စပ်လျဉ်း၍ လုပ်ငန်းခရီးစရိတ်များ တောင်းခံမှု နောက်ဆုံးရက်ကို အောက်ပါအတိုင်း သတိပေးအပ်ပါသည်-\n\n- တင်ပြရမည့် နောက်ဆုံးရက်- အောက်တိုဘာ ၃၀ (သောကြာနေ့) ညနေ ၅:၀၀ နာရီ။\n- လိုအပ်သော စာရွက်စာတမ်းများ- အွန်လိုင်းတောင်းခံလွှာ၊ မူရင်း ပြေစာများနှင့် ခရီးစဉ် အစီရင်ခံစာ။\n\nသတ်မှတ်ရက်ထက် ကျော်လွန်သော တောင်းခံမှုများကို နောက်လသို့ ရွှေ့ဆိုင်းမည်ဖြစ်ပါသည်။ လုပ်ငန်းခရီးမှ ပြန်လည်ရောက်ရှိလာသော ဝန်ထမ်းများသည် စာရွက်စာတမ်းကိစ္စရပ်များကို အမြန်ဆုံး ပြီးစီးအောင် ဆောင်ရွက်ပေးကြပါရန်။\n\nVocabulary:\n決算 (けっさん): ငွေစာရင်းရှင်းတမ်း / နှစ်ချုပ်စာရင်းပိတ်ခြင်း\n精算 (せいさん): ကုန်ကျစရိတ် ပြန်လည်ရှင်းလင်းခြင်း\n領収書 (りょうしゅうしょ): ငွေလက်ခံဖြတ်ပိုင်း / တရားဝင်ပြေစာ\n鮮明 (せんめい): ရှင်းလင်းထင်ရှားသော"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "申請そのものが完全に却下され、交通費は一切支給されなくなる。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "領収書を紙で再提出すれば、翌週の月曜日に即座に現金で精算される。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "今期の経費処理とならず、費用の支払いが翌々月以降に遅れる可能性がある。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "電子マネーの利用明細書を別途郵送すれば、通常通り翌月に振り込まれる。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

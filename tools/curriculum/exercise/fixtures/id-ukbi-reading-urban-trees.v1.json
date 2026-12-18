@@ -1,0 +1,113 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "id-ukbi-reading-urban-trees",
+  "trackCode": "ID",
+  "examFamily": "UKBI",
+  "levelCode": "MADYA",
+  "skill": "READING",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Membaca wacana: pohon di kawasan kota (Draft)",
+      "en": "Reading: trees in urban areas (Draft)"
+    },
+    "instructions": {
+      "id": "Baca wacana lalu pilih jawaban yang paling tepat. Ini latihan singkat orisinal, bukan paket lengkap atau prediksi hasil UKBI.",
+      "en": "Read the passage and choose the best answers. This is original short practice, not a complete UKBI package or result prediction."
+    },
+    "timeLimitSeconds": 420,
+    "origin": "ORIGINAL",
+    "originalityDeclaration": "Wacana dan pertanyaan ditulis khusus untuk Kanarau tanpa mereproduksi soal UKBI.",
+    "provenance": {
+      "authorship": "Draf awal berbantuan AI untuk Kanarau; belum direview penutur ahli atau pengajar bahasa Indonesia.",
+      "formatReferences": [
+        "Keterampilan membaca pemahaman wacana: gagasan utama, rujukan, dan simpulan tersirat; bukan reproduksi kisi-kisi atau soal resmi."
+      ],
+      "contentSources": [
+        {
+          "name": "Wacana orisinal Kanarau tentang pengelolaan pohon kota",
+          "type": "ORIGINAL",
+          "license": "Hak publikasi belum dikonfirmasi",
+          "notes": "Pernyataan dalam wacana bersifat umum dan tidak diklaim berasal dari penelitian tertentu."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Level MADYA adalah label kurikulum internal sementara dan harus divalidasi reviewer; bukan prediksi predikat UKBI."
+    },
+    "stimuli": [
+      {
+        "clientKey": "pohon-kota",
+        "type": "PASSAGE",
+        "body": "Pohon di kawasan kota sering dipandang sekadar sebagai penghias jalan. Padahal, keberadaannya berkaitan dengan kenyamanan dan pengelolaan lingkungan. Tajuk pohon dapat menghalangi sebagian sinar matahari sehingga permukaan di bawahnya tidak cepat panas. Akar dan tanah di sekitarnya juga dapat membantu menampung air hujan, asalkan area resapan tidak seluruhnya ditutup beton.\n\nManfaat tersebut tidak muncul dengan sendirinya hanya karena bibit ditanam. Pohon membutuhkan ruang tumbuh, air, dan perawatan. Pemilihan jenis pun perlu mempertimbangkan lebar trotoar serta jaringan kabel dan pipa. Jenis yang akarnya agresif dapat merusak permukaan jalan jika ditanam di ruang yang terlalu sempit. Oleh karena itu, program penanaman sebaiknya disertai rencana perawatan dan evaluasi, bukan berhenti pada pencatatan jumlah bibit.",
+        "supportingText": { "id": "Bacalah wacana berikut.", "en": "Read the following passage." },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "pohon-kota",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "id": "Gagasan utama wacana tersebut adalah ...",
+          "en": "What is the main idea of the passage?"
+        },
+        "answerKey": { "correct": ["B"] },
+        "explanation": {
+          "id": "Paragraf pertama menjelaskan manfaat pohon, sedangkan paragraf kedua menegaskan syarat pengelolaannya. Jawaban B mencakup kedua bagian tersebut.",
+          "en": "The first paragraph explains benefits and the second explains management requirements. Option B covers both."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "Pohon kota hanya berguna sebagai penghias jalan.", "position": 1 },
+          { "key": "B", "text": "Pemanfaatan pohon kota perlu disertai pengelolaan yang tepat.", "position": 2 },
+          { "key": "C", "text": "Semua jenis pohon berbahaya bagi trotoar.", "position": 3 },
+          { "key": "D", "text": "Jumlah bibit merupakan satu-satunya ukuran keberhasilan.", "position": 4 }
+        ]
+      },
+      {
+        "stimulusKey": "pohon-kota",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "id": "Kata ‘tersebut’ pada awal paragraf kedua merujuk pada ...",
+          "en": "The word ‘tersebut’ at the beginning of paragraph two refers to ..."
+        },
+        "answerKey": { "correct": ["A"] },
+        "explanation": {
+          "id": "Kata ‘tersebut’ merujuk pada manfaat pohon yang diuraikan pada paragraf pertama.",
+          "en": "‘Tersebut’ refers to the benefits of trees described in the first paragraph."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "manfaat pohon bagi lingkungan dan kenyamanan", "position": 1 },
+          { "key": "B", "text": "kerusakan jaringan pipa", "position": 2 },
+          { "key": "C", "text": "pencatatan jumlah bibit", "position": 3 },
+          { "key": "D", "text": "penutupan area resapan", "position": 4 }
+        ]
+      },
+      {
+        "stimulusKey": "pohon-kota",
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "id": "Simpulan yang paling sesuai dengan wacana adalah ...",
+          "en": "Which conclusion is best supported by the passage?"
+        },
+        "answerKey": { "correct": ["D"] },
+        "explanation": {
+          "id": "Wacana menolak keberhasilan yang hanya diukur dari jumlah bibit dan menekankan ruang tumbuh, pemilihan jenis, perawatan, serta evaluasi.",
+          "en": "The passage rejects counting seedlings alone and emphasises space, species selection, maintenance, and evaluation."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "Penanaman harus dilakukan tanpa mempertimbangkan jenis pohon.", "position": 1 },
+          { "key": "B", "text": "Seluruh area resapan perlu ditutup beton.", "position": 2 },
+          { "key": "C", "text": "Perawatan tidak diperlukan setelah pohon ditanam.", "position": 3 },
+          { "key": "D", "text": "Keberhasilan penanaman perlu dinilai setelah pohon tumbuh dan dirawat.", "position": 4 }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

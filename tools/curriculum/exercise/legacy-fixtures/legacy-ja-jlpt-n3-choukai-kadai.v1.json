@@ -1,0 +1,113 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n3-choukai-kadai",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N3",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N3: 課題理解 (Aksi yang Harus Dilakukan)",
+      "en": "N3: Task Understanding (Required Action)",
+      "my": "N3: 課題理解 (လုပ်ဆောင်ရမည့် လုပ်ငန်းစဉ်)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_n3_1",
+          "locale": "ja",
+          "script": "女：はい、留学生支援課です。\n男：すみません、来期の奨学金申請の書類を持ってきたんですが。\n女：あ、山田さんですね。ちょっと見せてくださいね。……うん、申請書と推薦書は揃っていますね。ただ、住民票のコピーが最新のものではありませんね。3か月以内に発行されたものが必要です。\n男：あ、そうでしたか！うっかりしていました。\n女：今日中に市役所へ行って、新しい住民票を取ってきてください。そのあと、この受付番号表と一緒に提出してくださいね。\n男：わかりました。市役所へすぐ行ってきます。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_n3_1",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Kadai Rikai N3: Pengumpulan Tugas & Berkas Beasiswa\n\nDi kantor urusan mahasiswa internasional, staf wanita memeriksa berkas beasiswa seorang mahasiswa.",
+          "en": "Kadai Rikai N3: Scholarship Document Submission\n\nAt the international student office, a female staff member checks a student scholarship application.",
+          "my": "Kadai Rikai N3 - ပညာသင်ဆု လျှောက်ထားလွှာ တင်သွင်းခြင်း\n\nနိုင်ငံတကာကျောင်းသားရေးရာရုံးတွင် အမျိုးသမီးဝန်ထမ်းက ကျောင်းသားတစ်ဦး၏ ပညာသင်ဆုစာရွက်စာတမ်းများကို စစ်ဆေးနေသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_n3_1",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "男の学生はこのあと、まず何をしなければなりませんか。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Salinan surat domisili sudah kadaluarsa (harus dalam 3 bulan terakhir). Mahasiswa harus segera pergi ke kelurahan mengambil surat domisili baru (pilihan 1).\n\nAksi utama pertama: 「市役所へすぐ行ってきます」-> pergi ke kantor kelurahan.\nSyarat dokumen: surat domisili harus diterbitkan dalam 3 bulan terakhir.\n\nDialogue translation:\nWanita (Petugas): Ya, bagian pendukung mahasiswa asing.\nPria (Mahasiswa): Permisi, saya membawa berkas pendaftaran beasiswa untuk semester depan.\nWanita: Ah, Yamada-san ya. Boleh saya periksa sebentar. ...Ya, formulir dan surat rekomendasi sudah lengkap. Hanya saja, salinan surat domisili (Juminhyo) ini bukan yang terbaru. Dibutuhkan yang diterbitkan dalam 3 bulan terakhir.\nPria: Ah, begitu ya! Saya tidak teliti.\nWanita: Sebelum hari ini berakhir tolong pergi ke kantor kelurahan (Shiyakusho) dan ambil surat domisili yang baru. Setelah itu, kumpulkan bersama lembar nomor antrean ini ya.\nPria: Baik. Saya akan langsung berangkat ke kantor kelurahan sekarang.",
+          "en": "The residence certificate copy was expired (must be within 3 months). The student must immediately go to city hall to get a new one (Option 1).\n\nPrimary immediate action: 「市役所へすぐ行ってきます」-> visit city hall.\nDocument requirement: certificate must be issued within 3 months.\n\nDialogue translation:\nWoman (Staff): Yes, international student support section.\nMan (Student): Excuse me, I've brought the scholarship application documents for next semester.\nWoman: Ah, Yamada-san. Let me inspect them for a moment. ...Well, the application form and recommendation letter are complete. However, your residence certificate copy is not up to date. We require one issued within the past 3 months.\nMan: Oh, is that so! That slipped my mind.\nWoman: Before the end of today, please go to the city hall to get a new residence certificate. Afterwards, submit it along with this reception slip.\nMan: Understood. I will head to city hall right away.",
+          "my": "နေထိုင်ခွင့်လက်မှတ်မိတ္တူ သက်တမ်းကုန်နေသဖြင့် (၃ လအတွင်းဖြစ်ရမည်) ကျောင်းသားသည် မြို့တော်ခန်းမသို့ချက်ချင်းသွား၍ အသစ်ထုတ်ယူရမည် (ရွေးချယ်မှု ၁)။\n\nပထမဆုံးလုပ်ရမည့်အရာ - မြို့တော်ခန်းမသို့သွား၍ နေထိုင်ခွင့်လက်မှတ် အသစ်ထုတ်ယူခြင်း။\nစာရွက်စာတမ်းသတ်မှတ်ချက် - ၃ လအတွင်း ထုတ်ယူထားသော နေထိုင်ခွင့်လက်မှတ်ဖြစ်ရမည်။\n\nDialogue translation:\nအမျိုးသမီး (ဝန်ထမ်း)- ဟုတ်ကဲ့ပါ၊ နိုင်ငံတကာကျောင်းသား ထောက်ပံ့ရေးဌာနခွဲ ဖြစ်ပါတယ်ရှင်။\nအမျိုးသား (ကျောင်းသား)- အားနာပါတယ်ခင်ဗျာ၊ လာမည့်စာသင်နှစ် ပညာသင်ဆုလျှောက်ထားလွှာ စာရွက်စာတမ်းတွေ ယူလာလို့ပါခင်ဗျာ။\nအမျိုးသမီး- အာ၊ ယာမာဒါစံနော်။ ခဏလောက် ကြည့်ပါရစေနော်။ ...လျှောက်လွှာနဲ့ ထောက်ခံစာကတော့ ပြည့်စုံပါပြီ။ ဒါပေမဲ့ နေထိုင်ခွင့်လက်မှတ်မိတ္တူက နောက်ဆုံးထုတ်ထားတာ မဟုတ်ဘူးဖြစ်နေတယ်။ ၃ လအတွင်း ထုတ်ယူထားတာ လိုအပ်ပါတယ်ရှင်။\nအမျိုးသား- အာ၊ ဟုတ်ကဲ့လားခင်ဗျာ။ သတိလက်လွတ် ဖြစ်သွားပါတယ်။\nအမျိုးသမီး- ဒီကနေ့အတွင်း မြို့တော်ခန်းမကို သွားပြီး နေထိုင်ခွင့်လက်မှတ်အသစ် သွားထုတ်ယူပေးပါ။ ပြီးနောက် ဒီလက်ခံပြေစာနဲ့အတူ လာတင်ပေးပါနော်။\nအမျိုးသား- နားလည်ပါပြီခင်ဗျာ။ မြို့တော်ခန်းမကို ချက်ချင်း သွားလိုက်ပါ့မယ်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "市役所へ行って新しい住民票を取ってくる。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "奨学金申請書をもう一度最初から書き直す。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "教授に新しい推薦書の作成を依頼する。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "受付番号表だけを先に提出する。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

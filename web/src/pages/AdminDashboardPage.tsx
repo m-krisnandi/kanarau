@@ -409,14 +409,25 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         </div>
 
-        <button
-          onClick={handleRefresh}
-          disabled={refreshing}
-          className="p-2 rounded-xl bg-white dark:bg-[#1B1915] border border-[#E4DBCC] dark:border-[#2D2A23] text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer shadow-xs"
-          title={t.admin.refresh}
-        >
-          <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-indigo-600' : ''}`} />
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => navigate('/admin/content')}
+            className="h-9 px-3 rounded-xl bg-indigo-600 text-white border border-indigo-600 flex items-center gap-2 hover:bg-indigo-700 transition-colors cursor-pointer shadow-xs text-xs font-semibold"
+          >
+            <BookOpen className="w-4 h-4" />
+            <span>Kurikulum</span>
+          </button>
+          <button
+            onClick={handleRefresh}
+            disabled={refreshing}
+            className="p-2 rounded-xl bg-white dark:bg-[#1B1915] border border-[#E4DBCC] dark:border-[#2D2A23] text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer shadow-xs"
+            title={t.admin.refresh}
+            aria-label={t.admin.refresh}
+          >
+            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-indigo-600' : ''}`} />
+          </button>
+        </div>
       </div>
 
       {/* Navigation Tabs */}

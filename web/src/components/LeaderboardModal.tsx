@@ -4,17 +4,9 @@ import { CourseGlyph } from '@/components/CourseGlyph';
 import { leaderboardApi } from '@/services/api';
 import type { LeaderboardData, LeaderboardEntry } from '@/types';
 import { useTranslation } from '@/stores/languageStore';
-import { useAuthStore } from '@/stores/authStore';
 import { useCourseStore, TrackCode } from '@/stores/courseStore';
 import { calculateUserLevel } from '@/utils/levelHelper';
-import {
-  getEffectiveUserXp,
-  getTrackUserXp,
-  getUserKey,
-  computeTrackLocalStreak,
-  cacheTrackXp,
-} from '@/utils/userProgressHelper';
-import { formatCourseLevel } from '@/utils/courseLevel';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 
 interface LeaderboardModalProps {
   isOpen: boolean;
@@ -30,12 +22,13 @@ const TRACKS: { code: TrackCode; flag: string; label: string }[] = [
 
 export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onClose }) => {
   const { t, language } = useTranslation();
-  const user = useAuthStore((state) => state.user);
   const activeTrack = useCourseStore((state) => state.activeTrack);
-  const activeLevel = useCourseStore((state) => state.activeLevel);
   const [selectedTrack, setSelectedTrack] = useState<TrackCode>(activeTrack || 'JA');
   const [data, setData] = useState<LeaderboardData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+  const dialogRef = useDialogFocus<HTMLDivElement>(isOpen, onClose);
 
   // Sync selectedTrack with activeTrack whenever modal is opened
   useEffect(() => {
@@ -50,16 +43,13 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
     let isMounted = true;
     async function fetchLeaderboard() {
       setLoading(true);
+      setError(false);
+      setData(null);
       try {
         const res = await leaderboardApi.getLeaderboard(selectedTrack);
-        if (isMounted && res?.data) {
-          setData(res.data);
-          const mine = res.data.current_user_entry?.total_xp;
-          if (selectedTrack !== 'JA' && typeof mine === 'number') {
-            cacheTrackXp(getUserKey(useAuthStore.getState().user), selectedTrack, mine);
-          }
-        }
+        if (isMounted && res?.data) setData(res.data);
       } catch (err) {
+        if (isMounted) setError(true);
         console.error('Failed to load leaderboard', err);
       } finally {
         if (isMounted) setLoading(false);
@@ -70,132 +60,17 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
     return () => {
       isMounted = false;
     };
-  }, [isOpen, selectedTrack]);
-
-  const userKey = getUserKey(user);
-  const effectiveTrackXp =
-    selectedTrack === 'JA'
-      ? getEffectiveUserXp(user)
-      : getTrackUserXp(user, selectedTrack);
-
-  // Sync authStore if stored user total_xp is lower than their effective progress XP (Japanese track only)
-  useEffect(() => {
-    if (selectedTrack === 'JA' && user && (user.total_xp || 0) < effectiveTrackXp) {
-      useAuthStore.setState((state) => {
-        if (!state.user) return state;
-        return {
-          ...state,
-          user: {
-            ...state.user,
-            total_xp: effectiveTrackXp,
-          },
-        };
-      });
-    }
-  }, [user, effectiveTrackXp, selectedTrack]);
+  }, [isOpen, selectedTrack, retryCount]);
 
   if (!isOpen) return null;
 
-  const myName = (user?.displayName || user?.name || '').trim().toLowerCase();
-  let foundMeInTop = false;
-
-  const topUsers: LeaderboardEntry[] = (data?.top_users || []).map((u) => {
-    const isMe = Boolean(
-      u.is_current_user ||
-      (user?.id && String(u.user_id) === String(user.id)) ||
-      (myName && u.display_name && u.display_name.trim().toLowerCase() === myName)
-    );
-    if (isMe) {
-      foundMeInTop = true;
-      const effectiveXp = Math.max(u.total_xp || 0, effectiveTrackXp);
-      const lvlInfo = calculateUserLevel(effectiveXp, language);
-      const streak = selectedTrack === 'JA'
-        ? Math.max(u.streak || 0, user?.streak || 0)
-        : computeTrackLocalStreak(userKey, selectedTrack, u.streak || 0);
-      return {
-        ...u,
-        is_current_user: true,
-        display_name: user?.displayName || user?.name || u.display_name,
-        total_xp: effectiveXp,
-        gamification_level: lvlInfo.level,
-        level_title: lvlInfo.title,
-        streak,
-      };
-    }
-    return u;
-  });
-
-  // If user has earned XP or is logged in and not found in top_users list:
-  if (!foundMeInTop && (user || effectiveTrackXp > 0)) {
-    const fallbackId = typeof user?.id === 'number' ? user.id : (Number(user?.id) || 999999);
-    const fallbackName = user?.displayName || user?.name || 'Murid Kanarau';
-    const fallbackStreak = selectedTrack === 'JA'
-      ? (user?.streak || 1)
-      : computeTrackLocalStreak(userKey, selectedTrack, data?.current_user_entry?.streak || 0);
-    const fallbackLevel = selectedTrack === 'JA' ? (user?.current_level || 'N2') : `${selectedTrack} A1`;
-    const lvlInfo = calculateUserLevel(effectiveTrackXp, language);
-
-    topUsers.push({
-      rank: 0,
-      user_id: fallbackId,
-      display_name: fallbackName,
-      total_xp: effectiveTrackXp,
-      gamification_level: lvlInfo.level,
-      level_title: lvlInfo.title,
-      streak: fallbackStreak,
-      jlpt_level: fallbackLevel,
-      is_current_user: true,
-    });
-  }
-
-  // Re-sort so current user is positioned accurately based on XP
-  topUsers.sort((a, b) => {
-    if (b.total_xp !== a.total_xp) {
-      return b.total_xp - a.total_xp;
-    }
-    if (a.is_current_user) return -1;
-    if (b.is_current_user) return 1;
-    return (b.streak || 0) - (a.streak || 0);
-  });
-
-  // Re-rank after sorting
-  topUsers.forEach((u, idx) => {
-    u.rank = idx + 1;
-  });
-
-  const currentRankInAll = topUsers.find((u) => u.is_current_user)?.rank;
+  const topUsers: LeaderboardEntry[] = data?.top_users || [];
   const displayTopUsers = topUsers.slice(0, 30);
-
   const top1 = displayTopUsers[0];
   const top2 = displayTopUsers[1];
   const top3 = displayTopUsers[2];
   const remainingUsers = displayTopUsers.slice(3);
-
-  const rawMyEntry = data?.current_user_entry;
-  const myTotalXp = Math.max(rawMyEntry?.total_xp || 0, effectiveTrackXp);
-  const myLevelInfo = calculateUserLevel(myTotalXp, language);
-  const numericUserId = (typeof user?.id === 'number' ? user.id : Number(user?.id)) || rawMyEntry?.user_id || 0;
-  const myTrackStreak = selectedTrack === 'JA'
-    ? Math.max(rawMyEntry?.streak || 0, user?.streak || 1)
-    : computeTrackLocalStreak(userKey, selectedTrack, rawMyEntry?.streak || 0);
-
-  const myEntry: LeaderboardEntry | null = (user || effectiveTrackXp > 0)
-    ? {
-        rank: currentRankInAll || rawMyEntry?.rank || (displayTopUsers.length + 1),
-        user_id: numericUserId,
-        display_name: user?.displayName || user?.name || rawMyEntry?.display_name || 'Murid Kanarau',
-        total_xp: myTotalXp,
-        gamification_level: myLevelInfo.level,
-        level_title: myLevelInfo.title,
-        streak: myTrackStreak,
-        jlpt_level: selectedTrack === 'JA'
-          ? (user?.current_level || rawMyEntry?.jlpt_level || 'N2')
-          : selectedTrack === activeTrack
-            ? formatCourseLevel(selectedTrack, activeLevel, language)
-            : (rawMyEntry?.jlpt_level || ''),
-        is_current_user: true,
-      }
-    : null;
+  const myEntry = data?.current_user_entry ?? topUsers.find((entry) => entry.is_current_user) ?? null;
 
   return (
     <div
@@ -207,6 +82,11 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200 cursor-pointer"
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="leaderboard-title"
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-lg bg-[#F5F0E7] dark:bg-[#121826] rounded-3xl shadow-2xl border border-stone-200 dark:border-slate-800 flex flex-col max-h-[90vh] overflow-hidden cursor-default"
       >
@@ -217,7 +97,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
               <Trophy className="w-5 h-5 fill-amber-500 text-amber-600" />
             </div>
             <div>
-              <h2 className="text-base font-bold font-mincho text-stone-900 dark:text-white flex items-center space-x-1.5">
+              <h2 id="leaderboard-title" className="text-base font-bold font-mincho text-stone-900 dark:text-white flex items-center space-x-1.5">
                 <span>{t.leaderboard.title}</span>
                 <span className="text-[12px] font-sans font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
                   Top 30
@@ -229,7 +109,9 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label={t.common.close}
             className="w-8 h-8 rounded-full flex items-center justify-center text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -266,6 +148,23 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
               <p className="text-xs text-stone-500 dark:text-slate-400 font-sans">
                 {t.leaderboard.title}...
               </p>
+            </div>
+          ) : error ? (
+            <div className="py-12 text-center space-y-3" role="alert">
+              <p className="text-sm text-stone-600 dark:text-slate-300">
+                {language === 'id'
+                  ? 'Leaderboard tidak dapat dimuat. Peringkat belum tersedia.'
+                  : language === 'my'
+                    ? 'Leaderboard ကို မဖွင့်နိုင်ပါ။ အဆင့်အမှတ် မရရှိသေးပါ။'
+                    : 'The leaderboard could not be loaded. Rankings are not available yet.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => setRetryCount((count) => count + 1)}
+                className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"
+              >
+                {language === 'id' ? 'Coba lagi' : language === 'my' ? 'ထပ်မံကြိုးစားပါ' : 'Retry'}
+              </button>
             </div>
           ) : displayTopUsers.length === 0 ? (
             <div className="py-12 text-center space-y-2">

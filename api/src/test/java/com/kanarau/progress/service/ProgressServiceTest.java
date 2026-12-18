@@ -1,8 +1,8 @@
 package com.kanarau.progress.service;
 
 import com.kanarau.common.model.JlptLevel;
-import com.kanarau.course.repository.CourseDeckProgressRepository;
-import com.kanarau.course.repository.UserTrackStatsRepository;
+import com.kanarau.exercise.repository.AttemptResponseRepository;
+import com.kanarau.exercise.repository.ExerciseAttemptRepository;
 import com.kanarau.progress.dto.JlptCountdownResponse;
 import com.kanarau.deck.repository.DeckKotobaRepository;
 import com.kanarau.deck.repository.DeckRepository;
@@ -16,6 +16,7 @@ import java.time.ZonedDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -27,8 +28,9 @@ class ProgressServiceTest {
                 mock(DeckKotobaRepository.class),
                 mock(UserProgressRepository.class),
                 mock(StudySessionRepository.class),
-                mock(CourseDeckProgressRepository.class),
-                mock(UserTrackStatsRepository.class),
+                mock(ExerciseAttemptRepository.class),
+                mock(AttemptResponseRepository.class),
+                mock(com.kanarau.course.repository.UserTrackStatsRepository.class),
                 examDate,
                 "N2",
                 "Asia/Jakarta"
@@ -45,22 +47,17 @@ class ProgressServiceTest {
     }
 
     @Test
-    void countdownRollsOverToNextSittingAfterConfiguredDatePassed() {
-        JlptCountdownResponse response = serviceWithExamDate("2026-12-06").getCountdown(LocalDate.of(2026, 12, 15));
-
-        assertEquals("2027-07-04", response.examDate());
-        assertEquals(201, response.daysRemaining());
+    void countdownDoesNotInventAnotherSittingAfterConfiguredDatePassed() {
+        assertNull(serviceWithExamDate("2026-12-06").getCountdown(LocalDate.of(2026, 12, 15)));
     }
 
     @Test
-    void countdownDerivesFirstSundayOfJulyAndDecemberWhenUnset() {
+    void countdownIsUnavailableWhenOfficialDateIsNotConfigured() {
         ProgressService service = serviceWithExamDate("");
 
-        assertEquals("2027-07-04", service.getCountdown(LocalDate.of(2027, 1, 10)).examDate());
-        assertEquals("2027-07-04", service.getCountdown(LocalDate.of(2027, 7, 4)).examDate());
-        assertEquals(0, service.getCountdown(LocalDate.of(2027, 7, 4)).daysRemaining());
-        assertEquals("2027-12-05", service.getCountdown(LocalDate.of(2027, 7, 5)).examDate());
-        assertEquals("2028-07-02", service.getCountdown(LocalDate.of(2027, 12, 6)).examDate());
+        assertNull(service.getCountdown(LocalDate.of(2027, 1, 10)));
+        assertNull(service.getCountdown(LocalDate.of(2027, 7, 4)));
+        assertNull(service.getCountdown(LocalDate.of(2027, 7, 5)));
     }
 
     @Test
@@ -76,13 +73,42 @@ class ProgressServiceTest {
                 mock(DeckKotobaRepository.class),
                 mock(UserProgressRepository.class),
                 repository,
-                mock(CourseDeckProgressRepository.class),
-                mock(UserTrackStatsRepository.class),
+                mock(ExerciseAttemptRepository.class),
+                mock(AttemptResponseRepository.class),
+                mock(com.kanarau.course.repository.UserTrackStatsRepository.class),
                 "",
                 "N2",
                 "Asia/Jakarta"
         );
 
         assertEquals(1, service.computeStreak(1L));
+    }
+
+    @Test
+    void nonJapaneseProgressUsesVerifiedAttemptItemsInsteadOfSyntheticDeckSize() {
+        var responses = mock(AttemptResponseRepository.class);
+        when(responses.countDistinctSourceItems(1L, "EN")).thenReturn(7L);
+        var trackStatsRepository = mock(com.kanarau.course.repository.UserTrackStatsRepository.class);
+        var trackStats = new com.kanarau.course.entity.UserTrackStats(1L, "EN");
+        trackStats.addVerifiedXp(70);
+        when(trackStatsRepository.findByUserIdAndTrackCode(1L, "EN")).thenReturn(java.util.Optional.of(trackStats));
+        var service = new ProgressService(
+                mock(DeckRepository.class),
+                mock(DeckKotobaRepository.class),
+                mock(UserProgressRepository.class),
+                mock(StudySessionRepository.class),
+                mock(ExerciseAttemptRepository.class),
+                responses,
+                trackStatsRepository,
+                "",
+                "N2",
+                "Asia/Jakarta"
+        );
+
+        var stats = service.getOverallStats(1L, "EN");
+
+        assertEquals(7L, stats.totalCardsLearned());
+        assertEquals(0L, stats.totalReviews());
+        assertEquals(70, stats.totalXp());
     }
 }

@@ -1,0 +1,237 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-bunpo-unit-n1-8",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 8: Pengandaian Ekstrim, Penegasan Kuat & Konsesi Formal",
+      "en": "Unit 8: Extreme Hypotheses, Strong Affirmations & Formal Concessions",
+      "my": "ယူနစ် ၈ - အဆုံးစွန် ယူဆချက်၊ ခိုင်မာသော အတည်ပြုချက်နှင့် တရားဝင် လျှော့ပေါ့ချက်"
+    },
+    "instructions": {
+      "id": "Pola konsesi resmi tanpa pandang bulu, motivasi tekad membara, dan penegasan syarat sejati.\n\nPatterns: 〜であれ…であれ · 〜といえども · 〜ばこそ · 〜んがため（に）",
+      "en": "Formal concession patterns without exception, resolute motivation, and authentic conditional emphasis.\n\nPatterns: 〜であれ…であれ · 〜といえども · 〜ばこそ · 〜んがため（に）",
+      "my": "ခြွင်းချက်မရှိ တရားဝင် လျှော့ပေါ့ချက်၊ ခိုင်မာသော စိတ်ပိုင်းဖြတ်မှုနှင့် စစ်မှန်သော အခြေအနေကို အလေးပေးဖော်ပြသည့် ပုံစံများ။\n\nPatterns: 〜であれ…であれ · 〜といえども · 〜ばこそ · 〜んがため（に）"
+    },
+    "timeLimitSeconds": 240,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "理由が経済的な事情____家庭環境____、法を破る行為は断じて許されない。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜であれ…であれ\n\nMenyatakan konsesi mutlak bahwa baik contoh A maupun contoh B, kesimpulan akhirnya sama sekali tidak berubah.\n\nConnection: Kata Benda A + であれ + Kata Benda B + であれ\n\nDistractor notes: Klausa akhir berupa vonis tegas atau prinsip moral tak tergoyahkan.\n\nComplete sentence: 理由が経済的な事情であれ家庭環境であれ、法を破る行為は断じて許されない。\n\nTranslation: Apa pun alasannya, baik kondisi ekonomi maupun lingkungan keluarga, tindakan melanggar hukum sama sekali tidak dapat ditoleransi.",
+          "en": "Pattern 〜であれ…であれ\n\nPresents an absolute concession that whether it is instance A or instance B, the ultimate standard remains completely unchanged.\n\nConnection: Noun A + であれ + Noun B + であれ\n\nDistractor notes: The final clause is a resolute verdict or unwavering moral principle.\n\nComplete sentence: 理由が経済的な事情であれ家庭環境であれ、法を破る行為は断じて許されない。\n\nTranslation: Whatever the reason, be it financial circumstances or family background, breaking the law cannot be condoned under any circumstances.",
+          "my": "〜であれ…であれ ပုံစံ\n\nA ဖြစ်စေ၊ B ဖြစ်စေ မည်သည့်အရာပင်ဖြစ်ပါစေ နောက်ဆုံးရလဒ် သို့မဟုတ် စံနှုန်းသည် လုံးဝမပြောင်းလဲကြောင်း ဖော်ပြသည်။\n\nConnection: နာမ် A + であれ + နာမ် B + であれ\n\nDistractor notes: နောက်ဝါကျသည် ပြတ်သားသော ဆုံးဖြတ်ချက် သို့မဟုတ် မယိမ်းယိုင်သော ဥပဒေကျင့်ဝတ် ဖြစ်သည်။\n\nComplete sentence: 理由が経済的な事情であれ家庭環境であれ、法を破る行為は断じて許されない。\n\nTranslation: အကြောင်းပြချက်သည် စီးပွားရေးအခြေအနေဖြစ်စေ၊ မိသားစုပတ်ဝန်းကျင်ဖြစ်စေ မည်သို့ပင်ဖြစ်ပါစေ ဥပဒေချိုးဖောက်သောလုပ်ရပ်ကို လုံးဝခွင့်မလွှတ်နိုင်ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "であれ／であれ"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "にあれ／にあれ"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "につけ／につけ"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "といい／といい"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "いくら百戦錬磨のベテラン____、油断をすれば重大なミスを犯す危険がある。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜といえども\n\nMeskipun berada dalam posisi atau keahlian tertinggi, tidak ada jaminan kebal dari hukum alam atau kesalahan manusiawi.\n\nConnection: Kata Benda / Bentuk Biasa + といえども\n\nDistractor notes: Sering berpasangan dengan kata penguat: いかに, たとえ.\n\nComplete sentence: いくら百戦錬磨のベテランといえども、油断をすれば重大なミスを犯す危険がある。\n\nTranslation: Betapapun dia seorang veteran yang berpengalaman dalam ratusan pertempuran, jika lengah tetap ada bahaya melakukan kesalahan fatal.",
+          "en": "Pattern 〜といえども\n\nEven with the highest status or expertise, there is no absolute immunity from natural limitations or human errors.\n\nConnection: Noun / Plain form + といえども\n\nDistractor notes: Frequently reinforced with adverbs: いかに (however much), たとえ (even if).\n\nComplete sentence: いくら百戦錬磨のベテランといえども、油断をすれば重大なミスを犯す危険がある。\n\nTranslation: However battle-hardened a veteran one may be, if they become careless, there remains the risk of making fatal mistakes.",
+          "my": "〜といえども ပုံစံ\n\nအမြင့်ဆုံး အတွေ့အကြုံရှိသူ ဖြစ်စေကာမူ သာမန်လူသားတို့၏ အမှားများမှ ကင်းလွတ်ခွင့်မရှိကြောင်း ဖော်ပြသည်။\n\nConnection: နာမ် / ရိုးရိုးပုံစံ + といえども\n\nDistractor notes: အလေးပေး စကားလုံးများဖြစ်သော いかに သို့မဟုတ် たとえ တို့နှင့် တွဲသုံးလေ့ရှိသည်။\n\nComplete sentence: いくら百戦錬磨のベテランといえども、油断をすれば重大なミスを犯す危険がある。\n\nTranslation: တိုက်ပွဲပေါင်းများစွာ ဖြတ်သန်းခဲ့သော ဝါရင့်ကျွမ်းကျင်သူတစ်ဦး ဖြစ်လင့်ကစား ပေါ့ဆသွားပါက ကြီးလေးသောအမှား ကျူးလွန်မိနိုင်သည့် အန္တရာယ်ရှိသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "といえども"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "であれ"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "ものの"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "ばこそ"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "あなたの将来を真剣に心配していれ____、あえて厳しい忠告をしているのです。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜ばこそ\n\nMenegaskan bahwa justru alasan itulah satu-satunya motif sejati mengapa tindakan yang tampak keras/sulit tersebut dilakukan.\n\nConnection: Bentuk Pengandaian-ば + こそ\n\nDistractor notes: Sering dipasangkan dengan kata penjelas seperti: あえて (sengaja memberanikan diri).\n\nComplete sentence: あなたの将来を真剣に心配していればこそ、あえて厳しい忠告をしているのです。\n\nTranslation: Justru karena saya sungguh-sungguh mengkhawatirkan masa depanmu, saya berani memberikan nasihat yang tegas ini.",
+          "en": "Pattern 〜ばこそ\n\nEmphatically asserts that this specific reason alone is the true positive motive behind an action that might seem harsh.\n\nConnection: Conditional Ba-form + こそ\n\nDistractor notes: Often paired with adverbs like: あえて (daringly / deliberately choosing to).\n\nComplete sentence: あなたの将来を真剣に心配していればこそ、あえて厳しい忠告をしているのです。\n\nTranslation: It is precisely because I genuinely care about your future that I dare to offer this stern advice.",
+          "my": "〜ばこそ ပုံစံ\n\nတင်းကျပ်ခက်ခဲပုံရသော လုပ်ရပ်တစ်ခု၏ နောက်ကွယ်ရှိ စစ်မှန်သော မေတ္တာနှင့် အကြောင်းရင်းကို အလေးပေးဖော်ပြရာတွင် သုံးသည်။\n\nConnection: အခြေအနေပြ Ba-ပုံစံ + こそ\n\nDistractor notes: あえて (တမင်သတိပြုကာ ရဲဝံ့စွာ) ကဲ့သို့သော စကားလုံးများနှင့် တွဲသုံးလေ့ရှိသည်။\n\nComplete sentence: あなたの将来を真剣に心配していればこそ、あえて厳しい忠告をしているのです。\n\nTranslation: သင့်အနာဂတ်အတွက် အမှန်တကယ် စိုးရိမ်ပူပန်သောကြောင့်သာလျှင် ယခုကဲ့သို့ တင်းကျပ်သော သတိပေးဆုံးမစကားကို ပြောရဲခြင်း ဖြစ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "ばこそ"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "ばといえども"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "ばものの"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "ばならでは"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "自らの信念を後世に貫き通さ____、彼はあらゆる困難に立ち向かった。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜んがため（に）\n\nTujuan luhur, mulia, dan berbobot besar yang dikejar dengan tekad membara dan pengorbanan jiwa raga.\n\nConnection: Kata Kerja bentuk-Nai (tanpa nai) + んがため（に） (Khusus する: せんがため)\n\nDistractor notes: Tidak dipakai untuk tujuan sepele sehari-hari (seperti pergi belanja).\n\nComplete sentence: 自らの信念を後世に貫き通さんがために、彼はあらゆる困難に立ち向かった。\n\nTranslation: Demi mempertahankan dan mewariskan keyakinannya kepada generasi mendatang, ia berani menghadapi segala rintangan berat.",
+          "en": "Pattern 〜んがため（に）\n\nA monumental, noble purpose pursued with burning determination and great personal sacrifice.\n\nConnection: Verb Nai-form (without nai) + んがため（に） (Special: する → せんがため)\n\nDistractor notes: Never used for mundane daily goals (such as grocery shopping).\n\nComplete sentence: 自らの信念を後世に貫き通さんがために、彼はあらゆる困難に立ち向かった。\n\nTranslation: In order to carry through his convictions to future generations, he confronted every formidable hardship.",
+          "my": "〜んがため（に） ပုံစံ\n\nကြီးမြတ်သော ရည်မှန်းချက် သို့မဟုတ် မွန်မြတ်သော ပန်းတိုင်တစ်ခုကို အသက်စွန့် အားထုတ်ကြိုးပမ်းရာတွင် သုံးသော အဆင့်မြင့် စာပေစကား ဖြစ်သည်။\n\nConnection: ကြိယာ Nai-ပုံစံ (nai မပါ) + んがため（に） (အထူး- する → せんがため)\n\nDistractor notes: စျေးဝယ်ထွက်ခြင်းကဲ့သို့ နေ့စဉ် သာမန်ကိစ္စများအတွက် အသုံးမပြုပါ။\n\nComplete sentence: 自らの信念を後世に貫き通さんがために、彼はあらゆる困難に立ち向かった。\n\nTranslation: မိမိ၏ ယုံကြည်ချက်ကို နောင်လာနောက်သားများထံ အဆုံးတိုင် လက်ဆင့်ကမ်းနိုင်ရန်အတွက် သူသည် ကြီးမားသော အခက်အခဲအားလုံးကို ရင်ဆိုင်ခဲ့သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "んがために"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "んとする"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "んばかりに"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "まじき"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

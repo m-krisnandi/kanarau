@@ -1,0 +1,150 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-dokkai-dokkai-n1-4",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Anonimitas dan Pergeseran Tanggung Jawab Publik di Ruang Digital",
+      "en": "Anonymity and the Mutation of Civic Responsibility in Digital Space",
+      "my": "ဒစ်ဂျစ်တယ်နယ်ပယ်ရှိ အမည်ဝှက်စနစ်နှင့် လူထုတာဝန်ယူမှု ပြောင်းလဲလာပုံ"
+    },
+    "instructions": {
+      "id": "長文 N1 (Analisis Sosial Budaya Modern ~750 huruf)\n\nAnalisis Sosial Budaya Modern N1",
+      "en": "Long Passage N1 (Digital Sociology ~750 chars)\n\nModern Sociocultural Analysis N1",
+      "my": "ရှည်လျားသော စာပိုဒ် N1 (လူမှုရေးနှင့် ယဉ်ကျေးမှု စာလုံးရေ ၇၅၀ ခန့်)\n\nခေတ်သစ် လူမှုယဉ်ကျေးမှု လေ့လာချက် N1"
+    },
+    "timeLimitSeconds": 420,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n1_4",
+        "type": "PASSAGE",
+        "body": "インターネットの普及とSNSの日常化は、かつてない規模で言論の民主化をもたらした。地理的・階層的な障壁を軽々と超え、誰しもが自らの意見を瞬時に世界に向けて発信できる基盤が整ったことは、個人のエンパワーメントという観点から見れば疑いようもなく喜ばしい成果である。匿名性という隠れ蓑は、権力への告発や社会的弱者の生の声の可視化を後押しする積極的な機能も果たしてきた。\n\nしかしながら、この自由の裏側で深刻化しているのは、発言に伴うべき「公共的責任」の劇的な希薄化である。肉体を伴う対面的な空間であれば、相手の微細な表情の変化や沈黙に触れ、自らの言葉が引き起こす痛みを直感的に感知して自制が働く。これに対し、画面越しに文字記号だけが飛び交うデジタル空間では、他者の実存的な生々しさが捨象されてしまう。\n\nその結果、個々人は悪意のない正義感や些細な苛立ちに駆られて批判の言葉を投稿したにすぎないにもかかわらず、それがアルゴリズムによって増幅され、標的となった個人に対しては圧倒的な暴力となって降り注ぐという事態が日常的に発生している。「皆が言っているから」「自分はほんの一言述べただけだ」という責任の分散こそが、現代のデジタル空間における最大の病理にほかならない。\n\n自由な発信権を擁護することと、無責任な集団的制裁に歯止めをかけることは決して二者択一ではない。匿名性の恩恵を享受しつつも、言葉の向こう側に傷つきやすい一人の人間が存在しているという想像力を個々人が不断に鍛え直すことなしには、健全なデジタル公共圏の存続は望み得ないだろう。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n1_4",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "対面的な空間と比べたとき、デジタル空間において人々が自制心を失いやすい理由として、筆者は何を挙げているか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf ke-2 penulis menjelaskan bahwa di dunia fisik orang melihat mimik dan merasakan luka perkataan sehingga mampu menahan diri, sedangkan di layar digital keberadaan nyata (実存的な生々しさ) terhapus (pilihan 2).\n\nPassage translation:\nPenyebaran internet dan rutinitas media sosial telah membawa demokratisasi opini dalam skala yang belum pernah terjadi sebelumnya. Tersedianya fondasi di mana siapa pun dapat menyampaikan pandangannya kepada dunia secara instan tanpa terhalang sekat geografis maupun hierarki kelas sosial tak diragukan lagi merupakan pencapaian membahagiakan dari sudut pandang pemberdayaan individu. Tabir anonimitas juga telah menjalankan fungsi positif dalam mendorong pengungkapan penyalahgunaan kekuasaan serta menyuarakan jeritan nyata kelompok rentan.\n\nAkan tetapi, di balik kebebasan ini, yang kian meruncing adalah penipisan dramatis atas tanggung jawab publik yang seharusnya menyertai setiap ucapan. Di ruang tatap muka fisik, seseorang menyentuh perubahan mimik halus dan keheningan lawan bicara, sehingga secara intuitif merasakan rasa sakit yang ditimbulkan oleh kata-katanya dan mampu menahan diri. Sebaliknya, di ruang digital di mana hanya simbol teks yang melayang di balik layar, keberadaan nyata manusiawi pihak lain tereliminasi.\n\nAkibatnya, meski masing-masing individu hanya mengunggah kritikan yang didorong oleh rasa keadilan semu atau kekesalan sepele, hal itu diamplifikasi oleh algoritma dan berubah menjadi badai kekerasan luar biasa yang menimpa sasaran empuk. Difusi tanggung jawab—berlindung di balik alasan \"semua orang juga berkata begitu\" dan \"saya cuma berkomentar satu kalimat saja\"—tiada lain adalah patologi terbesar dalam ruang digital modern saat ini.\n\nMempertahankan hak berekspresi bebas dan membendung penghakiman massa yang tidak bertanggung jawab bukanlah pilihan hitam-putih yang saling meniadakan. Tanpa upaya gigih setiap individu untuk terus mengasah imajinasi empati bahwa di balik kata-kata tersebut terdapat sosok manusia yang rapuh, kelangsungan ruang publik digital yang sehat mustahil dapat diharapkan.\n\nVocabulary:\n希薄化 (きはくか): penipisan / pelemahan hubungan\n捨象 (しゃしょう): abstraksi / mengesampingkan hal sekunder\n二者択一 (にしゃたくいつ): dilema dua pilihan / salah satu dari dua\n病理 (びょうり): patologi / gejala kerusakan sosial",
+          "en": "In paragraph 2, the author explains that in the physical world people see facial expressions and feel the sting of words, prompting restraint, whereas digital screens erase the existential vividness of living presence (Option 2).\n\nPassage translation:\nThe ubiquity of the Internet and pervasive social media platforms have democratized public discourse on an unprecedented scale. Bridging geographical and hierarchical chasms to empower any individual to broadcast viewpoints to a global audience represents an extraordinary milestone for human agency. The protective cloak of anonymity has similarly fostered whistleblowing against corruption and amplified the voices of marginalized communities.\n\nYet alongside this newfound liberty, we witness a dramatic erosion of civic responsibility. In corporeal, face-to-face dialogues, somatic cues—such as subtle micro-expressions and uncomfortable silences—trigger intuitive empathy, naturally tempering aggressive impulses. Within digital spheres where only alphanumeric text flashes across screens, the palpable, vulnerable existence of the human counterpart is stripped away.\n\nConsequently, even when participants post criticisms fueled by casual indignation or self-righteous impulses, algorithms aggregate these into crushing waves of cyberbullying that devastate targets. The dispersion of moral accountability—deflected behind \"everyone is saying it\" or \"I only contributed a single comment\"—constitutes the foremost affliction of the contemporary digital realm.\n\nDefending free expression and checking unrestrained collective retribution are not mutually exclusive mandates. Unless individuals continually exercise moral imagination—remembering that behind every glowing pixel breathes a delicate, vulnerable human being—a sustainable, healthy digital commons cannot survive.\n\nVocabulary:\n希薄化 (きはくか): dilution / weakening of presence\n捨象 (しゃしょう): abstraction / omission of non-essentials\n二者択一 (にしゃたくいつ): either-or choice / binary dilemma\n病理 (びょうり): pathology / social dysfunction",
+          "my": "ဒုတိယစာပိုဒ်တွင် စာရေးသူက ရှင်းပြသည်- လက်တွေ့လောကတွင် လူတို့သည် မျက်နှာအမူအရာကို တွေ့မြင်နိုင်ပြီး စကားလုံးများ၏ နာကျင်မှုကို ခံစားမိသဖြင့် မိမိကိုယ်ကို ထိန်းချုပ်နိုင်ကြသော်လည်း ဒစ်ဂျစ်တယ်ဖန်သားပြင်များပေါ်တွင်မူ အမှန်တကယ်တည်ရှိနေမှု၏ သက်ဝင်လှုပ်ရှားမှုမှာ ပျောက်ကွယ်သွားသည် (ရွေးချယ်မှု ၂)။\n\nPassage translation:\nအင်တာနက်နှင့် လူမှုကွန်ရက်များ ကျယ်ပြန့်လာခြင်းသည် လွတ်လပ်စွာ ထုတ်ဖော်ပြောဆိုခွင့်ကို မကြုံစဖူးသော အတိုင်းအတာအထိ ဖွံ့ဖြိုးတိုးတက်စေခဲ့ပါသည်။ ပထဝီဝင်နှင့် လူမှုအဆင့်အတန်း အတားအဆီးများကို ကျော်လွှားပြီး မည်သူမဆို မိမိ၏ သဘောထားကို ကမ္ဘာသို့ ချက်ချင်း မျှဝေနိုင်သည့် အခွင့်အရေး ရရှိလာခြင်းသည် လူတစ်ဦးချင်းစီအတွက် အလွန်ကောင်းမွန်သော ရလဒ်ဖြစ်ပါသည်။ အမည်ဝှက်စနစ်သည်လည်း အာဏာပိုင်များ၏ မတရားမှုကို တိုင်ကြားရန်နှင့် အားနည်းသူများ၏ အသံကို ဖော်ထုတ်ရန်အတွက် အပြုသဘောဆောင်သော အခန်းကဏ္ဍမှ ပါဝင်ခဲ့ပါသည်။\n\nသို့သော် ဤလွတ်လပ်ခွင့်၏ နောက်ကွယ်တွင် စကားလုံးများနှင့်အတူ လိုက်ပါလာရမည့် \"လူထုတာဝန်ယူမှု\" သည် သိသိသာသာ လျော့နည်းလာခဲ့ပါသည်။ လူချင်းတွေ့ဆုံ ပြောဆိုသည့်အခါ တစ်ဖက်လူ၏ မျက်နှာအမူအရာနှင့် တိတ်ဆိတ်မှုများကို မြင်တွေ့ရသဖြင့် မိမိ၏ စကားကြောင့် ဖြစ်ပေါ်လာသော နာကျင်မှုကို နားလည်ပြီး ထိန်းထိန်းသိမ်းသိမ်း ပြောဆိုတတ်ကြပါသည်။ သို့သော် မျက်နှာပြင်ပေါ်တွင် စာလုံးများသာ ပေါ်နေသည့် ဒစ်ဂျစ်တယ်နယ်ပယ်တွင် တစ်ဖက်လူ၏ လူသားဆန်သော တည်ရှိမှုကို သတိမမူမိတော့ပေ။\n\nရလဒ်အနေဖြင့် တစ်ဦးချင်းစီသည် မလိုမုန်းထားစိတ် မရှိဘဲ သာမန်ဒေါသကြောင့် ဝေဖန်ရေးသားလိုက်ရုံမျှ ဖြစ်သော်လည်း ၎င်းကို အယ်လ်ဂိုရီသမ်က ပိုမိုပျံ့နှံ့စေကာ ပစ်မှတ်ထားခံရသူအပေါ် ကြီးမားသော အကြမ်းဖက်မှုတစ်ခုအဖြစ် သက်ရောက်သွားလေ့ရှိပါသည်။ \"လူတိုင်း ပြောနေကြတာပဲ\" သို့မဟုတ် \"ငါ စာတစ်ကြောင်းတည်း ရေးခဲ့တာပါ\" ဟူသော တာဝန်မဲ့မှုသည် ယနေ့ခေတ် ဒစ်ဂျစ်တယ်နယ်ပယ်၏ အကြီးမားဆုံး ပြဿနာဖြစ်ပါသည်။\n\nလွတ်လပ်စွာ ထုတ်ဖော်ပြောဆိုခွင့်ကို ကာကွယ်ခြင်းနှင့် စုပေါင်းအပြစ်ပေးမှုများကို တားဆီးခြင်းတို့သည် သီးခြားစီ မဟုတ်ပါ။ စာလုံးများ၏ နောက်ကွယ်တွင် နာကျင်လွယ်သော လူသားတစ်ဦး ရှိနေသည်ဟူသော ကိုယ်ချင်းစာစိတ်ကို တစ်ဦးချင်းစီက အစဉ်တစိုက် မလေ့ကျင့်ပါက ကျန်းမာသော ဒစ်ဂျစ်တယ် လူ့ဘောင်အဖွဲ့အစည်းကို မျှော်လင့်နိုင်မည် မဟုတ်ပါ။\n\nVocabulary:\n希薄化 (きはくか): ပါးလွှာလျော့နည်းသွားခြင်း / အားနည်းသွားခြင်း\n捨象 (しゃしょう): အရေးမကြီးသောအချက်များကိုချန်လှပ်ခြင်း\n二者択一 (にしゃたくいつ): နှစ်ခုအနက်တစ်ခုရွေးချယ်ရခြင်း\n病理 (びょうり): ရောဂါသဘောသဘာဝ / လူမှုရေးချို့ယွင်းချက်"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "文字の入力速度が遅いため、感情を十分に表現しきれないもどかしさがあるから。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "相手の表情や息遣いといった実存的な生々しさが消え、言葉がもたらす痛みを直感しにくくなるから。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "匿名性が完全に剥奪され、すべての個人情報が国家権力に監視されているから。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "アルゴリズムが特定の意見だけを偏向して遮断し、議論の機会が奪われているから。"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "stimulusKey": "dokkai_n1_4",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "この文章で筆者が訴えている「健全なデジタル公共圏の存続」のために最も不可欠な条件はどれか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf penutup penulis menyatakan bahwa kuncinya adalah mengasah daya imajinasi bahwa di balik teks ada satu manusia yang bisa terluka (pilihan 3).\n\nPassage translation:\nPenyebaran internet dan rutinitas media sosial telah membawa demokratisasi opini dalam skala yang belum pernah terjadi sebelumnya. Tersedianya fondasi di mana siapa pun dapat menyampaikan pandangannya kepada dunia secara instan tanpa terhalang sekat geografis maupun hierarki kelas sosial tak diragukan lagi merupakan pencapaian membahagiakan dari sudut pandang pemberdayaan individu. Tabir anonimitas juga telah menjalankan fungsi positif dalam mendorong pengungkapan penyalahgunaan kekuasaan serta menyuarakan jeritan nyata kelompok rentan.\n\nAkan tetapi, di balik kebebasan ini, yang kian meruncing adalah penipisan dramatis atas tanggung jawab publik yang seharusnya menyertai setiap ucapan. Di ruang tatap muka fisik, seseorang menyentuh perubahan mimik halus dan keheningan lawan bicara, sehingga secara intuitif merasakan rasa sakit yang ditimbulkan oleh kata-katanya dan mampu menahan diri. Sebaliknya, di ruang digital di mana hanya simbol teks yang melayang di balik layar, keberadaan nyata manusiawi pihak lain tereliminasi.\n\nAkibatnya, meski masing-masing individu hanya mengunggah kritikan yang didorong oleh rasa keadilan semu atau kekesalan sepele, hal itu diamplifikasi oleh algoritma dan berubah menjadi badai kekerasan luar biasa yang menimpa sasaran empuk. Difusi tanggung jawab—berlindung di balik alasan \"semua orang juga berkata begitu\" dan \"saya cuma berkomentar satu kalimat saja\"—tiada lain adalah patologi terbesar dalam ruang digital modern saat ini.\n\nMempertahankan hak berekspresi bebas dan membendung penghakiman massa yang tidak bertanggung jawab bukanlah pilihan hitam-putih yang saling meniadakan. Tanpa upaya gigih setiap individu untuk terus mengasah imajinasi empati bahwa di balik kata-kata tersebut terdapat sosok manusia yang rapuh, kelangsungan ruang publik digital yang sehat mustahil dapat diharapkan.\n\nVocabulary:\n希薄化 (きはくか): penipisan / pelemahan hubungan\n捨象 (しゃしょう): abstraksi / mengesampingkan hal sekunder\n二者択一 (にしゃたくいつ): dilema dua pilihan / salah satu dari dua\n病理 (びょうり): patologi / gejala kerusakan sosial",
+          "en": "In the closing paragraph, the author states that the key is cultivating imagination to realize that behind each screen and text is a living human being who can be hurt (Option 3).\n\nPassage translation:\nThe ubiquity of the Internet and pervasive social media platforms have democratized public discourse on an unprecedented scale. Bridging geographical and hierarchical chasms to empower any individual to broadcast viewpoints to a global audience represents an extraordinary milestone for human agency. The protective cloak of anonymity has similarly fostered whistleblowing against corruption and amplified the voices of marginalized communities.\n\nYet alongside this newfound liberty, we witness a dramatic erosion of civic responsibility. In corporeal, face-to-face dialogues, somatic cues—such as subtle micro-expressions and uncomfortable silences—trigger intuitive empathy, naturally tempering aggressive impulses. Within digital spheres where only alphanumeric text flashes across screens, the palpable, vulnerable existence of the human counterpart is stripped away.\n\nConsequently, even when participants post criticisms fueled by casual indignation or self-righteous impulses, algorithms aggregate these into crushing waves of cyberbullying that devastate targets. The dispersion of moral accountability—deflected behind \"everyone is saying it\" or \"I only contributed a single comment\"—constitutes the foremost affliction of the contemporary digital realm.\n\nDefending free expression and checking unrestrained collective retribution are not mutually exclusive mandates. Unless individuals continually exercise moral imagination—remembering that behind every glowing pixel breathes a delicate, vulnerable human being—a sustainable, healthy digital commons cannot survive.\n\nVocabulary:\n希薄化 (きはくか): dilution / weakening of presence\n捨象 (しゃしょう): abstraction / omission of non-essentials\n二者択一 (にしゃたくいつ): either-or choice / binary dilemma\n病理 (びょうり): pathology / social dysfunction",
+          "my": "နိဂုံးချုပ်စာပိုဒ်တွင် စာရေးသူက အဓိကသော့ချက်မှာ စာသားများ၏ နောက်ကွယ်တွင် နာကျင်ခံစားရနိုင်သော လူသားတစ်ဦး တကယ်ရှိနေသည်ဟူသော စိတ်ကူးတွေးတောနိုင်စွမ်းကို မွေးမြူခြင်းဖြစ်သည်ဟု ဖော်ပြထားသည် (ရွေးချယ်မှု ၃)။\n\nPassage translation:\nအင်တာနက်နှင့် လူမှုကွန်ရက်များ ကျယ်ပြန့်လာခြင်းသည် လွတ်လပ်စွာ ထုတ်ဖော်ပြောဆိုခွင့်ကို မကြုံစဖူးသော အတိုင်းအတာအထိ ဖွံ့ဖြိုးတိုးတက်စေခဲ့ပါသည်။ ပထဝီဝင်နှင့် လူမှုအဆင့်အတန်း အတားအဆီးများကို ကျော်လွှားပြီး မည်သူမဆို မိမိ၏ သဘောထားကို ကမ္ဘာသို့ ချက်ချင်း မျှဝေနိုင်သည့် အခွင့်အရေး ရရှိလာခြင်းသည် လူတစ်ဦးချင်းစီအတွက် အလွန်ကောင်းမွန်သော ရလဒ်ဖြစ်ပါသည်။ အမည်ဝှက်စနစ်သည်လည်း အာဏာပိုင်များ၏ မတရားမှုကို တိုင်ကြားရန်နှင့် အားနည်းသူများ၏ အသံကို ဖော်ထုတ်ရန်အတွက် အပြုသဘောဆောင်သော အခန်းကဏ္ဍမှ ပါဝင်ခဲ့ပါသည်။\n\nသို့သော် ဤလွတ်လပ်ခွင့်၏ နောက်ကွယ်တွင် စကားလုံးများနှင့်အတူ လိုက်ပါလာရမည့် \"လူထုတာဝန်ယူမှု\" သည် သိသိသာသာ လျော့နည်းလာခဲ့ပါသည်။ လူချင်းတွေ့ဆုံ ပြောဆိုသည့်အခါ တစ်ဖက်လူ၏ မျက်နှာအမူအရာနှင့် တိတ်ဆိတ်မှုများကို မြင်တွေ့ရသဖြင့် မိမိ၏ စကားကြောင့် ဖြစ်ပေါ်လာသော နာကျင်မှုကို နားလည်ပြီး ထိန်းထိန်းသိမ်းသိမ်း ပြောဆိုတတ်ကြပါသည်။ သို့သော် မျက်နှာပြင်ပေါ်တွင် စာလုံးများသာ ပေါ်နေသည့် ဒစ်ဂျစ်တယ်နယ်ပယ်တွင် တစ်ဖက်လူ၏ လူသားဆန်သော တည်ရှိမှုကို သတိမမူမိတော့ပေ။\n\nရလဒ်အနေဖြင့် တစ်ဦးချင်းစီသည် မလိုမုန်းထားစိတ် မရှိဘဲ သာမန်ဒေါသကြောင့် ဝေဖန်ရေးသားလိုက်ရုံမျှ ဖြစ်သော်လည်း ၎င်းကို အယ်လ်ဂိုရီသမ်က ပိုမိုပျံ့နှံ့စေကာ ပစ်မှတ်ထားခံရသူအပေါ် ကြီးမားသော အကြမ်းဖက်မှုတစ်ခုအဖြစ် သက်ရောက်သွားလေ့ရှိပါသည်။ \"လူတိုင်း ပြောနေကြတာပဲ\" သို့မဟုတ် \"ငါ စာတစ်ကြောင်းတည်း ရေးခဲ့တာပါ\" ဟူသော တာဝန်မဲ့မှုသည် ယနေ့ခေတ် ဒစ်ဂျစ်တယ်နယ်ပယ်၏ အကြီးမားဆုံး ပြဿနာဖြစ်ပါသည်။\n\nလွတ်လပ်စွာ ထုတ်ဖော်ပြောဆိုခွင့်ကို ကာကွယ်ခြင်းနှင့် စုပေါင်းအပြစ်ပေးမှုများကို တားဆီးခြင်းတို့သည် သီးခြားစီ မဟုတ်ပါ။ စာလုံးများ၏ နောက်ကွယ်တွင် နာကျင်လွယ်သော လူသားတစ်ဦး ရှိနေသည်ဟူသော ကိုယ်ချင်းစာစိတ်ကို တစ်ဦးချင်းစီက အစဉ်တစိုက် မလေ့ကျင့်ပါက ကျန်းမာသော ဒစ်ဂျစ်တယ် လူ့ဘောင်အဖွဲ့အစည်းကို မျှော်လင့်နိုင်မည် မဟုတ်ပါ။\n\nVocabulary:\n希薄化 (きはくか): ပါးလွှာလျော့နည်းသွားခြင်း / အားနည်းသွားခြင်း\n捨象 (しゃしょう): အရေးမကြီးသောအချက်များကိုချန်လှပ်ခြင်း\n二者択一 (にしゃたくいつ): နှစ်ခုအနက်တစ်ခုရွေးချယ်ရခြင်း\n病理 (びょうり): ရောဂါသဘောသဘာဝ / လူမှုရေးချို့ယွင်းချက်"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "インターネット上の匿名性を全面禁止し、すべての投稿を実名制に移行すること。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "個人の自由な発信を規制し、公的機関がすべての発言内容を事前審査すること。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "発言の向こう側に傷つきやすい一人の人間がいるという想像力を個々人が絶えず持ち続けること。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "個人の責任を追及することをあきらめ、すべてをAIの自動巡回システムに委ねること。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

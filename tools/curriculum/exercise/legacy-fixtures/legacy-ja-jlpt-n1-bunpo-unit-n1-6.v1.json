@@ -1,0 +1,237 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-bunpo-unit-n1-6",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 6: Sinergi Kuat, Larangan Keras & Kepantasan Moral",
+      "en": "Unit 6: Strong Synergy, Strict Prohibition & Moral Propriety",
+      "my": "ယူနစ် ၆ - အကျိုးသက်ရောက်မှု၊ တင်းကျပ်သော တားမြစ်ချက်နှင့် ကိုယ်ကျင့်တရား"
+    },
+    "instructions": {
+      "id": "Pola bahasa tulis tingkat tinggi (kakikotoba) menyatakan sinergi dua faktor, larangan mutlak dan etika profesi.\n\nPatterns: 〜と相まって · 〜べからず / 〜べからざる · 〜まじき · 〜を禁じ得ない",
+      "en": "High-level written patterns (kakikotoba) expressing dual-factor synergy, absolute prohibitions, and professional ethics.\n\nPatterns: 〜と相まって · 〜べからず / 〜べからざる · 〜まじき · 〜を禁じ得ない",
+      "my": "အကြောင်းရင်းနှစ်ခု ပေါင်းစပ်မှု၊ တင်းကျပ်သော တားမြစ်ချက်နှင့် လုပ်ငန်းခွင် ကျင့်ဝတ်များကို ဖော်ပြသည့် အဆင့်မြင့် စာရေးဟန် ပုံစံများ။\n\nPatterns: 〜と相まって · 〜べからず / 〜べからざる · 〜まじき · 〜を禁じ得ない"
+    },
+    "timeLimitSeconds": 240,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "類まれな天賦の才能が、日々の地道な鍛錬____、前人未到の偉業を達成させた。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜と相まって\n\nDua faktor positif atau negatif saling berinteraksi dan melipatgandakan efek sinerginya.\n\nConnection: Kata Benda + と相まって / が相まって\n\nDistractor notes: Sering dipakai dalam biografi tokoh sukses atau ulasan kuliner.\n\nComplete sentence: 類まれな天賦の才能が、日々の地道な鍛錬と相まって、前人未到の偉業を達成させた。\n\nTranslation: Bakat alami yang langka berpadu dengan latihan disiplin yang tekun setiap hari, menghasilkan pencapaian gemilang yang belum pernah dicapai siapa pun.",
+          "en": "Pattern 〜と相まって\n\nTwo positive or negative factors interact together to produce a synergistic, multiplied impact.\n\nConnection: Noun + と相まって / が相まって\n\nDistractor notes: Frequently used in biographies of achievers or gourmet critiques.\n\nComplete sentence: 類まれな天賦の才能が、日々の地道な鍛錬と相まって、前人未到の偉業を達成させた。\n\nTranslation: Rare inborn talent, combined with diligent daily training, brought about an unprecedented monumental achievement.",
+          "my": "〜と相まって ပုံစံ\n\nအကြောင်းရင်းနှစ်ခု အတူတကွ ပေါင်းစပ်သွားပြီး အကျိုးသက်ရောက်မှုကို ဆတိုး တိုးပွားစေသည့်အခါ သုံးသည်။\n\nConnection: နာမ် + と相まって / が相まって\n\nDistractor notes: ထူးချွန်သူများ၏ အတ္ထုပ္ပတ္တိများနှင့် အစားအစာ အရသာဝေဖန်ချက်များတွင် အသုံးများသည်။\n\nComplete sentence: 類まれな天賦の才能が、日々の地道な鍛錬と相まって、前人未到の偉業を達成させた。\n\nTranslation: ရှားပါးသော မွေးရာပါ ပါရမီစွမ်းရည်သည် နေ့စဉ် စည်းကမ်းရှိသော လေ့ကျင့်မှုများနှင့် ပေါင်းစပ်မိကာ မည်သူမျှ မရောက်ရှိဖူးသော ကြီးကျယ်သည့် အောင်မြင်မှုကို ရရှိစေခဲ့သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "と相まって"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "を皮切りに"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "に至るまで"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "にかまけて"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "【掲示】安全第一。作業員以外の立ち入りを固く禁ず。無断で入る____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜べからず\n\nBahasa pengumuman kuno/resmi yang menyatakan larangan keras mutlak kepada publik (Dilarang keras!).\n\nConnection: Kata Kerja bentuk Kamus + べからず (Khusus する: すべからず / するべからず)\n\nDistractor notes: Hanya muncul pada papan larangan resmi atau aturan hukum publik.\n\nComplete sentence: 【掲示】安全第一。作業員以外の立ち入りを固く禁ず。無断で入るべからず。\n\nTranslation: [Pemberitahuan] Utamakan keselamatan. Selain pekerja dilarang keras melintas. Dilarang masuk tanpa izin.",
+          "en": "Pattern 〜べからず\n\nArchaic and official sign language stating an absolute, non-negotiable prohibition to the public.\n\nConnection: Verb Dictionary form + べからず (Special: すべからず / するべからず)\n\nDistractor notes: Only appears on formal public prohibition notices, signboards, or statutory codes.\n\nComplete sentence: 【掲示】安全第一。作業員以外の立ち入りを固く禁ず。無断で入るべからず。\n\nTranslation: [Notice] Safety First. Entry prohibited to all except workers. Do not enter without permission.",
+          "my": "〜べからず ပုံစံ\n\nအများပြည်သူသို့ တရားဝင် ကြော်ငြာသင်ပုန်းများတွင် လုံးဝမပြုလုပ်ရန် ပြတ်သားစွာ တားမြစ်ရာတွင် သုံးသော ရှေးသုံး စာပေစကား ဖြစ်သည်။\n\nConnection: ကြိယာ အဘိဓာန်ပုံစံ + べからず (အထူး- すべからず / するべからず)\n\nDistractor notes: တရားဝင် တားမြစ်ချက် သင်ပုန်းများနှင့် ဥပဒေစည်းမျဉ်းများတွင်သာ အသုံးပြုသည်။\n\nComplete sentence: 【掲示】安全第一。作業員以外の立ち入りを固く禁ず。無断で入るべからず。\n\nTranslation: [သတိပေးချက်] ဘေးကင်းရေး ပထမ။ အလုပ်သမားများမှအပ ဝင်ရောက်ခြင်းကို တင်းကျပ်စွာ တားမြစ်သည်။ ခွင့်ပြုချက်မရှိဘဲ လုံးဝမဝင်ရ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "べからず"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "まじき"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "に堪えない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "ずにはおかない"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "患者の個人情報を故意に外部へ漏洩させるなど、医師としてある____行為だ。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜まじき\n\nKecaman moral tajam bahwa seseorang telah melanggar etika profesinya secara fatal.\n\nConnection: Kata Kerja bentuk Kamus + まじき + Kata Benda\n\nDistractor notes: Kata benda di belakangnya biasanya berupa: 行為, 態度, 発言.\n\nComplete sentence: 患者の個人情報を故意に外部へ漏洩させるなど、医師としてあるまじき行為だ。\n\nTranslation: Membocorkan informasi pribadi pasien ke pihak luar secara sengaja adalah perbuatan yang sama sekali tidak bermoral bagi seorang dokter.",
+          "en": "Pattern 〜まじき\n\nSharp moral condemnation that an individual has fatally breached professional or social ethics.\n\nConnection: Verb Dictionary form + まじき + Noun\n\nDistractor notes: The subsequent noun is usually: 行為 (conduct), 態度 (attitude), 発言 (remark).\n\nComplete sentence: 患者の個人情報を故意に外部へ漏洩させるなど、医師としてあるまじき行為だ。\n\nTranslation: Intentionally leaking patients' personal information to external parties is an utterly impermissible conduct for a medical professional.",
+          "my": "〜まじき ပုံစံ\n\nလူတစ်ဦးသည် မိမိ၏ အသက်မွေးဝမ်းကျောင်း ကျင့်ဝတ်ကို ဆိုးရွားစွာ ချိုးဖောက်မိကြောင်း ပြင်းထန်စွာ ပြစ်တင်ရှုတ်ချရာတွင် သုံးသည်။\n\nConnection: ကြိယာ အဘိဓာန်ပုံစံ + まじき + နာမ်\n\nDistractor notes: နောက်တွင် အများဆုံးလိုက်သော နာမ်များ- 行為 (လုပ်ရပ်)၊ 態度 (သဘောထား)၊ 発言 (ပြောဆိုချက်)။\n\nComplete sentence: 患者の個人情報を故意に外部へ漏洩させるなど、医師としてあるまじき行為だ。\n\nTranslation: လူနာ၏ ကိုယ်ရေးကိုယ်တာ အချက်အလက်များကို ပြင်ပသို့ တမင်တကာ ပေါက်ကြားစေခြင်းသည် ဆရာဝန်တစ်ဦးအနေဖြင့် လုံးဝမပြုလုပ်သင့်သော ကျင့်ဝတ်မဲ့ လုပ်ရပ်ဖြစ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "まじき"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "べからず"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "たるもの"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "に至る"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "何の罪もない一般市民が戦争で犠牲になったニュースを聞き、深い怒りと悲哀____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜に値する\n\nTidak mampu menahan luapan emosi dukacita dan amarah yang meledak dari lubuk hati.\n\nConnection: Kata Benda Emosi + を禁じ得ない\n\nDistractor notes: Sering muncul pada topik tragedi kemanusiaan atau berita dunia.\n\nComplete sentence: 何の罪もない一般市民が戦争で犠牲になったニュースを聞き、深い怒りと悲哀を禁じ得ない。\n\nTranslation: Mendengar berita warga sipil tak berdosa menjadi korban perang, saya tidak kuasa membendung rasa amarah dan duka mendalam.",
+          "en": "Pattern 〜に値する\n\nInability to suppress explosive feelings of grief and outrage surging from deep inside.\n\nConnection: Noun of Emotion + を禁じ得ない\n\nDistractor notes: Often appears in topics concerning humanitarian tragedies or international news.\n\nComplete sentence: 何の罪もない一般市民が戦争で犠牲になったニュースを聞き、深い怒りと悲哀を禁じ得ない。\n\nTranslation: Hearing the news that innocent civilians fell victim to war, I cannot suppress feelings of profound fury and sorrow.",
+          "my": "〜に値する ပုံစံ\n\nရင်တွင်းမှ ပေါက်ကွဲထွက်လာသော ဝမ်းနည်းကြေကွဲမှုနှင့် ဒေါသစိတ်ကို မထိန်းချုပ်နိုင်ခြင်းကို ဖော်ပြသည်။\n\nConnection: စိတ်ခံစားမှုပြနာမ် + を禁じ得ない\n\nDistractor notes: လူသားချင်းစာနာထောက်ထားမှုဆိုင်ရာ ကြေကွဲဖွယ်ရာများနှင့် နိုင်ငံတကာသတင်းများတွင် တွေ့ရလေ့ရှိသည်။\n\nComplete sentence: 何の罪もない一般市民が戦争で犠牲になったニュースを聞き、深い怒りと悲哀を禁じ得ない。\n\nTranslation: အပြစ်မဲ့ သာမန်ပြည်သူများသည် စစ်ပွဲ၏ သားကောင်ဖြစ်ခဲ့ရသည့် သတင်းကို ကြားရသဖြင့် နက်ရှိုင်းသော ဒေါသနှင့် ဝမ်းနည်းကြေကွဲမှုကို မထိန်းချုပ်နိုင်ခဲ့ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "を禁じ得ない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "に堪えない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "を余儀なくされる"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "てやまない"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

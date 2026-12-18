@@ -1,0 +1,141 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-bunpo-unit-n1-2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 2 N1: Sebab Akibat Formal & Ironi",
+      "en": "Unit 2 N1: Formal Causality & Irony",
+      "my": "ယူနစ် ၂ N1 - တရားဝင် အကြောင်းအကျိုးနှင့် သရော်မှု"
+    },
+    "instructions": {
+      "id": "Pola untuk artikel opini, editorial, dan pidato resmi yang menyatakan ironi dan relasi sebab-akibat mendalam.\n\nPatterns: 〜を余儀なくされる / 〜を余儀なくさせる · 〜ずにはおかない · 〜ずにはすまない",
+      "en": "Patterns for opinion articles, editorials, and formal speeches expressing irony and deep causal links.\n\nPatterns: 〜を余儀なくされる / 〜を余儀なくさせる · 〜ずにはおかない · 〜ずにはすまない",
+      "my": "သဘောထားဆောင်းပါးများ၊ အယ်ဒီတာ့အာဘော်များနှင့် တရားဝင် မိန့်ခွန်းများတွင် သုံးသော အကြောင်းအကျိုး ဆက်စပ်မှု ပုံစံများ။\n\nPatterns: 〜を余儀なくされる / 〜を余儀なくさせる · 〜ずにはおかない · 〜ずにはすまない"
+    },
+    "timeLimitSeconds": 120,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "台風による土砂崩れの影響で、住民たちは避難生活____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜を余儀なくされる\n\nBentuk pasif: Subjek manusia dipaksa oleh bencana alam atau faktor luar untuk melakukan tindakan darurat yang tidak diinginkan.\n\nConnection: Kata Benda + を余儀なくされる（よぎなくされる）\n\nDistractor notes: HATI-HATI BENTUK PASIF VS AKTIF! 「〜を余儀なくされる」 (orang terpaksa) vs 「〜を余儀なくさせる」 (faktor bencana memaksa orang).\n\nComplete sentence: 台風による土砂崩れの影響で、住民たちは避難生活を余儀なくされた。\n\nTranslation: Akibat longsor tanah oleh badai taifun, para warga terpaksa harus menjalani kehidupan di pengungsian.",
+          "en": "Pattern 〜を余儀なくされる\n\nPassive form: Human subjects are forced by disaster or external hardship into an unwanted emergency action.\n\nConnection: Noun + を余儀なくされる\n\nDistractor notes: CAREFUL WITH PASSIVE VS ACTIVE! 「〜を余儀なくされる」 (people forced) vs 「〜を余儀なくさせる」 (cause forces people).\n\nComplete sentence: 台風による土砂崩れの影響で、住民たちは避難生活を余儀なくされた。\n\nTranslation: Due to the typhoon-induced landslide, residents were forced to live as evacuees in shelters.",
+          "my": "〜を余儀なくされる ပုံစံ\n\nခံပြပုံစံ- ပြင်ပဘေးအန္တရာယ် သို့မဟုတ် မလွှဲသာသောအခြေအနေကြောင့် လူများက မလိုလားအပ်သော အရေးပေါ်လုပ်ဆောင်ချက်ကို မဖြစ်မနေ ပြုလုပ်ရသည့်အခါ သုံးသည်။\n\nConnection: နာမ် + を余儀なくされる\n\nDistractor notes: ခံပြနှင့် စေခိုင်းပြ မမှားပါစေနှင့်! 「〜を余儀なくされる」(လူများ မဖြစ်မနေကြုံရသည်) နှင့် 「〜を余儀なくさせる」(အကြောင်းရင်းက ဖိအားပေးသည်)။\n\nComplete sentence: 台風による土砂崩れの影響で、住民たちは避難生活を余儀なくされた。\n\nTranslation: တိုင်ဖွန်းမုန်တိုင်းကြောင့် မြေပြိုမှုဒဏ်ကြောင့် ဒေသခံပြည်သူများသည် ကယ်ဆယ်ရေးစခန်းများတွင် ခိုလှုံနေထိုင်ရသည့် ဘဝကို မလွှဲမရှောင်သာ ကြုံတွေ့ခဲ့ရသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "を余儀なくされた"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "を余儀なくさせた"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "ずにはおかなかった"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "に堪えなかった"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "彼の圧倒的な熱意と迫力ある演説は、聴衆の心を激しく動かさ____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜ずにはおかない\n\nSuatu karya, pesona, atau daya tarik yang pasti memberi dampak batin yang sangat kuat kepada pihak eksternal/orang lain.\n\nConnection: Kata Kerja bentuk-ない (tanpa ない) + ずにはおかない (する → せずにはおかない)\n\nDistractor notes: BEDA! 「〜ずにはいられない」 = dorongan batin sendiri. 「〜ずにはおかない」 = efek kepastian memengaruhi orang lain.\n\nComplete sentence: 彼の圧倒的な熱意と迫力ある演説は、聴衆の心を激しく動かさずにはおかなかった。\n\nTranslation: Antusiasmenya yang luar biasa dan pidatonya yang berwibawa pasti dan tidak mungkin gagal menggetarkan hati para hadirin.",
+          "en": "Pattern 〜ずにはおかない\n\nA creative work or overwhelming force that will inevitably exert a powerful emotional impact upon external parties/others.\n\nConnection: Verb nai-form (without ない) + ずにはおかない (Special: する → せずにはおかない)\n\nDistractor notes: DISTINCTION: 「〜ずにはいられない」 = internal spontaneous urge. 「〜ずにはおかない」 = inevitable external impact upon others.\n\nComplete sentence: 彼の圧倒的な熱意と迫力ある演説は、聴衆の心を激しく動かさずにはおかなかった。\n\nTranslation: His overwhelming enthusiasm and powerful speech will certainly and inevitably move the hearts of the audience.",
+          "my": "〜ずにはおかない ပုံစံ\n\nထူးချွန်သောလက်ရာ သို့မဟုတ် စွမ်းအားတစ်ခုသည် အခြားသူများ၏ စိတ်နှလုံးကို မလွဲမသွေ ပြင်းထန်စွာ သက်ရောက်မှုပေးမည်ဖြစ်ကြောင်း ဖော်ပြသည်။\n\nConnection: ကြိယာ nai-ပုံစံ (nai မပါ) + ずにはおかない (အထူး- する → せずにはおかない)\n\nDistractor notes: ကွာခြားချက်- 「〜ずにはいられない」 သည် မိမိစိတ်တွန်းအားဖြစ်ပြီး 「〜ずにはおかない」 မှာ အခြားသူများအပေါ် မလွဲမသွေ သက်ရောက်စေခြင်းဖြစ်သည်။\n\nComplete sentence: 彼の圧倒的な熱意と迫力ある演説は、聴衆の心を激しく動かさずにはおかなかった。\n\nTranslation: သူ၏ ထူးကဲသော စိတ်အားထက်သန်မှုနှင့် အရှိန်အဝါရှိသော မိန့်ခွန်းသည် ပရိသတ်၏ နှလုံးသားကို မလှုပ်ခတ်ဘဲ မနေပေ (မလွဲမသွေ လှုပ်ခတ်စေမည်)။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "ずにはおかなかった"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "ずにはいられなかった"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "てやまなかった"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "を余儀なくされた"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-dokkai-dokkai-n1-1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Kemajuan Sains Teknologi dan Agensi Otonom Manusia",
+      "en": "Technological Progress and Human Autonomy",
+      "my": "သိပ္ပံနည်းပညာ တိုးတက်မှုနှင့် လူသားတို့၏ ကိုယ်ပိုင်ဆုံးဖြတ်နိုင်စွမ်း"
+    },
+    "instructions": {
+      "id": "短文 (Filsafat Sains & Masyarakat Modern)\n\nEsai Kritik Peradaban Kontemporer",
+      "en": "Short Passage (Philosophy of Science)\n\nContemporary Civilization Essay",
+      "my": "短文 (သိပ္ပံအတွေးအခေါ်နှင့် ခေတ်သစ်လူ့အဖွဲ့အစည်း)\n\nခေတ်ပြိုင် ယဉ်ကျေးမှု ဝေဖန်ရေး စာစီစာကုံး"
+    },
+    "timeLimitSeconds": 180,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n1_1",
+        "type": "PASSAGE",
+        "body": "人工知能をはじめとする先端技術が急速に発展する現代において、私たちは利便性を享受する一方で、知らず知らずのうちに判断の主体性を機械に委ねつつある。アルゴリズムが提示する最適な選択肢を疑うことなく受容し続けることは、一見すると合理的であり無駄を省く行為に思える。\n\nしかし、人間が試行錯誤の中で迷い、自らの価値観に基づいて下す決断の過程そのものにこそ、人間としての実存的な尊厳が宿っているのではないだろうか。効率性の追求の果てに自律的な思考を放棄してしまえば、私たちは道具を使う主体から、道具に依存する客体へと転落しかねない。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n1_1",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "筆者がこの文章で最も強く主張したいことは何ですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf ke-2 penulis menegaskan: 「人間が自らの価値観に基づいて下す決断の過程そのものにこそ、人間としての実存的な尊厳が宿っている」「効率性の追求の果てに自律的な思考を放棄してしまえば、道具に依存する客体へと転落しかねない」.\n\nPassage translation:\nDi era modern saat kecerdasan buatan berkembang pesat, kita sering kali terpesona oleh kenyamanan algoritma prediktif. Mulai dari rekomendasi informasi hingga keputusan medis dan hukum, mesin semakin mengambil alih pertimbangan manusia.\n\nNamun kemudahan otomatisasi ini membawa konsekuensi: terkikisnya \"kemampuan mengambil keputusan secara otonom\". Ketika manusia terbiasa menyerahkan pilihan rumit kepada data, kita melupakan proses pergulatan batin dan tanggung jawab etis atas kegagalan.\n\nSains semestinya memperluas horizon kebebasan manusia, bukan menggantikannya. Mempertahankan otonomi berpikir kritis di tengah kepungan otomatisasi adalah ujian eksistensi manusia abad ini.\n\nVocabulary:\n主体性 (しゅたいせい): subjektivitas / kemandirian bertindak\n享受 (きょうじゅ): menikmati fasilitas / anugerah\n委ねる (ゆだねる): menyerahkan / mempercayakan wewenang\n自律的 (じりつてき): otonom / mandiri atas kehendak sendiri",
+          "en": "In paragraph 2, the author asserts: \"Existential human dignity resides in the very decision-making process where individuals make choices based on their own values\" and \"If we surrender autonomous thinking in pursuit of efficiency, we risk declining into mere passive objects dependent on tools.\"\n\nPassage translation:\nIn the contemporary era where artificial intelligence advances at breakneck speed, we are perpetually captivated by predictive algorithms. From information feeds to medical and legal deliberations, machines progressively usurp human judgment.\n\nYet this seamless automation entails a covert consequence: the gradual atrophy of our \"autonomous decision-making capacity.\" When humans habitually delegate complex dilemmas to statistical data, we slowly forget the profound internal struggle and ethical culpability inherent in failure.\n\nScience ought to expand the horizon of human freedom, not supplant it. Safeguarding critical intellectual autonomy amidst pervasive automation remains the quintessential test of our century.\n\nVocabulary:\n主体性 (しゅたいせい): independence / proactive agency\n享受 (きょうじゅ): enjoying benefits / privileges\n委ねる (ゆだねる): entrusting / delegating authority\n自律的 (じりつてき): autonomous / self-disciplined",
+          "my": "ဒုတိယစာပိုဒ်တွင် စာရေးသူက အခိုင်အမာဆိုထားသည်- \"လူသားတစ်ဦးသည် မိမိကိုယ်ပိုင်တန်ဖိုးစံနှုန်းများအပေါ် အခြေခံ၍ ဆုံးဖြတ်ချက်ချသည့် လုပ်ငန်းစဉ်ကိုယ်တိုင်၌သာ လူသားဖြစ်တည်မှုဆိုင်ရာ ဂုဏ်သိက္ခာ ကိန်းအောင်းနေသည်\" နှင့် \"ထိရောက်မှုကို လိုက်စားရင်း ကိုယ်ပိုင်တွေးခေါ်မှုကို စွန့်လွှတ်လိုက်ပါက ကိရိယာတန်ဆာပလာများကိုသာ မှီခိုနေရသည့် အရာဝတ္ထုအဆင့်သို့ ကျဆင်းသွားနိုင်သည်\"။\n\nPassage translation:\nဉာဏ်ရည်တု (AI) ကဲ့သို့သော ခေတ်မီနည်းပညာများ အလွန်လျင်မြန်စွာ တိုးတက်လာသည့် မျက်မှောက်ခေတ်တွင် ကျွန်ုပ်တို့သည် အယ်လ်ဂိုရီသမ်များ၏ အဆင်ပြေလွယ်ကူမှုအပေါ် စွဲမက်နေတတ်ကြပါသည်။ သတင်းအချက်အလက်များမှစ၍ ဆေးဘက်ဆိုင်ရာနှင့် ဥပဒေရေးရာ ဆုံးဖြတ်ချက်များအထိ စက်ပစ္စည်းများသည် လူသားတို့၏ နေရာကို တဖြည်းဖြည်း အစားထိုးလာနေကြပါသည်။\n\nသို့သော် ဤအလိုအလျောက်စနစ်နောက်ကွယ်တွင် \"ကိုယ်ပိုင်ဆုံးဖြတ်နိုင်စွမ်း လျော့ပါးလာခြင်း\" ဟူသော အကျိုးဆက်တစ်ခု ရှိနေပါသည်။ လူသားတို့သည် ရွေးချယ်မှုများကို ကိန်းဂဏန်းများထံ လွှဲပြောင်းပေးလေ့ရှိလာသောအခါ စိတ်ပိုင်းဆိုင်ရာ ရုန်းကန်မှုများနှင့် ကျရှုံးမှုများအပေါ် တာဝန်ယူလိုစိတ်တို့ကို မေ့လျော့လာကြပါသည်။\n\nသိပ္ပံပညာသည် လူသားတို့၏ လွတ်လပ်ခွင့်နယ်ပယ်ကို ချဲ့ထွင်ပေးသင့်ပြီး အစားထိုးခြင်း မဖြစ်သင့်ပါ။ ဝေဖန်ပိုင်းခြားနိုင်သော ကိုယ်ပိုင်ဆုံးဖြတ်နိုင်စွမ်းကို ထိန်းသိမ်းထားခြင်းသည် ဤရာစုနှစ်၏ အကြီးမားဆုံး စိန်ခေါ်မှုတစ်ခု ဖြစ်ပါသည်။\n\nVocabulary:\n主体性 (しゅたいせい): ကိုယ်ပိုင်လွတ်လပ်စွာ ဆောင်ရွက်နိုင်မှု\n享受 (きょうじゅ): အကျိုးခံစားခွင့်များ ရယူခံစားခြင်း\n委ねる (ゆだねる): တာဝန်လွှဲအပ်ခြင်း / အပ်နှင်းခြင်း\n自律的 (じりつてき): ကိုယ်ပိုင်ဆန္ဒဖြင့် လွတ်လပ်စွာလုပ်ကိုင်ခြင်း"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "人工知能のアルゴリズムは不完全であるため、日常生活で利用するべきではない。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "効率性ばかりを追求して機械に判断を任せきりにすると、人間本来の自律的思考や尊厳が損なわれる。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "試行錯誤の過程は無駄が多いため、すべての意思決定を最新技術に委ねるのが合理的である。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "先端技術の進歩は人間に無用な迷いやストレスをもたらすため、開発を規制すべきである。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

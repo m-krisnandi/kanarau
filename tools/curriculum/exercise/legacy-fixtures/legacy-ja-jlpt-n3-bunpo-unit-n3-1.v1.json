@@ -1,0 +1,141 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n3-bunpo-unit-n3-1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N3",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 1: Alasan Logis & Batasan Pertimbangan",
+      "en": "Unit 1: Logical Reasons & Moral Constraints",
+      "my": "ယူနစ် ၁ - ယုတ္တိကျသောအကြောင်းပြချက်နှင့် စဉ်းစားဆင်ခြင်မှု အကန့်အသတ်"
+    },
+    "instructions": {
+      "id": "Pola yang paling sering keluar untuk menguji batasan etika kerja dan kepastian logika di N3.\n\nPatterns: 〜わけにはいかない · 〜わけがない · 〜べきだ · 〜にほかならない",
+      "en": "High-frequency grammar patterns evaluating workplace ethics and logical certainty.\n\nPatterns: 〜わけにはいかない · 〜わけがない · 〜べきだ · 〜にほかならない",
+      "my": "လုပ်ငန်းခွင်ကျင့်ဝတ်နှင့် ယုတ္တိကျသော သေချာမှုများကို စစ်ဆေးသည့် N3 အဓိကသဒ္ဒါပုံစံများ။\n\nPatterns: 〜わけにはいかない · 〜わけがない · 〜べきだ · 〜にほかならない"
+    },
+    "timeLimitSeconds": 120,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "明日は大事な最終面接があるから、熱があるからといって____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜わけにはいかない\n\nMenyatakan bahwa secara norma sosial, etika, atau tanggung jawab, seseorang tidak boleh/tidak bisa melakukan hal itu.\n\nConnection: Kata Kerja Bentuk Kamus + わけにはいかない\n\nDistractor notes: 「〜わけがない」artinya mustahil/tidak masuk akal (salah konteks situasi ini).\n\nComplete sentence: 明日は大事な最終面接があるから、熱があるからといって休むわけにはいかない。\n\nTranslation: Karena besok ada wawancara akhir yang sangat penting, meski sedang demam saya tidak bisa (secara tanggung jawab) bolos.",
+          "en": "Pattern 〜わけにはいかない\n\nIndicates that based on social norms, ethics, or personal duty, one morally or practically cannot do so.\n\nConnection: Verb Dictionary form + わけにはいかない\n\nDistractor notes: 「〜わけがない」 means impossible or logically absurd (incorrect for this situational context).\n\nComplete sentence: 明日は大事な最終面接があるから、熱があるからといって休むわけにはいかない。\n\nTranslation: Because tomorrow is a crucial final interview, even with a fever I simply cannot afford to take the day off.",
+          "my": "〜わけにはいかない ပုံစံ\n\nလူမှုကျင့်ဝတ်၊ စည်းကမ်း သို့မဟုတ် တာဝန်သိစိတ်အရ ထိုသို့ မပြုလုပ်နိုင်ကြောင်း ဖော်ပြသည်။\n\nConnection: ကြိယာ အဘိဓာန်ပုံစံ + わけにはいかない\n\nDistractor notes: 「〜わけがない」 မှာ လုံးဝမဖြစ်နိုင်ဟု အဓိပ္ပာယ်ရသဖြင့် ဤအခြေအနေနှင့် မကိုက်ညီပါ။\n\nComplete sentence: 明日は大事な最終面接があるから、熱があるからといって休むわけにはいかない。\n\nTranslation: မနက်ဖြန်တွင် အလွန်အရေးကြီးသော နောက်ဆုံးအဆင့် အင်တာဗျူးရှိသဖြင့် ဖျားနေသော်လည်း ခွင့်ယူ၍ မဖြစ်နိုင်ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "休むわけにはいかない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "休むわけがない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "休むべきだ"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "休むおそれがある"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "あの真面目な山田さんが会社の金を盗む____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜わけがない\n\nKeyakinan mutlak dari pembicara bahwa sesuatu secara logika sama sekali mustahil terjadi.\n\nConnection: Bentuk Biasa (Futsuukei) + わけがない\n\nDistractor notes: Bisa diganti dengan 「はずがない」 dalam percakapan sehari-hari.\n\nComplete sentence: あの真面目な山田さんが会社の金を盗むわけがない。\n\nTranslation: Tidak mungkin Yamada-san yang rajin dan jujur itu mencuri uang perusahaan.",
+          "en": "Pattern 〜わけがない\n\nThe speaker's absolute conviction that something is logically completely impossible.\n\nConnection: Plain form + わけがない\n\nDistractor notes: Can be interchanged with 「はずがない」 in casual everyday conversation.\n\nComplete sentence: あの真面目な山田さんが会社の金を盗むわけがない。\n\nTranslation: There is no way that the diligent and honest Yamada-san would steal company funds.",
+          "my": "〜わけがない ပုံစံ\n\nယုတ္တိဗေဒအရ ထိုအရာသည် လုံးဝဖြစ်ပေါ်ရန် မဖြစ်နိုင်ကြောင်း ပြောဆိုသူ၏ ခိုင်မာသော ယုံကြည်ချက်ကို ဖော်ပြသည်။\n\nConnection: ရိုးရိုးပုံစံ (普通形) + わけがない\n\nDistractor notes: နေ့စဉ်စကားပြောတွင် 「はずがない」 ဖြင့် အစားထိုး အသုံးပြုနိုင်သည်။\n\nComplete sentence: あの真面目な山田さんが会社の金を盗むわけがない。\n\nTranslation: ထိုမျှ ကြိုးစားရိုးသားသော တာနာကာစံသည် ကုမ္ပဏီငွေကို ခိုးယူရန် လုံးဝမဖြစ်နိုင်ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "わけがない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "わけにはいかない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "べきではない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "にほかならない"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

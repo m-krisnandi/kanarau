@@ -1,0 +1,93 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n3-bunpo-unit-n3-2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N3",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 2: Rentang Waktu, Peluang & Prediksi Resiko",
+      "en": "Unit 2: Time Windows, Opportunities & Risk Warnings",
+      "my": "ယူနစ် ၂ - အချိန်အပိုင်းအခြား၊ အခွင့်အလမ်းနှင့် စိုးရိမ်ရသည့်အန္တရာယ်"
+    },
+    "instructions": {
+      "id": "Pola rentang peluang sebelum kondisi berubah dan kekhawatiran akibat buruk.\n\nPatterns: 〜うちに · 〜あいだに · 〜おそれがある · 〜に違いない",
+      "en": "Patterns covering opportunity windows before conditions shift and apprehension of negative outcomes.\n\nPatterns: 〜うちに · 〜あいだに · 〜おそれがある · 〜に違いない",
+      "my": "အခြေအနေမပြောင်းလဲမီ အခွင့်အလမ်းရယူမှုနှင့် မလိုလားအပ်သောအကျိုးဆက်ကို စိုးရိမ်မှုသဒ္ဒါများ။\n\nPatterns: 〜うちに · 〜あいだに · 〜おそれがある · 〜に違いない"
+    },
+    "timeLimitSeconds": 60,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "スープが____うちに、どうぞ召し上がってください。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜うちに\n\nMelakukan sesuatu selagi kondisi tertentu masih berlangsung sebelum keadaannya berubah.\n\nConnection: Kata Sifat-i / Kata Kerja Kamus / Kata Kerja Bentuk Nai + うちに\n\nDistractor notes: Pilihan 1 「温かい」 paling alami karena sup dinikmati saat hangat.\n\nComplete sentence: スープが温かいうちに、どうぞ召し上がってください。\n\nTranslation: Mumpung supnya masih hangat, silakan dinikmati.",
+          "en": "Pattern 〜うちに\n\nDoing something while a specific optimal condition is still ongoing before it changes.\n\nConnection: い-Adj / Dictionary form / Nai-form + うちに\n\nDistractor notes: Option 1 「温かい」 (warm) is most natural since soup is best savored when warm.\n\nComplete sentence: スープが温かいうちに、どうぞ召し上がってください。\n\nTranslation: While the soup is still nice and warm, please enjoy it.",
+          "my": "〜うちに ပုံစံ\n\nအခြေအနေတစ်ခု မပြောင်းလဲမီ ထိုအခြေအနေ ကောင်းမွန်နေဆဲ အခိုက်အတန့်တွင် တစ်စုံတစ်ခုကို လုပ်ဆောင်ရာ၌ သုံးသည်။\n\nConnection: い-နာမဝိသေသန / အဘိဓာန်ပုံစံ / Nai-ပုံစံ + うちに\n\nDistractor notes: ဟင်းချိုကို နွေးနွေးထွေးထွေး သောက်သုံးရသောကြောင့် ရွေးချယ်မှု ၁ 「温かい」 မှာ အသင့်တော်ဆုံး ဖြစ်သည်။\n\nComplete sentence: スープが温かいうちに、どうぞ召し上がってください。\n\nTranslation: ဟင်းချို ပူပူနွေးနွေး ရှိနေဆဲ အခိုက်တွင် ကျေးဇူးပြု၍ သုံးဆောင်ပါ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "温かい"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "冷たい"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "温かくない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "冷めない"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

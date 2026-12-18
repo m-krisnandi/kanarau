@@ -1,0 +1,93 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n5-bunpo-unit-n5-3",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N5",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 3: Keinginan, Pengalaman & Kemampuan",
+      "en": "Unit 3: Desires, Experiences & Capabilities",
+      "my": "ယူနစ် ၃ - ဆန္ဒ၊ အတွေ့အကြုံနှင့် စွမ်းဆောင်ရည်"
+    },
+    "instructions": {
+      "id": "Mengekspresikan hal yang ingin dicapai, hobi, dan pengalaman masa lampau.\n\nPatterns: 〜たいです · 〜たことがある · 〜たり〜たりする · 〜ことができる",
+      "en": "Expressing aspirations, hobbies, past experiences, and potentials.\n\nPatterns: 〜たいです · 〜たことがある · 〜たり〜たりする · 〜ことができる",
+      "my": "ရည်မှန်းချက်များ၊ ဝါသနာများ၊ အတိတ်အတွေ့အကြုံများနှင့် စွမ်းရည်များကို ဖော်ပြခြင်း။\n\nPatterns: 〜たいです · 〜たことがある · 〜たり〜たりする · 〜ことができる"
+    },
+    "timeLimitSeconds": 60,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "日本へ行ったら、本場のラーメンを____たいです。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜たいです (Keinginan)\n\nMenyatakan keinginan diri sendiri untuk melakukan suatu aktivitas.\n\nConnection: Kata Kerja bentuk-Masu (tanpa masu) + たい（です）\n\nDistractor notes: Bentuk stem dari 「食べます」 adalah 「食べ」 + たい.\n\nComplete sentence: 日本へ行ったら、本場のラーメンを食べたいです。\n\nTranslation: Kalau pergi ke Jepang, saya ingin makan ramen autentik.",
+          "en": "Pattern 〜たいです (Desire)\n\nExpresses the speaker's own first-person desire to perform an activity.\n\nConnection: Verb Masu-stem (without masu) + たい（です）\n\nDistractor notes: The stem of 「食べます」 is 「食べ」 + たい.\n\nComplete sentence: 日本へ行ったら、本場のラーメンを食べたいです。\n\nTranslation: If I go to Japan, I want to eat authentic ramen.",
+          "my": "〜たいです ပုံစံ (ဆန္ဒဖော်ပြခြင်း)\n\nပြောဆိုသူ ကိုယ်တိုင် လုပ်ဆောင်လိုသော ဆန္ဒကို ဖော်ပြရာတွင် သုံးသည်။\n\nConnection: ကြိယာ Masu-stem (masu မပါ) + たい（です）\n\nDistractor notes: 「食べます」 ၏ stem မှာ 「食べ」 ဖြစ်ပြီး 「たい」 နှင့် ပေါင်းစပ်ရသည်။\n\nComplete sentence: 日本へ行ったら、本場のラーメンを食べたいです。\n\nTranslation: ဂျပန်သို့ သွားရောက်ပါက စစ်မှန်သော ရာမင်ခေါက်ဆွဲကို စားချင်ပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "食べ"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "食べる"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "食べた"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "食べて"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n4-dokkai-dokkai-n4-2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N4",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Kenangan Menghadiri Festival Musim Panas di Jepang",
+      "en": "Memories of Attending a Japanese Summer Festival",
+      "my": "ဂျပန်နွေရာသီ ပွဲတော်တက်ရောက်ခဲ့သည့် အမှတ်တရ"
+    },
+    "instructions": {
+      "id": "短文 (Catatan Harian Budaya)\n\nEsai Pengalaman Pribadi",
+      "en": "Short Passage (Cultural Diary)\n\nPersonal Experience Essay",
+      "my": "短文 (ယဉ်ကျေးမှုဆိုင်ရာ နေ့စဉ်မှတ်တမ်း)\n\nကိုယ်တွေ့ အတွေ့အကြုံ စာစီစာကုံး"
+    },
+    "timeLimitSeconds": 180,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n4_2",
+        "type": "PASSAGE",
+        "body": "先週の土曜日、近所の神社で行われた夏祭りに友達と一緒に行きました。\n\n会場にはたくさんの屋台が並んでいて、たこ焼きや焼きそばのいい匂いがしていました。私は初めて浴衣を着て歩いたので、少し歩きにくかったですが、とても特別な気分でした。\n\n夜の8時になると、近くの川からきれいな花火が打ち上げられました。空いっぱいに広がる色とりどりの光を見て、周りの人たちからも大きな歓声が上がっていました。日本の夏を感じることができて、本当に素晴らしい思い出になりました。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n4_2",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "筆者は夏祭りで何が一番特別だと感じましたか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Penulis mengenakan pakaian tradisional yukata dan menikmati keindahan kembang api musim panas bersama teman (pilihan 2).\n\nPassage translation:\nHari Sabtu minggu lalu, saya pergi bersama teman ke festival musim panas (natsu matsuri) di dekat kota.\n\nBanyak orang mengenakan yukata berwarna-warni. Di sepanjang jalan kuil berderet kedai yakisoba, takoyaki, dan es serut yang sangat meriah. Kami membeli es serut stroberi dan menikmatinya sambil berjalan-jalan.\n\nPukul 20:00 malam, kembang api meluncur ke langit musim panas dengan suara bergemuruh indah. Itu pengalaman pertama saya melihat kembang api sedekat itu di Jepang, kenangan yang tak terlupakan.\n\nVocabulary:\n神社 (じんじゃ): kuil Shinto\n屋台 (やたい): kedai gerobak makanan kaki lima\n歓声 (かんせい): sorak-sorai kegembiraan",
+          "en": "The author wore traditional yukata and enjoyed the beauty of summer fireworks with friends (Option 2).\n\nPassage translation:\nLast Saturday, I went with friends to a summer festival (natsu matsuri) near town.\n\nMany people were wearing colorful yukata. Along the shrine path lined vibrant stalls selling yakisoba, takoyaki, and shaved ice. We bought strawberry shaved ice and enjoyed it while walking around.\n\nAt 8:00 PM, fireworks shot into the night sky with breathtaking, thunderous sounds. It was my very first time watching fireworks from so close in Japan, an unforgettable memory.\n\nVocabulary:\n神社 (じんじゃ): Shinto shrine\n屋台 (やたい): food stall / street stand\n歓声 (かんせい): cheers / joyful shouting",
+          "my": "စာရေးသူသည် ရိုးရာယုခတအဝတ်အစားကို ဝတ်ဆင်ကာ နွေရာသီ မီးရှူးမီးပန်းများ၏ လှပမှုကို သူငယ်ချင်းများနှင့်အတူ ခံစားခဲ့သည် (ရွေးချယ်မှု ၂)။\n\nPassage translation:\nပြီးခဲ့သည့် စနေနေ့က ကျွန်တော်သည် သူငယ်ချင်းများနှင့်အတူ မြို့အနီးရှိ နွေရာသီပွဲတော် (နဆွတ် မဆွတ်ရိ) သို့ သွားရောက်ခဲ့ပါသည်။\n\nရောင်စုံ ယူခတ ဝတ်ဆင်ထားသူ အများအပြားကို တွေ့ရပါသည်။ နတ်ကွန်းလမ်းတစ်လျှောက်တွင် ယာခီဆိုဘ၊ တာကိုယာကီနှင့် ရေခဲခြစ် ရောင်းချသော ဈေးဆိုင်တန်းများ စည်ကားသိုက်မြိုက်စွာ ရှိနေပါသည်။ ကျွန်တော်တို့သည် စတော်ဘယ်ရီရေခဲခြစ် စားသောက်ရင်း လမ်းလျှောက်ခဲ့ကြပါသည်။\n\nည ၈:၀၀ နာရီတွင် မီးရှူးမီးပန်းများ ကောင်းကင်ယံသို့ ပစ်လွှတ်တက်သွားသည်မှာ အလွန်လှပလှပါသည်။ ဂျပန်တွင် ဤမျှနီးကပ်စွာ ပထမဆုံး မြင်တွေ့ဖူးခြင်းဖြစ်ပြီး မမေ့နိုင်သော အမှတ်တရတစ်ခု ဖြစ်ပါသည်။\n\nVocabulary:\n神社 (じんじゃ): ရှင်းတို နတ်ကျောင်း\n屋台 (やたい): လမ်းဘေး အစားအသောက်ဆိုင် / ဆိုင်တွန်းလှည်း\n歓声 (かんせい): ဝမ်းသာအားရ အော်ဟစ်သံ / သောင်းသောင်းဖျဖျ ကြိုဆိုသံ"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "たこ焼きを一人で全部食べたこと。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "浴衣を着て友達と花火を見た体験。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "歩きやすくて便利な靴を買ったこと。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "川で泳いで魚を捕まえたこと。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

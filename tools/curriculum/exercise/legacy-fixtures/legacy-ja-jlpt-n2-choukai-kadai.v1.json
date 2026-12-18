@@ -1,0 +1,178 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-choukai-kadai",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N2: 課題理解 (Aksi yang Harus Dilakukan)",
+      "en": "N2: Task Understanding (Required Action)",
+      "my": "N2: 課題理解 (လုပ်ဆောင်ရမည့် လုပ်ငန်းစဉ်)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_1",
+          "locale": "ja",
+          "script": "女：田中くん、来週の新製品セミナーの準備、進んでる？\n男：はい、会場の手配と参加者への案内メールは完了しました。いま、配布資料の印刷をしているところです。\n女：あ、資料なんだけど、さっき開発部から最新データの差し替え依頼が届いたのよ。だから印刷はいったん止めて。\n男：わかりました。すぐ印刷をストップします。\n女：ありがとう。それでね、最新のデータを差し替えたら、私が見直すから。田中くんは先に、プロジェクターとマイクの動作確認を頼める？\n男：承知いたしました。では印刷機を止めた後、機材の確認に行ってまいります。"
+        },
+        {
+          "stimulusKey": "choukai_n2_6",
+          "locale": "ja",
+          "script": "課長：来月発売の新商品だけど、PR資料の最終チェックはどこまで進んでいる？\n女性：はい、印刷会社へのデータ入稿は完了していますが、Webサイトに掲載する商品紹介動画のテロップに一部誤字が見つかりました。\n課長：そうか。動画の公開は来週月曜日だったね。修正はすぐにできそう？\n女性：制作会社に連絡すれば、今日の夕方までには差し替え可能だと思います。ただ、プレスリリースの文面も広報部から確認の差し戻しが来ておりまして…。\n課長：プレスリリースは僕の方で文面を調整して広報部と連絡を取っておくよ。動画の修正が遅れるとWeb公開全体に影響が出るから、君は直ちに制作会社へ修正箇所の差し替えを指示してくれ。\n女性：承知いたしました。すぐに連絡します。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_1",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Kadai Rikai 1: Persiapan Seminar Bisnis\n\nDi kantor, atasan wanita dan bawahan pria sedang membicarakan persiapan seminar minggu depan.",
+          "en": "Kadai Rikai 1: Business Seminar Preparation\n\nAt the office, a female supervisor and a male subordinate are discussing preparations for next week's seminar.",
+          "my": "Kadai Rikai 1 - လုပ်ငန်းဆိုင်ရာ ဆွေးနွေးပွဲ ပြင်ဆင်မှု\n\nရုံးတွင် အမျိုးသမီး အထက်လူကြီးနှင့် အမျိုးသား လက်အောက်ငယ်သားတို့ လာမည့်အပတ် ဆွေးနွေးပွဲ ပြင်ဆင်မှုအကြောင်း ဆွေးနွေးနေကြသည်။"
+        },
+        "assets": []
+      },
+      {
+        "clientKey": "choukai_n2_6",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Kadai Rikai N2: Prioritas Tugas Sebelum Peluncuran Produk\n\nDi kantor, kepala seksi dan karyawan wanita membicarakan jadwal rilis produk baru.",
+          "en": "Kadai Rikai N2: Task Priority Before Product Launch\n\nIn the office, a section chief and female employee discuss the new product launch schedule.",
+          "my": "Kadai Rikai N2 - ပစ္စည်းသစ် မိတ်မဆက်မီ ဦးစားပေး လုပ်ဆောင်ရမည့် အရာ\n\nရုံးခန်းအတွင်း ဌာနခွဲမှူးနှင့် အမျိုးသမီးဝန်ထမ်းတို့သည် ထုတ်ကုန်သစ် မိတ်ဆက်မည့် အချိန်ဇယားကို ဆွေးနွေးနေကြသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_1",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "男の人はこのあと、まず何をしなければなりませんか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Atasan berkata: 「印刷はいったん止めて」(Hentikan cetak dokumen dulu), dan bawahan merespons: 「すぐ印刷をストップします」lalu「印刷機を止めた後、機材の確認に行ってまいります」. Jadi tindakan PERTAMA yang harus dilakukan adalah mematikan mesin cetak (pilihan 2).\n\nPerhatikan kata kunci urutan waktu: 「まず (pertama-tama)」vs 「〜た後で (setelah itu)」\nAtasan meminta: 「印刷はいったん止めて」-> Aksi mendesak utama\n\nDialogue translation:\nWanita (Atasan): Tanaka-kun, bagaimana progres persiapan seminar produk baru minggu depan?\nPria (Bawahan): Baik, reservasi ruangan dan email undangan peserta sudah selesai. Sekarang saya sedang mencetak dokumen materi yang akan dibagikan.\nWanita: Ah, soal materi itu, barusan ada permintaan dari divisi riset untuk mengganti data ke angka terbaru. Jadi tolong hentikan dulu cetakannya.\nPria: Baik. Segera saya hentikan pencetakannya.\nWanita: Terima kasih. Nanti setelah data terbaru diganti, saya akan memeriksanya lagi. Tanaka-kun tolong periksa dulu apakah proyektor dan mik berfungsi dengan baik?\nPria: Dimengerti. Kalau begitu setelah mematikan mesin cetak, saya akan segera pergi mengecek peralatan.",
+          "en": "The supervisor says: 「印刷はいったん止めて」(Stop printing the documents for now), and the subordinate responds: 「すぐ印刷をストップします」then「印刷機を止めた後、機材の確認に行ってまいります」. Therefore, the FIRST action to take is stopping the printer (Option 2).\n\nNotice temporal sequence keywords: 「まず (first of all)」vs 「〜た後で (after that)」\nSupervisor requests: 「印刷はいったん止めて」-> Primary urgent action\n\nDialogue translation:\nWoman (Supervisor): Tanaka-kun, how are preparations coming along for next week's new product seminar?\nMan (Subordinate): Yes, venue reservations and participant email invitations are finished. Right now, I am printing the handout materials.\nWoman: Ah, regarding the handouts, we just received a request from R&D to replace the data with updated figures. So please halt the printing for now.\nMan: Understood. I will stop the printing right away.\nWoman: Thank you. Once the new data is swapped in, I'll review it. Tanaka-kun, before that, could you please verify that the projector and microphone are working properly?\nMan: Understood. In that case, after turning off the printer, I will go check the equipment right away.",
+          "my": "အထက်လူကြီးက 「印刷はいったん止めて」(စာရွက်စာတမ်း ပရင့်ထုတ်ခြင်းကို ခေတ္တရပ်ထားပါ) ဟု ပြောပြီး လက်အောက်ငယ်သားက 「すぐ印刷をストップします」ထို့နောက် 「印刷機を止めた後、機材の確認に行ってまいります」ဟု ပြန်လည်ဖြေကြားသည်။ ထို့ကြောင့် ပထမဆုံး လုပ်ဆောင်ရမည့်အရာမှာ ပရင့်စက်ကို ရပ်တန့်ခြင်း ဖြစ်သည် (ရွေးချယ်မှု ၂)။\n\nအချိန်အစီအစဉ်ပြ စကားလုံးများကို သတိပြုပါ - 「まず (ပထမဆုံး)」နှင့် 「〜た後で (ထိုနောက်)」\nအထက်လူကြီး တောင်းဆိုချက် - 「印刷はいったん止めて」-> အဓိက အရေးတကြီး လုပ်ဆောင်ချက်\n\nDialogue translation:\nအမျိုးသမီး (အထက်လူကြီး)- တာနာကာ၊ လာမည့်အပတ် ထုတ်ကုန်သစ် ဆွေးနွေးပွဲ ပြင်ဆင်မှုတွေ အဆင်ပြေရဲ့လား။\nအမျိုးသား (လက်အောက်ငယ်သား)- ဟုတ်ကဲ့၊ ခန်းမကြိုတင်မှာယူမှုနဲ့ ပါဝင်သူများထံ ဖိတ်ကြားချက် အီးမေးလ် ပို့ဆောင်ခြင်း ပြီးပါပြီခင်ဗျာ။ အခု လက်ကမ်းစာစောင်တွေကို ပုံနှိပ်ထုတ်ဝေနေပါတယ်ခင်ဗျာ။\nအမျိုးသမီး- အာ၊ စာရွက်စာတမ်းနဲ့ပတ်သက်ပြီး ခုနကပဲ R&D ဌာနကနေ နောက်ဆုံးရ အချက်အလက်တွေ အစားထိုးဖို့ တောင်းဆိုချက် ရောက်လာလို့ပါ။ ဒါကြောင့် ပုံနှိပ်တာကို ခဏ ရပ်ထားပေးပါဦး။\nအမျိုးသား- ဟုတ်ကဲ့ နားလည်ပါပြီ။ ပုံနှိပ်တာကို ချက်ချင်း ရပ်လိုက်ပါ့မယ်။\nအမျိုးသမီး- ကျေးဇူးပဲနော်။ နောက်ဆုံးအချက်အလက်တွေ အစားထိုးပြီးရင် ငါ ပြန်စစ်ပေးမယ်။ တာနာကာ အရင်ဆုံး ပရိုဂျက်တာနဲ့ မိုက် အလုပ်လုပ်ပုံ စစ်ဆေးပေးနိုင်မလား။\nအမျိုးသား- လက်ခံရရှိပါပြီခင်ဗျာ။ ဒါဆို ပုံနှိပ်စက်ကို ရပ်ပြီးတာနဲ့ စက်ပစ္စည်းတွေ စစ်ဆေးဖို့ ချက်ချင်း သွားလိုက်ပါ့မယ်ခင်ဗျာ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "配布資料の印刷をそのまま最後まで続ける。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "配布資料の印刷機をすぐに停止させる。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "開発部へ最新データを受け取りに行く。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "プロジェクターとマイクの確認を一番最初に行う。"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "stimulusKey": "choukai_n2_6",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "女性社員は、まず何をしなければなりませんか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Kepala seksi menegaskan bahwa penyesuaian siaran pers akan ditangani sendiri, dan karyawan wanita diminta segera menghubungi agensi produksi video (pilihan 2).\n\nPemisahan tugas atasan vs bawahan.\nKata penentu waktu: 「直ちに制作会社へ修正箇所の差し替えを指示してくれ」.\n\nDialogue translation:\nKepala Seksi: Mengenai produk baru yang akan rilis bulan depan, sejauh mana pemeriksaan akhir materi PR?\nKaryawan Wanita: Ya, penyerahan data ke percetakan sudah selesai, tetapi ada beberapa salah ketik pada teks subtitle video pengenalan produk di situs web.\nKepala Seksi: Begitu ya. Penayangan video dijadwalkan Senin depan kan. Apakah revisinya bisa segera diselesaikan?\nKaryawan Wanita: Kalau kita hubungi agensi produksi, saya rasa sore ini penggantian sudah bisa selesai. Hanya saja, draf siaran pers juga dikembalikan oleh departemen PR untuk dicek ulang...\nKepala Seksi: Siaran pers biar saya yang sesuaikan drafnya dan koordinasikan dengan departemen PR. Kalau revisi video terlambat akan berdampak pada jadwal rilis web, jadi kamu segera instruksikan penggantian bagian revisi ke agensi produksi sekarang.\nKaryawan Wanita: Baik, saya mengerti. Saya akan segera menghubungi mereka.",
+          "en": "The section chief confirms he will handle press release adjustments, while the female employee is directed to immediately instruct video production revisions (Option 2).\n\nDivision of responsibilities: manager handles PR, subordinate calls production studio.\nDecision phrase: 「直ちに制作会社へ修正箇所の差し替えを指示してくれ」.\n\nDialogue translation:\nSection Chief: Regarding the new product launching next month, how far along is the final review of the PR materials?\nFemale Employee: Yes, submitting data to the printing press is completed, but we discovered a typo in the subtitles of the product promotional video for the website.\nSection Chief: I see. The video release is scheduled for next Monday. Can the revision be done immediately?\nFemale Employee: If we notify the production studio, I believe the replacement can be finished by this evening. However, the press release draft was also sent back by the public relations department for re-confirmation...\nSection Chief: I will adjust the text of the press release and coordinate with public relations myself. If the video revision is delayed, it will affect the entire web launch, so please contact the production company right away and instruct them on the replacement.\nFemale Employee: Understood. I will contact them immediately.",
+          "my": "ဌာနခွဲမှူးက သတင်းထုတ်ပြန်ချက်ကို မိမိကိုယ်တိုင် ကိုင်တွယ်မည်ဖြစ်ပြီး အမျိုးသမီးဝန်ထမ်းအား ဗီဒီယိုထုတ်လုပ်ရေးကုမ္ပဏီသို့ ချက်ချင်းအကြောင်းကြားရန် ညွှန်ကြားခဲ့သည် (ရွေးချယ်မှု ၂)။\n\nတာဝန်ခွဲဝေမှု - အထက်လူကြီးက သတင်းထုတ်ပြန်ချက် ကိုင်တွယ်ပြီး ဝန်ထမ်းက ထုတ်လုပ်ရေးသို့ ဆက်သွယ်ရမည်။\nအဓိက စကားလုံး - 「直ちに制作会社へ修正箇所の差し替えを指示してくれ」။\n\nDialogue translation:\nဌာနခွဲမှူး- လာမည့်လမှာ မိတ်ဆက်မယ့် ထုတ်ကုန်သစ်နဲ့ပတ်သက်ပြီး PR စာရွက်စာတမ်းတွေ နောက်ဆုံးစစ်ဆေးတာ ဘယ်လောက်အထိ ပြီးစီးပြီလဲ။\nအမျိုးသမီးဝန်ထမ်း- ဟုတ်ကဲ့၊ ပုံနှိပ်တိုက်ကို ဒေတာအပ်နှံတာ ပြီးပါပြီရှင်။ ဒါပေမဲ့ ဝဘ်ဆိုက်မှာ တင်မယ့် ထုတ်ကုန်မိတ်ဆက် ဗီဒီယိုရဲ့ စာတန်းထိုးမှာ စာလုံးပေါင်းအမှား အချို့ တွေ့ရှိခဲ့ရပါတယ်ရှင်။\nဌာနခွဲမှူး- အဲလိုလား။ ဗီဒီယိုလွှင့်တင်ဖို့က လာမယ့် တနင်္လာနေ့နော်။ အမှားပြင်ဆင်တာကို ချက်ချင်း လုပ်လို့ရမလား။\nအမျိုးသမီးဝန်ထမ်း- ထုတ်လုပ်ရေးကုမ္ပဏီကို အကြောင်းကြားရင် ဒီကနေ့ ညနေပိုင်းလောက်မှာ အစားထိုးနိုင်မယ် ထင်ပါတယ်ရှင်။ ဒါပေမဲ့ သတင်းထုတ်ပြန်ချက် စာမူကြမ်းကိုလည်း PR ဌာနကနေ ပြန်စစ်ခိုင်းထားလို့ပါ...\nဌာနခွဲမှူး- သတင်းထုတ်ပြန်ချက်ကိုတော့ ငါ့ဘက်ကပဲ စာသားညှိပြီး PR ဌာနနဲ့ ဆက်သွယ်ထားလိုက်မယ်။ ဗီဒီယိုပြင်ဆင်တာ နောက်ကျသွားရင် ဝဘ်ဆိုက်လွှင့်တင်မှုတစ်ခုလုံးကို ထိခိုက်မှာမို့ မင်းကတော့ ချက်ချင်း ထုတ်လုပ်ရေးကုမ္ပဏီဆီ ဆက်သွယ်ပြီး ပြင်ဆင်ချက် အစားထိုးဖို့ ညွှန်ကြားပေးပါ။\nအမျိုးသမီးဝန်ထမ်း- နားလည်ပါပြီရှင်။ အခုပဲ ချက်ချင်း အကြောင်းကြားလိုက်ပါ့မယ်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "印刷会社へ連絡して入稿データの再確認を行う。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "制作会社へ直ちに連絡し、動画テロップの修正を指示する。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "広報部へ行き、プレスリリースの文面調整を行う。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "来月発売の新商品の販売スケジュール全体を見直す。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

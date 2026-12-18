@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams, Navigate } from 'react-router-dom';
 import { deckApi, studyApi, courseApi } from '@/services/api';
 import type { QuizCard, QuizAnswer, SessionResult, CourseCardDto } from '@/types';
 import { rateByTime, shuffle } from '@/utils';
@@ -31,13 +31,10 @@ import {
 import { LeaderboardModal } from '@/components/LeaderboardModal';
 import { calculateUserLevel } from '@/utils/levelHelper';
 import {
-  recordLocalStudySession,
   getUserKey,
   getActiveStudySession,
   saveActiveStudySession,
   clearActiveStudySession,
-  cacheTrackXp,
-  getTrackUserXp,
 } from '@/utils/userProgressHelper';
 import { formatCourseLevel } from '@/utils/courseLevel';
 
@@ -81,6 +78,8 @@ export const StudySessionPage: React.FC = () => {
   const [earnedXp, setEarnedXp] = useState<number>(0);
   const [sessionAccuracy, setSessionAccuracy] = useState<number>(0);
   const [totalXpAfterSession, setTotalXpAfterSession] = useState<number | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [leaderboardOpen, setLeaderboardOpen] = useState<boolean>(false);
 
   useEffect(() => {
@@ -91,6 +90,10 @@ export const StudySessionPage: React.FC = () => {
   }, [resumedToast]);
 
   useEffect(() => {
+    if (track !== 'JA') {
+      setLoading(false);
+      return;
+    }
     async function loadCards() {
       try {
         const id = deckId || '1';
@@ -349,7 +352,10 @@ export const StudySessionPage: React.FC = () => {
   };
 
   const finishSession = useCallback(async (sessionAnswers: QuizAnswer[] = answers) => {
+    if (track !== 'JA' || isSubmitting) return;
     setIsFinished(true);
+    setIsSubmitting(true);
+    setSubmitError(null);
     const totalUniqueCards = initialCards.length > 0 ? initialCards.length : (cards.length > 0 ? cards.length : 15);
     const effectiveAnswers = answersRef.current.length > 0
       ? answersRef.current
@@ -371,26 +377,10 @@ export const StudySessionPage: React.FC = () => {
     const accuracy = Math.round((correctFirstTry / Math.max(1, scoredCount)) * 100);
     // Completion bonus + full points for first-try answers, half for words fixed on retry.
     const xpGained = correctFirstTry * 10 + (scoredCount - correctFirstTry) * 5 + 20;
-    setSessionAccuracy(accuracy);
-    setEarnedXp(xpGained);
+    setSessionAccuracy(0);
+    setEarnedXp(0);
 
-    // Clear in-progress active session now that session is completed
     const userKey = getUserKey(useAuthStore.getState().user);
-    clearActiveStudySession(userKey, String(deckId || 1), studyMode);
-
-    // Optimistically update total_xp in authStore if Japanese track
-    if (track === 'JA') {
-      useAuthStore.setState((state) => {
-        if (!state.user) return state;
-        return {
-          ...state,
-          user: {
-            ...state.user,
-            total_xp: (state.user.total_xp || 0) + xpGained,
-          },
-        };
-      });
-    }
 
     const totalTimeMs = effectiveAnswers.reduce((sum, a) => sum + (a.response_time_ms || 3000), 0);
     // A course diagnostic/exam mixes every deck of the level, so it must not mark the deck it
@@ -412,36 +402,30 @@ export const StudySessionPage: React.FC = () => {
       answers: finalAnswers,
     };
 
-    // Save immediate local progress & daily activity so streak & stats never show 0%
-    try {
-      const localUser = useAuthStore.getState().user;
-      const uKey = getUserKey(localUser);
-      recordLocalStudySession(
-        uKey,
-        numericDeckId,
-        totalUniqueCards,
-        correctFirstTry,
-        totalTimeMs,
-        deckTotalCards || totalUniqueCards,
-        track
-      );
-    } catch {}
-
     try {
       const submitRes = await studyApi.submitSession(result);
-      await useAuthStore.getState().fetchUser();
-      const resTotalXp = (submitRes?.data as any)?.total_xp;
-      if (typeof resTotalXp === 'number') {
-        setTotalXpAfterSession(resTotalXp);
-        if (track !== 'JA') cacheTrackXp(getUserKey(useAuthStore.getState().user), track, resTotalXp);
-      } else {
-        setTotalXpAfterSession(xpGained);
+      const data = submitRes?.data as any;
+      const verifiedXp = Number(data?.xp_gained);
+      const verifiedCorrect = Number(data?.correct_count);
+      const verifiedTotal = Number(data?.total_cards);
+      setEarnedXp(Number.isFinite(verifiedXp) ? Math.max(0, verifiedXp) : 0);
+      setSessionAccuracy(Number.isFinite(verifiedCorrect) && Number.isFinite(verifiedTotal) && verifiedTotal > 0
+        ? Math.round(verifiedCorrect * 100 / verifiedTotal) : 0);
+      if (typeof data?.total_xp === 'number') {
+        setTotalXpAfterSession(data.total_xp);
       }
+      clearActiveStudySession(userKey, String(deckId || 1), studyMode);
+      await useAuthStore.getState().fetchUser().catch((err) => {
+        console.warn('Session was saved, but the refreshed profile could not be loaded', err);
+      });
+      window.dispatchEvent(new CustomEvent('kanarau_progress_updated'));
     } catch (err) {
       console.error('Failed to submit session to backend', err);
-      setTotalXpAfterSession(xpGained);
+      setSubmitError('Hasil belum dapat dikonfirmasi server. Jawaban individual yang sudah diterima tetap tersimpan; jangan menganggap ringkasan ini sebagai hasil terverifikasi.');
+    } finally {
+      setIsSubmitting(false);
     }
-  }, [answers, initialCards.length, cards.length, deckId, studyMode, track, isExamMode]);
+  }, [answers, initialCards.length, cards.length, deckId, studyMode, track, isExamMode, isSubmitting]);
 
   const handleNext = useCallback(() => {
     if (currentIndex < cards.length - 1) {
@@ -628,6 +612,10 @@ export const StudySessionPage: React.FC = () => {
     setAiModalOpen(true);
   };
 
+  if (track !== 'JA') {
+    return <Navigate to={`/exercises?deck=${encodeURIComponent(deckId || '')}`} replace />;
+  }
+
   // Learning a course through its own language turns every quiz into "X → X".
   if (track !== 'JA' && language === targetLanguage) {
     return (
@@ -674,8 +662,7 @@ export const StudySessionPage: React.FC = () => {
   // --- RESULTS SCREEN ---
   if (isFinished) {
     const displayCards = initialCards.length > 0 ? initialCards : cards.slice(0, 15);
-    // Same source as the dashboard and leaderboard, so the number matches everywhere.
-    const effectiveXp = Math.max(getTrackUserXp(user, track), totalXpAfterSession ?? 0, earnedXp);
+    const effectiveXp = totalXpAfterSession ?? 0;
 
     return (
       <>
@@ -721,45 +708,35 @@ export const StudySessionPage: React.FC = () => {
                 : language === 'en'
                 ? `${missed} word${missed > 1 ? 's' : ''} you missed will come back sooner in review.`
                 : `${missed} kata yang sempat salah akan muncul lebih cepat di sesi ulang.`;
-            // A diagnostic answers "is this level right for me?", so say it plainly.
-            const levelName = track === 'JA' ? `JLPT ${currentLevel}` : formatCourseLevel(track, activeLevel, language);
-            const verdict =
-              studyMode !== 'diagnostic'
-                ? null
-                : sessionAccuracy >= 85
-                ? language === 'my'
-                  ? `${levelName} ကို ကောင်းကောင်း ကျွမ်းကျင်နေပြီ။ နောက်အဆင့်သို့ တက်ရန် စဉ်းစားပါ။`
-                  : language === 'en'
-                  ? `You already know most of ${levelName}. Consider moving up a level.`
-                  : `Kamu sudah menguasai sebagian besar ${levelName}. Pertimbangkan naik ke level berikutnya.`
-                : sessionAccuracy >= 50
-                ? language === 'my'
-                  ? `${levelName} သည် သင့်အတွက် သင့်တော်သော အဆင့် ဖြစ်သည်။ နေ့စဉ်သင်ခန်းစာများကို ဆက်လုပ်ပါ။`
-                  : language === 'en'
-                  ? `${levelName} is the right level for you. Keep going with the daily lessons.`
-                  : `${levelName} pas untukmu. Lanjutkan pelajaran harian.`
-                : language === 'my'
-                ? `${levelName} သည် ယခုအချိန်တွင် ခက်နေနိုင်သည်။ အောက်အဆင့်မှ စတင်ရန် စဉ်းစားပါ။`
-                : language === 'en'
-                ? `${levelName} may be too hard for now. Consider starting one level lower.`
-                : `${levelName} mungkin masih terlalu sulit. Pertimbangkan mulai dari satu level di bawahnya.`;
+            const modeTitle = studyMode === 'diagnostic'
+              ? 'Limited vocabulary level check'
+              : studyMode === 'exam'
+              ? 'Mixed vocabulary practice'
+              : t.studySession.sessionFinished;
             return (
               <section className="pt-6 pb-6 border-b border-line dark:border-[#2D2A23]">
                 <h1 className="font-display text-2xl font-semibold text-ink dark:text-[#F1ECE2]">
-                  {studyMode === 'diagnostic'
-                    ? t.studySession.diagnosticMode
-                    : studyMode === 'exam'
-                    ? t.studySession.examMode
-                    : t.studySession.sessionFinished}
+                  {modeTitle}
                 </h1>
                 <div className="mt-4 flex items-end gap-4">
                   <span className={`font-display text-6xl font-semibold leading-none tabular-nums ${scoreTone}`}>
-                    {sessionAccuracy}%
+                    {isSubmitting || submitError ? '—' : `${sessionAccuracy}%`}
                   </span>
                   <span className="pb-1 text-sm text-muted dark:text-[#A8A091] leading-snug">{firstTryLabel}</span>
                 </div>
-                {verdict && <p className="mt-3 text-[15px] font-semibold text-ink dark:text-[#F1ECE2]">{verdict}</p>}
-                <p className="mt-3 text-sm text-ink/80 dark:text-[#F1ECE2]/80">{missedLabel}</p>
+                {isSubmitting && <p role="status" className="mt-3 text-sm text-muted">Menunggu hasil terverifikasi dari server…</p>}
+                {submitError && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800 dark:bg-red-950/30 dark:text-red-200">{submitError}</p>}
+                {submitError && !isSubmitting && (
+                  <button
+                    type="button"
+                    onClick={() => void finishSession(answers)}
+                    className="mt-3 min-h-11 rounded-xl border border-red-700 px-4 text-sm font-semibold text-red-800 dark:border-red-300 dark:text-red-200"
+                  >
+                    Kirim ulang hasil ke server
+                  </button>
+                )}
+                {!isSubmitting && !submitError && <p className="mt-3 text-sm text-ink/80 dark:text-[#F1ECE2]/80">{missedLabel}</p>}
+                {studyMode && <p className="mt-2 text-xs leading-5 text-muted">Latihan kosakata terbatas; bukan tes penempatan, simulasi JLPT penuh, atau prediksi kelulusan.</p>}
 
                 <div className="mt-5">
                   <div className="flex items-baseline justify-between text-sm">
@@ -767,7 +744,7 @@ export const StudySessionPage: React.FC = () => {
                       Lv. {userLvl.level} <span className="font-normal text-muted dark:text-[#A8A091]">· {userLvl.title}</span>
                     </span>
                     <span className="font-semibold text-ink dark:text-[#F1ECE2] tabular-nums">
-                      <span className="marker">+{earnedXp} {t.common.exp}</span>
+                      <span className="marker">{isSubmitting || submitError ? 'XP menunggu server' : `+${earnedXp} ${t.common.exp}`}</span>
                     </span>
                   </div>
                   <div className="mt-2 h-1.5 rounded-full bg-[#ECE4D6] dark:bg-[#26231D] overflow-hidden">

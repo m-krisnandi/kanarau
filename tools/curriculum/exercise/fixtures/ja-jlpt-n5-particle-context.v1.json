@@ -1,0 +1,123 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "ja-jlpt-n5-particle-context",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N5",
+  "skill": "GRAMMAR",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "target": "助詞を文脈で選ぼう（下書き）",
+      "id": "Partikel dasar dalam konteks (Draft)",
+      "en": "Basic particles in context (Draft)"
+    },
+    "instructions": {
+      "id": "Pilih partikel yang paling tepat. Ini latihan format orisinal, bukan soal resmi JLPT.",
+      "en": "Choose the most appropriate particle. This is original format practice, not an official JLPT item."
+    },
+    "timeLimitSeconds": 360,
+    "origin": "ORIGINAL",
+    "originalityDeclaration": "Kalimat dan pilihan jawaban ditulis khusus untuk Kanarau; tidak disalin dari soal JLPT atau bank soal berlisensi.",
+    "provenance": {
+      "authorship": "Draf awal berbantuan AI, disusun untuk Kanarau; belum direview penutur ahli atau pengajar bahasa Jepang.",
+      "formatReferences": [
+        "Panduan publik JLPT mengenai bagian Bahasa (kosakata/tata bahasa) dan Pemahaman Bacaan; hanya sebagai rujukan cakupan, bukan sumber teks soal."
+      ],
+      "contentSources": [
+        {
+          "name": "Kalimat latihan orisinal Kanarau",
+          "type": "ORIGINAL",
+          "license": "Hak publikasi belum dikonfirmasi",
+          "notes": "Tidak ada soal, penjelasan, atau terjemahan berlisensi yang direproduksi."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Perlu review kebahasaan, tingkat kesulitan N5, dan pemeriksaan distraktor sebelum dapat diajukan untuk publikasi."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "私は毎朝７時（　）起きます。",
+          "id": "Saya bangun pukul tujuh setiap pagi."
+        },
+        "answerKey": { "correct": ["B"] },
+        "explanation": {
+          "target": "「７時」は時刻を表すので、動作の起こる時を示す「に」を使います。",
+          "id": "『７時』 menyatakan waktu. Partikel 『に』 menandai waktu terjadinya tindakan."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "で", "position": 1 },
+          { "key": "B", "text": "に", "position": 2 },
+          { "key": "C", "text": "を", "position": 3 },
+          { "key": "D", "text": "が", "position": 4 }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "図書館（　）日本語を勉強します。",
+          "id": "Saya belajar bahasa Jepang di perpustakaan."
+        },
+        "answerKey": { "correct": ["B"] },
+        "explanation": {
+          "target": "動作が行われる場所を表すので「で」が適切です。",
+          "id": "Partikel 『で』 menandai tempat berlangsungnya tindakan, yaitu belajar di perpustakaan."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "に", "position": 1 },
+          { "key": "B", "text": "で", "position": 2 },
+          { "key": "C", "text": "を", "position": 3 },
+          { "key": "D", "text": "へ", "position": 4 }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "来週、京都（　）行きます。",
+          "id": "Minggu depan saya akan pergi ke Kyoto."
+        },
+        "answerKey": { "correct": ["D"] },
+        "explanation": {
+          "target": "「へ」は移動の方向を示します。「に」も目的地を表せますが、この問題の選択肢には含めていません。",
+          "id": "『へ』 menandai arah perpindahan. 『に』 juga dapat menandai tujuan, tetapi sengaja tidak disediakan agar hanya ada satu jawaban yang dapat dipilih."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "で", "position": 1 },
+          { "key": "B", "text": "を", "position": 2 },
+          { "key": "C", "text": "が", "position": 3 },
+          { "key": "D", "text": "へ", "position": 4 }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "これは妹（　）本です。",
+          "id": "Ini adalah buku milik adik perempuan saya."
+        },
+        "answerKey": { "correct": ["B"] },
+        "explanation": {
+          "target": "「妹の本」は「妹が持っている本」という所有の関係を表します。",
+          "id": "『の』 menghubungkan 『妹』 dan 『本』 untuk menyatakan hubungan kepemilikan."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "が", "position": 1 },
+          { "key": "B", "text": "の", "position": 2 },
+          { "key": "C", "text": "を", "position": 3 },
+          { "key": "D", "text": "に", "position": 4 }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

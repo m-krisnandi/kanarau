@@ -1,0 +1,333 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-bunpo-unit-2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 2: Dua Sisi, Kontras & Kejutan",
+      "en": "Unit 2: Dual Sides, Contrast & Surprise",
+      "my": "ယူနစ် ၂ - ရှုထောင့်နှစ်ဖက်၊ နှိုင်းယှဉ်ချက်နှင့် မထင်မှတ်သော အရာများ"
+    },
+    "instructions": {
+      "id": "Pola membandingkan dua sisi berlawanan atau situasi yang bertolak belakang dengan harapan.\n\nPatterns: 〜一方（で） · 〜反面 · 〜どころか · 〜に反して · 〜わりに（は） · 〜にしては",
+      "en": "Patterns comparing two opposing sides or situations contrary to expectations.\n\nPatterns: 〜一方（で） · 〜反面 · 〜どころか · 〜に反して · 〜わりに（は） · 〜にしては",
+      "my": "ဆန့်ကျင်ဘက် ရှုထောင့်နှစ်ခု သို့မဟုတ် မျှော်လင့်ထားသည်နှင့် ဆန့်ကျင်ဘက် အခြေအနေများကို နှိုင်းယှဉ်သည့် သဒ္ဒါပုံစံများ။\n\nPatterns: 〜一方（で） · 〜反面 · 〜どころか · 〜に反して · 〜わりに（は） · 〜にしては"
+    },
+    "timeLimitSeconds": 360,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "この車は燃費性能が優れている____、車内が狭いという欠点もある。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜一方（で）\n\nMenyandingkan dua aspek yang berlawanan atau kontras pada satu subjek yang sama (sisi positif vs sisi negatif).\n\nConnection: Bentuk Biasa (Futsukei) + 一方で / Kata Sifat-na + である一方で\n\nDistractor notes: Sering dipasangkan dengan kata 「欠点もある」 atau 「問題もある」.\n\nComplete sentence: この車は燃費性能が優れている一方で、車内が狭いという欠点もある。\n\nTranslation: Mobil ini di satu sisi memiliki efisiensi bahan bakar yang unggul, tetapi di sisi lain ada kekurangan interiornya sempit.",
+          "en": "Pattern 〜一方（で）\n\nJuxtaposes two contrasting or opposite aspects of the same subject (e.g. merits vs demerits).\n\nConnection: Plain form + 一方で / な-Adj + である一方で\n\nDistractor notes: Frequently paired with phrases like 「欠点もある」 (also has drawbacks) or 「問題もある」 (also has problems).\n\nComplete sentence: この車は燃費性能が優れている一方で、車内が狭いという欠点もある。\n\nTranslation: While this car has excellent fuel efficiency on one hand, on the other hand it has the drawback of a cramped interior.",
+          "my": "〜一方（で） ပုံစံ\n\nအကြောင်းအရာတစ်ခုတည်း၏ ဆန့်ကျင်ဘက်ဖြစ်သော ရှုထောင့်နှစ်ခု (အားသာချက်နှင့် အားနည်းချက်) ကို ယှဉ်တွဲဖော်ပြရာတွင် အသုံးပြုသည်။\n\nConnection: ရိုးရိုးပုံစံ (普通形) + 一方で / な-နာမဝိသေသန + である一方で\n\nDistractor notes: 「欠点もある」 (အားနည်းချက်လည်းရှိသည်) သို့မဟုတ် 「問題もある」 (ပြဿနာလည်းရှိသည်) ကဲ့သို့သော စကားစုများနှင့် အများဆုံး တွဲသုံးလေ့ရှိသည်။\n\nComplete sentence: この車は燃費性能が優れている一方で、車内が狭いという欠点もある。\n\nTranslation: ဤကားသည် တစ်ဖက်တွင် ဆီစားသက်သာမှု အလွန်ကောင်းမွန်သော်လည်း အခြားတစ်ဖက်တွင် အတွင်းခန်းကျဉ်းမြောင်းသည်ဟူသော အားနည်းချက်လည်း ရှိသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "一方で"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "契機に"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "ほかならず"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "つつあって"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "彼は漢字が読めない____、ひらがなさえ満足に書けない。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜どころか\n\nDigunakan untuk menyangkal perkiraan sebelumnya dengan fakta yang jauh lebih ekstrim atau berlawanan secara kontras.\n\nConnection: Kata Benda / Bentuk Biasa + どころか\n\nDistractor notes: Klausa kedua sering memakai kata penguat seperti 「さえ」 (bahkan) atau 「も」.\n\nComplete sentence: 彼は漢字が読めないどころか、ひらがなさえ満足に書けない。\n\nTranslation: Jangankan bisa membaca kanji, menulis hiragana saja dia belum bisa dengan lancar.",
+          "en": "Pattern 〜どころか\n\nUsed to refute an assumption with a reality that is far more extreme, inadequate, or completely opposite.\n\nConnection: Noun / Plain form + どころか\n\nDistractor notes: The second clause often features emphasizing particles like 「さえ」 (even) or 「も」.\n\nComplete sentence: 彼は漢字が読めないどころか、ひらがなさえ満足に書けない。\n\nTranslation: Far from being able to read kanji, he cannot even write hiragana properly.",
+          "my": "〜どころか ပုံစံ\n\nမျှော်မှန်းထားသည့်အရာနှင့် လုံးဝဆန့်ကျင်ဘက်ဖြစ်ပြီး ပိုမိုဆိုးရွားသော အခြေအနေကို နှိုင်းယှဉ်ဖော်ပြရာတွင် သုံးသည်။\n\nConnection: နာမ် / ရိုးရိုးပုံစံ + どころか\n\nDistractor notes: ဒုတိယဝါကျတွင် 「さえ」 (ပင်လျှင်) သို့မဟုတ် 「も」 (လည်း) ကဲ့သို့သော အလေးပေးစကားလုံးများ ပါလေ့ရှိသည်။\n\nComplete sentence: 彼は漢字が読めないどころか、ひらがなさえ満足に書けない。\n\nTranslation: ခန်းဂျီးကို ဖတ်နိုင်ဖို့ဝေးစွ၊ ဟိရဂနကိုပင် ကောင်းမွန်စွာ မရေးနိုင်သေးပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "どころか"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "反面"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "契機に"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "かねて"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "都会での暮らしは便利で刺激が多い____、生活費の高さや人混みのストレスも大きい。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜反面\n\nMenyoroti dua sifat intrinsik yang saling bertolak belakang dari suatu keadaan (seperti koin yang memiliki dua sisi).\n\nConnection: Bentuk Biasa + 反面 / Kata Sifat-na + である反面\n\nDistractor notes: Hampir mirip dengan 「一方で」, namun 「反面」 lebih kuat menonjolkan aspek kontras dari hakikat suatu benda.\n\nComplete sentence: 都会での暮らしは便利で刺激が多い反面、生活費の高さや人混みのストレスも大きい。\n\nTranslation: Tinggal di kota metropolitan memang praktis dan penuh stimulasi, tetapi di balik itu, biaya hidup yang tinggi dan stres keramaian juga besar.",
+          "en": "Pattern 〜反面\n\nHighlights two inherently conflicting sides of a single condition, like two faces of the same coin.\n\nConnection: Plain form + 反面 / な-Adj + である反面\n\nDistractor notes: Similar to 「一方で」, but 「反面」 emphasizes inherent dual opposing natures more strongly.\n\nComplete sentence: 都会での暮らしは便利で刺激が多い反面、生活費の高さや人混みのストレスも大きい。\n\nTranslation: While living in a metropolis is convenient and exciting, on the flip side, living expenses are high and crowd stress is significant.",
+          "my": "〜反面 ပုံစံ\n\nအခြေအနေတစ်ခု၏ မွေးရာပါ ဆန့်ကျင်ဘက် သဘောသဘာဝနှစ်ခု (ဒင်္ဂါးပြားတစ်ခု၏ ခေါင်းနှင့်ပန်းကဲ့သို့) ကို ယှဉ်ပြရာတွင် သုံးသည်။\n\nConnection: ရိုးရိုးပုံစံ + 反面 / な-နာမဝိသေသန + である反面\n\nDistractor notes: 「一方で」 နှင့်ဆင်တူသော်လည်း 「反面」 သည် သဘောသဘာဝ၏ ဆန့်ကျင်ဘက်ဖြစ်မှုကို ပိုမိုပေါ်လွင်စေသည်။\n\nComplete sentence: 都会での暮らしは便利で刺激が多い反面、生活費の高さや人混みのストレスも大きい。\n\nTranslation: မြို့ပြကြီးတွင် နေထိုင်ခြင်းသည် အဆင်ပြေပြီး တက်ကြွမှုများစွာရှိသော်လည်း အခြားတစ်ဖက်တွင် ကုန်ကျစရိတ်ကြီးမြင့်ပြီး လူစည်ကားမှုဒဏ် စိတ်ဖိစီးမှုလည်း ကြီးမားသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "反面"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "契機に"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "一方だ"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "ばかりか"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "周囲の期待____、試合は序盤から思わぬ苦戦を強いられた。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜に反して\n\nHasil atau realitas yang terjadi berbanding terbalik 180 derajat dari prediksi, ekspektasi, atau aturan yang ada.\n\nConnection: Kata Benda + に反して / に反する + Kata Benda\n\nDistractor notes: Sering dipasangkan dengan 「予想に反して」 (di luar prediksi) atau 「意図に反して」 (di luar niat).\n\nComplete sentence: 周囲の期待に反して、試合は序盤から思わぬ苦戦を強いられた。\n\nTranslation: Bertentangan dengan ekspektasi orang-orang di sekitar, pertandingan dari awal sudah dipaksa melalui pertarungan yang sengit dan tak terduga.",
+          "en": "Pattern 〜に反して\n\nShows that an actual result or reality turned out 180 degrees opposite to forecasts, expectations, or regulations.\n\nConnection: Noun + に反して / に反する + Noun\n\nDistractor notes: Frequently paired as 「予想に反して」 (contrary to predictions) or 「意図に反して」 (contrary to intentions).\n\nComplete sentence: 周囲の期待に反して、試合は序盤から思わぬ苦戦を強いられた。\n\nTranslation: Contrary to surrounding expectations, the match turned into an unexpectedly fierce struggle right from the opening.",
+          "my": "〜に反して ပုံစံ\n\nခန့်မှန်းချက်၊ မျှော်လင့်ချက် သို့မဟုတ် စည်းမျဉ်းများနှင့် လုံးဝ ၁၈၀ ဒီဂရီ ဆန့်ကျင်ဘက် ရလဒ်ထွက်ပေါ်လာသည့်အခါ သုံးသည်။\n\nConnection: နာမ် + に反して / に反する + နာမ်\n\nDistractor notes: 「予想に反して」 (ခန့်မှန်းချက်နှင့်ဆန့်ကျင်၍) သို့မဟုတ် 「意図に反して」 (ရည်ရွယ်ချက်နှင့်ဆန့်ကျင်၍) တို့နှင့် အသုံးများသည်။\n\nComplete sentence: 周囲の期待に反して、試合は序盤から思わぬ苦戦を強いられた。\n\nTranslation: ပတ်ဝန်းကျင်၏ မျှော်လင့်ချက်များနှင့် ဆန့်ကျင်ဘက်အနေဖြင့် ပွဲစဉ်စတင်ချိန်မှစ၍ မမျှော်လင့်ထားသော ခက်ခဲကြမ်းတမ်းသည့် တိုက်ပွဲကို ရင်ဆိုင်ခဲ့ရသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "に反して"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "に基づいて"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "を契機に"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "にほかならず"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "このレストランの料理は、値段が安い____、非常に本格的で美味しい。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜わりに（は）\n\nKualitas atau hasil yang terjadi tidak sebanding secara proporsional dengan standar acuan normalnya (murah tapi enak, sudah tua tapi lincah).\n\nConnection: Bentuk Biasa / Kata Benda + の + わりに（は）\n\nDistractor notes: Beda dengan 「にしては」 yang menunjuk fakta konkret spesifik, 「わりに」 menunjuk perbandingan rentang proporsi.\n\nComplete sentence: このレストランの料理は、値段が安いわりに、非常に本格的で美味しい。\n\nTranslation: Masakan restoran ini, untuk ukuran harganya yang murah, rasanya sangat otentik dan lezat.",
+          "en": "Pattern 〜わりに（は）\n\nThe quality or outcome is disproportionately unexpected relative to the normal standard ratio (e.g. cheap but great taste).\n\nConnection: Plain form / Noun + の + わりに（は）\n\nDistractor notes: Unlike 「にしては」 which targets a specific concrete fact, 「わりに」 compares against a broad proportional range.\n\nComplete sentence: このレストランの料理は、値段が安いわりに、非常に本格的で美味しい。\n\nTranslation: Considering its low price, this restaurant's food is surprisingly authentic and delicious.",
+          "my": "〜わりに（は） ပုံစံ\n\nသာမန်စံနှုန်းအချိုးအစားနှင့် မမျှော်လင့်ဘဲ ကွာခြားနေသော အခြေအနေ (စျေးပေါသော်လည်း အလွန်အရသာရှိခြင်း စသည်) ကို ဖော်ပြသည်။\n\nConnection: ရိုးရိုးပုံစံ / နာမ် + の + わりに（は）\n\nDistractor notes: တိကျသော အချက်အလက်ကို ညွှန်းဆိုသော 「にしては」 နှင့်မတူဘဲ 「わりに」 သည် အချိုးအစား နှိုင်းယှဉ်ချက်ကို အဓိကထားသည်။\n\nComplete sentence: このレストランの料理は、値段が安いわりに、非常に本格的で美味しい。\n\nTranslation: ဤစားသောက်ဆိုင်၏ ဟင်းလျာများသည် စျေးနှုန်းသက်သာသည်နှင့် နှိုင်းယှဉ်ပါက အလွန်အရသာရှိပြီး လက်ရာမြောက်လှသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "わりに"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "反面"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "どころか"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "契機に"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "彼は日本に来てまだ3か月____、日常会話がとても流暢だ。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜にしては\n\nDigunakan ketika ada fakta konkret yang jelas (angka waktu, usia, gelar) dan hasil kenyataannya di luar bayangan dari fakta tersebut.\n\nConnection: Bentuk Biasa / Kata Benda langsung + にしては (tanpa の)\n\nDistractor notes: Kunci ujian: Kata Benda langsung menempel tanpa partikel 「の」.\n\nComplete sentence: 彼は日本に来てまだ3か月にしては、日常会話がとても流暢だ。\n\nTranslation: Untuk ukuran baru 3 bulan datang ke Jepang, percakapan sehari-harinya sangat fasih.",
+          "en": "Pattern 〜にしては\n\nUsed when a specific concrete fact (time period, age, status) leads to a reality that defies standard expectations.\n\nConnection: Plain form / Noun directly + にしては (no の)\n\nDistractor notes: Exam key: Nouns attach directly without the particle 「の」.\n\nComplete sentence: 彼は日本に来てまだ3か月にしては、日常会話がとても流暢だ。\n\nTranslation: For someone who has only been in Japan for 3 months, his daily conversation is remarkably fluent.",
+          "my": "〜にしては ပုံစံ\n\nတိကျခိုင်လုံသော အချက်အလက် (အချိန်ကာလ၊ အသက်၊ ရာထူး) တစ်ခုရှိပြီး ယင်းမှ မျှော်လင့်ထားသည်ထက် ထူးခြားနေသည့်အခါ သုံးသည်။\n\nConnection: ရိုးရိုးပုံစံ / နာမ် (တိုက်ရိုက်) + にしては (の မပါ)\n\nDistractor notes: စာမေးပွဲ အဓိကအချက်- နာမ်များတွင် 「の」 မထည့်ဘဲ တိုက်ရိုက်ကပ်ရပါမည်။\n\nComplete sentence: 彼は日本に来てまだ3か月にしては、日常会話がとても流暢だ。\n\nTranslation: ဂျပန်သို့ ရောက်ရှိလာသည်မှာ ၃ လသာ ရှိသေးသည်နှင့် ကြည့်လျှင် သူ၏ နေ့စဉ်စကားပြောသည် အလွန်ကျွမ်းကျင်ချောမောလှသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "にしては"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "わりには"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "反面"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "一方では"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

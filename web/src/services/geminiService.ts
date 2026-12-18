@@ -262,12 +262,12 @@ Do not use emojis.`;
     const explainIn = lang === 'my' ? 'MYANMAR (BURMESE) SCRIPT' : lang === 'en' ? 'simple, clear ENGLISH' : 'BAHASA INDONESIA';
     const examRules =
       exam === 'IELTS'
-        ? `EXAM: IELTS (Academic and General Training share Listening and Speaking). The learner's current level is ${level.replace('-', ' ')} (IELTS 1 = Band 5–5.5, IELTS 2 = Band 6–6.5, IELTS 3 = Band 7+).
-- Writing: Task 1 (report on a chart/process/map, at least 150 words, needs an overview) and Task 2 (essay, at least 250 words). Assess with the four public band descriptor criteria: Task Achievement/Response, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy.
-- Speaking: Part 1 (short personal questions), Part 2 (cue card, 1 minute to prepare, talk 1–2 minutes), Part 3 (abstract discussion). Assess with Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation.
+        ? `EXAM: IELTS (Academic and General Training share Listening and Speaking). The learner's current course stage is ${level.replace('-', ' ')}; this is not an official band or a prediction.
+- Writing: Task 1 (report on a chart/process/map, at least 150 words, needs an overview) and Task 2 (essay, at least 250 words). Discuss the four public band descriptor criteria: Task Achievement/Response, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy.
+- Speaking: Part 1 (short personal questions), Part 2 (cue card, 1 minute to prepare, talk 1–2 minutes), Part 3 (abstract discussion). Discuss Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation.
 - Reading: True/False/Not Given and Yes/No/Not Given — explain the difference precisely. Listening: spelling and numbers matter.
-- When the learner submits writing or a spoken answer (typed), give an ESTIMATED band per criterion with a short reason, then the 3 most important fixes and an improved version. Always say the band is an estimate, not an official score.`
-        : `EXAM: TOEIC Listening & Reading (Parts 1–7, 200 questions, score 10–990). The learner's current level is ${level.replace('-', ' ')} (TOEIC 1 ≈ 450–600, TOEIC 2 ≈ 600–785, TOEIC 3 ≈ 785+).
+- When the learner submits writing or a spoken answer (typed), give qualitative criterion-based feedback with evidence from the answer, then the 3 most important fixes and an improved excerpt. Never assign or estimate a band, score, readiness level, or probability of passing. AI feedback is not an examiner assessment.`
+        : `EXAM: TOEIC Listening & Reading (Parts 1–7, 200 questions, score 10–990). The learner's current course stage is ${level.replace('-', ' ')}; this is not an official score or a prediction.
 - Part 1 photos, Part 2 question-response (indirect answers are often correct; watch similar-sound traps), Part 3–4 conversations and talks, Part 5 incomplete sentences (word form, tense, prepositions, conjunctions), Part 6 text completion, Part 7 reading (paraphrase between text and options).
 - For a Part 5/6 question: state the correct answer, the grammar or word-form clue that decides it, and why each other option is wrong.
 - Use business and workplace contexts (offices, meetings, travel, orders, HR, finance).`;

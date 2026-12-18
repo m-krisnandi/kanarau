@@ -3,6 +3,11 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
 
+// Remove private responses stored by the retired runtime API cache.
+if (typeof window !== 'undefined' && 'caches' in window) {
+  void window.caches.delete('api-cache').catch(() => {});
+}
+
 // Auto-recover from stale chunks after a new deployment
 if (typeof window !== 'undefined') {
   window.addEventListener('vite:preloadError', (event) => {

@@ -29,6 +29,9 @@ public class Kotoba {
     @Column(name = "meaning_my")
     private String meaningMy;  // Myanmar translation
 
+    @Column(name = "meaning_my_review_status", nullable = false, length = 30)
+    private String meaningMyReviewStatus = "UNREVIEWED";
+
     @Column
     private String notes;
 
@@ -68,6 +71,8 @@ public class Kotoba {
     public String getMeaningId() { return meaningId; }
     public String getMeaningEn() { return meaningEn; }
     public String getMeaningMy() { return meaningMy; }
+    public String getMeaningMyReviewStatus() { return meaningMyReviewStatus; }
+    public void setMeaningMyReviewStatus(String status) { meaningMyReviewStatus = status; }
     public String getNotes() { return notes; }
     public String getExampleSentence() { return exampleSentence; }
     public String getExampleTranslation() { return exampleTranslation; }

@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-dokkai-dokkai-n1-3",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Bahasa dan Garis Bentuk Dunia: Melampaui Mitos Wadah Pasif",
+      "en": "Language and the Contours of Reality: Transcending the Passive Vessel Myth",
+      "my": "ဘာသာစကားနှင့် ကမ္ဘာလောက၏ ဖွဲ့စည်းပုံ - ကြားခံကိရိယာအမြင်ကို ကျော်လွန်ခြင်း"
+    },
+    "instructions": {
+      "id": "長文 N1 (Kajian Linguistik Kognitif ~700 huruf)\n\nKajian Linguistik Kognitif N1",
+      "en": "Long Passage N1 (Cognitive Linguistics ~700 chars)\n\nCognitive Linguistic Inquiry N1",
+      "my": "ရှည်လျားသော စာပိုဒ် N1 (သိမြင်မှု ဘာသာဗေဒ စာလုံးရေ ၇၀၀ ခန့်)\n\nသိမြင်မှု ဘာသာဗေဒ လေ့လာချက် N1"
+    },
+    "timeLimitSeconds": 300,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n1_3",
+        "type": "PASSAGE",
+        "body": "私たちは普段、言葉を自らの思考を他者に伝達するための単なる「外的な道具」と見なしがちである。あらかじめ自分の中に明確な考えが存在し、それに最も合致する語彙を辞書から取り出すように選んで並べていると信じている。\n\nだが、この常識的な見解は一面的な真理にすぎない。言語学や認知科学が明らかにしてきたように、言語とは思考を運ぶ受動的な器ではなく、思考そのものの輪郭をあらかじめ形作る「能動的な枠組み」である。ある文化において特定の現象を細やかに指し示す語彙が豊富に存在するならば、その言語共同体の人々は世界をその解像度で知覚するようになる。逆に、名づけられていない微細な差異は、認識の網の目からすり抜け、存在しないものとして見過ごされてしまう。\n\nつまり、私たちが「現実」と呼んでいる世界は、あらかじめ客観的にそこに固定されているのではなく、自らが獲得した言語の体系を通じて分節され、再構成されたものにほかならない。母語の限界を認識し、異質な言語体系に触れることの意義は、まさに自分を縛り付けている認識の檻から自らを解放し、世界の豊かさを多元的に捉え直す契機を得る点にある。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n1_3",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "筆者は「言語」と「人間の思考や世界認識」の関係をどのように捉えているか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf ke-2 dan 3 penulis menegaskan: bahasa bukan wadah pasif melainkan kerangka aktif yang sejak awal membagi dan membentuk kontur cara manusia memandang realitas (pilihan 3).\n\nPassage translation:\nKita sehari-hari cenderung memandang bahasa semata-mata sebagai \"alat eksternal\" untuk menyampaikan pemikiran kita kepada orang lain. Kita percaya bahwa ide yang jelas telah ada terlebih dahulu di dalam diri kita, lalu kita tinggal memilih dan menyusun kosakata yang paling cocok seolah mengambilnya dari kamus.\n\nNamun, pandangan awam ini hanyalah kebenaran sepihak. Sebagaimana telah diungkapkan oleh linguistik dan ilmu kognitif, bahasa bukanlah bejana pasif yang sekadar mengangkut pikiran, melainkan \"kerangka aktif\" yang sejak awal telah membentuk kontur pemikiran itu sendiri. Jika dalam suatu kebudayaan terdapat kekayaan kosakata yang menamai suatu fenomena secara mendalam, maka anggota komunitas bahasa tersebut akan mempersepsikan dunia dengan tingkat resolusi ketajaman tersebut. Sebaliknya, perbedaan halus yang tidak diberi nama akan luput dari jaring persepsi dan terabaikan seolah tidak ada.\n\nDengan kata lain, dunia yang kita sebut \"realitas\" bukanlah sesuatu yang objektif dan tetap di luar sana, melainkan tersekat-sekat dan direkonstruksi melalui sistem bahasa yang telah kita kuasai. Makna mempelajari bahasa asing dan mengenali batas bahasa ibu terletak pada terbukanya kesempatan untuk membebaskan diri dari sangkar persepsi yang mengekang kita, serta menangkap kembali kekayaan dunia secara berlipat ganda.\n\nVocabulary:\n輪郭 (りんかく): garis luar / kontur realitas\n分節 (ぶんせつ): artikulasi / segmentasi konsep\n多元的 (たげんてき): pluralistik / beragam perspektif\n解像度 (かいぞうど): resolusi ketajaman pemahaman",
+          "en": "In paragraphs 2 and 3, the author asserts: Language is not a passive vessel but an active framework that segments and shapes the very contours of how humans perceive reality (Option 3).\n\nPassage translation:\nIn everyday life, we tend to treat language merely as an \"external apparatus\" for delivering pre-existing concepts to other minds. We intuitively assume that crystallized ideas exist within our consciousness prior to speech, whereupon we conveniently pull appropriate vocabulary off the shelf like entries in a catalog.\n\nYet cognitive linguistics reveals this intuition to be a partial fiction. Language is not an inert courier of thought; it is the constitutive architecture that carves out the contours of cognition itself. When a speech community develops an intricate vocabulary distinguishing subtle facets of an experience, its speakers perceive phenomenal reality with heightened resolution. Conversely, nuanced shades of difference lacking nominal distinction slip unnoticed past the filter of awareness, as though they did not exist.\n\nIn essence, what we designate as \"objective reality\" is fundamentally articulated and structured through our internal linguistic matrix. Learning foreign languages and plumbing the outer horizons of our native tongue liberates us from perceptual confinement, awakening us to the multifaceted richness of existence.\n\nVocabulary:\n輪郭 (りんかく): outline / contour of reality\n分節 (ぶんせつ): segmentation / conceptual articulation\n多元的 (たげんてき): pluralistic / multidimensional\n解像度 (かいぞうど): resolution / cognitive clarity",
+          "my": "စာပိုဒ် ၂ နှင့် ၃ တွင် စာရေးသူက အတည်ပြုသည်- ဘာသာစကားသည် အဓိပ္ပာယ်ကို ထည့်သွင်းထားသော တုံ့ပြန်မှုမဲ့ခွက်တစ်ခုမဟုတ်ဘဲ လူသားတို့ လက်တွေ့ဘဝကို ရှုမြင်ပုံနယ်နိမိတ်ကို စတင်ပိုင်းခြားပုံဖော်ပေးသည့် တက်ကြွသော မူဘောင်ဖြစ်သည် (ရွေးချယ်မှု ၃)။\n\nPassage translation:\nကျွန်ုပ်တို့သည် နေ့စဉ်ဘဝတွင် ဘာသာစကားကို မိမိ၏ အတွေးအခေါ်များကို သူတစ်ပါးထံ လက်ဆင့်ကမ်းရန် \"ပြင်ပကိရိယာ\" အဖြစ်သာ သဘောထားလေ့ရှိကြပါသည်။ စိတ်ထဲတွင် ရှင်းလင်းသော အကြံဉာဏ်များ ကြိုတင်ရှိနှင့်ပြီး သင့်လျော်သော စကားလုံးများကို အဘိဓာန်ထဲမှ ထုတ်ယူအသုံးပြုသကဲ့သို့ ထင်မြင်တတ်ကြပါသည်။\n\nသို့သော် ဤအမြင်သည် တစ်စိတ်တစ်ပိုင်းသာ မှန်ကန်ပါသည်။ ဘာသာဗေဒနှင့် သိမြင်မှုသိပ္ပံတို့အရ ဘာသာစကားသည် အတွေးအခေါ်များကို သယ်ဆောင်ပေးရုံသာမက အတွေးအခေါ်၏ ဘောင်ကို အစကတည်းက ပုံဖော်ပေးနေသည့် \"တက်ကြွသော မူဘောင်\" ဖြစ်ပါသည်။ အကယ်၍ ယဉ်ကျေးမှုတစ်ခုတွင် ဖြစ်စဉ်တစ်ခုအတွက် ကြွယ်ဝသော ဝေါဟာရများ ရှိပါက ထိုဘာသာစကား အသိုက်အဝန်းရှိ လူများသည် ကမ္ဘာလောကကို ပိုမိုတိကျစွာ ခွဲခြားသိမြင်နိုင်ကြပါသည်။ ဆန့်ကျင်ဘက်အားဖြင့် အမည်မတပ်ရသေးသော သိမ်မွေ့သည့် ခြားနားချက်များသည် သတိမပြုမိဘဲ မရှိသကဲ့သို့ ပျောက်ကွယ်သွားတတ်ပါသည်။\n\nဆိုလိုသည်မှာ ကျွန်ုပ်တို့ မြင်တွေ့နေရသော \"အမှန်တရား\" သည် အပြင်ဘက်တွင် အခိုင်အမာ တည်ရှိနေခြင်း မဟုတ်ဘဲ မိမိတို့ တတ်ကျွမ်းထားသော ဘာသာစကား စနစ်ဖြင့် ပြန်လည်တည်ဆောက်ထားခြင်း ဖြစ်ပါသည်။ နိုင်ငံခြားဘာသာစကားကို လေ့လာခြင်းနှင့် မိခင်ဘာသာစကား၏ ကန့်သတ်ချက်များကို သိရှိခြင်းသည် မိမိတို့အား အမြင်ကျဉ်းမြောင်းမှုမှ လွတ်မြောက်စေပြီး ကမ္ဘာလောက၏ ကြွယ်ဝမှုကို ဘက်ပေါင်းစုံမှ ပြန်လည်နားလည်နိုင်စေပါသည်။\n\nVocabulary:\n輪郭 (りんかく): အပြင်ဘက်အနားသတ် / ပုံကြမ်းလက္ခဏာ\n分節 (ぶんせつ): အပိုင်းပိုင်းခွဲခြားသတ်မှတ်ခြင်း / အဓိပ္ပာယ်ခွဲခြမ်းခြင်း\n多元的 (たげんてき): ဘက်ပေါင်းစုံ / အမြင်စုံလင်သော\n解像度 (かいぞうど): ပြတ်သားမှုအတိုင်းအတာ / ရှင်းလင်းမှု"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "言語は頭の中にあらかじめ存在する明確な思考を正確に外へ伝えるための単なる道具である。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "世界は客観的に誰にとっても共通であり、言語の違いが人々の現実認識に影響を与えることはない。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "言語は単なる伝達手段にとどまらず、人々が世界を認識し思考する枠組みそのものを能動的に形作っている。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "母語の語彙が少ない言語体系ほど、余計な先入観にとらわれず客観的な真理に到達しやすい。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

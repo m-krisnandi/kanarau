@@ -1,7 +1,6 @@
 package com.kanarau.progress.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.kanarau.common.model.JlptLevel;
 
 public record OverallStatsResponse(
         @JsonProperty("current_streak") int currentStreak,
@@ -10,5 +9,6 @@ public record OverallStatsResponse(
         @JsonProperty("total_study_time_minutes") int totalStudyTimeMinutes,
         @JsonProperty("total_cards_learned") long totalCardsLearned,
         @JsonProperty("total_reviews") long totalReviews,
-        @JsonProperty("average_accuracy") int averageAccuracy
+        @JsonProperty("average_accuracy") int averageAccuracy,
+        @JsonProperty("total_xp") int totalXp
 ) {}

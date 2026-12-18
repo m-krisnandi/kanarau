@@ -118,8 +118,6 @@ public class AdminService {
         DateTimeFormatter dayFmt = DateTimeFormatter.ofPattern("EEE", Locale.of("id"));
         DateTimeFormatter dateFmt = DateTimeFormatter.ofPattern("dd/MM");
 
-        int[] sampleDistribution = {14, 18, 12, 25, 20, 22, 14};
-
         for (int i = 6; i >= 0; i--) {
             LocalDate targetDate = today.minusDays(i);
             long cardsOnDay = allSessions.stream()
@@ -129,12 +127,6 @@ public class AdminService {
             long sessionsOnDay = allSessions.stream()
                     .filter(s -> s.getStartedAt() != null && s.getStartedAt().atZone(ZoneId.systemDefault()).toLocalDate().isEqual(targetDate))
                     .count();
-
-            // Distribute sample volume across the past days if sessions were all seeded on day 0
-            if (cardsOnDay == 0 && totalCardsStudied > 0) {
-                cardsOnDay = Math.round((double) totalCardsStudied * (sampleDistribution[6 - i] / 125.0));
-                sessionsOnDay = Math.max(1, cardsOnDay / 15);
-            }
 
             String dayLabel = targetDate.format(dayFmt);
             String dateLabel = targetDate.format(dateFmt);
@@ -200,7 +192,10 @@ public class AdminService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Pengguna tidak ditemukan: " + userId));
 
-        String targetRole = (role != null && role.equalsIgnoreCase("ADMIN")) ? "ADMIN" : "USER";
+        if (role == null || !Set.of("USER", "REVIEWER", "ADMIN").contains(role.toUpperCase(Locale.ROOT))) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Role harus USER, REVIEWER, atau ADMIN.");
+        }
+        String targetRole = role.toUpperCase(Locale.ROOT);
 
         if (user.getId().equals(actorUserId) && !"ADMIN".equalsIgnoreCase(targetRole)) {
             long adminCount = userRepository.findAll().stream()

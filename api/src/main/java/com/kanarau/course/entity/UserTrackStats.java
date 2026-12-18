@@ -21,6 +21,12 @@ public class UserTrackStats {
     @Column(name = "total_xp", nullable = false)
     private Integer totalXp = 0;
 
+    @Column(name = "legacy_xp", nullable = false)
+    private Integer legacyXp = 0;
+
+    @Column(name = "verified_xp", nullable = false)
+    private Integer verifiedXp = 0;
+
     @Column(name = "streak", nullable = false)
     private Integer streak = 0;
 
@@ -48,6 +54,8 @@ public class UserTrackStats {
     public Long getUserId() { return userId; }
     public String getTrackCode() { return trackCode; }
     public Integer getTotalXp() { return totalXp != null ? totalXp : 0; }
+    public Integer getLegacyXp() { return legacyXp != null ? legacyXp : 0; }
+    public Integer getVerifiedXp() { return verifiedXp != null ? verifiedXp : 0; }
     public Integer getStreak() { return streak != null ? streak : 0; }
     public Integer getLongestStreak() { return longestStreak != null ? longestStreak : 0; }
     public LocalDate getLastStudiedDate() { return lastStudiedDate; }
@@ -55,6 +63,10 @@ public class UserTrackStats {
 
     public void setTotalXp(Integer totalXp) { this.totalXp = totalXp; }
     public void addXp(int xp) { this.totalXp = (this.totalXp != null ? this.totalXp : 0) + xp; }
+    public void addVerifiedXp(int xp) {
+        addXp(xp);
+        this.verifiedXp = getVerifiedXp() + xp;
+    }
     public void setStreak(Integer streak) { this.streak = streak; }
     public void setLongestStreak(Integer longestStreak) { this.longestStreak = longestStreak; }
     public void setLastStudiedDate(LocalDate lastStudiedDate) { this.lastStudiedDate = lastStudiedDate; }

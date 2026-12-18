@@ -9,13 +9,14 @@ import type { Deck, Kotoba, JLPTLevel } from '@/types';
 import { KotobaDetailModal } from '@/components/KotobaDetailModal';
 import { CourseCardDetailModal, type CourseCardDetailItem } from '@/components/CourseCardDetailModal';
 import { KanjiDetailView } from '@/components/KanjiDetailView';
-import { BunpoPracticeView } from '@/components/bunpo/BunpoPracticeView';
-import { DokkaiPracticeView } from '@/components/dokkai/DokkaiPracticeView';
-import { ChoukaiPracticeView } from '@/components/choukai/ChoukaiPracticeView';
+import { ExerciseCatalogPage } from '@/pages/ExercisePages';
 import { TanyaAiModal } from '@/components/TanyaAiModal';
-import { getUserKey, mergeTrackDeckProgress } from '@/utils/userProgressHelper';
 import { ChevronDown, ChevronRight, Lock, Play, List, ArrowUpDown, AlertCircle, Check } from 'lucide-react';
 import { formatCourseLevel } from '@/utils/courseLevel';
+
+type SkillTab = 'goi' | 'bunpo' | 'dokkai' | 'choukai' | 'writing' | 'speaking';
+
+const skillTabs: SkillTab[] = ['goi', 'bunpo', 'dokkai', 'choukai', 'writing', 'speaking'];
 
 export const BelajarPage: React.FC = () => {
   const navigate = useNavigate();
@@ -27,18 +28,17 @@ export const BelajarPage: React.FC = () => {
   const levelLabel = formatCourseLevel(activeTrack, activeLevel, language);
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const urlTab = searchParams.get('tab') as 'goi' | 'bunpo' | 'dokkai' | 'choukai' | null;
-  const [activeTab, setActiveTab] = useState<'goi' | 'bunpo' | 'dokkai' | 'choukai'>(urlTab || 'goi');
+  const requestedTab = searchParams.get('tab') as SkillTab | null;
+  const urlTab = requestedTab && skillTabs.includes(requestedTab) ? requestedTab : null;
+  const [activeTab, setActiveTab] = useState<SkillTab>(urlTab || 'goi');
 
-  const handleTabChange = (tab: 'goi' | 'bunpo' | 'dokkai' | 'choukai') => {
+  const handleTabChange = (tab: SkillTab) => {
     setActiveTab(tab);
     setSearchParams({ tab });
   };
 
   useEffect(() => {
-    if (urlTab && ['goi', 'bunpo', 'dokkai', 'choukai'].includes(urlTab)) {
-      setActiveTab(urlTab);
-    }
+    if (urlTab) setActiveTab(urlTab);
   }, [urlTab]);
 
   const [decks, setDecks] = useState<Deck[]>([]);
@@ -72,7 +72,6 @@ export const BelajarPage: React.FC = () => {
         if (activeTrack !== 'JA') {
           const res = await courseApi.getDecks(activeTrack, activeLevel, language);
           if (res?.data && res.data.length > 0) {
-            const userKey = getUserKey(user);
             const courseDecks: Deck[] = res.data.map((cd) => ({
               id: cd.id,
               name: cd.title || cd.title_target,
@@ -82,8 +81,7 @@ export const BelajarPage: React.FC = () => {
               total_cards: cd.item_count,
               progress_percent: cd.progress_percent || 0,
             }));
-            const mergedDecks = mergeTrackDeckProgress(courseDecks, userKey, activeTrack);
-            setDecks(mergedDecks);
+            setDecks(courseDecks);
             setMaxUnlockedDay(999);
             const weeksMap: Record<number, boolean> = { 1: true };
             courseDecks.forEach((d) => {
@@ -112,39 +110,10 @@ export const BelajarPage: React.FC = () => {
         }
 
         const rawDecks: Deck[] = (decksRes.status === 'fulfilled' && decksRes.value?.data) ? decksRes.value.data : [];
-        const userKey = getUserKey(user);
-        let localSaved: Record<string, any> = {};
-        try {
-          const direct = localStorage.getItem(`kanarau_local_progress_${userKey}`);
-          if (direct && direct !== '{}') {
-            localSaved = JSON.parse(direct);
-          } else {
-            for (let i = 0; i < localStorage.length; i++) {
-              const k = localStorage.key(i);
-              if (k && k.startsWith('kanarau_local_progress')) {
-                const val = localStorage.getItem(k);
-                if (val && val !== '{}') {
-                  localSaved = JSON.parse(val);
-                  break;
-                }
-              }
-            }
-          }
-        } catch {}
-
-        const enriched = rawDecks.map((d) => {
-          let prog = progressMap.has(String(d.id))
-            ? progressMap.get(String(d.id))!
-            : (d.progress_percent ?? 0);
-          const local = localSaved[d.id];
-          if (local && local.percent > prog) {
-            prog = local.percent;
-          }
-          return {
-            ...d,
-            progress_percent: prog,
-          };
-        });
+        const enriched = rawDecks.map((deck) => ({
+          ...deck,
+          progress_percent: progressMap.get(String(deck.id)) ?? deck.progress_percent ?? 0,
+        }));
 
         setDecks(enriched);
 
@@ -185,6 +154,10 @@ export const BelajarPage: React.FC = () => {
       setLockedAlert(
         t.belajar.lockedDeckJump(deck.name, maxUnlockedDay, currentLevel)
       );
+      return;
+    }
+    if (activeTrack !== 'JA') {
+      navigate(`/exercises?deck=${deck.id}`);
       return;
     }
     navigate(`/study-session/${deck.id}?track=${activeTrack}`);
@@ -295,7 +268,6 @@ export const BelajarPage: React.FC = () => {
       ? pickL('Bahasa Inggris', 'English', 'အင်္ဂလိပ်ဘာသာ')
       : pickL('Bahasa Jepang', 'Japanese', 'ဂျပန်ဘာသာ');
   const deckCountLabel = pickL(`${decks.length} pelajaran`, `${decks.length} lessons`, `သင်ခန်းစာ ${decks.length} ခု`);
-  const trackQuery = activeTrack === 'JA' ? '' : `&track=${activeTrack}`;
 
   const renderDeckCard = (deck: Deck) => {
     const isLocked = deck.day_number > maxUnlockedDay && deck.day_number < 90;
@@ -358,11 +330,13 @@ export const BelajarPage: React.FC = () => {
     );
   };
 
-  const JA_TABS: { key: 'goi' | 'bunpo' | 'dokkai' | 'choukai'; label: string; jp: string }[] = [
+  const SKILL_TABS: { key: SkillTab; label: string; jp: string; skill?: string }[] = [
     { key: 'goi', label: pickL('Kosakata', 'Vocabulary', 'ဝေါဟာရ'), jp: '語彙' },
-    { key: 'bunpo', label: pickL('Tata bahasa', 'Grammar', 'သဒ္ဒါ'), jp: '文法' },
-    { key: 'dokkai', label: pickL('Membaca', 'Reading', 'ဖတ်ခြင်း'), jp: '読解' },
-    { key: 'choukai', label: pickL('Mendengar', 'Listening', 'နားထောင်'), jp: '聴解' },
+    { key: 'bunpo', label: pickL('Tata bahasa', 'Grammar', 'သဒ္ဒါ'), jp: '文法', skill: 'GRAMMAR' },
+    { key: 'dokkai', label: pickL('Membaca', 'Reading', 'ဖတ်ခြင်း'), jp: '読解', skill: 'READING' },
+    { key: 'choukai', label: pickL('Mendengar', 'Listening', 'နားထောင်'), jp: '聴解', skill: 'LISTENING' },
+    { key: 'writing', label: pickL('Menulis', 'Writing', 'ရေးခြင်း'), jp: '作文', skill: 'WRITING' },
+    { key: 'speaking', label: pickL('Berbicara', 'Speaking', 'ပြောခြင်း'), jp: '会話', skill: 'SPEAKING' },
   ];
 
   return (
@@ -377,9 +351,9 @@ export const BelajarPage: React.FC = () => {
         </div>
       </header>
 
-      {activeTrack === 'JA' && (
-        <nav className="grid grid-cols-4 border-b border-[#E4DBCC] dark:border-[#2D2A23] -mt-2" aria-label="Sections">
-          {JA_TABS.map((tab) => {
+      {(
+        <nav className="flex overflow-x-auto border-b border-[#E4DBCC] dark:border-[#2D2A23] -mt-2" aria-label="Language skills">
+          {SKILL_TABS.map((tab) => {
             const active = activeTab === tab.key;
             return (
               <button
@@ -387,7 +361,7 @@ export const BelajarPage: React.FC = () => {
                 type="button"
                 onClick={() => handleTabChange(tab.key)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative pb-2.5 pt-1 flex flex-col items-center gap-0.5 transition-colors ${
+                className={`relative min-h-14 min-w-24 flex-1 pb-2.5 pt-1 flex flex-col items-center justify-center gap-0.5 transition-colors ${
                   active ? 'text-ink dark:text-[#F1ECE2]' : 'text-muted dark:text-[#847C6E] hover:text-ink dark:hover:text-[#F1ECE2]'
                 }`}
               >
@@ -416,19 +390,13 @@ export const BelajarPage: React.FC = () => {
         </div>
       )}
 
-      {/* TAB CONTENT 2: BUNPO */}
-      {activeTab === 'bunpo' && (
-        <BunpoPracticeView currentLevel={currentLevel} />
-      )}
-
-      {/* TAB CONTENT 3: DOKKAI */}
-      {activeTab === 'dokkai' && (
-        <DokkaiPracticeView currentLevel={currentLevel} />
-      )}
-
-      {/* TAB CONTENT 4: CHOUKAI */}
-      {activeTab === 'choukai' && (
-        <ChoukaiPracticeView currentLevel={currentLevel} />
+      {activeTab !== 'goi' && (
+        <section className="space-y-3">
+          <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-950 dark:border-amber-900 dark:bg-amber-950/25 dark:text-amber-100">
+            Only published server-scored modules appear here. Legacy browser results and unreviewed drafts are not converted into verified progress, exam scores, or pass predictions.
+          </div>
+          <ExerciseCatalogPage fixedSkill={SKILL_TABS.find((tab) => tab.key === activeTab)?.skill} embedded />
+        </section>
       )}
 
       {/* TAB CONTENT 1: GOI */}
@@ -441,23 +409,17 @@ export const BelajarPage: React.FC = () => {
                 <>
                   <button
                     type="button"
-                    onClick={() => {
-                      const firstDeck = standardDecks.find((d) => d.day_number === currentTodayDay) || standardDecks[0];
-                      if (firstDeck) navigate(`/study-session/${firstDeck.id}?mode=diagnostic${trackQuery}`);
-                    }}
-                    className="px-2 py-1 rounded-md text-indigo-700 dark:text-indigo-300 hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
+                    onClick={() => navigate('/exercises')}
+                    className="min-h-9 px-2 py-1 rounded-md text-indigo-700 dark:text-indigo-300 hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
                   >
-                    {t.studySession.diagnosticMode}
+                    {pickL('Latihan terverifikasi', 'Verified practice', 'Server-scored practice')}
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      const firstDeck = standardDecks.find((d) => d.day_number === currentTodayDay) || standardDecks[0];
-                      if (firstDeck) navigate(`/study-session/${firstDeck.id}?mode=exam${trackQuery}`);
-                    }}
-                    className="px-2 py-1 rounded-md text-indigo-700 dark:text-indigo-300 hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
+                    onClick={() => navigate('/exercises?view=mock')}
+                    className="min-h-9 px-2 py-1 rounded-md text-indigo-700 dark:text-indigo-300 hover:bg-[#ECE4D6] dark:hover:bg-[#26231D]"
                   >
-                    {t.studySession.examMode}
+                    {pickL('Simulasi berwaktu', 'Timed mocks', 'Timed practice')}
                   </button>
                 </>
               )}
@@ -547,7 +509,8 @@ export const BelajarPage: React.FC = () => {
               <div className="flex items-center space-x-2">
                 <button
                   onClick={() => {
-                    navigate(`/study-session/${activeDeckModal.id}${activeTrack === 'JA' ? '' : `?track=${activeTrack}`}`);
+                    setActiveDeckModal(null);
+                    handleOpenDeck(activeDeckModal);
                   }}
                   className="px-3 h-9 bg-indigo-700 hover:bg-indigo-800 text-white dark:bg-indigo-300 dark:text-[#12110E] text-xs font-semibold rounded-lg flex items-center gap-1.5"
                 >

@@ -1,0 +1,149 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-bunpo-unit-star-n1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Spesial: Bank Soal Susun Bintang (Mondai 8 N1)",
+      "en": "Special: Star Arrangement Question Bank (Mondai 8 N1)",
+      "my": "အထူး - ကြယ်ပွင့် အစီအစဉ် မေးခွန်းများ (Mondai 8 N1)"
+    },
+    "instructions": {
+      "id": "Latihan intensif susun kalimat bintang N1 dengan gramatika kompleks dan kata sambung formal.\n\nPatterns: ★ Susun Kalimat Terpadu N1",
+      "en": "Intensive practice for N1 star sentence arrangement with complex grammar and formal conjunctions.\n\nPatterns: ★ Susun Kalimat Terpadu N1",
+      "my": "ရှုပ်ထွေးသော သဒ္ဒါနှင့် တရားဝင် စကားစပ်များ ပါဝင်သည့် N1 ကြယ်ပွင့် မေးခွန်း အထူးလေ့ကျင့်ခန်း။\n\nPatterns: ★ Susun Kalimat Terpadu N1"
+    },
+    "timeLimitSeconds": 120,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "ORDERING",
+        "prompt": {
+          "target": "組織の最高責任者____ ____ __★__ ____ なければならない。"
+        },
+        "answerKey": {
+          "correct": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "starPosition": 2
+        },
+        "explanation": {
+          "id": "★ Soal Bintang N1 (Pola 〜たるもの)\n\nFrasa 「たるもの」 langsung menempel pada jabatan 「最高責任者」. Klausa bersyarat 「直面しても」 menyambung ke keharusan 「保たなければならない」.\n\nConnection: [最高責任者] + [たるもの] -> [いかなる危機に] -> [直面しても] -> [冷静さを保た] + なければならない\n\nDistractor notes: Posisi bintang ★ jatuh pada slot ke-3 yaitu 「直面しても」.\n\nComplete sentence: 組織の最高責任者たるもの、いかなる危機に直面しても冷静さを保たなければならない。\n\nTranslation: Sebagai penanggung jawab tertinggi suatu organisasi, krisis apa pun yang dihadapi wajib menjaga ketenangan kepala dingin.",
+          "en": "★ Star Question N1 (Pattern 〜たるもの)\n\nThe phrase 「たるもの」 attaches directly to title 「最高責任者」. Concession clause 「直面しても」 joins with obligation 「保たなければならない」.\n\nConnection: [最高責任者] + [たるもの] -> [いかなる危機に] -> [直面しても] -> [冷静さを保た] + なければならない\n\nDistractor notes: The star ★ position is slot 3: 「直面しても」.\n\nComplete sentence: 組織の最高責任者たるもの、いかなる危機に直面しても冷静さを保たなければならない。\n\nTranslation: As the supreme leader of an organization, whatever crisis one confronts, one must maintain calmness.",
+          "my": "★ N1 ကြယ်ပွင့် မေးခွန်း (〜たるもの ပုံစံ)\n\n「たるもの」 သည် ရာထူး 「最高責任者」 နှင့် တိုက်ရိုက်ကပ်ပြီး 「直面しても」 က တာဝန်ဝတ္တရား 「保たなければならない」 သို့ ဆက်သွယ်သည်။\n\nConnection: [最高責任者] + [たるもの] -> [いかなる危機に] -> [直面しても] -> [冷静さを保た] + なければならない\n\nDistractor notes: ကြယ်ပွင့် ★ နေရာသည် အမှတ်စဉ် ၃ ဖြစ်သော 「直面しても」 ဖြစ်သည်။\n\nComplete sentence: 組織の最高責任者たるもの、いかなる危機に直面しても冷静さを保たなければならない。\n\nTranslation: အဖွဲ့အစည်းတစ်ခု၏ အမြင့်ဆုံးတာဝန်ခံတစ်ဦး အနေဖြင့် မည်သို့သော အကျပ်အတည်းနှင့် ရင်ဆိုင်ရပါစေ တည်ငြိမ်အေးဆေးမှုကို ထိန်းသိမ်းရမည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "たるもの"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "いかなる危機に"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "直面しても"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "冷静さを保た"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "ORDERING",
+        "prompt": {
+          "target": "今回の世界的な原材料高騰により、____ ____ __★__ ____ ざるを得ない。"
+        },
+        "answerKey": {
+          "correct": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "starPosition": 2
+        },
+        "explanation": {
+          "id": "★ Soal Bintang N1 (Pola 〜を余儀なくされる)\n\nObjek kalimat 「大幅な見直しを」 langsung berpasangan dengan bentuk pasif paksaan 「余儀なくされ」.\n\nConnection: [多くの企業が] -> [事業計画の] -> [大幅な見直しを] -> [余儀なくされ] + ざるを得ない\n\nDistractor notes: Posisi bintang ★ jatuh pada slot ke-3 yaitu 「大幅な見直しを」.\n\nComplete sentence: 今回の世界的な原材料高騰により、多くの企業が事業計画の大幅な見直しを余儀なくされざるを得ない。\n\nTranslation: Akibat lonjakan harga bahan baku global kali ini, banyak perusahaan terpaksa harus merevisi besar-besaran rencana bisnis mereka.",
+          "en": "★ Star Question N1 (Pattern 〜を余儀なくされる)\n\nThe object noun 「大幅な見直しを」 pairs directly with the passive forced action 「余儀なくされ」.\n\nConnection: [多くの企業が] -> [事業計画の] -> [大幅な見直しを] -> [余儀なくされ] + ざるを得ない\n\nDistractor notes: The star ★ position is slot 3: 「大幅な見直しを」.\n\nComplete sentence: 今回の世界的な原材料高騰により、多くの企業が事業計画の大幅な見直しを余儀なくされざるを得ない。\n\nTranslation: Due to the global raw material price surge this time, many companies are compelled to drastically revise their business plans.",
+          "my": "★ N1 ကြယ်ပွင့် မေးခွန်း (〜を余儀なくされる ပုံစံ)\n\nကံပုဒ် 「大幅な見直しを」 သည် မလွှဲသာသော ခံပြကြိယာ 「余儀なくされ」 နှင့် တိုက်ရိုက်တွဲစပ်သည်။\n\nConnection: [多くの企業が] -> [事業計画の] -> [大幅な見直しを] -> [余儀なくされ] + ざるを得ない\n\nDistractor notes: ကြယ်ပွင့် ★ နေရာသည် အမှတ်စဉ် ၃ ဖြစ်သော 「大幅な見直しを」 ဖြစ်သည်။\n\nComplete sentence: 今回の世界的な原材料高騰により、多くの企業が事業計画の大幅な見直しを余儀なくされざるを得ない。\n\nTranslation: ယခုတစ်ကြိမ် ကမ္ဘာလုံးဆိုင်ရာ ကုန်ကြမ်းစျေးနှုန်းများ မြင့်တက်မှုကြောင့် ကုမ္ပဏီအများအပြားသည် လုပ်ငန်းအစီအစဉ်များကို ကြီးမားစွာ ပြန်လည်ပြင်ဆင်ရန် မလွှဲမရှောင်သာ ဖြစ်ခဲ့ရသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "多くの企業が"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "事業計画の"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "大幅な見直しを"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "余儀なくされ"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

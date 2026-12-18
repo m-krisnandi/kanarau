@@ -1,0 +1,150 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-dokkai-dokkai-n2-5",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Penyebaran Aplikasi Pesan dan Tekanan \"Balasan Cepat\"",
+      "en": "Spread of Messaging Apps and the Pressure of \"Instant Replies\"",
+      "my": "မက်ဆေ့ခ်ျ အက်ပ်များ ခေတ်စားလာခြင်းနှင့် \"ချက်ချင်းပြန်ကြားရမည့်\" ဖိအား"
+    },
+    "instructions": {
+      "id": "中文 (Sosiologi Digital & Gaya Hidup)\n\nEsai Opini Transformasi Sosial",
+      "en": "Medium Passage (Digital Sociology & Lifestyle)\n\nSocial Transformation Opinion Essay",
+      "my": "中文 (ဒစ်ဂျစ်တယ် လူမှုဗေဒနှင့် နေထိုင်မှုပုံစံ)\n\nလူမှုအပြောင်းအလဲ သဘောထား စာစီစာကုံး"
+    },
+    "timeLimitSeconds": 360,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n2_5",
+        "type": "PASSAGE",
+        "body": "スマートフォンやチャットツールの普及によって、私たちはいつでもどこでも他者と瞬時につながることができるようになった。連絡の効率化や情報共有のスピード向上という点で、この技術革新が社会にもたらした恩恵は計り知れない。\n\nしかし一方で、この「常時接続」の環境は、人々の精神に新たなストレスを生み出している。その代表的な例が、受信したメッセージに対して即座に返信しなければならないと感じる「即レス（即座のレスポンス）」の強迫観念である。既読機能の存在によって、「メッセージを読んだのに返信しないのは失礼ではないか」「無視していると誤解されるのではないか」という不安が生じ、結果として私生活の休息時間までもが他者への配慮に侵食されてしまう。\n\n重要なのは、即座に返信することだけが誠実さの証ではないと認識し直すことである。真の信頼関係とは、数時間の返信の遅れによって崩れるほど脆弱なものではないはずだ。便利さに振り回されることなく、時には意識的に通信を遮断し、自分自身の時間を取り戻す知恵が、現代人にこそ求められている。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n2_5",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "本文で述べられている「即レスの重圧」が生じる最大の要因は何ですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf ke-2 tertulis: 「既読機能の存在によって、『読んだのに返信しないのは失礼ではないか』『無視していると誤解されるのではないか』という不安が生じ」.\n\nPassage translation:\nDengan maraknya ponsel pintar dan aplikasi pesan instan, kita kini dapat terhubung secara real-time kapan pun dan di mana pun. Kemudahan ini di satu sisi melipatgandakan kecepatan bisnis dan mempererat hubungan personal, namun di sisi lain melahirkan fenomena baru: tekanan psikologis untuk \"segera membalas pesan (sokuresu)\".\n\nKetika fitur tanda baca menunjukkan pesan telah dibaca, pengirim mulai menaruh harapan bahwa balasan akan segera datang. Akibatnya, penerima merasa terbebani dan cemas jika tidak langsung merespons, khawatir dianggap acuh.\n\nBanyak pakar menyarankan pentingnya menetapkan \"batasan digital\"—bahwa tidak semua pesan harus dibalas detik itu juga, dan ketenangan pikiran memerlukan waktu hening tanpa notifikasi.\n\nVocabulary:\n恩恵 (おんけい): berkah / anugerah / manfaat besar\n強迫観念 (きょうはくかんねん): obsesi pikiran yang menghantui / rasa tertekan\n侵食 (しんしょく): menggerogoti / mengikis secara perlahan\n脆弱 (ぜいじゃく): rapuh / rentan rusak",
+          "en": "Paragraph 2 states: \"The existence of read receipts generates anxiety, with people worrying 'Is it rude not to reply when they know I read it?' or 'Will they misunderstand that I am ignoring them?'\"\n\nPassage translation:\nWith the ubiquity of smartphones and messaging apps, we can now connect in real time whenever and wherever we are. While this convenience has exponentially accelerated business communication and personal ties, it has simultaneously spawned a modern phenomenon: the psychological pressure of \"instant replies (sokuresu).\"\n\nWhen read receipts indicate that a message has been opened, senders inevitably harbor implicit expectations for an immediate answer. Consequently, recipients suffer anxious urgency, fearing that delayed responses might be misconstrued as indifference.\n\nExperts increasingly advocate for establishing clear \"digital boundaries\"—recognizing that not every communication demands instant answers, and that mental tranquility requires protected intervals free from notification pings.\n\nVocabulary:\n恩恵 (おんけい): blessing / benefit / grace\n強迫観念 (きょうはくかんねん): obsessive thoughts / mental obsession\n侵食 (しんしょく): gradual erosion / eating away\n脆弱 (ぜいじゃく): fragile / vulnerable",
+          "my": "ဒုတိယစာပိုဒ်တွင် ဖော်ပြထားသည်- \"မက်ဆေ့ဂျ်ဖတ်ပြီးကြောင်းပြသသည့်စနစ်ကြောင့် 'ဖတ်ပြီး မပြန်ပါက ယဉ်ကျေးမှုမရှိရာရောက်မလား'၊ 'ဥပေက္ခာပြုသည်ဟု အထင်လွဲခံရမလား' ဟူသော စိုးရိမ်ပူပန်မှုများ ဖြစ်ပေါ်လာစေသည်\"။\n\nPassage translation:\nစမတ်ဖုန်းများနှင့် မက်ဆေ့ခ်ျအက်ပ်များ ခေတ်စားလာသည်နှင့်အမျှ ကျွန်ုပ်တို့သည် အချိန်နှင့်တစ်ပြေးညီ ဆက်သွယ်နိုင်လာကြပြီ ဖြစ်ပါသည်။ ဤအဆင်ပြေမှုသည် အခြားတစ်ဖက်တွင် \"မက်ဆေ့ခ်ျကို ချက်ချင်းပြန်ကြားရမည် (Sokuresu)\" ဟူသော စိတ်ပိုင်းဆိုင်ရာ ဖိအားအသစ်တစ်ခုကို မွေးဖွားပေးခဲ့ပါသည်။\n\nမက်ဆေ့ခ်ျကို ဖတ်ရှုပြီးကြောင်း ပြသသည့် စနစ်များကြောင့် ပေးပို့သူသည် ချက်ချင်းအကြောင်းပြန်ချက်ကို မျှော်လင့်လာတတ်ပါသည်။ ရလဒ်အနေဖြင့် လက်ခံသူသည် ချက်ချင်း အကြောင်းမပြန်ပါက ဂရုမစိုက်ရာရောက်မည်ကို စိုးရိမ်ပြီး ဖိအားများနှင့် ရင်ဆိုင်ရလေ့ရှိပါသည်။\n\nပညာရှင်များက ဒစ်ဂျစ်တယ် ဆက်သွယ်ရေးတွင် သင့်တင့်သော အတိုင်းအတာတစ်ခု သတ်မှတ်ထားရန်နှင့် စိတ်အေးချမ်းသာစွာ အာရုံစူးစိုက်နိုင်ရန် အသိပေးချက်များ (notifications) ကင်းဝေးသည့် အချိန်ယူရန် လိုအပ်ကြောင်း အကြံပြုထားကြပါသည်။\n\nVocabulary:\n恩恵 (おんけい): ကောင်းချီး / အကျိုးကျေးဇူးကြီးမားမှု\n強迫観念 (きょうはくかんねん): ခြောက်လှန့်နေသော အတွေးစွဲလန်းမှု\n侵食 (しんしょく): တဖြည်းဖြည်း တိုက်စားသွားခြင်း\n脆弱 (ぜいじゃく): ကျိုးပဲ့လွယ်သော / ထိခိုက်လွယ်သော"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "スマートフォンの通信速度が遅く、返信の送信エラーが頻発するから。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "メッセージを読んだことが相手に伝わるため、返信が遅れると相手に不快感や誤解を与えると不安になるから。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "仕事の連絡を1分以内に返信しないと、会社の規則で減給処分になるから。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "アプリの利用料金が利用時間に応じて高額になる仕組みになっているから。"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "stimulusKey": "dokkai_n2_5",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "筆者が考える「現代人に求められる知恵」とは何ですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Di kalimat terakhir tertulis jelas: 「便利さに振り回されることなく、時には意識的に通信を遮断し、自分自身の時間を取り戻す知恵が、現代人にこそ求められている」.\n\nPassage translation:\nDengan maraknya ponsel pintar dan aplikasi pesan instan, kita kini dapat terhubung secara real-time kapan pun dan di mana pun. Kemudahan ini di satu sisi melipatgandakan kecepatan bisnis dan mempererat hubungan personal, namun di sisi lain melahirkan fenomena baru: tekanan psikologis untuk \"segera membalas pesan (sokuresu)\".\n\nKetika fitur tanda baca menunjukkan pesan telah dibaca, pengirim mulai menaruh harapan bahwa balasan akan segera datang. Akibatnya, penerima merasa terbebani dan cemas jika tidak langsung merespons, khawatir dianggap acuh.\n\nBanyak pakar menyarankan pentingnya menetapkan \"batasan digital\"—bahwa tidak semua pesan harus dibalas detik itu juga, dan ketenangan pikiran memerlukan waktu hening tanpa notifikasi.\n\nVocabulary:\n恩恵 (おんけい): berkah / anugerah / manfaat besar\n強迫観念 (きょうはくかんねん): obsesi pikiran yang menghantui / rasa tertekan\n侵食 (しんしょく): menggerogoti / mengikis secara perlahan\n脆弱 (ぜいじゃく): rapuh / rentan rusak",
+          "en": "The final sentence clearly concludes: \"Modern people need the wisdom not to be swayed by convenience, to consciously disconnect from communications at times, and to reclaim their own time.\"\n\nPassage translation:\nWith the ubiquity of smartphones and messaging apps, we can now connect in real time whenever and wherever we are. While this convenience has exponentially accelerated business communication and personal ties, it has simultaneously spawned a modern phenomenon: the psychological pressure of \"instant replies (sokuresu).\"\n\nWhen read receipts indicate that a message has been opened, senders inevitably harbor implicit expectations for an immediate answer. Consequently, recipients suffer anxious urgency, fearing that delayed responses might be misconstrued as indifference.\n\nExperts increasingly advocate for establishing clear \"digital boundaries\"—recognizing that not every communication demands instant answers, and that mental tranquility requires protected intervals free from notification pings.\n\nVocabulary:\n恩恵 (おんけい): blessing / benefit / grace\n強迫観念 (きょうはくかんねん): obsessive thoughts / mental obsession\n侵食 (しんしょく): gradual erosion / eating away\n脆弱 (ぜいじゃく): fragile / vulnerable",
+          "my": "နောက်ဆုံးစာကြောင်းတွင် ရှင်းလင်းစွာ ဖော်ပြထားသည်- \"အဆင်ပြေလွယ်ကူမှု၏ လွှမ်းမိုးမှုကို မခံရစေဘဲ တစ်ခါတစ်ရံ ဆက်သွယ်ရေးကို သတိပြုလျက် ဖြတ်တောက်ကာ မိမိကိုယ်ပိုင်အချိန်ကို ပြန်လည်ရယူနိုင်သည့် ဉာဏ်ပညာသည် ယနေ့ခေတ်လူသားများအတွက် အမှန်တကယ် လိုအပ်သည်\"။\n\nPassage translation:\nစမတ်ဖုန်းများနှင့် မက်ဆေ့ခ်ျအက်ပ်များ ခေတ်စားလာသည်နှင့်အမျှ ကျွန်ုပ်တို့သည် အချိန်နှင့်တစ်ပြေးညီ ဆက်သွယ်နိုင်လာကြပြီ ဖြစ်ပါသည်။ ဤအဆင်ပြေမှုသည် အခြားတစ်ဖက်တွင် \"မက်ဆေ့ခ်ျကို ချက်ချင်းပြန်ကြားရမည် (Sokuresu)\" ဟူသော စိတ်ပိုင်းဆိုင်ရာ ဖိအားအသစ်တစ်ခုကို မွေးဖွားပေးခဲ့ပါသည်။\n\nမက်ဆေ့ခ်ျကို ဖတ်ရှုပြီးကြောင်း ပြသသည့် စနစ်များကြောင့် ပေးပို့သူသည် ချက်ချင်းအကြောင်းပြန်ချက်ကို မျှော်လင့်လာတတ်ပါသည်။ ရလဒ်အနေဖြင့် လက်ခံသူသည် ချက်ချင်း အကြောင်းမပြန်ပါက ဂရုမစိုက်ရာရောက်မည်ကို စိုးရိမ်ပြီး ဖိအားများနှင့် ရင်ဆိုင်ရလေ့ရှိပါသည်။\n\nပညာရှင်များက ဒစ်ဂျစ်တယ် ဆက်သွယ်ရေးတွင် သင့်တင့်သော အတိုင်းအတာတစ်ခု သတ်မှတ်ထားရန်နှင့် စိတ်အေးချမ်းသာစွာ အာရုံစူးစိုက်နိုင်ရန် အသိပေးချက်များ (notifications) ကင်းဝေးသည့် အချိန်ယူရန် လိုအပ်ကြောင်း အကြံပြုထားကြပါသည်။\n\nVocabulary:\n恩恵 (おんけい): ကောင်းချီး / အကျိုးကျေးဇူးကြီးမားမှု\n強迫観念 (きょうはくかんねん): ခြောက်လှန့်နေသော အတွေးစွဲလန်းမှု\n侵食 (しんしょく): တဖြည်းဖြည်း တိုက်စားသွားခြင်း\n脆弱 (ぜいじゃく): ကျိုးပဲ့လွယ်သော / ထိခိုက်လွယ်သော"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "より返信が早くなるよう、短文の定型文やスタンプを多用すること。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "信頼関係を保つために、夜間であっても必ず即座に返信し続けること。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "テクノロジーの便利さに振り回されず、時には通信を断って自分の時間を確保すること。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "メッセージアプリの使用を法律で全面的に禁止すること。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

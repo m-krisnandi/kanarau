@@ -1,6 +1,9 @@
 package com.kanarau.review.service;
 
+import com.kanarau.common.exception.ApiException;
+import com.kanarau.common.model.StudyDirection;
 import com.kanarau.common.text.MeaningText;
+import com.kanarau.auth.entity.User;
 import com.kanarau.auth.repository.UserRepository;
 import com.kanarau.kotoba.dto.KotobaResponse;
 import com.kanarau.kotoba.entity.Kotoba;
@@ -11,11 +14,13 @@ import com.kanarau.review.repository.UserProgressRepository;
 import com.kanarau.study.dto.QuizAnswerDto;
 import com.kanarau.study.dto.QuizCardResponse;
 import com.kanarau.study.service.StudyService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.*;
 
 @Service
@@ -27,6 +32,7 @@ public class ReviewService {
     private final UserRepository userRepository;
     private final com.kanarau.study.repository.StudySessionRepository studySessionRepository;
     private final com.kanarau.progress.service.ProgressService progressService;
+    private final ZoneId studyZone;
 
     public ReviewService(
             UserProgressRepository userProgressRepository,
@@ -34,7 +40,8 @@ public class ReviewService {
             StudyService studyService,
             UserRepository userRepository,
             com.kanarau.study.repository.StudySessionRepository studySessionRepository,
-            com.kanarau.progress.service.ProgressService progressService
+            com.kanarau.progress.service.ProgressService progressService,
+            @Value("${kanarau.jlpt.timezone:Asia/Jakarta}") String timezone
     ) {
         this.userProgressRepository = userProgressRepository;
         this.kotobaRepository = kotobaRepository;
@@ -42,6 +49,7 @@ public class ReviewService {
         this.userRepository = userRepository;
         this.studySessionRepository = studySessionRepository;
         this.progressService = progressService;
+        this.studyZone = ZoneId.of(timezone);
     }
 
     public ReviewStatsResponse getStats(Long userId) {
@@ -53,11 +61,21 @@ public class ReviewService {
         List<UserProgress> dueList = userProgressRepository.findDueReviews(userId, now);
         long dueCount = dueList.size();
 
-        Instant tomorrow = now.plus(1, ChronoUnit.DAYS);
-        List<UserProgress> dueTomorrowList = userProgressRepository.findDueReviews(userId, tomorrow);
-        long dueTomorrow = Math.max(0, dueTomorrowList.size() - dueCount);
+        LocalDate today = LocalDate.now(studyZone);
+        Instant todayStart = today.atStartOfDay(studyZone).toInstant();
+        Instant tomorrowStart = today.plusDays(1).atStartOfDay(studyZone).toInstant();
+        Instant dayAfterTomorrow = today.plusDays(2).atStartOfDay(studyZone).toInstant();
+        List<UserProgress> upcoming = userProgressRepository.findDueReviews(userId, dayAfterTomorrow);
+        long dueTomorrow = upcoming.stream()
+                .filter(item -> item.getNextReview() != null
+                        && !item.getNextReview().isBefore(tomorrowStart)
+                        && item.getNextReview().isBefore(dayAfterTomorrow))
+                .count();
+        long overdue = dueList.stream()
+                .filter(item -> item.getNextReview() != null && item.getNextReview().isBefore(todayStart))
+                .count();
 
-        return new ReviewStatsResponse(dueCount, dueCount, dueTomorrow, 0);
+        return new ReviewStatsResponse(dueCount, dueCount, dueTomorrow, overdue);
     }
 
     public List<QuizCardResponse> getReviewQueue(Long userId) {
@@ -87,10 +105,17 @@ public class ReviewService {
         List<QuizCardResponse> cards = new ArrayList<>();
         Random random = new Random();
 
-        List<String> allMeaningsPool = kotobas.stream()
+        Set<String> meaningPool = new LinkedHashSet<>();
+        kotobas.stream()
                 .map(item -> getMeaningForLang(item, lang))
-                .filter(m -> m != null && !m.isBlank())
-                .toList();
+                .filter(meaning -> meaning != null && !meaning.isBlank())
+                .forEach(meaningPool::add);
+        kotobas.stream().map(Kotoba::getLevel).filter(Objects::nonNull).distinct().forEach(level ->
+                kotobaRepository.findByLevel(level).stream()
+                        .map(item -> getMeaningForLang(item, lang))
+                        .filter(meaning -> meaning != null && !meaning.isBlank())
+                        .forEach(meaningPool::add));
+        List<String> allMeaningsPool = List.copyOf(meaningPool);
 
         for (Kotoba k : kotobas) {
             KotobaResponse kDto = KotobaResponse.from(k, lang);
@@ -108,12 +133,11 @@ public class ReviewService {
                     cleanMeaning,
                     question,
                     allMeaningsPool,
-                    random,
-                    lang
+                    random
             );
 
             cards.add(new QuizCardResponse(
-                    "review_" + k.getId() + "_km",
+                    "card_" + k.getId() + "_km",
                     kDto,
                     "kanji_to_meaning",
                     question,
@@ -132,40 +156,70 @@ public class ReviewService {
 
     @Transactional
     public Map<String, Object> submitReview(Long userId, List<QuizAnswerDto> answers) {
-        if (userId == null) {
-            return Map.of("xp_gained", 0);
+        if (userId == null) throw ApiException.unauthorized("Sesi login tidak valid");
+        User user = userRepository.findByIdForUpdate(userId)
+                .orElseThrow(() -> ApiException.unauthorized("Pengguna tidak ditemukan"));
+        if (answers == null || answers.isEmpty()) {
+            return reviewResult(0, 0, 0, user.getStreak(), user.getTotalXp());
         }
 
-        int xpGained = 0;
-        if (answers != null && !answers.isEmpty()) {
-            int correctCount = 0;
-            long totalMs = 0;
-            for (QuizAnswerDto a : answers) {
-                studyService.recordSingleAnswer(userId, a);
-                if (a.isCorrect()) {
-                    xpGained += 15;
-                    correctCount++;
-                }
-                totalMs += a.responseTimeMs() > 0 ? a.responseTimeMs() : 5000L;
+        Instant now = Instant.now();
+        Set<String> dueCardIds = userProgressRepository.findDueReviews(userId, now).stream()
+                .map(progress -> cardId(progress.getKotobaId(), progress.getDirection()))
+                .collect(java.util.stream.Collectors.toSet());
+        Map<String, QuizAnswerDto> firstAnswers = new LinkedHashMap<>();
+        for (QuizAnswerDto answer : answers) {
+            if (answer != null && answer.cardId() != null && dueCardIds.contains(answer.cardId())) {
+                firstAnswers.putIfAbsent(answer.cardId(), answer);
             }
-
-            com.kanarau.study.entity.StudySession session = new com.kanarau.study.entity.StudySession(userId, 999L);
-            session.setStartedAt(Instant.now().minusMillis(Math.max(1000L, totalMs)));
-            for (int i = 0; i < answers.size(); i++) session.incrementStudied();
-            for (int i = 0; i < correctCount; i++) session.incrementCorrect();
-            session.setFinishedAt(Instant.now());
-            studySessionRepository.save(session);
+        }
+        if (firstAnswers.isEmpty()) {
+            return reviewResult(0, 0, 0, user.getStreak(), user.getTotalXp());
         }
 
-        final int finalXp = xpGained;
-        int updatedStreak = progressService.computeStreak(userId);
-        userRepository.findById(userId).ifPresent(user -> {
-            user.addXp(finalXp);
-            user.setStreak(updatedStreak);
-            userRepository.save(user);
-        });
+        int correctCount = 0;
+        long totalMs = 0;
+        for (QuizAnswerDto answer : firstAnswers.values()) {
+            Map<String, Object> recorded = studyService.recordSingleAnswer(userId, answer);
+            if (Boolean.TRUE.equals(recorded.get("is_correct"))) correctCount++;
+            totalMs = Math.min(3_600_000L,
+                    totalMs + Math.max(0L, Math.min(120_000L, answer.responseTimeMs())));
+        }
+        int xpGained = Math.min(1000, correctCount * 15);
 
-        return Map.of("xp_gained", xpGained, "streak", updatedStreak);
+        com.kanarau.study.entity.StudySession session = new com.kanarau.study.entity.StudySession(userId, 999L);
+        session.setStartedAt(now.minusMillis(Math.max(1000L, totalMs)));
+        for (int i = 0; i < firstAnswers.size(); i++) session.incrementStudied();
+        for (int i = 0; i < correctCount; i++) session.incrementCorrect();
+        session.setFinishedAt(now);
+        studySessionRepository.save(session);
+
+        int updatedStreak = progressService.computeStreak(userId);
+        user.addXp(xpGained);
+        user.setStreak(updatedStreak);
+        userRepository.save(user);
+
+        return reviewResult(xpGained, correctCount, firstAnswers.size(), updatedStreak, user.getTotalXp());
+    }
+
+    private Map<String, Object> reviewResult(int xpGained, int correctCount, int totalCards,
+                                             int streak, int totalXp) {
+        return Map.of(
+                "xp_gained", xpGained,
+                "correct_count", correctCount,
+                "total_cards", totalCards,
+                "streak", streak,
+                "total_xp", totalXp
+        );
+    }
+
+    private String cardId(Long kotobaId, StudyDirection direction) {
+        String suffix = switch (direction) {
+            case KANJI_TO_HIRAGANA -> "_kh";
+            case MEANING_TO_KANJI -> "_mk";
+            default -> "_km";
+        };
+        return "card_" + kotobaId + suffix;
     }
 
     private String getMeaningForLang(Kotoba k, String lang) {
@@ -185,7 +239,7 @@ public class ReviewService {
         return k.getMeaningId() != null ? MeaningText.dedupe(k.getMeaningId()) : "";
     }
 
-    private List<String> generateChoices(String correct, String questionToExclude, List<String> allPool, Random random, String lang) {
+    private List<String> generateChoices(String correct, String questionToExclude, List<String> allPool, Random random) {
         Set<String> choices = new LinkedHashSet<>();
         if (correct != null && !correct.isBlank()) {
             choices.add(correct.trim());
@@ -203,16 +257,6 @@ public class ReviewService {
                 choices.add(trimmed);
                 if (choices.size() >= 4) break;
             }
-        }
-
-        String fallbackPrefix = "id".equalsIgnoreCase(lang) ? "Pilihan " : ("my".equalsIgnoreCase(lang) ? "ရွေးချယ်မှု " : "Option ");
-        int counter = 1;
-        while (choices.size() < 4) {
-            String fb = fallbackPrefix + counter;
-            if (!choices.contains(fb) && (questionToExclude == null || !fb.equalsIgnoreCase(questionToExclude.trim()))) {
-                choices.add(fb);
-            }
-            counter++;
         }
 
         List<String> result = new ArrayList<>(choices);

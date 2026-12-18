@@ -21,12 +21,12 @@ final class CourseCardAssembler {
 
     static List<CourseCardDto> build(CourseItemRepository itemRepository, String trackCode,
                                      Long deckId, String myLang) {
-        List<CourseItem> items = itemRepository.findByDeckIdOrderBySortOrderAsc(deckId);
+        List<CourseItem> items = itemRepository.findByDeckIdAndActiveTrueOrderBySortOrderAsc(deckId);
         if (items.isEmpty()) {
             return List.of();
         }
         String levelCode = items.get(0).getLevelCode();
-        List<CourseItem> pool = itemRepository.findByTrackCodeAndLevelCodeOrderBySortOrderAsc(trackCode, levelCode);
+        List<CourseItem> pool = itemRepository.findByTrackCodeAndLevelCodeAndActiveTrueOrderBySortOrderAsc(trackCode, levelCode);
 
         List<CourseCardDto> cards = new ArrayList<>();
         for (CourseItem item : items) {

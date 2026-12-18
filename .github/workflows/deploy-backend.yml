@@ -30,10 +30,10 @@ jobs:
           java-version: '21'
           cache: 'maven'
 
-      - name: Compile Backend
+      - name: Test Backend
         run: |
           cd api
-          mvn clean test-compile --no-transfer-progress
+          mvn clean test --no-transfer-progress
 
   deploy:
     name: Deploy API to Tencent Cloud VPS

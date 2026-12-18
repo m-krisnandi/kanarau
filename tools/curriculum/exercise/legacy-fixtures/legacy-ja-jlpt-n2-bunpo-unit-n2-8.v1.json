@@ -1,0 +1,237 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-bunpo-unit-n2-8",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 8: Emosi Tersirat, Kecenderungan Rasa & Nuansa Ujian",
+      "en": "Unit 8: Implied Emotion, Tendency & Subtle Nuances",
+      "my": "ယူနစ် ၈ - စိတ်ခံစားမှု အရိပ်အယောင်၊ ဖြစ်လေ့ဖြစ်ထနှင့် သိမ်မွေ့သော သဘောသဘာဝ"
+    },
+    "instructions": {
+      "id": "Pola mengekspresikan tanda-tanda emosi luar, kecenderungan negatif ringan, dan kesan subjektif.\n\nPatterns: 〜げ · 〜気味 · 〜っぽい · 〜ものがある",
+      "en": "Patterns expressing external emotional cues, slight negative tendencies, and subjective impressions.\n\nPatterns: 〜げ · 〜気味 · 〜っぽい · 〜ものがある",
+      "my": "အပြင်ပန်း စိတ်ခံစားမှု အရိပ်အယောင်၊ အနည်းငယ် မလိုလားအပ်သော ဖြစ်လေ့ဖြစ်ထနှင့် ခံစားချက်ဆိုင်ရာ ပုံစံများ။\n\nPatterns: 〜げ · 〜気味 · 〜っぽい · 〜ものがある"
+    },
+    "timeLimitSeconds": 240,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "彼女は何か言いた____な表情でこちらを見つめていた。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜げ\n\nMenggambarkan suasana rasa yang terpancar jelas dari raut muka atau penampilan seseorang.\n\nConnection: Kata Kerja Masu-stem (tanpa masu) / Kata Sifat-i + げ\n\nDistractor notes: Bentuk kata bendanya memakai 「〜げな」: 言いたげな顔.\n\nComplete sentence: 彼女は何か言いたげな表情でこちらを見つめていた。\n\nTranslation: Dia menatap ke arah sini dengan ekspresi wajah yang tampak seolah ingin mengatakan sesuatu.",
+          "en": "Pattern 〜げ\n\nDepicts an apparent emotional state emanating clearly from someone's facial expression or posture.\n\nConnection: Verb Masu-stem (without masu) / い-Adj + げ\n\nDistractor notes: Pre-nominal modifier form attaches 「〜げな」: 言いたげな顔 (a look as if wanting to speak).\n\nComplete sentence: 彼女は何か言いたげな表情でこちらを見つめていた。\n\nTranslation: She was gazing over here with a look on her face as if she had something she wanted to say.",
+          "my": "〜げ ပုံစံ\n\nလူတစ်ဦး၏ မျက်နှာအမူအရာ သို့မဟုတ် အသွင်အပြင်မှ ထင်ရှားစွာ မြင်တွေ့ရသော စိတ်ခံစားချက်ကို ဖော်ပြသည်။\n\nConnection: ကြိယာ Masu-stem (masu မပါ) / い-နာမဝိသေသန + げ\n\nDistractor notes: နာမ်နှင့်တွဲလိုပါက 「〜げな」 အဖြစ်သုံးသည် (ဥပမာ- 言いたげな顔)။\n\nComplete sentence: 彼女は何か言いたげな表情でこちらを見つめていた。\n\nTranslation: သူမသည် တစ်စုံတစ်ခုကို ပြောပြချင်သကဲ့သို့သော မျက်နှာအမူအရာဖြင့် ဤဘက်သို့ စိုက်ကြည့်နေခဲ့သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "げ"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "気味"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "っぽい"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "がち"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "最近激務が続いて風邪____なので、今夜は早めに休もうと思う。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜気味\n\nKondisi fisik atau situasi yang mulai menunjukkan sedikit kecenderungan negatif.\n\nConnection: Kata Benda / Kata Kerja Masu-stem + 気味（ぎみ）\n\nDistractor notes: 風邪気味 (agak flu), 太り気味 (agak menggemuk), 緊張気味 (agak tegang).\n\nComplete sentence: 最近激務が続いて風邪気味なので、今夜は早めに休もうと思う。\n\nTranslation: Akhir-akhir ini lembur terus dan merasa agak masuk angin, jadi malam ini saya berencana istirahat lebih awal.",
+          "en": "Pattern 〜気味\n\nA bodily condition or situation beginning to exhibit subtle signs of a negative state.\n\nConnection: Noun / Verb Masu-stem + 気味（ぎみ）\n\nDistractor notes: 風邪気味 (touch of cold), 太り気味 (putting on weight), 緊張気味 (a bit nervous).\n\nComplete sentence: 最近激務が続いて風邪気味なので、今夜は早めに休もうと思う。\n\nTranslation: Due to continuous overtime lately I feel a slight cold coming on, so I plan to rest early tonight.",
+          "my": "〜気味 ပုံစံ\n\nခန္ဓာကိုယ်ကျန်းမာရေး သို့မဟုတ် အခြေအနေတစ်ခုသည် အနည်းငယ် ဆိုးကျိုးဘက်သို့ စတင်ယိမ်းယိုင်နေခြင်းကို ဖော်ပြသည်။\n\nConnection: နာမ် / ကြိယာ Masu-stem + 気味（ぎみ）\n\nDistractor notes: အသုံးများသော စကားစုများ- 風邪気味 (အအေးမိချင်သလို)၊ 太り気味 (ဝချင်သလို)၊ 緊張気味 (စိတ်လှုပ်ရှားချင်သလို)။\n\nComplete sentence: 最近激務が続いて風邪気味なので、今夜は早めに休もうと思う。\n\nTranslation: မကြာသေးမီက အလုပ်များ ဆက်တိုက်ဆင်းနေရသဖြင့် အအေးမိချင်သလို ဖြစ်နေသောကြောင့် ယနေ့ညတွင် စောစောအနားယူရန် စဉ်းစားထားသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "気味"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "げ"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "っぽい"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "だらけ"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "大人になったのだから、そんな怒り____態度は改めるべきだ。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜っぽい\n\nKecenderungan watak atau sifat negatif yang mudah berulang (怒りっぽい = cepat marah, 忘れっぽい = pelupa).\n\nConnection: Kata Kerja Masu-stem / Kata Benda / Kata Sifat-i + っぽい\n\nDistractor notes: Nuansanya kasual dan sering bermakna merendahkan atau mengkritik kebiasaan buruk.\n\nComplete sentence: 大人になったのだから、そんな怒りっぽい態度は改めるべきだ。\n\nTranslation: Karena sudah dewasa, kamu harus mengubah sikapmu yang gampang tersulut emosi marah itu.",
+          "en": "Pattern 〜っぽい\n\nA personal disposition or recurring negative tendency (e.g. short-tempered, forgetful).\n\nConnection: Verb Masu-stem / Noun / い-Adj + っぽい\n\nDistractor notes: Casual tone, often implying criticism toward a noticeable bad habit or inclination.\n\nComplete sentence: 大人になったのだから、そんな怒りっぽい態度は改めるべきだ。\n\nTranslation: Now that you are an adult, you should amend that short-tempered attitude of getting easily irritated.",
+          "my": "〜っぽい ပုံစံ\n\nစိတ်သဘောထား သို့မဟုတ် အလွယ်တကူ ဖြစ်ပေါ်တတ်သော အကျင့်စရိုက် (ဒေါသကြီးလွယ်ခြင်း၊ မေ့တတ်ခြင်း စသည်) ကို ဖော်ပြသည်။\n\nConnection: ကြိယာ Masu-stem / နာမ် / い-နာမဝိသေသန + っぽい\n\nDistractor notes: စကားပြောသုံး ပေါ့ပေါ့ပါးပါးဖြစ်ပြီး အလေ့အထဆိုးကို ဝေဖန်ရာတွင် သုံးလေ့ရှိသည်။\n\nComplete sentence: 大人になったのだから、そんな怒りっぽい態度は改めるべきだ。\n\nTranslation: အရွယ်ရောက်ပြီးသူ ဖြစ်လာပြီဖြစ်သဖြင့် ထိုသို့ ဒေါသထွက်လွယ်သော အကျင့်စရိုက်ကို ပြုပြင်သင့်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "っぽい"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "気味の"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "げな"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "がちの"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "彼のこれまでの並外れた努力の歩みには、深く胸を打つ____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜ものがある\n\nPembicara merasakan dengan kuat adanya suatu kualitas emosional mendalam yang sulit diungkapkan secara biasa.\n\nConnection: Bentuk Kamus / Kata Sifat-i / Kata Sifat-na + な + ものがある\n\nDistractor notes: Sering berpasangan dengan: 感銘を受ける (terkesan), 胸を打つ (menyentuh hati), 見事な (luar biasa).\n\nComplete sentence: 彼のこれまでの並外れた努力の歩みには、深く胸を打つものがある。\n\nTranslation: Jejak langkah perjuangannya yang luar biasa selama ini benar-benar menyentuh lubuk sanubari secara mendalam.",
+          "en": "Pattern 〜ものがある\n\nThe speaker intensely feels a deep, remarkable emotional quality that cannot easily be described ordinary terms.\n\nConnection: Dictionary form / い-Adj / な-Adj + な + ものがある\n\nDistractor notes: Frequently paired with: 感銘を受ける (impressive), 胸を打つ (touching), 見事な (splendid).\n\nComplete sentence: 彼のこれまでの並外れた努力の歩みには、深く胸を打つものがある。\n\nTranslation: His extraordinary journey of perseverance up until now truly has something deeply touching about it.",
+          "my": "〜ものがある ပုံစံ\n\nစကားလုံးဖြင့် ဖော်ပြရန်ခက်ခဲသော လေးနက်သည့် စိတ်ခံစားမှု သို့မဟုတ် အရည်အသွေးတစ်ခု ရှိနေကြောင်း အလေးပေးဖော်ပြသည်။\n\nConnection: အဘိဓာန်ပုံစံ / い-နာမဝိသေသန / な-နာမဝိသေသန + な + ものがある\n\nDistractor notes: 感銘を受ける (စွဲမက်ဖွယ်ကောင်း)၊ 胸を打つ (ရင်ထဲထိရှစေ) စသော စကားလုံးများနှင့် တွဲသုံးလေ့ရှိသည်။\n\nComplete sentence: 彼のこれまでの並外れた努力の歩みには、深く胸を打つものがある。\n\nTranslation: သူ၏ ယခုတိုင် ထူးခြားပြောင်မြောက်သော ကြိုးပမ်းအားထုတ်မှု ခရီးစဉ်သည် နှလုံးသားကို နက်ရှိုင်းစွာ ထိမိစေသော ခံစားချက်တစ်ခု ရှိပေသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "ものがある"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "わけがある"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "ことになっている"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "にすぎない"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

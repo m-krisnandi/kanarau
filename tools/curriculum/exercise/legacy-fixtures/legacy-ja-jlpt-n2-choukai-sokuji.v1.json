@@ -1,0 +1,164 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-choukai-sokuji",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N2: 即時応答 (Respon Cepat)",
+      "en": "N2: Quick Response (Immediate Reply)",
+      "my": "N2: 即時応答 (ချက်ချင်း တုံ့ပြန်မှု)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_3",
+          "locale": "ja",
+          "script": "男：部長、先ほどの会議の案件、私にお引き受けさせていただけないでしょうか。\n1：ええ、喜んで伺います。\n2：そうか、じゃあ君に頼んでもいいかな。\n3：いえ、遠慮せずに引き受けてください。"
+        },
+        {
+          "stimulusKey": "choukai_5",
+          "locale": "ja",
+          "script": "女：すみません、人身事故で電車が止まってしまって、始業に間に合いそうにないんです。\n1：そうですか。慌てなくていいですから、気をつけて来てください。\n2：じゃあ、これからは事故が起きないように気をつけてね。\n3：間に合って本当によかったですね。安心しました。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_3",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Sokuji Outou 3: Keigo Sopan Menawarkan Diri\n\nDi kantor, seorang bawahan menawarkan diri kepada atasan untuk menangani suatu tugas.",
+          "en": "Sokuji Outou 3: Polite Keigo for Volunteering\n\nAt the office, a subordinate volunteers to handle a task for their supervisor.",
+          "my": "Sokuji Outou 3 - စေတနာအလျောက် ကူညီရန် ယဉ်ကျေးစွာ ကမ်းလှမ်းခြင်း\n\nရုံးတွင် လက်အောက်ငယ်သားတစ်ဦးက အထက်လူကြီးထံ လုပ်ငန်းတာဝန် ယူဆောင်ရန် ကမ်းလှမ်းနေသည်။"
+        },
+        "assets": []
+      },
+      {
+        "clientKey": "choukai_5",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Sokuji Outou 5: Tanggapan terhadap Keterlambatan\n\nDi tempat kerja, respon saat menerima kabar keterlambatan dari rekan kerja karena kendala kereta.",
+          "en": "Sokuji Outou 5: Response to Train Delay Notice\n\nAt the workplace, responding to a colleague reporting a train delay.",
+          "my": "Sokuji Outou 5 - ရထားနောက်ကျကြောင်း အကြောင်းကြားချက်အပေါ် တုံ့ပြန်မှု\n\nလုပ်ငန်းခွင်တွင် ရထားပြဿနာကြောင့် နောက်ကျမည်ဟု လုပ်ဖော်ကိုင်ဖက်က အကြောင်းကြားလာသည့်အခါ တုံ့ပြန်ပုံ။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_3",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "次の発言に対して、最も適切な返答を1〜3の中から選んでください。\n「部長、先ほどの会議の案件、私にお引き受けさせていただけないでしょうか。」"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 「〜させていただけないでしょうか」adalah bentuk sopan tingkat tinggi (kenjougo) untuk meminta izin melakukan sesuatu (menawarkan diri). Balasan atasan yang alami menerima tawaran bawahan adalah 「そうか、じゃあ君に頼んでもいいかな」(pilihan 2).\n\n「お〜させていただけないでしょうか」= Meminta izin untuk mengerjakan\nRespon yang tepat dari atasan: memberikan izin / tugas kepada bawahan\n\nDialogue translation:\nPria (Bawahan): \"Kepala Departemen, perihal proyek di rapat tadi, apakah Bapak berkenan mengizinkan saya untuk menanganinya?\"\nPilihan 1: \"Ya, dengan senang hati saya akan datang berkunjung.\" (Salah konteks)\nPilihan 2: \"Begitu ya, kalau begitu bolehkah saya percayakan padamu?\" (Benar)\nPilihan 3: \"Tidak, jangan sungkan dan terimalah.\" (Salah tata bahasa keigo)",
+          "en": "The pattern 「〜させていただけないでしょうか」is high-level humble keigo (kenjougo) asking permission to do something (volunteering). The natural response from a supervisor accepting the offer is 「そうか、じゃあ君に頼んでもいいかな」(Option 2).\n\n「お〜させていただけないでしょうか」= Requesting permission to handle the task\nAppropriate supervisor response: granting permission / delegating the task\n\nDialogue translation:\nMan (Subordinate): \"Department Head, regarding that matter from the meeting earlier, would you allow me to take it on?\"\nChoice 1: \"Yes, I will gladly visit your place.\" (Wrong context)\nChoice 2: \"Is that so? In that case, may I entrust it to you?\" (Correct)\nChoice 3: \"No, please accept it without hesitation.\" (Grammatically unnatural keigo)",
+          "my": "「〜させていただけないでしょうか」သဒ္ဒါပုံစံသည် တစ်စုံတစ်ခု လုပ်ဆောင်ရန် ခွင့်ပြုချက်တောင်းခံသည့် (စေတနာအလျောက် တာဝန်ယူသည့်) အဆင့်မြင့် ယဉ်ကျေးသော kenjougo ပုံစံဖြစ်သည်။ အထက်လူကြီးက သဘောတူ လက်ခံသည့် သဘာဝကျသော တုံ့ပြန်မှုမှာ 「そうか、じゃあ君に頼んでもいいかな」ဖြစ်သည်။\n\n「お〜させていただけないでしょうか」= တာဝန်ယူ လုပ်ဆောင်ခွင့် တောင်းခံခြင်း\nအထက်လူကြီး၏ သင့်လျော်သော တုံ့ပြန်မှု - ခွင့်ပြုချက်ပေးခြင်း / တာဝန်ပေးအပ်ခြင်း\n\nDialogue translation:\nအမျိုးသား (လက်အောက်ငယ်သား)- \"ဌာနမှူးခင်ဗျာ၊ ခုနက အစည်းအဝေးကိစ္စကို ကျွန်တော် တာဝန်ယူဆောင်ရွက်ခွင့် ပြုနိုင်မလားခင်ဗျာ။\"\nရွေးချယ်မှု ၁- \"ဟုတ်ကဲ့၊ ဝမ်းမြောက်စွာ လာရောက်လည်ပတ်ပါ့မယ်။\" (အခြေအနေလွဲချော်)\nရွေးချယ်မှု ၂- \"အဲလိုလား၊ ဒါဆို မင်းကိုပဲ အားကိုးယုံကြည်အပ်နှံလိုက်မယ်နော်။\" (မှန်ကန်သည်)\nရွေးချယ်မှု ၃- \"မဟုတ်ပါဘူး၊ အားမနာဘဲ လက်ခံလိုက်ပါ။\" (သဒ္ဒါမှားယွင်း)"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "1. 「ええ、喜んで伺います。」"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "2. 「そうか、じゃあ君に頼んでもいいかな。」"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "3. 「いえ、遠慮せずに引き受けてください。」"
+            },
+            "position": 3
+          }
+        ]
+      },
+      {
+        "stimulusKey": "choukai_5",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "次の発言に対して、最も適切な返答を1〜3の中から選んでください。\n「すみません、人身事故で電車が止まってしまって、始業に間に合いそうにないんです。」"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Respon empati yang santun saat rekan terlambat karena kecelakaan adalah menenangkan dengan 「慌てなくていいですから、気をつけて来てください」(pilihan 1).\n\n「間に合いそうにない」= sepertinya tidak keburu.\nRespon empati: menenangkan dan mendoakan keselamatan perjalanan.\n\nDialogue translation:\nWanita (Rekan Kerja): \"Maaf, kereta berhenti karena ada kecelakaan penumpang, sepertinya saya tidak sempat sampai sebelum jam masuk kerja dimulai.\"\nPilihan 1: \"Begitu ya. Tidak usah panik terburu-buru, hati-hati di jalan ya.\" (Benar)\nPilihan 2: \"Kalau begitu, mulai sekarang hati-hati agar kecelakaan tidak terjadi lagi ya.\" (Salah konteks tidak masuk akal)\nPilihan 3: \"Baguslah kalau sempat sampai. Saya lega mendengarnya.\" (Salah pemahaman)",
+          "en": "Polite empathetic response when a coworker is delayed by an accident: 「慌てなくていいですから、気をつけて来てください」(Option 1).\n\n「間に合いそうにない」= unlikely to make it on time.\nEmpathetic response: reassure and encourage a safe trip.\n\nDialogue translation:\nWoman (Colleague): \"I'm so sorry, trains have halted due to an accident, and it looks like I won't make it in time for the start of the workday.\"\nChoice 1: \"I see. No need to rush, please take care on your way in.\" (Correct)\nChoice 2: \"Well then, please be careful from now on so accidents don't occur.\" (Illogical nonsense)\nChoice 3: \"I'm so glad you made it in time. What a relief.\" (Contradicts facts)",
+          "my": "မတော်တဆမှုကြောင့် လုပ်ဖော်ကိုင်ဖက် နောက်ကျသည့်အခါ ယဉ်ကျေးစွာ စာနာတုံ့ပြန်မှုမှာ 「慌てなくていいですから、気をつけて来てください」ဖြစ်သည်။\n\n「間に合いそうにない」= အချိန်မီမည်မထင်ပါ။\nစာနာမှုရှိသော တုံ့ပြန်မှု - စိတ်အေးအေးထားပြီး ဘေးကင်းစွာ လာရန်အားပေးခြင်း။\n\nDialogue translation:\nအမျိုးသမီး (လုပ်ဖော်ကိုင်ဖက်)- \"အားနာလိုက်တာရှင်၊ လူထိခိုက်မှု မတော်တဆမှုကြောင့် ရထားရပ်သွားလို့ ရုံးချိန်အမီ မရောက်နိုင်တော့သလို ဖြစ်နေလို့ပါ။\"\nရွေးချယ်မှု ၁- \"အဲလိုလားခင်ဗျာ။ အလောတကြီး လုပ်မနေပါနဲ့၊ လမ်းမှာ ဂရုစိုက်ပြီး လာခဲ့ပါနော်။\" (မှန်ကန်သည်)\nရွေးချယ်မှု ၂- \"ဒါဆို နောင်မှာ မတော်တဆမှု မဖြစ်အောင် သတိထားပါနော်။\" (အဓိပ္ပာယ်မရှိ မှားယွင်း)\nရွေးချယ်မှု ၃- \"အချိန်မီ ရောက်လို့ တော်ပါသေးတယ်ဗျာ။ စိတ်အေးသွားရပါပြီ။\" (အချက်အလက် ဆန့်ကျင်)"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "1. 「そうですか。慌てなくていいですから、気をつけて来てください。」"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "2. 「じゃあ、これからは事故が起きないように気をつけてね。」"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "3. 「間に合って本当によかったですね。安心しました。」"
+            },
+            "position": 3
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

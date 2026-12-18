@@ -16,14 +16,14 @@ export interface UserLevelInfo {
 const LEVEL_TITLES: Record<number, Record<Language, string>> = {
   1: { id: 'Pemula', en: 'Beginner', my: 'အစပြုသူ' },
   2: { id: 'Pendatang Baru', en: 'Newcomer', my: 'လူသစ်' },
-  3: { id: 'Penjelajah Kata', en: 'Word Explorer', my: 'စကားလုံး စူးစမ်းသူ' },
-  4: { id: 'Pengumpul Kosakata', en: 'Vocab Collector', my: 'ဝေါဟာရ စုဆောင်းသူ' },
+  3: { id: 'Penjelajah', en: 'Explorer', my: 'စူးစမ်းသူ' },
+  4: { id: 'Pelajar Aktif', en: 'Active Learner', my: 'တက်ကြွသော သင်ယူသူ' },
   5: { id: 'Pelajar Tekun', en: 'Steady Learner', my: 'ကြိုးစားသော သင်ယူသူ' },
-  6: { id: 'Pakar Tata Bahasa', en: 'Grammar Sage', my: 'သဒ္ဒါကျွမ်းကျင်သူ' },
-  7: { id: 'Pembaca Mahir', en: 'Skilled Reader', my: 'စာဖတ် ကျွမ်းကျင်သူ' },
-  8: { id: 'Pendengar Tajam', en: 'Sharp Listener', my: 'နားထောင် ကျွမ်းကျင်သူ' },
-  9: { id: 'Siap Ujian', en: 'Exam Ready', my: 'စာမေးပွဲ အသင့်' },
-  10: { id: 'Guru Bahasa', en: 'Language Master', my: 'ဘာသာစကား ဆရာ' },
+  6: { id: 'Pelajar Konsisten', en: 'Consistent Learner', my: 'ဆက်လက် လေ့လာသူ' },
+  7: { id: 'Pelajar Gigih', en: 'Persistent Learner', my: 'စိတ်ဓာတ်ခိုင်မာသော သင်ယူသူ' },
+  8: { id: 'Pelajar Berpengalaman', en: 'Experienced Learner', my: 'အတွေ့အကြုံရှိ သင်ယူသူ' },
+  9: { id: 'Pelajar Berdedikasi', en: 'Dedicated Learner', my: 'ရည်မှန်းချက်ရှိသော သင်ယူသူ' },
+  10: { id: 'Pembelajar Sepanjang Hayat', en: 'Lifelong Learner', my: 'တစ်သက်တာ သင်ယူသူ' },
 };
 
 /**

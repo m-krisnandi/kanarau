@@ -31,8 +31,6 @@ const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '');
 const BASE_URL = `${API_BASE}/api/v1`;
 
 let inMemoryToken: string | null = null;
-const PENDING_STUDY_SESSIONS_KEY = 'kanarau-pending-study-sessions';
-const PENDING_REVIEWS_KEY = 'kanarau-pending-reviews';
 
 export const setAuthToken = (token: string | null) => {
   inMemoryToken = token;
@@ -56,68 +54,12 @@ export function getToken(): string | null {
   return null;
 }
 
-function readQueue<T>(key: string): T[] {
-  try {
-    const raw = localStorage.getItem(key);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function enqueue<T>(key: string, payload: T) {
-  try {
-    const queue = readQueue<T>(key);
-    queue.push(payload);
-    localStorage.setItem(key, JSON.stringify(queue.slice(-20)));
-  } catch {
-    // Offline persistence is best-effort and must never block the study flow.
-  }
-}
-
-export async function flushPendingStudyData() {
-  if (typeof navigator !== 'undefined' && !navigator.onLine) return;
-
-  const sessions = readQueue<SessionResult>(PENDING_STUDY_SESSIONS_KEY);
-  const reviews = readQueue<QuizAnswer[]>(PENDING_REVIEWS_KEY);
-
-  for (const session of sessions) {
-    try {
-      await request<ApiResponse<{ xp_gained: number }>>('/study/submit', {
-        method: 'POST',
-        body: JSON.stringify(session),
-      });
-      sessions.shift();
-      localStorage.setItem(PENDING_STUDY_SESSIONS_KEY, JSON.stringify(sessions));
-    } catch {
-      break;
-    }
-  }
-
-  for (const review of reviews) {
-    try {
-      await request<ApiResponse<{ xp_gained: number }>>('/review/submit', {
-        method: 'POST',
-        body: JSON.stringify({ answers: review }),
-      });
-      reviews.shift();
-      localStorage.setItem(PENDING_REVIEWS_KEY, JSON.stringify(reviews));
-    } catch {
-      break;
-    }
-  }
-}
-
-if (typeof window !== 'undefined') {
-  window.addEventListener('online', () => void flushPendingStudyData());
-}
-
 /** Authenticated fetch that returns the raw Response (for callers that inspect status codes themselves). */
 export async function apiFetch(endpoint: string, options: RequestInit = {}): Promise<Response> {
   const token = getToken();
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
   const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
     ...((options.headers as Record<string, string>) ?? {}),
   };
   if (token) headers['Authorization'] = `Bearer ${token}`;
@@ -129,8 +71,9 @@ async function request<T>(
   options: RequestInit = {}
 ): Promise<T> {
   const token = getToken();
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
   const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
     ...((options.headers as Record<string, string>) ?? {}),
   };
 
@@ -262,18 +205,17 @@ export const deckApi = {
 
 // ─── Study ───────────────────────────────────────────────────────────
 export const studyApi = {
-  async submitSession(result: SessionResult) {
-    try {
-      return await request<ApiResponse<{ xp_gained: number }>>('/study/submit', {
-        method: 'POST',
-        body: JSON.stringify(result),
-      });
-    } catch (err) {
-      if ((typeof navigator !== 'undefined' && !navigator.onLine) || err instanceof TypeError) {
-        enqueue(PENDING_STUDY_SESSIONS_KEY, result);
-      }
-      throw err;
-    }
+  submitSession(result: SessionResult) {
+    return request<ApiResponse<{
+      xp_gained: number;
+      correct_count: number;
+      total_cards: number;
+      total_xp: number;
+      streak: number;
+    }>>('/study/submit', {
+      method: 'POST',
+      body: JSON.stringify(result),
+    });
   },
 
   submitAnswer(answer: QuizAnswer) {
@@ -283,17 +225,6 @@ export const studyApi = {
     });
   },
 
-  awardModuleXp(module: 'bunpo' | 'dokkai' | 'choukai', itemId: string, xpGained: number, durationSeconds: number = 30) {
-    return request<ApiResponse<{ xp_gained: number; total_xp: number; streak: number }>>('/study/module-xp', {
-      method: 'POST',
-      body: JSON.stringify({
-        module,
-        item_id: itemId,
-        xp_gained: xpGained,
-        duration_seconds: durationSeconds,
-      }),
-    });
-  },
 };
 
 // ─── Review ──────────────────────────────────────────────────────────
@@ -307,18 +238,17 @@ export const reviewApi = {
     return request<ApiResponse<QuizCard[]>>(`/review/queue${query}`);
   },
 
-  async submitReview(answers: QuizAnswer[]) {
-    try {
-      return await request<ApiResponse<{ xp_gained: number }>>('/review/submit', {
-        method: 'POST',
-        body: JSON.stringify({ answers }),
-      });
-    } catch (err) {
-      if ((typeof navigator !== 'undefined' && !navigator.onLine) || err instanceof TypeError) {
-        enqueue(PENDING_REVIEWS_KEY, answers);
-      }
-      throw err;
-    }
+  submitReview(answers: QuizAnswer[]) {
+    return request<ApiResponse<{
+      xp_gained: number;
+      correct_count: number;
+      total_cards: number;
+      streak: number;
+      total_xp: number;
+    }>>('/review/submit', {
+      method: 'POST',
+      body: JSON.stringify({ answers }),
+    });
   },
 };
 

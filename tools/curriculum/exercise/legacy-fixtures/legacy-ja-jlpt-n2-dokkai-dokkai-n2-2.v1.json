@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-dokkai-dokkai-n2-2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Aturan Pembuangan Sampah Berukuran Besar di Apartemen",
+      "en": "Rules for Oversized Garbage Disposal in Apartments",
+      "my": "တိုက်ခန်းအတွင်း အရွယ်အစားကြီးမားသော အမှိုက်များ စွန့်ပစ်မှု စည်းမျဉ်း"
+    },
+    "instructions": {
+      "id": "短文 (Pengumuman Pengelola Gedung)\n\nPemberitahuan Papan Informasi Apartemen",
+      "en": "Short Passage (Building Management Notice)\n\nApartment Notice Board Announcement",
+      "my": "短文 (အဆောက်အအုံ စီမံခန့်ခွဲရေး အသိပေးချက်)\n\nတိုက်ခန်း သတင်းသင်ပုန်း အသိပေးချက်"
+    },
+    "timeLimitSeconds": 180,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n2_2",
+        "type": "PASSAGE",
+        "body": "居住者の皆様へ\n\n最近、ゴミ集積所に事前の連絡や処理券の貼付がないまま大型家具や家電製品が放置されるケースが多発しており、大変苦慮しております。\n\n机や椅子、布団などの「粗大ゴミ」を処分される際は、必ず事前に市役所の粗大ゴミ受付センターへ電話またはWebにて収集の申し込みを行い、指定の粗大ゴミ処理手数料券（シール）を購入して貼り付けてください。\n\nなお、冷蔵庫、洗濯機、テレビ、エアコンの4品目につきましては家電リサイクル法の対象となるため、市の粗大ゴミとしては回収できません。買い替え先の販売店または指定引き取り場所へ直接処分をご依頼くださいますようお願い申し上げます。\n\nグランドハイツ管理組合",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n2_2",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "このお知らせによると、古い「洗濯機」を処分したい場合、どのように手続きしなければなりませんか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf ke-3 tertulis tegas: Kulkas, mesin cuci, TV, dan AC adalah barang daur ulang elektronik yang 「市の粗大ゴミとしては回収できません。買い替え先の販売店または指定引き取り場所へ直接処分をご依頼くださいますよう」.\n\nPassage translation:\nKepada Seluruh Penghuni:\n\nAkhir-akhir ini, banyak terjadi kasus di mana perabot besar dan kasur dibuang ke tempat sampah biasa tanpa pendaftaran terlebih dahulu. Sampah berukuran besar (sodai gomi) tidak dapat diangkut oleh pengumpul sampah biasa.\n\nPenghuni yang ingin membuang barang berukuran besar diwajibkan:\n1. Menghubungi Pusat Layanan Sampah Kota melalui telepon atau situs web untuk melakukan reservasi penjemputan.\n2. Membeli \"Stiker Retribusi Sampah Besar\" di minimarket terdekat dan menempelkannya pada barang tersebut.\n3. Mengeluarkan barang ke lokasi penjemputan hanya pada pagi hari tanggal yang telah ditentukan.\n\nMohon kerja sama seluruh penghuni demi menjaga kebersihan lingkungan bersama.\n\nVocabulary:\n粗大ゴミ (そだいごみ): sampah ukuran besar (perabot, kasur)\n集積所 (しゅうせきじょ): tempat penampungan/pembuangan sampah\n苦慮 (くりょ): merasa sangat cemas / repot / terbebani\n貼付 (ちょうふ): menempelkan (stiker/label)",
+          "en": "Paragraph 3 firmly states: Refrigerators, washing machines, TVs, and air conditioners are designated recyclable appliances and \"cannot be collected as municipal bulky trash. Please request disposal from the replacement retailer or designated drop-off location.\"\n\nPassage translation:\nTo All Residents:\n\nRecently, there have been numerous instances where oversized furniture and mattresses were discarded at the regular collection area without prior registration. Oversized garbage (sodai gomi) cannot be picked up by standard municipal collection.\n\nResidents who wish to dispose of oversized items must:\n1. Contact the Municipal Garbage Collection Center by phone or official website to make a pickup reservation.\n2. Purchase an \"Oversized Waste Disposal Ticket\" at a nearby convenience store and attach it to the item.\n3. Bring the item to the designated collection spot only on the morning of the reserved date.\n\nWe ask for everyone's cooperation to keep our communal environment clean and pleasant.\n\nVocabulary:\n粗大ゴミ (そだいごみ): oversized bulky garbage (furniture, mattress)\n集積所 (しゅうせきじょ): garbage collection site\n苦慮 (くりょ): greatly distressed / burdened\n貼付 (ちょうふ): affixing (sticker/label)",
+          "my": "တတိယစာပိုဒ်တွင် တိကျစွာ ဖော်ပြထားသည်- ရေခဲသေတ္တာ၊ အဝတ်လျှော်စက်၊ တီဗီနှင့် လေအေးပေးစက်များသည် အီလက်ထရွန်နစ် ပြန်လည်အသုံးပြုပစ္စည်းများဖြစ်သဖြင့် \"မြို့တော်၏ အမှိုက်ကြီးအဖြစ် ကောက်ယူ၍မရပါ။ အသစ်ဝယ်ယူသည့်ဆိုင် သို့မဟုတ် သတ်မှတ်ထားသော လက်ခံနေရာတွင် တိုက်ရိုက်စွန့်ပစ်ပါ\"။\n\nPassage translation:\nတိုက်ခန်းနေထိုင်သူများ အားလုံးသို့-\n\nမကြာသေးမီက ကြိုတင်မှတ်ပုံတင်ခြင်းမပြုဘဲ ပရိဘောဂကြီးများနှင့် မွေ့ရာများကို သာမန်အမှိုက်ပစ်ရာနေရာတွင် စွန့်ပစ်မှုများ ဖြစ်ပွားလျက်ရှိပါသည်။ အရွယ်အစားကြီးမားသော အမှိုက်များ (Sodai Gomi) ကို ပုံမှန်အမှိုက်သိမ်းယာဉ်များက သိမ်းဆည်းပေးမည်မဟုတ်ပါ။\n\nအရွယ်အစားကြီးမားသော ပစ္စည်းများကို စွန့်ပစ်လိုပါက အောက်ပါအတိုင်း ဆောင်ရွက်ရပါမည်-\n၁။ မြို့တော် အမှိုက်သိမ်းဆည်းရေးဌာနသို့ ကြိုတင်ရက်ချိန်းယူပါ။\n၂။ ကွန်ဗီနီယန့်စတိုးတွင် \"အရွယ်အစားကြီး အမှိုက်စွန့်ပစ်ခွင့် တံဆိပ်ကတ်ပြား\" ဝယ်ယူကပ်ပါ။\n၃။ သတ်မှတ်ထားသောနေ့ နံနက်ပိုင်းတွင်သာ စွန့်ပစ်ရာနေရာသို့ ထုတ်ထားပါ။\n\nပတ်ဝန်းကျင်သန့်ရှင်းသာယာရေးအတွက် အားလုံး ပူးပေါင်းပါဝင်ပေးကြပါရန်။\n\nVocabulary:\n粗大ゴミ (そだいごみ): အရွယ်အစားကြီး အမှိုက် (ပရိဘောဂ၊ မွေ့ရာ)\n集積所 (しゅうせきじょ): အမှိုက်ပုံ / အမှိုက်စုစည်းရာနေရာ\n苦慮 (くりょ): အလွန်စိုးရိမ်သောကရောက်ခြင်း / ဝန်ထုပ်ဝန်ပိုးဖြစ်ခြင်း\n貼付 (ちょうふ): ကပ်ခြင်း (စတစ်ကာ/တံဆိပ်)"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "市の粗大ゴミ受付センターに電話し、手数料シールを貼って集積所に出す。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "市の粗大ゴミとしては出せないため、家電の販売店や指定引き取り場所に依頼する。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "管理組合に事前に連絡すれば、平日の通常ゴミ回収時に無料で引き取ってもらえる。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "粗大ゴミ手数料券を購入した上で、土曜日の朝に集積所に置いておく。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-choukai-kadai",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N1: 課題理解 N1 (Keputusan & Aksi Lanjutan)",
+      "en": "N1: Task Understanding N1 (Decisions & Next Action)",
+      "my": "N1: 課題理解 N1 (ဆုံးဖြတ်ချက်နှင့် နောက်ဆက်တွဲ လုပ်ဆောင်ချက်)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_n1_1",
+          "locale": "ja",
+          "script": "男：先日の役員会で、秋の新作スイーツの販売方針が決まったよ。ターゲット層を若年層から働く女性全般に広げることになった。\n女：承知いたしました。そうなりますと、現在進めているパッケージデザインの刷新と、Web広告のキャッチコピーの再検討が必要ですね。\n男：そうだね。ただ、パッケージの最終決定には予算の再配分が確定しないと進められないんだ。経理部との調整は僕が引き受けるから、君はまず、外部のデザイナーへ納期の延期を連絡してスケジュールを確保してくれないか。\n女：わかりました。すぐデザイナーに連絡を入れます。広告代理店との打ち合わせ資料の修正はそのあとでよろしいでしょうか。\n男：うん、それで頼むよ。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_n1_1",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Kadai Rikai N1: Strategi Rebranding Produk\n\nDi rapat perencanaan, kepala departemen dan staf wanita mendiskusikan strategi promosi produk baru.",
+          "en": "Kadai Rikai N1: Product Rebranding Strategy\n\nIn a planning meeting, the department head and a female staff discuss the promotional strategy for a new product.",
+          "my": "Kadai Rikai N1 - ထုတ်ကုန် အသွင်သစ်ဖော်ဆောင်မှု မဟာဗျူဟာ\n\nအစီအစဉ်ရေးဆွဲရေး အစည်းအဝေးတွင် ဌာနမှူးနှင့် အမျိုးသမီးဝန်ထမ်းတို့ ထုတ်ကုန်အသစ် မိတ်ဆက်ရေး မဟာဗျူဟာကို ဆွေးနွေးနေကြသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_n1_1",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "女の人はこの後、まずどの業務に着手しなければなりませんか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Kepala departemen menegaskan bahwa tugas pertama bawahan adalah menghubungi desainer eksternal untuk penundaan tenggat waktu (pilihan 2).\n\nPemisahan tugas atasan vs bawahan: atasan mengurus akunting, bawahan menghubungi desainer eksternal.\nKata kunci penentu: 「君はまず (kamu pertama-tama)」.\n\nDialogue translation:\nPria (Kepala Departemen): Pada rapat dewan direksi kemarin, arah penjualan produk hidangan penutup baru musim gugur telah diputuskan. Target pasar akan diperluas dari kalangan muda menjadi seluruh wanita pekerja.\nWanita: Dimengerti. Jika demikian, maka pembaruan desain kemasan yang sedang berjalan serta peninjauan ulang slogan iklan web perlu dilakukan.\nPria: Betul. Hanya saja, keputusan akhir kemasan tidak dapat berjalan sebelum alokasi ulang anggaran dipastikan. Penyesuaian dengan divisi akunting biar saya yang tangani, jadi kamu tolong hubungi desainer eksternal terlebih dahulu untuk mengabarkan penundaan tenggat waktu agar jadwal aman.\nWanita: Baik. Segera saya hubungi pihak desainer. Untuk revisi dokumen rapat dengan agensi periklanan apakah boleh dikerjakan setelah itu?\nPria: Ya, tolong begitu ya.",
+          "en": "The department head clarifies that the subordinate's first task is to contact the external designer regarding the deadline extension (Option 2).\n\nSeparation of duties: supervisor handles accounting, subordinate contacts the designer.\nKey phrase: 「君はまず (you first of all)」.\n\nDialogue translation:\nMan (Department Manager): At yesterday's executive board meeting, sales policy for the autumn new dessert line was finalized. We decided to expand the target demographic from youth to all working women.\nWoman: Understood. In that case, we will need to overhaul our in-progress packaging designs and re-evaluate our web advertisement catchphrases.\nMan: Indeed. However, finalized packaging cannot move forward until reallocated budget is confirmed. I will handle negotiations with accounting, so could you first contact the external designer to negotiate a deadline postponement and secure the schedule?\nWoman: Understood. I will contact the designer immediately. May I proceed with revising the briefing materials for the ad agency after that?\nMan: Yes, please do so.",
+          "my": "ဌာနမှူးက လက်အောက်ငယ်သား၏ ပထမဆုံးတာဝန်မှာ ပြင်ပဒီဇိုင်နာထံ အချိန်ရွှေ့ဆိုင်းရန် အကြောင်းကြားခြင်းဖြစ်ကြောင်း အတည်ပြုသည် (ရွေးချယ်မှု ၂)။\n\nတာဝန်ခွဲဝေမှု - အထက်လူကြီးက စာရင်းကိုင်နှင့် ညှိနှိုင်းပြီး လက်အောက်ငယ်သားက ဒီဇိုင်နာကို ဆက်သွယ်သည်။\nအဓိက စကားလုံး - 「君はまず (မင်း အရင်ဆုံး)」။\n\nDialogue translation:\nအမျိုးသား (ဌာနမှူး)- ပြီးခဲ့တဲ့ရက်က ဒါရိုက်တာဘုတ်အဖွဲ့ အစည်းအဝေးမှာ ဆောင်းဦးပေါက် သရေစာအသစ် ရောင်းချရေး မူဝါဒကို ဆုံးဖြတ်ခဲ့ပြီးပြီ။ ပစ်မှတ်ထားတဲ့ လူတန်းစားကို လူငယ်များအပြင် အလုပ်လုပ်ကိုင်နေသော အမျိုးသမီးထုတစ်ရပ်လုံးအထိ တိုးချဲ့သွားဖို့ ဖြစ်လာတယ်။\nအမျိုးသမီး- နားလည်ပါပြီရှင်။ ဒါဆိုရင် အခုလုပ်ဆောင်နေတဲ့ ထုပ်ပိုးမှုဒီဇိုင်း ပြင်ဆင်ရေးဆွဲတာနဲ့ Web ကြော်ငြာ စာသားတွေကို ပြန်လည်သုံးသပ်ဖို့ လိုအပ်ပါလိမ့်မယ်ရှင်။\nအမျိုးသား- ဟုတ်တယ်။ ဒါပေမဲ့ ထုပ်ပိုးမှု နောက်ဆုံးဆုံးဖြတ်ဖို့အတွက် ဘတ်ဂျက်ပြန်လည်ခွဲဝေမှု မအတည်ပြုနိုင်သရွေ့ ဆက်လုပ်လို့မရဘူး။ စာရင်းကိုင်ဌာနနဲ့ ညှိနှိုင်းတာကို ငါ တာဝန်ယူမှာမို့ မင်းအနေနဲ့ အရင်ဆုံး အပြင်က ဒီဇိုင်နာဆီ အပ်နှံမယ့်ရက် ရွှေ့ဆိုင်းဖို့ ဆက်သွယ်ပြီး အချိန်ဇယား သေချာအောင် ညှိပေးနိုင်မလား။\nအမျိုးသမီး- နားလည်ပါပြီရှင်။ ဒီဇိုင်နာဆီ ချက်ချင်း အကြောင်းကြားလိုက်ပါ့မယ်။ ကြော်ငြာအေဂျင်စီနဲ့ အစည်းအဝေးမှတ်တမ်း ပြင်ဆင်တာကိုတော့ အဲဒီနောက်မှ ဆက်လုပ်ရမလားရှင်။\nအမျိုးသား- အင်း၊ အဲဒီလိုပဲ လုပ်ပေးပါဦး။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "経理部へ出向いて予算の再配分について交渉する。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "外部のデザイナーへ連絡し、納期の変更と日程の調整を行う。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "パッケージデザインの修正作業を直ちに開始する。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "広告代理店との打ち合わせ資料をその場ですぐ修正する。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

@@ -48,6 +48,9 @@ services:
       AI_FALLBACK_BASE_URL: ${AI_FALLBACK_BASE_URL:-https://router.ariaseta.com/v1}
       AI_FALLBACK_API_KEY: ${AI_FALLBACK_API_KEY:-}
       AI_FALLBACK_MODEL: ${AI_FALLBACK_MODEL:-deepseek-v4.1-flash-1017}
+      KANARAU_ASSET_STORAGE_PATH: /var/lib/kanarau/assets
+    volumes:
+      - kanarau_assets:/var/lib/kanarau/assets
     deploy:
       resources:
         limits:
@@ -60,3 +63,4 @@ services:
 
 volumes:
   kanarau_pg:
+  kanarau_assets:

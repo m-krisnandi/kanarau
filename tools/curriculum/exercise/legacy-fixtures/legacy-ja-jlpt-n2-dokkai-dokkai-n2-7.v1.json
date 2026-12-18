@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-dokkai-dokkai-n2-7",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Perjalanan Kreativitas dan Kepekaan Manusia di Era AI Generatif",
+      "en": "Human Originality and Sensibility in the Age of Generative AI",
+      "my": "မျိုးဆက်သစ် AI ခေတ်တွင် လူသားတို့၏ ဖန်တီးနိုင်စွမ်းနှင့် ခံစားမှုရသ ဦးတည်ချက်"
+    },
+    "instructions": {
+      "id": "中文 (Opini Budaya & Inovasi N2)\n\nOpini Budaya & Inovasi N2",
+      "en": "Medium Passage (Culture & Innovation N2)\n\nCultural Opinion & Innovation N2",
+      "my": "အလယ်အလတ် စာပိုဒ် (ယဉ်ကျေးမှုနှင့် ဆန်းသစ်တီထွင်မှု N2)\n\nယဉ်ကျေးမှုနှင့် ဆန်းသစ်တီထွင်မှု အမြင်ဆောင်းပါး N2"
+    },
+    "timeLimitSeconds": 300,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n2_7",
+        "type": "PASSAGE",
+        "body": "近年、生成AIの急速な進化により、絵画の制作や文章の執筆、さらには音楽の作曲に至るまで、従来は人間固有の領域と考えられていた創作活動の多くを機械が肩代わりできるようになった。膨大なデータを学習したAIは、人間が何年も修練を積まなければ到達できない技巧を、瞬時に再現してみせる。\n\nしかし、創作の本質とは単に技巧の完成度を競うことにあるのだろうか。人間が作品を生み出す動機には、個人的な苦悩や挫折、他者への切実な共感といった、生きている身体と心を持つ存在ならではの感情の揺らぎが不可欠である。不完全さや偶然性を受け入れながら、自らの内面と対峙して生み出された表現にこそ、受け手の心を深く揺さぶる独自の価値が宿る。\n\nAIを道具として巧みに活用しつつも、何を表現し、なぜそれを他者に伝えたいのかという「動機」と「責任」を持ち続けること。これこそが、機械の時代において人間に求められる真の創造性ではないだろうか。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n2_7",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "筆者によると、生成AIの時代に「人間に求められる真の創造性」とはどのようなものか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf 2 dan 3 penulis menegaskan: karya manusia berharga karena lahir dari gejolak batin, penderitaan, dan empati, serta manusia harus tetap memegang motivasi dan tanggung jawab tentang apa yang ingin disampaikan (pilihan 2).\n\nPassage translation:\nDalam beberapa tahun terakhir, dengan evolusi pesat AI generatif, banyak aktivitas kreatif yang sebelumnya dianggap sebagai ranah eksklusif manusia—seperti melukis, menulis teks, bahkan menggubah musik—kini dapat diambil alih oleh mesin. AI yang mempelajari data dalam jumlah masif mampu meniru dan mereproduksi teknik yang biasanya membutuhkan latihan bertahun-tahun oleh manusia hanya dalam sekejap mata.\n\nNamun, apakah hakikat penciptaan semata-mata berlomba menyelesaikan teknik secara sempurna? Motivasi manusia saat melahirkan sebuah karya senantiasa dipicu oleh gejolak emosi yang hanya dimiliki oleh entitas bertubuh dan berjiwa nyata: penderitaan personal, kepedihan kegagalan, serta empati tulus kepada sesama. Justru di dalam ekspresi yang lahir dari pergulatan batin saat menerima ketidaksempurnaan dan kebetulan itulah, bersemayam nilai orisinal yang mampu mengguncang sanubari penikmatnya secara mendalam.\n\nMemanfaatkan AI secara terampil sebagai alat sembari tetap menggenggam erat \"alasan batin (motivasi)\" dan \"tanggung jawab moral\" mengenai apa yang ingin diekspresikan serta mengapa ingin menyampaikannya kepada orang lain. Bukankah hal ini hakikat kreativitas sejati yang dituntut dari manusia di era kecerdasan mesin?\n\nVocabulary:\n肩代わり (かたがわり): mengambil alih beban / menanggung gantian\n修練 (しゅうれん): disiplin latihan mendalam\n切実 (せつじつ): mendesak / sungguh-sungguh\n対峙 (たいじ): konfrontasi / berhadapan langsung",
+          "en": "In paragraphs 2 and 3, the author emphasizes: Human work is valuable because it arises from inner conflict, suffering, and empathy, and humans must preserve the core motivation and accountability for what they wish to convey (Option 2).\n\nPassage translation:\nIn recent years, with the rapid advancement of generative AI, many creative pursuits previously regarded as exclusive human domains—such as painting, creative writing, and musical composition—have increasingly been undertaken by machines. Trained on massive datasets, AI can replicate complex techniques that humans spend decades honing in mere seconds.\n\nYet does the essence of artistic creation truly lie in competing for technical perfection? Human artistic motivation is deeply rooted in personal suffering, heartache, resilience, and genuine empathy for others—emotional fluctuations unique to living beings with hearts and mortal bodies. It is precisely through confronting our vulnerabilities and embracing serendipitous imperfections that an artwork acquires its irreplaceable soul and moves the audience deeply.\n\nWhile leveraging AI as a powerful tool, humans must never surrender the authentic motivation of why we create and the responsibility for what we communicate to society. This, perhaps, is the true meaning of creativity demanded of humankind in the machine age.\n\nVocabulary:\n肩代わり (かたがわり): taking over burdens / assuming proxy\n修練 (しゅうれん): rigorous training / practice discipline\n切実 (せつじつ): urgent / pressing / heartfelt\n対峙 (たいじ): confrontation / facing directly",
+          "my": "စာပိုဒ် ၂ နှင့် ၃ တွင် စာရေးသူက အလေးပေးဖော်ပြထားသည်- လူသားတို့၏ ဖန်တီးမှုသည် စိတ်တွင်းရုန်းကန်မှု၊ ခံစားမှုနှင့် စာနာနားလည်မှုတို့မှ မွေးဖွားလာခြင်းကြောင့် တန်ဖိုးရှိပြီး လူသားသည် မိမိဖော်ပြလိုသည့်အရာအတွက် ရည်ရွယ်ချက်နှင့် တာဝန်ယူမှုကို ဆက်လက်ထိန်းသိမ်းထားရမည် (ရွေးချယ်မှု ၂)။\n\nPassage translation:\nမကြာသေးမီနှစ်များအတွင်း မျိုးဆက်သစ် AI နည်းပညာ လျင်မြန်စွာ တိုးတက်လာမှုကြောင့် ပန်းချီဆွဲခြင်း၊ စာပေရေးသားခြင်းနှင့် ဂီတသီကုံးခြင်းစသည့် ယခင်က လူသားများသာ လုပ်ဆောင်နိုင်သည်ဟု ယူဆခဲ့သော ဖန်တီးမှုအလုပ်များကို စက်ပစ္စည်းများက အစားထိုးလုပ်ဆောင်လာနိုင်ခဲ့ပါသည်။ ကြီးမားသော အချက်အလက်များဖြင့် လေ့ကျင့်ထားသော AI သည် လူသားများ နှစ်ပေါင်းများစွာ ကြိုးစားလေ့ကျင့်ရသည့် ကျွမ်းကျင်မှုများကို ချက်ချင်း အတုယူဖော်ပြနိုင်စွမ်း ရှိပါသည်။\n\nသို့သော် အနုပညာဖန်တီးမှု၏ အနှစ်သာရသည် နည်းစနစ်ပိုင်းဆိုင်ရာ ပြီးပြည့်စုံမှုကို ယှဉ်ပြိုင်ခြင်းသာ ဖြစ်ပါသလား။ လူသားတို့၏ ဖန်တီးလိုစိတ်တွင် ကိုယ်ပိုင်အခက်အခဲများ၊ စိတ်ပျက်အားငယ်မှုများနှင့် တစ်ဖက်သားအပေါ် စာနာနားလည်မှုများကဲ့သို့သော သက်ရှိလူသားများသာ ခံစားရသည့် စိတ်ခံစားမှုလှိုင်းများ မရှိမဖြစ် လိုအပ်ပါသည်။ မပြည့်စုံမှုများနှင့် မမျှော်လင့်သော အခြေအနေများကို လက်ခံပြီး မိမိ၏ အတွင်းစိတ်နှင့် ရင်ဆိုင်ဖန်တီးထားသော အနုပညာတွင်သာ ခံစားသူ၏ နှလုံးသားကို လှုပ်ခတ်စေနိုင်သော တန်ဖိုးအစစ်အမှန် တည်ရှိနေပါသည်။\n\nAI ကို အသုံးဝင်သော ကိရိယာတစ်ခုအဖြစ် ကျွမ်းကျင်စွာ အသုံးချနေသော်လည်း အဘယ်ကြောင့် ဖန်တီးသနည်းနှင့် တစ်ဖက်လူထံ မည်သို့သော သတင်းစကား ပေးလိုသနည်းဟူသော စေ့ဆော်မှုနှင့် တာဝန်ယူမှုကို ထိန်းသိမ်းထားရန် လိုအပ်ပါသည်။ ဤအချက်သည်ပင် စက်မှုခေတ်တွင် လူသားတို့ထံမှ လိုအပ်နေသော ဖန်တီးနိုင်စွမ်းအစစ်အမှန် ဖြစ်ပါသည်။\n\nVocabulary:\n肩代わり (かたがわり): အစားထိုးတာဝန်ယူပေးခြင်း\n修練 (しゅうれん): လေ့ကျင့်ဆည်းပူးခြင်း / စိတ်ကိုယဉ်ပါးစေခြင်း\n切実 (せつじつ): အရေးတကြီးဖြစ်သော / လေးနက်သော\n対峙 (たいじ): မျက်နှာချင်းဆိုင်ရင်ဆိုင်ခြင်း"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "AIが学習していない全く新しい技法を開発し、機械の計算能力を上回ること。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "自らの内面や感情の揺らぎに向き合い、何をなぜ表現したいのかという動機と責任を持つこと。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "不完全な作品の制作をやめ、AIにすべての創作工程を任せて効率を高めること。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "他者との共感や苦悩を排除し、客観的で完璧な完成度をひたすら追求すること。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

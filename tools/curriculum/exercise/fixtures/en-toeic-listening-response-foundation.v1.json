@@ -1,0 +1,115 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "en-toeic-listening-response-foundation",
+  "trackCode": "EN",
+  "examFamily": "TOEIC_LR",
+  "levelCode": "FOUNDATION",
+  "skill": "LISTENING",
+  "sectionCode": "PART_2_FOUNDATION",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "en": "Question–response listening foundation (Draft)",
+      "id": "Fondasi listening pertanyaan–respons (Draft)"
+    },
+    "instructions": {
+      "en": "Listen and select A, B, or C. The answer labels are shown for this draft; final audio must contain the question and all spoken responses.",
+      "id": "Dengarkan lalu pilih A, B, atau C. Label jawaban ditampilkan pada draf ini; audio final harus memuat pertanyaan dan seluruh respons yang diucapkan."
+    },
+    "timeLimitSeconds": 180,
+    "origin": "ORIGINAL",
+    "originalityDeclaration": "Dialog dan opsi dibuat khusus untuk Kanarau tanpa menyalin rekaman atau soal TOEIC.",
+    "provenance": {
+      "authorship": "Draf awal berbantuan AI untuk Kanarau; belum direview pengajar atau penutur ahli bahasa Inggris.",
+      "formatReferences": [
+        "Struktur umum Question–Response pada TOEIC Listening Part 2; digunakan sebagai rujukan format, bukan sebagai sumber soal atau audio."
+      ],
+      "contentSources": [
+        {
+          "name": "Naskah dialog orisinal Kanarau",
+          "type": "ORIGINAL",
+          "license": "Hak publikasi dan rekaman belum dikonfirmasi"
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Belum merupakan simulasi penuh TOEIC. Draf belum memiliki audio dan tidak dapat dipublikasikan sebagai listening sampai audio HUMAN/STUDIO, timing, hak, dan review tersedia.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "visitor-badges",
+          "locale": "en",
+          "script": "Question: Where should we leave the visitor badges? A. At the front desk, please. B. Yes, the visitors arrived early. C. The badge machine is old."
+        },
+        {
+          "stimulusKey": "warehouse-hours",
+          "locale": "en",
+          "script": "Question: When does the warehouse close today? A. Six boxes were delivered. B. At six this evening. C. Yes, it was closed."
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "visitor-badges",
+        "type": "DIALOGUE",
+        "body": null,
+        "supportingText": {
+          "en": "Recording 1",
+          "id": "Rekaman 1"
+        },
+        "assets": []
+      },
+      {
+        "clientKey": "warehouse-hours",
+        "type": "DIALOGUE",
+        "body": null,
+        "supportingText": {
+          "en": "Recording 2",
+          "id": "Rekaman 2"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "visitor-badges",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "en": "Choose the best response to the question you hear.",
+          "id": "Pilih respons terbaik untuk pertanyaan yang kamu dengar."
+        },
+        "answerKey": { "correct": ["A"] },
+        "explanation": {
+          "en": "The question asks for a location. ‘At the front desk’ directly supplies that location.",
+          "id": "Pertanyaan menanyakan tempat. ‘At the front desk’ memberikan lokasi yang diminta secara langsung."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "A", "position": 1 },
+          { "key": "B", "text": "B", "position": 2 },
+          { "key": "C", "text": "C", "position": 3 }
+        ]
+      },
+      {
+        "stimulusKey": "warehouse-hours",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "en": "Choose the best response to the question you hear.",
+          "id": "Pilih respons terbaik untuk pertanyaan yang kamu dengar."
+        },
+        "answerKey": { "correct": ["B"] },
+        "explanation": {
+          "en": "‘When’ asks for a time, and ‘at six this evening’ answers it directly.",
+          "id": "‘When’ menanyakan waktu, dan ‘at six this evening’ menjawabnya secara langsung."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": "A", "position": 1 },
+          { "key": "B", "text": "B", "position": 2 },
+          { "key": "C", "text": "C", "position": 3 }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

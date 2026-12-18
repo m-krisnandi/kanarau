@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n5-dokkai-dokkai-n5-1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N5",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Pemberitahuan Jam Operasional Kafe Sakura",
+      "en": "Notice of Sakura Cafe Business Hours",
+      "my": "ဆာကူရာ ကဖေး ဖွင့်လှစ်ချိန် အသိပေးချက်"
+    },
+    "instructions": {
+      "id": "情報検索 (Pemberitahuan Kafe Sakura)\n\nPemberitahuan Papan Toko",
+      "en": "Information Search (Sakura Cafe Notice)\n\nShop Notice Board",
+      "my": "情報検索 (ဆာကူရာ ကဖေး အသိပေးချက်)\n\nဆိုင်ကြော်ငြာသင်ပုန်း အသိပေးချက်"
+    },
+    "timeLimitSeconds": 120,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n5_1",
+        "type": "PASSAGE",
+        "body": "カフェさくらへ ようこそ！\n\n【月曜日 〜 金曜日】\n・午前 8:00 〜 午後 7:00\n・ランチセット（サンドイッチ ＋ コーヒー）：11:30 〜 14:00\n\n【土曜日・日曜日】\n・午前 9:00 〜 午後 6:00\n\n※ 毎週水曜日はお休みです。\nおいしいコーヒーと手作りのケーキを用意してお待ちしています。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n5_1",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "カフェさくらが閉まっている（休み）の日はいつですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Pada bagian catatan tertulis: 「※ 毎週水曜日はお休みです」. Jadi hari libur toko adalah hari Rabu (pilihan 2).\n\nPassage translation:\nSelamat Datang di Kafe Sakura!\n\n[Senin - Jumat]\n- Pukul 08:00 pagi - 19:00 malam\n- Paket Makan Siang (Sandwich + Kopi): 11:30 - 14:00\n\n[Sabtu & Minggu]\n- Pukul 09:00 pagi - 18:00 sore\n\nPerhatian: Setiap hari Rabu LIBUR (tutup).\nKami menanti kehadiran Anda dengan kopi yang nikmat dan kue buatan sendiri.\n\nVocabulary:\n営業時間 (えいぎょうじかん): jam operasional / jam buka toko\nお休み (おやすみ): hari libur / hari tutup toko\n手作り (てづくり): buatan tangan / buatan sendiri",
+          "en": "In the notice it states: \"※ Closed every Wednesday.\" Therefore, the shop's regular closing day is Wednesday (Option 2).\n\nPassage translation:\nWelcome to Cafe Sakura!\n\n[Monday - Friday]\n- 8:00 AM - 7:00 PM\n- Lunch Set (Sandwich + Coffee): 11:30 AM - 2:00 PM\n\n[Saturday & Sunday]\n- 9:00 AM - 6:00 PM\n\nNote: Closed every Wednesday.\nWe look forward to welcoming you with delicious coffee and homemade cakes.\n\nVocabulary:\n営業時間 (えいぎょうじかん): business hours / opening hours\nお休み (おやすみ): closed / day off / holiday\n手作り (てづくり): handmade / homemade",
+          "my": "သတိပြုရန်အပိုင်းတွင် ဖော်ပြထားသည်- \"※ ဗုဒ္ဓဟူးနေ့တိုင်း ဆိုင်ပိတ်ပါသည်\"။ ထို့ကြောင့် ဆိုင်ပိတ်ရက်မှာ ဗုဒ္ဓဟူးနေ့ဖြစ်သည် (ရွေးချယ်မှု ၂)။\n\nPassage translation:\nဆာကူရာ ကဖေးမှ ကြိုဆိုပါသည်!\n\n[တနင်္လာ မှ သောကြာ]\n- နံနက် ၈:၀၀ မှ ညနေ ၇:၀၀ ထိ\n- နေ့လယ်စာတွဲ (ဆင်းဒဝှစ်ချ် + ကော်ဖီ)- ၁၁:၃၀ မှ ၁၄:၀၀ ထိ\n\n[စနေ နှင့် တနင်္ဂနွေ]\n- နံနက် ၉:၀၀ မှ ညနေ ၆:၀၀ ထိ\n\nသတိပြုရန်- ဗုဒ္ဓဟူးနေ့တိုင်း ဆိုင်ပိတ်ပါသည်။\nအရသာရှိသော ကော်ဖီနှင့် လက်လုပ် ကိတ်မုန့်များဖြင့် လာရောက်အားပေးမှုကို စောင့်မျှော်နေပါသည်။\n\nVocabulary:\n営業時間 (えいぎょうじかん): ဆိုင်ဖွင့်ချိန် / လုပ်ငန်းလည်ပတ်ချိန်\nお休み (おやすみ): ပိတ်ရက် / အနားယူရက်\n手作り (てづくり): လက်လုပ် / အိမ်လုပ်"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "日曜日"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "水曜日"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "土曜日"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "月曜日"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

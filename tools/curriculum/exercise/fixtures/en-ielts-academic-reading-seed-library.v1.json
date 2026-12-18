@@ -1,0 +1,103 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "en-ielts-academic-reading-seed-library",
+  "trackCode": "EN",
+  "examFamily": "IELTS_ACADEMIC",
+  "levelCode": "INTERMEDIATE",
+  "skill": "READING",
+  "sectionCode": "MATCHING_INFORMATION",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "en": "Reading: community seed libraries (Draft)",
+      "id": "Reading: perpustakaan benih komunitas (Draft)"
+    },
+    "instructions": {
+      "en": "Match each statement to paragraph A, B, or C. This is an original short practice set, not a complete IELTS Reading section.",
+      "id": "Cocokkan setiap pernyataan dengan paragraf A, B, atau C. Ini latihan singkat orisinal, bukan satu bagian lengkap IELTS Reading."
+    },
+    "timeLimitSeconds": 480,
+    "origin": "ORIGINAL",
+    "originalityDeclaration": "Teks dan pertanyaan ditulis khusus untuk Kanarau; tidak diambil dari Cambridge, British Council, IDP, IELTS Liz, atau sumber berlisensi lain.",
+    "provenance": {
+      "authorship": "Draf awal berbantuan AI untuk Kanarau; belum direview pengajar IELTS atau editor akademik.",
+      "formatReferences": [
+        "Deskripsi publik IELTS Academic Reading tentang pencocokan informasi dengan paragraf; hanya sebagai rujukan keterampilan dan bentuk tugas."
+      ],
+      "contentSources": [
+        {
+          "name": "Wacana dan pertanyaan orisinal Kanarau",
+          "type": "ORIGINAL",
+          "license": "Hak publikasi belum dikonfirmasi",
+          "notes": "Perpustakaan benih dalam teks bersifat umum dan tidak mengutip penelitian atau lembaga tertentu."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Skor latihan hanya poin mentah. Tidak ada konversi atau estimasi band IELTS. Reviewer perlu memeriksa kualitas wacana, kunci, dan kemiripan tingkat kesulitan."
+    },
+    "stimuli": [
+      {
+        "clientKey": "seed-library-passage",
+        "type": "PASSAGE",
+        "body": "A\nA community seed library allows people to borrow seeds in much the same way that they borrow books. At the start of the growing season, a member takes a small packet and plants the seeds at home or in a shared garden. After harvesting the crop, the member is encouraged to save some seeds and return them so that another person can grow the plants the following year. Unlike a shop, the library does not depend on every borrower making a return, but donations keep its collection varied.\n\nB\nKeeping the collection useful requires more than storing envelopes on a shelf. Seeds remain viable for different lengths of time, and their labels can become incomplete as packets pass from one grower to another. A returned packet might say only ‘bean’, for example, without identifying the variety or the year it was collected. Volunteers therefore record what information is available and test small samples for germination. When too little is known about a batch, they may use it for a demonstration garden rather than offer it for borrowing.\n\nC\nSome libraries also run workshops alongside the seed exchange. New gardeners can learn when to sow particular crops, while experienced growers can demonstrate how to dry and store seeds. These meetings create opportunities for neighbours to exchange knowledge that is not written on a packet. As a result, the library’s value may extend beyond supplying free seeds: it can help residents develop practical skills and strengthen connections within the community.",
+        "supportingText": {
+          "en": "Read paragraphs A–C.",
+          "id": "Baca paragraf A–C."
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "seed-library-passage",
+        "position": 1,
+        "interactionType": "MATCHING",
+        "prompt": {
+          "en": "Which paragraph contains the following information?",
+          "id": "Paragraf mana yang memuat informasi berikut?",
+          "items": [
+            {
+              "key": "operation",
+              "label": {
+                "en": "An explanation of how the borrowing system works",
+                "id": "Penjelasan tentang cara kerja sistem peminjaman"
+              }
+            },
+            {
+              "key": "problem",
+              "label": {
+                "en": "A difficulty caused by incomplete records",
+                "id": "Kesulitan yang disebabkan oleh catatan yang tidak lengkap"
+              }
+            },
+            {
+              "key": "benefit",
+              "label": {
+                "en": "A social benefit beyond access to seeds",
+                "id": "Manfaat sosial selain akses terhadap benih"
+              }
+            }
+          ]
+        },
+        "answerKey": {
+          "correct": {
+            "operation": "A",
+            "problem": "B",
+            "benefit": "C"
+          }
+        },
+        "explanation": {
+          "en": "Paragraph A explains borrowing and returning seeds. Paragraph B describes uncertainty when labels lack a variety or collection year. Paragraph C explains how workshops build skills and community connections.",
+          "id": "Paragraf A menjelaskan peminjaman dan pengembalian benih. Paragraf B membahas ketidakpastian ketika label tidak mencantumkan varietas atau tahun pengumpulan. Paragraf C menjelaskan lokakarya yang membangun keterampilan dan hubungan komunitas."
+        },
+        "points": 3,
+        "options": [
+          { "key": "A", "text": "Paragraph A", "position": 1 },
+          { "key": "B", "text": "Paragraph B", "position": 2 },
+          { "key": "C", "text": "Paragraph C", "position": 3 }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

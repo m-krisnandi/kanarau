@@ -166,6 +166,7 @@ export interface OverallStats {
   total_study_time_minutes: number;
   total_cards_learned: number;
   average_accuracy: number;
+  total_xp: number;
 }
 
 export interface DeckProgress {
@@ -181,7 +182,7 @@ export interface DeckProgress {
 }
 
 export interface JLPTCountdown {
-  target_date: string;
+  exam_date: string;
   days_remaining: number;
   level: JLPTLevel;
 }

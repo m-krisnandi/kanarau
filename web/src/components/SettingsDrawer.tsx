@@ -24,6 +24,7 @@ import {
   Link2,
   Unlink,
   ShieldCheck,
+  BookOpen,
 } from 'lucide-react';
 import {
   AUDIO_SPEED_OPTIONS,
@@ -33,6 +34,7 @@ import {
 } from '@/utils/audioPlayer';
 import { CourseGlyph } from './CourseGlyph';
 import { formatCourseLevel } from '@/utils/courseLevel';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 
 interface SettingsDrawerProps {
   isOpen: boolean;
@@ -93,17 +95,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
   // Base playback speed for words and sentences (persisted in localStorage)
   const [audioSpeed, setAudioSpeed] = useState<number>(() => getPreferredAudioSpeed());
 
-  // Escape closes the open sheet first, then the drawer
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (activeSubModal) setActiveSubModal(null);
-      else onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [isOpen, activeSubModal, onClose]);
+  const dialogRef = useDialogFocus<HTMLElement>(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -319,9 +311,11 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
 
       {/* Drawer */}
       <aside
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={L('Menu & pengaturan', 'Menu & settings', 'မီနူးနှင့် ဆက်တင်များ')}
+        tabIndex={-1}
         className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-paper dark:bg-[#12110E] flex flex-col border-l border-line dark:border-[#2D2A23] shadow-2xl animate-slide-left"
       >
         {/* Header */}
@@ -359,9 +353,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             <span className="flex-1 min-w-0">
               <span className="flex items-center gap-2">
                 <span className="text-base font-semibold text-ink dark:text-[#F1ECE2] truncate">{displayName}</span>
-                {user?.role === 'ADMIN' && (
+                {['ADMIN', 'REVIEWER'].includes(user?.role?.toUpperCase() ?? '') && (
                   <span className="text-[12px] font-bold tracking-wide px-1.5 py-px rounded border border-line dark:border-[#2D2A23] text-muted dark:text-[#A8A091]">
-                    ADMIN
+                    {user?.role?.toUpperCase()}
                   </span>
                 )}
               </span>
@@ -518,6 +512,24 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                 <span className="flex-1 min-w-0">
                   <span className={rowTitleCls}>{t.settings.adminDashboard}</span>
                   <span className={rowSubCls}>{t.settings.adminDashboardDesc}</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-muted dark:text-[#A8A091] shrink-0" />
+              </button>
+            )}
+
+            {['ADMIN', 'REVIEWER'].includes(user?.role?.toUpperCase() ?? '') && (
+              <button
+                type="button"
+                onClick={() => {
+                  navigate('/admin/content');
+                  onClose();
+                }}
+                className={rowCls}
+              >
+                <BookOpen className={rowIconCls} />
+                <span className="flex-1 min-w-0">
+                  <span className={rowTitleCls}>Ruang Kurikulum</span>
+                  <span className={rowSubCls}>Review materi, checklist, dan status publikasi</span>
                 </span>
                 <ChevronRight className="w-4 h-4 text-muted dark:text-[#A8A091] shrink-0" />
               </button>
@@ -913,7 +925,10 @@ const SubSheet: React.FC<{
   closeLabel: string;
   onClose: () => void;
   children: React.ReactNode;
-}> = ({ title, subtitle, lang, closeLabel, onClose, children }) => (
+}> = ({ title, subtitle, lang, closeLabel, onClose, children }) => {
+  const dialogRef = useDialogFocus<HTMLDivElement>(true, onClose);
+
+  return (
   <div
     onClick={(e) => {
       if (e.target === e.currentTarget) onClose();
@@ -923,9 +938,11 @@ const SubSheet: React.FC<{
     translate="no"
   >
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={title}
+      tabIndex={-1}
       className="w-full sm:max-w-sm max-h-[90vh] overflow-y-auto bg-surface dark:bg-[#1B1915] rounded-t-2xl sm:rounded-2xl border border-line dark:border-[#2D2A23] shadow-2xl animate-slide-up"
     >
       <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
@@ -945,7 +962,8 @@ const SubSheet: React.FC<{
       <div className="px-5 pb-6 space-y-5">{children}</div>
     </div>
   </div>
-);
+  );
+};
 
 const DiscordMark: React.FC<{ className?: string }> = ({ className }) => (
   <svg className={`${className ?? ''} fill-current`} viewBox="0 0 24 24" aria-hidden="true">

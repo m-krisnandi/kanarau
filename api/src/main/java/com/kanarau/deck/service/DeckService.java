@@ -224,7 +224,8 @@ public class DeckService {
                 return MeaningText.dedupe(k.getMeaningEn());
             }
         } else if ("my".equalsIgnoreCase(lang)) {
-            if (k.getMeaningMy() != null && !k.getMeaningMy().isBlank()) {
+            if (!"QUARANTINED".equals(k.getMeaningMyReviewStatus())
+                    && k.getMeaningMy() != null && !k.getMeaningMy().isBlank()) {
                 return MeaningText.dedupe(k.getMeaningMy());
             }
             if (k.getMeaningEn() != null && !k.getMeaningEn().isBlank()) {
@@ -251,23 +252,6 @@ public class DeckService {
             if (!choices.contains(trimmed)) {
                 choices.add(trimmed);
                 if (choices.size() >= 4) break;
-            }
-        }
-
-        if (choices.size() < 4) {
-            List<String> fallbacks;
-            if ("en".equalsIgnoreCase(lang)) {
-                fallbacks = List.of("None", "Other", "Unknown", "Not listed");
-            } else if ("my".equalsIgnoreCase(lang)) {
-                fallbacks = List.of("မရှိပါ", "အခြား", "မသိပါ", "စာရင်းမပါ");
-            } else {
-                fallbacks = List.of("tidak ada", "lainnya", "belum tahu", "tidak tercantum");
-            }
-            for (String f : fallbacks) {
-                if (!choices.contains(f) && (questionToExclude == null || !f.equalsIgnoreCase(questionToExclude.trim()))) {
-                    choices.add(f);
-                    if (choices.size() >= 4) break;
-                }
             }
         }
 

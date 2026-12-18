@@ -1,0 +1,113 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n4-choukai-point",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N4",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N4: ポイント理解 (Alasan Utama Pembicara)",
+      "en": "N4: Point Understanding (Speaker Main Reason)",
+      "my": "N4: ポイント理解 (ပြောသူ၏ အဓိက အကြောင်းရင်း)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_n4_2",
+          "locale": "ja",
+          "script": "男：田中さん、今週の日曜日、みんなで海にバーベキューに行くんだけど、一緒に行かない？\n女：えっ、いいな！海、行きたい！……でも、日曜日だよね。実は月曜日の朝に日本語の文法テストがあるんだ。\n男：あ、そうだったね。でも土曜日に勉強すれば間に合うんじゃない？\n女：土曜日は一日中アルバイトが入っているの。だから日曜日は家でしっかりテスト勉強をしなきゃ。\n男：そっか、残念。じゃあまた今度誘うね。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_n4_2",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Point Rikai N4: Rencana Akhir Pekan\n\nDi ruang kelas, seorang mahasiswa mengajak mahasiswi pergi ke pantai di hari Minggu.",
+          "en": "Point Rikai N4: Weekend Schedule & Exam Study\n\nIn the classroom, a male student invites a female classmate to the beach on Sunday.",
+          "my": "Point Rikai N4 - စနေတနင်္ဂနွေ အစီအစဉ်နှင့် စာမေးပွဲပြင်ဆင်မှု\n\nစာသင်ခန်းတွင် ကျောင်းသားက ကျောင်းသူအား တနင်္ဂနွေနေ့၌ ကမ်းခြေသို့ အတူသွားရန် ဖိတ်ခေါ်နေသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_n4_2",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "女の学生は、今週の日曜日に何をしますか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Karena hari Sabtu ada kerja paruh waktu penuh dan Senin pagi ada tes tata bahasa, mahasiswi memilih belajar di rumah pada hari Minggu (pilihan 3).\n\nSabtu: kerja paruh waktu penuh (アルバイト).\nMinggu: belajar di rumah untuk tes Senin (テスト勉強).\n\nDialogue translation:\nPria: Tanaka-san, hari Minggu ini kita mau pergi bakar-bakar (BBQ) ke pantai ramai-ramai, mau ikut tidak?\nWanita: Wah, asyik ya! Mau banget ke pantai! ...Tapi, hari Minggu ya. Sebenarnya Senin pagi ada tes tata bahasa Jepang.\nPria: Ah, betul juga ya. Tapi kalau belajar hari Sabtu bukannya keburu?\nWanita: Hari Sabtu ada kerja paruh waktu (arubaito) seharian penuh. Jadi hari Minggu aku harus belajar giat di rumah untuk tes.\nPria: Begitu ya, sayang sekali. Kalau begitu lain kali kuajak lagi ya.",
+          "en": "Since Saturday is filled with part-time work and Monday morning has a grammar test, she decides to study at home on Sunday (Option 3).\n\nSaturday: full part-time work (アルバイト).\nSunday: study at home for Monday test (テスト勉強).\n\nDialogue translation:\nMan: Tanaka-san, this Sunday a bunch of us are going to the beach for a barbecue, would you like to join?\nWoman: Oh, that sounds great! I'd love to go to the beach! ...Wait, it's on Sunday, right? Actually, I have a Japanese grammar test on Monday morning.\nMan: Ah, that's right. But wouldn't you make it in time if you studied on Saturday?\nWoman: On Saturday I have a part-time job shift all day long. That's why on Sunday I really need to stay home and study hard for the test.\nMan: I see, what a pity. Well, I'll invite you again next time.",
+          "my": "စနေနေ့တွင် အချိန်ပိုင်းအလုပ်ရှိပြီး တနင်္လာနေ့နံနက်တွင် သဒ္ဒါစာမေးပွဲရှိသောကြောင့် တနင်္ဂနွေနေ့တွင် အိမ်၌ စာကျက်ရန် ရွေးချယ်ခဲ့သည် (ရွေးချယ်မှု ၃)။\n\nစနေနေ့ - တစ်နေ့လုံး အချိန်ပိုင်းအလုပ် (アルバイト)။\nတနင်္ဂနွေနေ့ - စာမေးပွဲအတွက် အိမ်၌ စာကျက်ခြင်း (テスト勉強)။\n\nDialogue translation:\nအမျိုးသား- တာနာကာစံ၊ ဒီတစ်နင်္ဂနွေနေ့ အားလုံးအတူတူ ပင်လယ်ကမ်းခြေကို အကင် (BBQ) လုပ်စားဖို့ သွားကြမလို့ လိုက်မလားခင်ဗျာ။\nအမျိုးသမီး- ဟယ်၊ ကောင်းလိုက်တာ။ ပင်လယ်ကို အရမ်းသွားချင်တယ်! ...ဒါပေမဲ့ တနင်္ဂနွေနေ့နော်။ အမှန်တော့ တနင်္လာနေ့မနက် ဂျပန်သဒ္ဒါစာမေးပွဲ ရှိနေလို့ပါ။\nအမျိုးသား- အာ၊ ဟုတ်သားပဲနော်။ ဒါပေမဲ့ စနေနေ့ လေ့လာထားရင် မမီဘူးလားခင်ဗျာ။\nအမျိုးသမီး- စနေနေ့က တစ်နေ့လုံး အချိန်ပိုင်းအလုပ် (arubaito) ဝင်ရမှာမို့ပါ။ ဒါကြောင့် တနင်္ဂနွေနေ့မှာ အိမ်မှာပဲ စာမေးပွဲအတွက် သေချာစာကျက်ရမှာပါ။\nအမျိုးသား- အဲလိုလား၊ နှမြောစရာပဲ။ ဒါဆို နောက်တစ်ကြိမ်ကျရင် ပြန်ခေါ်မယ်နော်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "友達と海へバーベキューに行く。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "一日中アルバイトをする。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "家で日本語のテスト勉強をする。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "先生の部屋へ質問に行く。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n4-bunpo-unit-n4-1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N4",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 1: Syarat & Pengandaian Kondisional",
+      "en": "Unit 1: Conditional Clauses & Prerequisites",
+      "my": "ယူနစ် ၁ - အခြေအနေပြနှင့် သတ်မှတ်ချက် သဒ္ဒါများ"
+    },
+    "instructions": {
+      "id": "Perbedaan penggunaan pola pengandaian tara, ba, nara, dan demo yang menjadi kunci kelulusan N4.\n\nPatterns: 〜たら · 〜ば · 〜なら · 〜ても",
+      "en": "Mastering the differences between tara, ba, nara, and demo conditionals crucial for N4.\n\nPatterns: 〜たら · 〜ば · 〜なら · 〜ても",
+      "my": "N4 အောင်မြင်ရန် အရေးပါသော tara, ba, nara နှင့် demo အခြေအနေပြသဒ္ဒါ ကွာခြားချက်များကို ကျွမ်းကျင်ခြင်း။\n\nPatterns: 〜たら · 〜ば · 〜なら · 〜ても"
+    },
+    "timeLimitSeconds": 60,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "駅に____、電話をかけてください。迎えに行きます。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜たら\n\nPola pengandaian urutan waktu yang pasti terjadi atau aksi setelah kondisi terpenuhi.\n\nConnection: Kata Kerja bentuk-Ta + ら (着いた -> 着いたら)\n\nDistractor notes: Bila kalimat belakang berupa permohonan (〜てください), bentuk 「〜たら」 adalah yang paling tepat.\n\nComplete sentence: 駅に着いたら、電話をかけてください。迎えに行きます。\n\nTranslation: Kalau sudah sampai di stasiun, tolong telepon ya. Saya akan menjemputmu.",
+          "en": "Pattern 〜たら\n\nConditional pattern indicating sequential action that occurs once a prerequisite condition is realized.\n\nConnection: Verb Ta-form + ら (着いた -> 着いたら)\n\nDistractor notes: When the following clause is a request (〜てください), the form 「〜たら」 is most natural.\n\nComplete sentence: 駅に着いたら、電話をかけてください。迎えに行きます。\n\nTranslation: When you arrive at the station, please give me a call. I will come pick you up.",
+          "my": "〜たら ပုံစံ\n\nသတ်မှတ်ထားသော အခြေအနေ ပြည့်စုံသွားပြီးနောက် ဆက်လက်လုပ်ဆောင်မည့် အချိန်အစီအစဉ်ကို ဖော်ပြသည်။\n\nConnection: ကြိယာ Ta-ပုံစံ + ら (着いた -> 着いたら)\n\nDistractor notes: နောက်ဝါကျတွင် မေတ္တာရပ်ခံချက် (〜てください) ပါရှိပါက 「〜たら」 ပုံစံသည် အသင့်တော်ဆုံး ဖြစ်သည်။\n\nComplete sentence: 駅に着いたら、電話をかけてください。迎えに行きます。\n\nTranslation: ဘူတာရုံသို့ ရောက်သည့်အခါ ကျေးဇူးပြု၍ ဖုန်းဆက်ပါ။ လာကြိုပါမည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "着いたら"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "着けば"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "着くなら"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "着いても"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n3-dokkai-dokkai-n3-1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N3",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Komunikasi \"Kuuki o Yomu\" di Tempat Kerja Jepang",
+      "en": "\"Reading the Air\" Communication in the Japanese Workplace",
+      "my": "ဂျပန်လုပ်ငန်းခွင်အတွင်း \"လေထုကိုဖတ်ရှုခြင်း\" (Kuuki o Yomu) ဆက်ဆံရေး"
+    },
+    "instructions": {
+      "id": "中文 (Wacana Komunikasi Bisnis)\n\nKolom Budaya Kerja Jepang",
+      "en": "Medium Passage (Business Discourse)\n\nJapanese Workplace Culture Column",
+      "my": "中文 (စီးပွားရေးဆိုင်ရာ ဆက်ဆံရေးဆောင်းပါး)\n\nဂျပန်လုပ်ငန်းခွင် ယဉ်ကျေးမှု ကဏ္ဍဆောင်းပါး"
+    },
+    "timeLimitSeconds": 300,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n3_1",
+        "type": "PASSAGE",
+        "body": "日本の職場では、言葉に出してはっきりと要求を伝えることよりも、「周囲の状況や相手の気持ちを察して自発的に動くこと」が高く評価される傾向があります。これはいわゆる「空気を読む」と呼ばれるコミュニケーションのあり方です。\n\n例えば、会議中に誰かが困った表情を見せたり、発言に迷ったりしている時、周囲の同僚がその意図を汲み取ってさりげなく助け舟を出すことが期待されます。全てを言葉で指示されなければ動けない社員は、時に「指示待ち」と見なされてしまうこともあります。\n\nしかし一方で、近年では多様な国籍や背景を持つ人々が共に働く職場が増えています。文脈や察する文化だけに頼りすぎると、思わぬ誤解や業務上のトラブルを生む原因にもなりかねません。現代のビジネスにおいては、日本の伝統的な気配りを大切にしつつも、重要な連絡事項や業務の目的は明確な言葉で共有し合うという「二つのバランス」が強く求められています。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n3_1",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "筆者によると、現代の日本の職場において特に求められていることは何ですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf terakhir ditegaskan: 「日本の伝統的な気配りを大切にしつつも、重要な連絡事項や業務の目的は明確な言葉で共有し合うという『二つのバランス』が強く求められています」. Jawaban yang tepat adalah pilihan 2.\n\nPassage translation:\nDi tempat kerja Jepang, daripada menyampaikan tuntutan secara terang-terangan, kemampuan \"membaca suasana (kuuki o yomu)\" dari situasi sekitarnya dianggap sangat penting.\n\nMisalnya saat atasan berkata \"proyek ini tampaknya agak sulit ya\", dalam banyak situasi itu adalah instruksi tersirat untuk mempertimbangkan revisi rencana atau mencari bantuan rekan kerja.\n\nBagi orang asing, budaya tersirat ini terkadang membingungkan. Namun jika memahami bahwa masyarakat Jepang menghargai keharmonisan kelompok (wa) dan menghindari penolakan secara kasar, kita dapat melihat bahwa komunikasi ini adalah wujud kepekaan terhadap perasaan orang lain.\n\nVocabulary:\n察する (さっする): meraba / menebak perasaan orang lain\n助け舟 (たすけぶね): bantuan darurat penyelamat\n指示待ち (しじまち): pasif menunggu arahan atasan\n気配り (きくばり): kepekaan / perhatian halus",
+          "en": "The final paragraph stresses: \"While valuing traditional Japanese attentiveness, sharing critical communications and work goals in clear words—maintaining this dual balance—is strongly demanded.\" The correct answer is Option 2.\n\nPassage translation:\nIn Japanese workplaces, rather than expressing demands bluntly with direct words, the ability to \"read the atmosphere (kuuki o yomu)\" from the surrounding situation is considered essential.\n\nFor instance, when a supervisor says \"this project seems a bit tough, doesn't it?\", in many situations it is an implicit directive to consider revising the plan or seeking teammates' assistance.\n\nFor foreigners, this high-context culture can sometimes feel confusing. However, when we understand that Japanese society deeply cherishes group harmony (wa) and avoids harsh refusal, we can appreciate that this style of communication reflects thoughtful consideration for others' feelings.\n\nVocabulary:\n察する (さっする): sense / guess someone's feelings\n助け舟 (たすけぶね): helping hand / lifesaver\n指示待ち (しじまち): passively waiting for instructions\n気配り (きくばり): attentiveness / consideration for others",
+          "my": "နောက်ဆုံးစာပိုဒ်တွင် အလေးထားဖော်ပြထားသည်- \"ဂျပန်ရိုးရာ အပြန်အလှန်ဂရုစိုက်မှုကို တန်ဖိုးထားဆဲဖြစ်သော်လည်း အရေးကြီးသောအချက်အလက်များနှင့် လုပ်ငန်းရည်မှန်းချက်များကို ရှင်းလင်းပြတ်သားသော စကားလုံးများဖြင့် မျှဝေနားလည်စေသည့် 'ဟန်ချက်နှစ်ခု' ကို အလေးအနက် တောင်းဆိုထားပါသည်\"။ မှန်ကန်သောအဖြေမှာ ရွေးချယ်မှု ၂ ဖြစ်သည်။\n\nPassage translation:\nဂျပန်လုပ်ငန်းခွင်များတွင် တောင်းဆိုလိုသောအချက်များကို တိုက်ရိုက်ပွင့်လင်းစွာ ပြောဆိုခြင်းထက် ပတ်ဝန်းကျင်အခြေအနေကို ကြည့်ရှု၍ ရိပ်စားနားလည်နိုင်သော \"လေထုကို ဖတ်ရှုခြင်း (Kuuki o Yomu)\" စွမ်းရည်ကို အလွန်အရေးကြီးသည်ဟု ယူဆလေ့ရှိပါသည်။\n\nဥပမာအားဖြင့် အထက်လူကြီးက \"ဤပရောဂျက်သည် အနည်းငယ် ခက်ခဲပုံရသည်နော်\" ဟု ပြောဆိုသည့်အခါ အစီအစဉ်ကို ပြန်လည်သုံးသပ်ရန် သို့မဟုတ် လုပ်ဖော်ကိုင်ဖက်များထံမှ အကူအညီရယူရန် သွယ်ဝိုက်ညွှန်ကြားခြင်းဖြစ်လေ့ရှိပါသည်။\n\nနိုင်ငံခြားသားများအတွက် ဤသို့ သွယ်ဝိုက်သော ဆက်ဆံရေးသည် တစ်ခါတစ်ရံ နားလည်ရခက်ခဲနိုင်ပါသည်။ သို့သော် ဂျပန်လူ့အဖွဲ့အစည်းသည် အုပ်စုတွင်း သဟဇာတဖြစ်မှု (wa) ကို တန်ဖိုးထားပြီး တိုက်ရိုက်ငြင်းပယ်ခြင်းကို ရှောင်ကြဉ်လိုသော သဘောကို နားလည်ပါက အခြားသူများ၏ စိတ်ခံစားချက်အပေါ် ထောက်ထားစာနာမှုဖြစ်ကြောင်း သိမြင်နိုင်ပါသည်။\n\nVocabulary:\n察する (さっする): အကဲခတ်ရိပ်မိခြင်း / စိတ်ကို နားလည်ပေးခြင်း\n助け舟 (たすけぶね): ကယ်ဆယ်ရေး အကူအညီ / အရေးပေါ် ကူညီစောင့်ရှောက်မှု\n指示待ち (しじまち): ညွှန်ကြားချက်ကို ငြိမ်ခံစောင့်ဆိုင်းခြင်း\n気配り (きくばり): အလိုက်သိဂရုစိုက်မှု / အကြင်နာတရား"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "すべてを言葉にせず、察する文化だけに徹底して従うこと。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "伝統的な気配りと、大事な情報を明確な言葉で伝えることのバランス。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "指示があるまで自分の判断で行動しないようにすること。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "外国籍の社員に対して日本の古い仕事のやり方を無理に教え込むこと。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

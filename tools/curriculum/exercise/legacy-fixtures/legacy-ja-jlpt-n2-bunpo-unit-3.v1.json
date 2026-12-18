@@ -1,0 +1,333 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-bunpo-unit-3",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 3: Momentum, Sebab & Proses Waktu",
+      "en": "Unit 3: Momentum, Cause & Time Progression",
+      "my": "ယူနစ် ၃ - အချိန်ကိုက်အခွင့်အရေး၊ အကြောင်းရင်းနှင့် အချိန်ဖြစ်စဉ်"
+    },
+    "instructions": {
+      "id": "Pola penegasan alasan utama, titik tolak perubahan, dan proses perubahan bertahap.\n\nPatterns: 〜を契機に（して） · 〜にほかならない · 〜つつある · 〜にすぎない · 〜際（に） · 〜最中に",
+      "en": "Patterns emphasizing primary reasons, turning points of change, and gradual progression.\n\nPatterns: 〜を契機に（して） · 〜にほかならない · 〜つつある · 〜にすぎない · 〜際（に） · 〜最中に",
+      "my": "အဓိက အကြောင်းရင်း၊ အလှည့်အပြောင်းနှင့် တဖြည်းဖြည်း ပြောင်းလဲမှု ဖြစ်စဉ်များကို အလေးပေးဖော်ပြသည့် ပုံစံများ။\n\nPatterns: 〜を契機に（して） · 〜にほかならない · 〜つつある · 〜にすぎない · 〜際（に） · 〜最中に"
+    },
+    "timeLimitSeconds": 360,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "入院したことを____、毎日の食生活と睡眠習慣を見直した。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜を契機に（して）\n\nMenjadikan suatu peristiwa penting atau musibah sebagai titik balik/momentum untuk memulai perubahan besar ke arah baru.\n\nConnection: Kata Benda / Kata Kerja bentuk-た + ことを + 契機に\n\nDistractor notes: Sering muncul dalam bahasa tulis/formal sebagai sinonim resmi dari 「〜をきっかけに」.\n\nComplete sentence: 入院したことを契機に、毎日の食生活と睡眠習慣を見直した。\n\nTranslation: Bermula dari pengalaman dirawat di rumah sakit, saya menata ulang pola makan harian dan kebiasaan tidur saya.",
+          "en": "Pattern 〜を契機に（して）\n\nTreats an important event or experience as a catalyst/turning point to initiate a major positive change.\n\nConnection: Noun / Verb Ta-form + ことを + 契機に\n\nDistractor notes: Appears in formal written Japanese as the literary synonym of 「〜をきっかけに」.\n\nComplete sentence: 入院したことを契機に、毎日の食生活と睡眠習慣を見直した。\n\nTranslation: Taking my hospitalization as an opportunity/turning point, I re-evaluated my daily diet and sleeping habits.",
+          "my": "〜を契機に（して） ပုံစံ\n\nအရေးကြီးသော အဖြစ်အပျက်တစ်ခုကို အလှည့်အပြောင်းအဖြစ် အခြေခံကာ ဘဝအတွက် ကြီးမားသော ပြောင်းလဲမှုသစ် စတင်ရာတွင် သုံးသည်။\n\nConnection: နာမ် / ကြိယာ Ta-ပုံစံ + ことを + 契機に\n\nDistractor notes: 「〜をきっかけに」 ၏ တရားဝင် စာပေသုံး စကားလုံးအဖြစ် အသုံးများသည်။\n\nComplete sentence: 入院したことを契機に、毎日の食生活と睡眠習慣を見直した。\n\nTranslation: ဆေးရုံတက်ခဲ့ရသည့် အဖြစ်အပျက်ကို အခွင့်ကောင်းယူ၍ (အလှည့်အပြောင်းအဖြစ် သတ်မှတ်ကာ) နေ့စဉ် စားသောက်မှုပုံစံနှင့် အိပ်စက်မှုအလေ့အထကို ပြန်လည်ပြင်ဆင်ခဲ့သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "契機に"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "反面に"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "一方に"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "かねて"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "彼が短期間でJLPT N2に合格できたのは、本人の絶え間ない努力の賜物に____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜にほかならない\n\nPenegasan tegas pembicara bahwa alasan di atas adalah satu-satunya faktor utama, tidak ada alasan lainnya.\n\nConnection: Kata Benda + にほかならない / Kata Kerja bentuk Biasa + からにほかならない\n\nDistractor notes: Beda dengan 「〜にすぎない」 yang artinya hanya sepele, 「〜にほかならない」 menegaskan faktor tunggal penentu.\n\nComplete sentence: 彼が短期間でJLPT N2に合格できたのは、本人の絶え間ない努力の賜物にほかならない。\n\nTranslation: Keberhasilannya lulus JLPT N2 dalam waktu singkat tidak lain dan tidak bukan adalah berkat kerja kerasnya yang tiada henti.",
+          "en": "Pattern 〜にほかならない\n\nEmphatic statement by the speaker that this specific reason is the sole, definitive cause and nothing else.\n\nConnection: Noun + にほかならない / Plain Verb + からにほかならない\n\nDistractor notes: Unlike 「〜にすぎない」 which downplays something as mere, 「〜にほかならない」 asserts the absolute primary reason.\n\nComplete sentence: 彼が短期間でJLPT N2に合格できたのは、本人の絶え間ない努力の賜物にほかならない。\n\nTranslation: His passing the JLPT N2 in a short period is nothing other than the fruit of his relentless hard work.",
+          "my": "〜にほかならない ပုံစံ\n\nဤအကြောင်းပြချက်သည် အဓိကတစ်ခုတည်းသော အကြောင်းရင်းဖြစ်ပြီး အခြားအရာ မဟုတ်ကြောင်း အခိုင်အမာ ပြောဆိုရာတွင် သုံးသည်။\n\nConnection: နာမ် + にほかならない / ရိုးရိုးကြိယာ + からにほかならない\n\nDistractor notes: သာမန်မျှသာဟု လျှော့ချဖော်ပြသော 「〜にすぎない」 နှင့်မတူဘဲ 「〜にほかならない」 သည် အဆုံးအဖြတ်ပေးသည့် တစ်ခုတည်းသော အကြောင်းရင်းကို အတည်ပြုသည်။\n\nComplete sentence: 彼が短期間でJLPT N2に合格できたのは、本人の絶え間ない努力の賜物にほかならない。\n\nTranslation: သူသည် အချိန်တိုအတွင်း JLPT N2 အောင်မြင်ခဲ့ခြင်းမှာ သူ၏ မဆုတ်မနစ်သော ကြိုးစားအားထုတ်မှု၏ ရလဒ်ကြောင့်သာ ဖြစ်သည်မှာ သေချာပေသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "ほかならない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "すぎない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "かぎらない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "かねない"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "長引いていた景気低迷も、徐々に回復の兆しを見せ____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜つつある\n\nMenunjukkan perubahan yang sedang berlangsung secara gradual/bertahap. Digunakan bersama kata kerja perubahan.\n\nConnection: Kata Kerja bentuk Masu (tanpa ます) + つつある\n\nDistractor notes: Sering dipasangkan dengan kata keterangan seperti 「徐々に」(perlahan).\n\nComplete sentence: 長引いていた景気低迷も、徐々に回復の兆しを見せつつある。\n\nTranslation: Kelesuan ekonomi yang berlarut-larut pun perlahan-lahan mulai menunjukkan tanda-tanda pemulihan.",
+          "en": "Pattern 〜つつある\n\nIndicates an ongoing gradual process of change. Always combined with verbs of change.\n\nConnection: Verb Masu-stem (without ます) + つつある\n\nDistractor notes: Often paired with adverbs of gradual change like 「徐々に」(gradually).\n\nComplete sentence: 長引いていた景気低迷も、徐々に回復の兆しを見せつつある。\n\nTranslation: The prolonged economic stagnation is also gradually beginning to show signs of recovery.",
+          "my": "〜つつある ပုံစံ\n\nတဖြည်းဖြည်း အဆင့်ဆင့် ဖြစ်ပေါ်ပြောင်းလဲနေသော အခြေအနေကို ဖော်ပြပြီး အပြောင်းအလဲပြ ကြိယာများနှင့် တွဲသုံးသည်။\n\nConnection: ကြိယာ Masu-stem (ます မပါ) + つつある\n\nDistractor notes: 「徐々に」(တဖြည်းဖြည်းချင်း) ကဲ့သို့သော ကြိယာဝိသေသနများနှင့် အလွန်တွဲသုံးများသည်။\n\nComplete sentence: 長引いていた景気低迷も、徐々に回復の兆しを見せつつある。\n\nTranslation: ကာလရှည်ကြာ စီးပွားရေးကျဆင်းမှုသည်လည်း တဖြည်းဖြည်း ပြန်လည်ဦးမော့လာမည့် အရိပ်အယောင်များကို ပြသလာနေပြီဖြစ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "つつある"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "つつあるわけがない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "ざるを得ない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "反面である"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "今回の成功は最初の第一歩____、本当の挑戦はこれから始まる。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜にすぎない\n\nMengecilkan bobot suatu hal dengan menegaskan bahwa hal tersebut hanyalah hal biasa atau terbatas.\n\nConnection: Kata Benda / Kata Kerja Bentuk Biasa + にすぎない\n\nDistractor notes: Sering dipasangkan dengan kata 「単なる」(sekadar) atau 「ほんの」(hanya sedikit).\n\nComplete sentence: 今回の成功は最初の第一歩にすぎず、本当の挑戦はこれから始まる。\n\nTranslation: Keberhasilan kali ini hanyalah langkah pertama, tantangan yang sesungguhnya baru akan dimulai.",
+          "en": "Pattern 〜にすぎない\n\nDownplays the weight or importance of something, stating it is nothing more than that limited extent.\n\nConnection: Noun / Plain Verb + にすぎない\n\nDistractor notes: Frequently paired with modifier words like 「単なる」(mere) or 「ほんの」(just a small).\n\nComplete sentence: 今回の成功は最初の第一歩にすぎず、本当の挑戦はこれから始まる。\n\nTranslation: This success is merely the very first step; the real challenge begins now.",
+          "my": "〜にすぎない ပုံစံ\n\nထိုအရာသည် သာမန်အတိုင်းအတာတစ်ခုမျှသာဖြစ်ပြီး ကြီးကျယ်လှသည်မဟုတ်ကြောင်း လျှော့ချဖော်ပြရာတွင် သုံးသည်။\n\nConnection: နာမ် / ရိုးရိုးကြိယာ + にすぎない\n\nDistractor notes: 「単なる」(ရိုးရိုးသာမန်မျှ) သို့မဟုတ် 「ほんの」(အနည်းငယ်မျှ) စသည့် စကားလုံးများနှင့် တွဲသုံးလေ့ရှိသည်။\n\nComplete sentence: 今回の成功は最初の第一歩にすぎず、本当の挑戦はこれから始まる。\n\nTranslation: ယခုတစ်ကြိမ် အောင်မြင်မှုသည် ပထမဆုံး ခြေလှမ်းတစ်ခုမျှသာဖြစ်ပြီး အစစ်အမှန် စိန်ခေါ်မှုမှာ ယခုမှ စတင်မည်ဖြစ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "にすぎず"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "にほかならず"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "を契機とし"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "つつあって"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "パスポートを紛失した____、速やかに最寄りの警察署と大使館へ届け出てください。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜際（に）\n\nSinonim formal tingkat tinggi dari 「ときに」(ketika/saat). Sering dipakai pada aturan resmi kantor dan instruksi hukum.\n\nConnection: Kata Kerja Bentuk Kamus/Ta + 際（に） / Kata Benda + の + 際（に）\n\nDistractor notes: Beda dengan 「最中に」 yang berarti sedang di tengah-tengah kejadian mendadak, 「際に」 berarti momen/kesempatan resmi.\n\nComplete sentence: パスポートを紛失した際は、速やかに最寄りの警察署と大使館へ届け出てください。\n\nTranslation: Ketika kehilangan paspor, segeralah melapor ke kantor polisi terdekat dan kedutaan besar.",
+          "en": "Pattern 〜際（に）\n\nA formal, high-register synonym for 「ときに」(when/at the time of). Widely used in formal manuals and legal guidelines.\n\nConnection: Verb Dictionary/Ta-form + 際（に） / Noun + の + 際（に）\n\nDistractor notes: Unlike 「最中に」 which indicates an interruption in the middle of an action, 「際に」 simply designates the formal occasion.\n\nComplete sentence: パスポートを紛失した際は、速やかに最寄りの警察署と大使館へ届け出てください。\n\nTranslation: In the event that you lose your passport, promptly report it to the nearest police station and embassy.",
+          "my": "〜際（に） ပုံစံ\n\n「ときに」(အခါတွင်) ၏ အဆင့်မြင့် တရားဝင် စာပေသုံး စကားဖြစ်ပြီး ရုံးသုံးစည်းမျဉ်းများနှင့် ဥပဒေညွှန်ကြားချက်များတွင် အသုံးပြုသည်။\n\nConnection: ကြိယာ အဘိဓာန်/Ta-ပုံစံ + 際（に） / နာမ် + の + 際（に）\n\nDistractor notes: လုပ်ဆောင်နေစဉ် မတော်တဆ အနှောင့်အယှက်ဖြစ်သည်ကို ပြသော 「最中に」 နှင့်မတူဘဲ 「際に」 သည် တရားဝင်အချိန်အခါကို ရည်ညွှန်းသည်။\n\nComplete sentence: パスポートを紛失した際は、速やかに最寄りの警察署と大使館へ届け出てください。\n\nTranslation: နိုင်ငံကူးလက်မှတ် ပျောက်ဆုံးသွားသည့်အခါ အနီးဆုံး ရဲစခန်းနှင့် သံရုံးသို့ အမြန်ဆုံး သွားရောက်အကြောင်းကြားပါ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "際は"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "最中は"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "反面は"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "一方では"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "大事な会議の____、突然携帯電話が鳴り出して気まずい思いをした。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜最中に\n\nMenunjukkan gangguan atau kejadian tak terduga yang tiba-tiba memotong suatu aksi yang sedang berlangsung intens.\n\nConnection: Kata Kerja bentuk-ている + 最中に / Kata Benda + の + 最中に\n\nDistractor notes: Klausa kedua hampir selalu berupa kejadian mendadak yang mengganggu.\n\nComplete sentence: 大事な会議の最中に、突然携帯電話が鳴り出して気まずい思いをした。\n\nTranslation: Tepat di tengah-tengah rapat penting, tiba-tiba ponsel saya berdering dan membuat suasana menjadi canggung.",
+          "en": "Pattern 〜最中に\n\nIndicates an unexpected disturbance or event that abruptly interrupts an ongoing, focused action.\n\nConnection: Verb Te-iru form + 最中に / Noun + の + 最中に\n\nDistractor notes: The second clause is almost always a sudden, interrupting occurrence.\n\nComplete sentence: 大事な会議の最中に、突然携帯電話が鳴り出して気まずい思いをした。\n\nTranslation: Right in the middle of an important meeting, my mobile phone suddenly rang and created an awkward situation.",
+          "my": "〜最中に ပုံစံ\n\nအာရုံစိုက်လုပ်ဆောင်နေသော လုပ်ငန်းစဉ်တစ်ခုအတွင်း မမျှော်လင့်ထားသည့် အနှောင့်အယှက်တစ်ခု ရုတ်တရက် ဝင်ရောက်လာသည့်အခါ သုံးသည်။\n\nConnection: ကြိယာ Te-iru ပုံစံ + 最中に / နာမ် + の + 最中に\n\nDistractor notes: ဒုတိယဝါကျသည် ရုတ်တရက် အနှောင့်အယှက်ဖြစ်စေသော အဖြစ်အပျက် အမြဲဖြစ်လေ့ရှိသည်။\n\nComplete sentence: 大事な会議の最中に、突然携帯電話が鳴り出して気まずい思いをした。\n\nTranslation: အရေးကြီးသော အစည်းအဝေး ပြုလုပ်နေဆဲ အလယ်တွင် ရုတ်တရက် ဖုန်းမြည်လာသဖြင့် အနေရခက်သော အခြေအနေ ဖြစ်ခဲ့ရသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "最中に"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "際には"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "契機に"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "反面に"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

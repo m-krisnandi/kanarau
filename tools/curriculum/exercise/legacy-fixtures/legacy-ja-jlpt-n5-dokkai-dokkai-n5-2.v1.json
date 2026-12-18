@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n5-dokkai-dokkai-n5-2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N5",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Email dari Tanaka-san (Ajakan Belajar Bersama)",
+      "en": "Email from Tanaka-san (Study Invitation)",
+      "my": "တနခထံမှ အီးမေးလ် (စာအတူတကွလေ့လာရန် ဖိတ်ခေါ်ချက်)"
+    },
+    "instructions": {
+      "id": "短文 (Email Mengajak Belajar)\n\nSurel Pribadi Singkat",
+      "en": "Short Passage (Study Invitation Email)\n\nShort Personal Email",
+      "my": "短文 (စာလေ့လာရန် ဖိတ်ခေါ်အီးမေးလ်)\n\nကိုယ်ရေးကိုယ်တာ အီးမေးလ်တို"
+    },
+    "timeLimitSeconds": 120,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n5_2",
+        "type": "PASSAGE",
+        "body": "ケンさん、こんにちは。田中です。\n\n明日の土曜日の午後、時間がありますか。\n来週の日本語のテストのために、図書館で一緒に勉強しませんか。\n私は午後2時から4時まで図書館にいます。\nもし来ることができたら、メールをください。待っています。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n5_2",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "田中さんは何のためにケンさんを誘っていますか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Tanaka menulis: 「来週の日本語のテストのために、図書館で一緒に勉強しませんか」 (Mau belajar bersama demi ujian bahasa Jepang minggu depan?). Jawaban tepat pilihan 2.\n\nPassage translation:\nKen-san, halo. Ini Tanaka.\n\nBesok hari Sabtu siang apakah ada waktu senggang?\nDemi persiapan ujian bahasa Jepang minggu depan, saya berencana belajar bersama Mary-san di perpustakaan mulai pukul 13:00.\nPerpustakaannya adalah Perpustakaan Chuo di depan stasiun.\n\nJika Ken-san bisa ikut, tolong kirim email ke saya paling lambat malam ini ya.\nSampai jumpa besok.\n\nVocabulary:\n午後 (ごご): sore / petang (p.m.)\n図書館 (としょかん): perpustakaan umum / perpustakaan kota\n一緒 (いっしょ): bersama-sama / serempak",
+          "en": "Tanaka writes: \"Why don't we study together at the library for next week's Japanese exam?\" (Option 2 is correct).\n\nPassage translation:\nHello Ken-san. This is Tanaka.\n\nDo you have free time tomorrow, Saturday afternoon?\nTo prepare for next week's Japanese exam, I plan to study with Mary-san at the library starting at 1:00 PM.\nThe library is Chuo Library located right in front of the station.\n\nIf you can join us Ken-san, please reply to me by tonight.\nSee you tomorrow.\n\nVocabulary:\n午後 (ごご): afternoon / p.m.\n図書館 (としょかん): library / public library\n一緒 (いっしょ): together / along with",
+          "my": "တာနာခက ရေးသားခဲ့သည်- \"လာမည့်အပတ် ဂျပန်စာမေးပွဲအတွက် စာကြည့်တိုက်မှာ အတူတူ စာမလေ့လာချင်ဘူးလား\" (ရွေးချယ်မှု ၂ သည် မှန်ကန်သည်)။\n\nPassage translation:\nမင်္ဂလာပါ ကန်စံ။ ကျွန်တော် တနခပါ။\n\nမနက်ဖြန် စနေနေ့ နေ့လယ်ပိုင်း အားလပ်ချိန်ရှိပါသလား။\nလာမည့်အပတ် ဂျပန်စာ စာမေးပွဲအတွက် ပြင်ဆင်ရန် မေရီစံနှင့်အတူ မွန်းလွဲ ၁:၀၀ နာရီမှစ၍ စာကြည့်တိုက်တွင် စာအတူလေ့လာရန် စီစဉ်ထားပါသည်။\nစာကြည့်တိုက်သည် ဘူတာရုံရှေ့ရှိ ချူအို စာကြည့်တိုက် ဖြစ်ပါသည်။\n\nကန်စံ လာရောက်နိုင်ပါက ယနေ့ည နောက်ဆုံးထား၍ ကျွန်တော့်ထံ အီးမေးလ်ပြန်ကြားပေးပါ။\nမနက်ဖြန် တွေ့ကြမည်။\n\nVocabulary:\n午後 (ごご): မွန်းလွဲပိုင်း / ညနေ (p.m.)\n図書館 (としょかん): စာကြည့်တိုက် / မြို့နယ်စာကြည့်တိုက်\n一緒 (いっしょ): အတူတူ / အတူတကွ"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "映画を見に行くため。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "テストの勉強を一緒にするため。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "カフェでケーキを食べるため。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "新しい本を買うため。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

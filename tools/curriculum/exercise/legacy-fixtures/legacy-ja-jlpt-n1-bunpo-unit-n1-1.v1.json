@@ -1,0 +1,285 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-bunpo-unit-n1-1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 1 N1: Titik Ekstrem & Batas Tertinggi",
+      "en": "Unit 1 N1: Extreme Points & Utmost Limits",
+      "my": "ယူနစ် ၁ N1 - အမြင့်ဆုံး အတိုင်းအတာနှင့် အကန့်အသတ်"
+    },
+    "instructions": {
+      "id": "Pola bahasa tulis tingkat tinggi untuk menyatakan situasi ekstrem, batas kemampuan, dan konsekuensi tak terelakkan.\n\nPatterns: 〜極まりない / 〜の極み · 〜てやまない · 〜に堪えない · 〜を禁じ得ない · 〜に足る",
+      "en": "High-level written patterns expressing extreme situations, limits of ability, and inevitable consequences.\n\nPatterns: 〜極まりない / 〜の極み · 〜てやまない · 〜に堪えない · 〜を禁じ得ない · 〜に足る",
+      "my": "အလွန်အမင်း အခြေအနေ၊ စွမ်းရည် ကန့်သတ်ချက်နှင့် မလွှဲမရှောင်သာသော အကျိုးဆက်များကို ဖော်ပြသည့် အဆင့်မြင့် စာရေးပုံစံများ။\n\nPatterns: 〜極まりない / 〜の極み · 〜てやまない · 〜に堪えない · 〜を禁じ得ない · 〜に足る"
+    },
+    "timeLimitSeconds": 300,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "安全確認を一切行わずに工事を進めるなど、危険____行為だ。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜極まりない\n\nBahasa tulis tinggi untuk menyatakan kondisi yang telah mencapai derajat ekstrim paling puncak (biasanya bernuansa kritik keras).\n\nConnection: Kata Sifat-na (tanpa な) + 極まりない（きわまりない）\n\nDistractor notes: Biasa dipakai untuk: 危険極まりない (amat berbahaya), 無責任極まりない (amat tidak bertanggung jawab).\n\nComplete sentence: 安全確認を一切行わずに工事を進めるなど、危険極まりない行為だ。\n\nTranslation: Meneruskan proyek konstruksi tanpa melakukan pemeriksaan keselamatan sama sekali merupakan tindakan yang sangat amat berbahaya.",
+          "en": "Pattern 〜極まりない\n\nHigh literary register indicating that a state has reached its absolute extreme peak, typically conveying severe criticism.\n\nConnection: な-Adj (without な) + 極まりない\n\nDistractor notes: Common pairings: 危険極まりない (extremely dangerous), 無責任極まりない (grossly irresponsible).\n\nComplete sentence: 安全確認を一切行わずに工事を進めるなど、危険極まりない行為だ。\n\nTranslation: Proceeding with construction without carrying out any safety checks whatsoever is an exceedingly dangerous act.",
+          "my": "〜極まりない ပုံစံ\n\nအခြေအနေတစ်ခုသည် အစွန်းဆုံးအဆင့်သို့ ရောက်ရှိနေကြောင်း (အထူးသဖြင့် ပြင်းပြင်းထန်ထန် ဝေဖန်ရာတွင်) ဖော်ပြသော အဆင့်မြင့် စာပေသုံးစကား ဖြစ်သည်။\n\nConnection: な-နာမဝိသေသန (な မပါ) + 極まりない\n\nDistractor notes: အသုံးများသော ပုံစံများ- 危険極まりない (အလွန်အန္တရာယ်များသော)၊ 無責任極まりない (အလွန်တာဝန်မဲ့သော)။\n\nComplete sentence: 安全確認を一切行わずに工事を進めるなど、危険極まりない行為だ。\n\nTranslation: လုံခြုံရေး စစ်ဆေးမှု လုံးဝမပြုလုပ်ဘဲ ဆောက်လုပ်ရေးလုပ်ငန်းကို ဆက်လက်လုပ်ဆောင်ခြင်းသည် အလွန်အမင်း အန္တရာယ်ကြီးမားသော လုပ်ရပ်ဖြစ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "極まりない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "てやまない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "に堪えない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "を禁じ得ない"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "被災地の一日も早い復興と、住民の皆様の安全を願っ____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜てやまない\n\nPerasaan harapan, doa, atau kekaguman yang terus mengalir dari dalam hati tanpa henti.\n\nConnection: Kata Kerja bentuk-て + やまない\n\nDistractor notes: Hampir selalu berpasangan dengan kata kerja doa/harapan: 願ってやまない, 祈ってやまない, 期待してやまない.\n\nComplete sentence: 被災地の一日も早い復興と、住民の皆様の安全を願ってやまない。\n\nTranslation: Saya tiada hentinya mendoakan dan berharap dari lubuk hati yang terdalam bagi pemulihan secepatnya wilayah terdampak bencana dan keselamatan seluruh warga.",
+          "en": "Pattern 〜てやまない\n\nA profound feeling of prayer, hope, or deep admiration that continues to well up ceaselessly from one's heart.\n\nConnection: Verb Te-form + やまない\n\nDistractor notes: Almost exclusively paired with verbs of hope/prayer: 願ってやまない, 祈ってやまない, 期待してやまない.\n\nComplete sentence: 被災地の一日も早い復興と、住民の皆様の安全を願ってやまない。\n\nTranslation: I earnestly pray and hope from the bottom of my heart for the speedy recovery of the disaster area and the safety of all residents.",
+          "my": "〜てやまない ပုံစံ\n\nဆုတောင်းခြင်း၊ မျှော်လင့်ခြင်း သို့မဟုတ် လေးစားအားကျခြင်း ခံစားချက်သည် ရင်ထဲမှ အဆုံးမရှိ စဉ်ဆက်မပြတ် ပေါ်ထွက်နေခြင်းကို ဖော်ပြသည်။\n\nConnection: ကြိယာ Te-ပုံစံ + やまない\n\nDistractor notes: ဆုတောင်းမျှော်လင့်ပြ ကြိယာများနှင့်သာ တွဲသုံးသည်- 願ってやまない၊ 祈ってやまない၊ 期待してやまない။\n\nComplete sentence: 被災地の一日も早い復興と、住民の皆様の安全を願ってやまない。\n\nTranslation: သဘာဝဘေးဒဏ်သင့် ဒေသ အမြန်ဆုံး ပြန်လည်ထူထောင်နိုင်ရေးနှင့် ဒေသခံအားလုံး ဘေးကင်းလုံခြုံရေးအတွက် နှလုံးသားထဲမှ အစဉ်မပြတ် ဆုတောင်းမေတ္တာ ပို့သအပ်ပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "てやまない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "て極まらない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "て堪えない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "て禁じ得ない"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "かつて栄華を極めた歴史的建造物が無残に破壊された姿は、見る____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜に堪えない\n\nBegitu menyedihkan atau memilukan sehingga seseorang secara emosional tidak sanggup untuk melihat atau mendengarnya.\n\nConnection: Kata Kerja Bentuk Kamus + に堪えない（たえない）\n\nDistractor notes: Pasangan paling umum di ujian: 「見るに堪えない」(tak sanggup melihat), 「聞くに堪えない」(tak sanggup mendengar).\n\nComplete sentence: かつて栄華を極めた歴史的建造物が無残に破壊された姿は、見るに堪えない。\n\nTranslation: Pemandangan bangunan bersejarah yang dulunya begitu megah kini hancur secara mengenaskan sungguh tak tega untuk dipandang.",
+          "en": "Pattern 〜に堪えない\n\nSo heartbreaking, tragic, or pitiful that one emotionally cannot bear to see or hear it.\n\nConnection: Verb Dictionary form + に堪えない（たえない）\n\nDistractor notes: Most standard exam collocations: 「見るに堪えない」(unbearable to see), 「聞くに堪えない」(unbearable to hear).\n\nComplete sentence: かつて栄華を極めた歴史的建造物が無残に破壊された姿は、見るに堪えない。\n\nTranslation: The sight of the once-glorious historic building now tragically destroyed is truly too painful to bear looking at.",
+          "my": "〜に堪えない ပုံစံ\n\nအလွန်ဝမ်းနည်း ကြေကွဲဖွယ် ကောင်းလွန်းသဖြင့် စိတ်ခံစားမှုအရ ကြည့်ရှုရန် သို့မဟုတ် ကြားနာရန် မခံစားနိုင်လောက်အောင် ဖြစ်ရသည့်အခါ သုံးသည်။\n\nConnection: ကြိယာ အဘိဓာန်ပုံစံ + に堪えない（たえない）\n\nDistractor notes: စာမေးပွဲ အသုံးများဆုံး ပုံစံများ- 「見るに堪えない」(ကြည့်ရက်စရာမရှိ)၊ 「聞くに堪えない」(နားထောင်ရက်စရာမရှိ)။\n\nComplete sentence: かつて栄華を極めた歴史的建造物が無残に破壊された姿は、見るに堪えない。\n\nTranslation: တစ်ချိန်က ခမ်းနားထည်ဝါခဲ့သော သမိုင်းဝင်အဆောက်အအုံသည် ယခုအခါ ဆိုးရွားစွာ ပျက်စီးယိုယွင်းနေသည့် မြင်ကွင်းမှာ မျက်စိဖြင့် ကြည့်ရက်စရာပင် မရှိတော့ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "に堪えない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "てやまない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "極まりない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "に足らない"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "罪のない市民が理不尽な暴力に巻き込まれたニュースを聞き、強い怒り____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜を禁じ得ない\n\nPembicara tidak sanggup menekan atau menahan luapan emosi spontan yang timbul (kemarahan, simpati, keraguan).\n\nConnection: Kata Benda Emosi + を禁じ得ない（きんじえない）\n\nDistractor notes: Dipasangkan dengan kata emosi: 怒りを禁じ得ない, 涙を禁じ得ない, 同情を禁じ得ない.\n\nComplete sentence: 罪のない市民が理不尽な暴力に巻き込まれたニュースを聞き、強い怒りを禁じ得なかった。\n\nTranslation: Mendengar berita bahwa warga sipil tak berdosa terlibat dalam kekerasan yang tak masuk akal, saya tak kuasa menahan amarah yang begitu kuat.",
+          "en": "Pattern 〜を禁じ得ない\n\nThe speaker cannot suppress a spontaneous, overwhelming emotional outburst (anger, grief, deep sympathy).\n\nConnection: Noun of Emotion + を禁じ得ない\n\nDistractor notes: Paired with emotion nouns: 怒りを禁じ得ない (cannot suppress anger), 涙を禁じ得ない (cannot hold back tears).\n\nComplete sentence: 罪のない市民が理不尽な暴力に巻き込まれたニュースを聞き、強い怒りを禁じ得なかった。\n\nTranslation: Hearing the news that innocent civilians were caught up in unreasonable violence, I could not suppress a profound surge of anger.",
+          "my": "〜を禁じ得ない ပုံစံ\n\nအတွင်းစိတ်မှ အလိုအလျောက် ပေါ်ထွက်လာသော ပြင်းထန်သည့် စိတ်ခံစားမှု (ဒေါသ၊ ဝမ်းနည်းမှု၊ စာနာမှု) ကို ထိန်းချုပ်၍ မရနိုင်သည့်အခါ သုံးသည်။\n\nConnection: စိတ်ခံစားမှုပြနာမ် + を禁じ得ない\n\nDistractor notes: စိတ်ခံစားမှုပြ စကားလုံးများနှင့် တွဲသုံးသည်- 怒りを禁じ得ない (ဒေါသမထိန်းနိုင်)၊ 涙を禁じ得ない (မျက်ရည်မထိန်းနိုင်)။\n\nComplete sentence: 罪のない市民が理不尽な暴力に巻き込まれたニュースを聞き、強い怒りを禁じ得なかった。\n\nTranslation: အပြစ်မဲ့ ပြည်သူများသည် အဓိပ္ပာယ်မဲ့သော အကြမ်းဖက်မှုတွင် သားကောင်ဖြစ်ခဲ့ရသည့် သတင်းကို ကြားရသဖြင့် ပြင်းထန်သော ဒေါသကို မထိန်းချုပ်နိုင်ဘဲ ဖြစ်ခဲ့ရသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "を禁じ得なかった"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "に堪えなかった"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "てやまなかった"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "極まりなかった"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "彼の長年の研究成果は、ノーベル賞の受賞に十分値する、信頼____業績である。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜に足る\n\nMemiliki nilai, kualitas, atau bukti yang cukup dan layak untuk mendapatkan perlakuan tersebut.\n\nConnection: Kata Kerja bentuk Kamus / Kata Benda + に足る（たる）\n\nDistractor notes: Biasa berpasangan dengan: 信頼に足る (layak dipercaya), 恐れるに足らない (tak perlu ditakuti).\n\nComplete sentence: 彼の長年の研究成果は、ノーベル賞の受賞に十分値する、信頼に足る業績である。\n\nTranslation: Hasil risetnya selama bertahun-tahun sangat layak diganjar Hadiah Nobel, sebuah pencapaian yang patut dipercaya seutuhnya.",
+          "en": "Pattern 〜に足る\n\nPossesses ample value, quality, or evidence to fully merit that action, evaluation, or trust.\n\nConnection: Verb Dictionary form / Noun + に足る（たる）\n\nDistractor notes: Common pairings: 信頼に足る (worthy of trust), 恐れるに足らない (nothing to fear).\n\nComplete sentence: 彼の長年の研究成果は、ノーベル賞の受賞に十分値する、信頼に足る業績である。\n\nTranslation: His many years of research achievements are fully worthy of the Nobel Prize, a work entirely deserving of trust.",
+          "my": "〜に足る ပုံစံ\n\nထိုကဲ့သို့ အကဲဖြတ်ခြင်း သို့မဟုတ် ဆက်ဆံခြင်းကို ခံယူထိုက်သော လုံလောက်သည့် တန်ဖိုး၊ အရည်အသွေး သို့မဟုတ် အထောက်အထား ရှိကြောင်း ဖော်ပြသည်။\n\nConnection: ကြိယာ အဘိဓာန်ပုံစံ / နာမ် + に足る（たる）\n\nDistractor notes: တွဲသုံးများသော စကားစုများ- 信頼に足る (ယုံကြည်ထိုက်သော)၊ 恐れるに足らない (ကြောက်စရာမလိုသော)။\n\nComplete sentence: 彼の長年の研究成果は、ノーベル賞の受賞に十分値する、信頼に足る業績である。\n\nTranslation: သူ၏ နှစ်ပေါင်းများစွာ သုတေသန ရလဒ်များသည် နိုဘယ်လ်ဆု ချီးမြှင့်ခံရရန် လုံလောက်သော တန်ဖိုးရှိပြီး အပြည့်အဝ ယုံကြည်ကိုးစားထိုက်သော အောင်မြင်မှု ဖြစ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "に足る"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "てやまない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "を禁じ得ない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "極まりない"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

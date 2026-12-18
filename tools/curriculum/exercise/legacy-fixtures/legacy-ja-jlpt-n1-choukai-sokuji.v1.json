@@ -1,0 +1,164 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-choukai-sokuji",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N1: 即時応答 N1 (Respon Spontan Tingkat Mahir)",
+      "en": "N1: Quick Response N1 (Advanced Spontaneous Reply)",
+      "my": "N1: 即時応答 N1 (အဆင့်မြင့် ချက်ချင်းတုံ့ပြန်မှု)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_n1_2",
+          "locale": "ja",
+          "script": "男：本日はご多忙の折、私どものためにお運びいただき、恐縮に存じます。\n1：とんでもございません。こちらこそお招きいただき、心より感謝申し上げます。\n2：ええ、お忙しいところ恐縮ですが、どうぞお入りください。\n3：私どもとしても、お運びいただくのは当然のことでございます。"
+        },
+        {
+          "stimulusKey": "choukai_n1_4",
+          "locale": "ja",
+          "script": "男：お宅の度重なる納期遅れで、こちらの生産ラインが止まりかねない事態になっているんだが、どう責任を取るおつもりですか。\n1：誠に申し訳ございません。直ちに原因を究明し、本日中に代替品の緊急手配と今後の改善策をご報告にあがります。\n2：こちらの生産ラインが止まってしまうのは、誠に遺憾に存じます。\n3：納期が遅れたのは弊社の責任ばかりとは言えず、配送業者の事情もございます。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_n1_2",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Sokuji Outou N1: Respon Keigo Tingkat Lanjut\n\nDi jamuan makan dengan klien bisnis, menerima salam sapaan dari eksekutif mitra.",
+          "en": "Sokuji Outou N1: Advanced Keigo Response\n\nAt a business dinner with a client, receiving greetings from a partner company executive.",
+          "my": "Sokuji Outou N1 - အဆင့်မြင့် Keigo တုံ့ပြန်မှု\n\nလုပ်ငန်းရှင်များနှင့် ညစာစားပွဲတွင် မိတ်ဖက်ကုမ္ပဏီ အကြီးအကဲထံမှ နှုတ်ခွန်းဆက်စကားကို လက်ခံရယူခြင်း ဖြစ်သည်။"
+        },
+        "assets": []
+      },
+      {
+        "clientKey": "choukai_n1_4",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Sokuji Outou N1: Menghadapi Komplain Keterlambatan Pasokan\n\nMendapat keluhan keras dari pimpinan mitra terkait keterlambatan pengiriman pasokan.",
+          "en": "Sokuji Outou N1: Handling Supply Delay Business Complaints\n\nReceiving a stern complaint from a client executive regarding shipment delays.",
+          "my": "Sokuji Outou N1 - ပစ္စည်းပေးပို့မှု နောက်ကျခြင်းအပေါ် တိုင်ကြားချက် ဖြေရှင်းမှု\n\nကုန်ပစ္စည်းပေးပို့မှု နောက်ကျခြင်းနှင့် ပတ်သက်၍ လုပ်ငန်းမိတ်ဖက် လူကြီးထံမှ ပြင်းထန်သော တိုင်ကြားချက်ကို လက်ခံရရှိသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_n1_2",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "次の発言に対して、最も適切な返答を1〜3の中から選んでください。\n「本日はご多忙の折、私どものためにお運びいただき、恐縮に存じます。」"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Ungkapan 「お運びいただき恐縮に存じます」adalah ucapan terima kasih tuan rumah atas kehadiran tamu kehormatan. Balasan yang santun dari tamu adalah merendahkan diri dengan 「とんでもございません。こちらこそお招きいただき、心より感謝申し上げます」(Pilihan 1).\n\n「お運びいただく」= datang berkunjung (sonkeigo untuk tamu).\nJawaban standar tamu: menolak kesopanan berlebihan lalu berterima kasih atas undangannya.\n\nDialogue translation:\nPria (Mitra Bisnis): \"Di tengah kesibukan Anda hari ini, kami sangat berterima kasih dan merasa terhormat atas kesediaan Bapak/Ibu untuk berkenan hadir menemui kami.\"\nPilihan 1: \"Sama sekali tidak merepotkan. Justru kamilah yang mengucapkan terima kasih setulus hati atas undangannya.\" (Benar - etika bisnis Jepang sempurna)\nPilihan 2: \"Ya, di tengah kesibukan mohon maaf, silakan masuk.\" (Salah - membalikkan posisi tuan rumah/tamu)\nPilihan 3: \"Bagi kami pun sudah sewajarnya Anda hadir.\" (Salah - sangat kasar dan arogan)",
+          "en": "The phrase 「お運びいただき恐縮に存じます」expresses the host's gratitude for an honored guest's arrival. The proper humble reply from the guest is 「とんでもございません。こちらこそお招きいただき、心より感謝申し上げます」(Option 1).\n\n「お運びいただく」= to attend / visit (honorific for guests).\nStandard guest response: politely deflect excess praise and thank for the invitation.\n\nDialogue translation:\nMan (Business Partner): \"Despite your busy schedule today, we are deeply honored and grateful that you have traveled here on our behalf.\"\nChoice 1: \"Not at all. On the contrary, it is we who must thank you from our hearts for having invited us.\" (Correct - impeccable Japanese business etiquette)\nChoice 2: \"Yes, excuse us for being busy, please come right in.\" (Wrong - inverts host and guest roles)\nChoice 3: \"Even for us, it is only natural that you should come visit.\" (Wrong - arrogant and extremely impolite)",
+          "my": "「お運びいただき恐縮に存じます」စကားရပ်သည် ဧည့်သည်တော် ကြွရောက်လာခြင်းအတွက် အိမ်ရှင်က ကျေးဇူးတင်ခြင်း ဖြစ်သည်။ ဧည့်သည်၏ နှိမ့်ချယဉ်ကျေးသော တုံ့ပြန်မှုမှာ 「とんでもございません。こちらこそお招きいただき、心より感謝申し上げます」ဖြစ်သည်။\n\n「お運びいただく」= ကြွရောက်လာသည် (ဧည့်သည်အတွက် ချီးကျူးစကား)။\nဧည့်သည်၏ ပုံမှန်တုံ့ပြန်မှု - ဖိတ်ကြားမှုအတွက် အထူးကျေးဇူးတင်ကြောင်း ဖော်ပြခြင်း။\n\nDialogue translation:\nအမျိုးသား (မိတ်ဖက်စီးပွားရေးသမား)- \"ယနေ့ အလုပ်များနေသည့်ကြားမှ ကျွန်တော်တို့အတွက် ကြွရောက်လာပေးသည့်အတွက် အထူးပင် ကျေးဇူးတင်ဂုဏ်ယူမိပါသည်ခင်ဗျာ။\"\nရွေးချယ်မှု ၁- \"လုံးဝ အားမနာပါနဲ့ခင်ဗျာ။ ဖိတ်ကြားပေးသည့်အတွက် ကျွန်တော်တို့ဘက်ကသာ အထူးပင် လှိုက်လှိုက်လှဲလှဲ ကျေးဇူးတင်ရှိပါသည်ခင်ဗျာ။\" (မှန်ကန်သည် - စီးပွားရေးလုပ်ငန်းသုံး Keigo အသုံးအနှုန်း စံပြ)\nရွေးချယ်မှု ၂- \"ဟုတ်ကဲ့၊ အလုပ်များနေသည့်အတွက် အားနာပါတယ်၊ ကြွပါခင်ဗျာ။\" (လွဲမှားသည် - ဧည့်သည်နှင့် အိမ်ရှင်အခန်းကဏ္ဍ ပြောင်းပြန်ဖြစ်နေ)\nရွေးချယ်မှု ၃- \"ကျွန်တော်တို့အတွက်လည်း လူကြီးမင်း ကြွရောက်လာခြင်းမှာ သဘာဝကျသောကိစ္စသာ ဖြစ်ပါသည်။\" (လွဲမှားသည် - မောက်မာပြီး ရိုင်းပြသောအသုံးအနှုန်း)"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "1. 「とんでもございません。こちらこそお招きいただき、心より感謝申し上げます。」"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "2. 「ええ、お忙しいところ恐縮ですが、どうぞお入りください。」"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "3. 「私どもとしても、お運びいただくのは当然のことでございます。」"
+            },
+            "position": 3
+          }
+        ]
+      },
+      {
+        "stimulusKey": "choukai_n1_4",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "次の発言に対して、最も適切な返答を1〜3の中から選んでください。\n「お宅の度重なる納期遅れで、こちらの生産ラインが止まりかねない事態になっているんだが、どう責任を取るおつもりですか。」"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Dalam etika bisnis Jepang, respon terbaik adalah permohonan maaf tulus diikuti investigasi dan pelaporan langsung secara tatap muka hari itu juga (Pilihan 1).\n\nMenghindari dalih atau menyalahkan pihak logistik.\nUngkapan sopan: 「ご報告にあがります」.\n\nDialogue translation:\nPria (Pimpinan Mitra): \"Keterlambatan pengiriman dari pihak Anda yang berulang kali hampir membuat lini produksi kami terhenti total. Bagaimana Anda berniat mempertanggungjawabkannya?!\"\nPilihan 1: \"Kami memohon maaf yang sebesar-besarnya. Kami akan segera menyelidiki penyebabnya, dan hari ini juga kami akan menghadap untuk melaporkan pengadaan darurat pasokan pengganti serta langkah perbaikan ke depan.\" (Benar)\nPilihan 2: \"Sangat disayangkan jika lini produksi Anda terhenti.\" (Salah - seperti mengomentari masalah orang lain)\nPilihan 3: \"Keterlambatan ini bukan semata kesalahan kami, ada kendala pihak logistik juga.\" (Salah - melempar tanggung jawab)",
+          "en": "In Japanese business etiquette, the premier response is sincere apology followed by immediate investigation and same-day in-person reporting (Option 1).\n\nAvoid making excuses or deflecting blame onto logistics.\nHumilific business phrase: 「ご報告にあがります」.\n\nDialogue translation:\nMan (Client Executive): \"Repeated delivery delays on your end have brought our assembly lines to the brink of a total shutdown. Exactly how do you intend to take responsibility for this?!\"\nChoice 1: \"We sincerely apologize. We will investigate the root cause immediately, arrange emergency replacement shipments, and report in person today on future remedial measures.\" (Correct)\nChoice 2: \"It would be regrettable indeed if your assembly line were to shut down.\" (Wrong - speaks as an indifferent bystander)\nChoice 3: \"The delay is not entirely our company's fault, logistics shippers faced circumstances too.\" (Wrong - deflects responsibility)",
+          "my": "ဂျပန်စီးပွားရေး ကျင့်ဝတ်အရ အကောင်းဆုံး တုံ့ပြန်မှုမှာ စိတ်ရင်းမှန်ဖြင့် တောင်းပန်ပြီး ယနေ့အတွင်း အကြောင်းရင်း ရှာဖွေကာ လူကိုယ်တိုင် သွားရောက် အစီရင်ခံခြင်း ဖြစ်သည် (ရွေးချယ်မှု ၁)။\n\nဆင်ခြေပေးခြင်းနှင့် ပို့ဆောင်ရေးသမားများကို အပြစ်ပုံချခြင်းကို ရှောင်ကြဉ်ခြင်း။\nယဉ်ကျေးသော စကားအသုံးအနှုန်း - 「ご報告にあがります」။\n\nDialogue translation:\nအမျိုးသား (မိတ်ဖက်လူကြီး)- \"ခင်ဗျားတို့ဘက်က အကြိမ်ကြိမ် ပစ္စည်းပို့ဆောင်မှု နောက်ကျတဲ့အတွက် ကျွန်တော်တို့ ထုတ်လုပ်မှုလိုင်း လုံးဝရပ်တန့်လုနီးပါး ဖြစ်နေပြီ။ ဒါကို ခင်ဗျားတို့ ဘယ်လို တာဝန်ယူမှာလဲခင်ဗျာ!\"\nရွေးချယ်မှု ၁- \"အမှန်တကယ်ပင် အနူးအညွတ် တောင်းပန်အပ်ပါသည်ခင်ဗျာ။ အကြောင်းရင်းကို ချက်ချင်း ရှာဖွေဖော်ထုတ်ပြီး ယနေ့အတွင်းမှာပင် အစားထိုးပစ္စည်း အရေးပေါ်စီစဉ်မှုနှင့် နောင်တွင် ပြင်ဆင်မည့်အစီအမံများကို လူကိုယ်တိုင် လာရောက်အစီရင်ခံပါ့မည်ခင်ဗျာ။\" (မှန်ကန်သည်)\nရွေးချယ်မှု ၂- \"လူကြီးမင်းတို့၏ ထုတ်လုပ်မှုလိုင်း ရပ်တန့်သွားမည်မှာ အမှန်ပင် စိတ်မကောင်းစရာ ဖြစ်ပါသည်ခင်ဗျာ။\" (လွဲမှားသည် - အခြားသူ၏ကိစ္စကို မှတ်ချက်ပြုသကဲ့သို့ ပြောဆိုခြင်း)\nရွေးချယ်မှု ၃- \"ရက်နောက်ကျရခြင်းမှာ ကျွန်တော်တို့ကုမ္ပဏီတစ်ခုတည်း၏ အပြစ်မဟုတ်ဘဲ ပို့ဆောင်ရေးသမားများ၏ အခက်အခဲလည်း ရှိပါသည်ခင်ဗျာ။\" (လွဲမှားသည် - တာဝန်လွှဲချခြင်း)"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "1. 「誠に申し訳ございません。直ちに原因を究明し、本日中に代替品の緊急手配と今後の改善策をご報告にあがります。」"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "2. 「こちらの生産ラインが止まってしまうのは、誠に遺憾に存じます。」"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "3. 「納期が遅れたのは弊社の責任ばかりとは言えず、配送業者の事情もございます。」"
+            },
+            "position": 3
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

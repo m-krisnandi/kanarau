@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-dokkai-dokkai-n2-1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Pemberitahuan Penghentian Sistem Terkait Pemeliharaan Berkala",
+      "en": "System Downtime Notice for Scheduled Maintenance",
+      "my": "ပုံမှန်ပြုပြင်ထိန်းသိမ်းမှုကြောင့် စနစ်ယာယီရပ်ဆိုင်းမည့် အသိပေးချက်"
+    },
+    "instructions": {
+      "id": "情報検索 (Email Pemeliharaan Sistem IT)\n\nSurel Resmi Divisi Manajemen IT",
+      "en": "Information Search (IT Maintenance Notice)\n\nOfficial IT Management Email",
+      "my": "情報検索 (IT စနစ် ပြုပြင်ထိန်းသိမ်းမှု အီးမေးလ်)\n\nIT စီမံခန့်ခွဲမှုဌာန တရားဝင် အီးမေးလ်"
+    },
+    "timeLimitSeconds": 180,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n2_1",
+        "type": "PASSAGE",
+        "body": "社員各位\n\n来週の土曜日（10月24日）の22時から翌日日曜日の午前6時にかけて、全社基幹サーバーのセキュリティ強化および定期メンテナンスを実施いたします。\n\nつきましては、当該時間帯は社内ネットワークへのアクセスおよび外部からのリモートワーク接続が一切遮断されます。作業時間中に作成中のデータを保存していない場合、データが消失する恐れがありますので、金曜日の退勤時までに必ずすべての業務ファイルを保存し、PCの電源をお切りください。\n\nなお、作業が予定より早く終了した場合でも、確認作業が完了する午前6時まではログインを行わないようお願い申し上げます。ご不便をおかけしますが、ご協力のほどよろしくお願いいたします。\n\n総務部 IT管理課",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n2_1",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "このメールで、社員が金曜日の退勤前に「必ずしなければならないこと」は何ですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf ke-2 tertulis jelas: 「金曜日の退勤時までに必ずすべての業務ファイルを保存し、PCの電源をお切りください」 (Sebelum pulang Jumat, pastikan menyimpan semua file dan mematikan PC).\n\nPassage translation:\nKepada Seluruh Karyawan:\n\nPada hari Sabtu minggu depan (24 Oktober) mulai pukul 22:00 hingga Minggu keesokan harinya pukul 06:00 pagi, akan dilakukan penguatan keamanan server inti dan pemeliharaan berkala untuk seluruh perusahaan.\n\nSehubungan dengan hal tersebut, selama rentang waktu tersebut, akses ke jaringan kantor dan koneksi kerja jarak jauh (remote) dari luar akan terputus sepenuhnya. Jika data yang sedang dikerjakan tidak disimpan saat waktu pemeliharaan berlangsung, terdapat risiko hilangnya data. Oleh karena itu, pastikan untuk menyimpan seluruh file pekerjaan dan mematikan daya PC sebelum pulang pada hari Jumat.\n\nSelain itu, meskipun pekerjaan selesai lebih cepat dari jadwal, dimohon untuk tidak melakukan login hingga proses verifikasi selesai pukul 06:00 pagi. Mohon maaf atas ketidaknyamanan ini dan terima kasih atas kerja samanya.\n\nDepartemen Umum - Divisi Manajemen IT\n\nVocabulary:\n基幹 (きかん): inti / pokok (infrastruktur utama)\n遮断 (しゃだん): pemutusan / blokir total\n消失 (しょうしつ): hilang musnah / lenyap\n退勤 (たいきん): jam pulang kerja kantor",
+          "en": "Paragraph 2 clearly states: \"金曜日の退勤時までに必ずすべての業務ファイルを保存し、PCの電源をお切りください\" (Before leaving work on Friday, be sure to save all work files and turn off PC power).\n\nPassage translation:\nTo All Employees:\n\nFrom 10:00 PM next Saturday (October 24) until 6:00 AM the following Sunday morning, core server security enhancements and regular maintenance will be carried out across the company.\n\nAccordingly, during this maintenance period, all access to the office network and external remote connections will be completely disconnected. Any unsaved working data risks being lost. Therefore, please be sure to save all work files and turn off your PC power before leaving the office on Friday.\n\nFurthermore, even if the maintenance finishes ahead of schedule, please refrain from logging in until the verification process completes at 6:00 AM. We apologize for the inconvenience and appreciate your cooperation.\n\nGeneral Affairs Department - IT Management Division\n\nVocabulary:\n基幹 (きかん): core / essential (main infrastructure)\n遮断 (しゃだん): interception / complete block\n消失 (しょうしつ): disappearance / vanished\n退勤 (たいきん): leaving the office / clocking out",
+          "my": "ဒုတိယစာပိုဒ်တွင် ရှင်းလင်းစွာ ဖော်ပြထားသည်- \"金曜日の退勤時までに必ずすべての業務ファイルを保存し、PCの電源をお切りください\" (သောကြာနေ့ အလုပ်ဆင်းချိန်မတိုင်မီ လုပ်ငန်းဖိုင်အားလုံးကို မဖြစ်မနေ သိမ်းဆည်းပြီး ကွန်ပျူတာပါဝါ ပိတ်ထားပါ)။\n\nPassage translation:\nဝန်ထမ်းများအားလုံးသို့-\n\nလာမည့် စနေနေ့ (အောက်တိုဘာ ၂၄ ရက်) ည ၁၀ နာရီမှ နောက်တစ်နေ့ တနင်္ဂနွေနေ့ နံနက် ၆ နာရီအထိ ကုမ္ပဏီတစ်ခုလုံးရှိ ပင်မဆာဗာ လုံခြုံရေးမြှင့်တင်ခြင်းနှင့် ပုံမှန်ပြုပြင်ထိန်းသိမ်းခြင်း လုပ်ငန်းများကို ဆောင်ရွက်မည်ဖြစ်ပါသည်။\n\nသို့ဖြစ်ပါ၍ ဤအချိန်အတွင်း ကုမ္ပဏီတွင်းကွန်ရက်နှင့် အပြင်မှ အဝေးထိန်းစနစ်ဖြင့် ချိတ်ဆက်ခြင်း (remote access) ကို လုံးဝ အသုံးပြုနိုင်မည်မဟုတ်ပါ။ ပြုပြင်ထိန်းသိမ်းနေစဉ်အတွင်း သိမ်းဆည်းမထားသော အချက်အလက်များ ပျက်စီးဆုံးရှုံးနိုင်သည့် အန္တရာယ်ရှိသောကြောင့် သောကြာနေ့ ရုံးဆင်းချိန်မတိုင်မီ လုပ်ငန်းဆိုင်ရာ ဖိုင်များအားလုံးကို သေချာစွာ သိမ်းဆည်းပြီး ကွန်ပျူတာ ပါဝါကို ပိတ်ထားပေးကြပါရန် အသိပေးအပ်ပါသည်။\n\nထို့အပြင် လုပ်ငန်းသည် သတ်မှတ်ချိန်ထက် စောစီးစွာ ပြီးဆုံးသွားသော်လည်း စစ်ဆေးမှုများ ပြီးစီးမည့် နံနက် ၆ နာရီမတိုင်မီအထိ လော့ဂ်အင် (login) မဝင်ကြပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။ အဆင်မပြေမှုများအတွက် တောင်းပန်အပ်ပြီး ပူးပေါင်းပါဝင်ဆောင်ရွက်ပေးမှုအတွက် ကျေးဇူးတင်ရှိပါသည်။\n\nအထွေထွေစီမံခန့်ခွဲရေးဌာန - IT စီမံခန့်ခွဲမှုဌာနခွဲ\n\nVocabulary:\n基幹 (きかん): အဓိက / အရင်းခံ (ပင်မ အခြေခံအဆောက်အအုံ)\n遮断 (しゃだん): ဖြတ်တောက်ခြင်း / အလုံးစုံပိတ်ဆို့ခြင်း\n消失 (しょうしつ): ပျောက်ကွယ်ပျက်စီးခြင်း\n退勤 (たいきん): အလုပ်မှ ပြန်ချိန်"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "土曜日の22時までにリモート接続でログインし直すこと。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "すべての業務ファイルを保存し、PCの電源を完全に切ること。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "日曜日の午前6時ちょうどにシステムの動作確認を行うこと。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "作業が早く終わった場合に備えて、自宅で待機しておくこと。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

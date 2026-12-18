@@ -1,0 +1,237 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-bunpo-unit-n2-6",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 6: Hubungan Sebab Akibat Formal & Penegasan Mutlak",
+      "en": "Unit 6: Formal Causality & Absolute Affirmation",
+      "my": "ယူနစ် ၆ - တရားဝင် အကြောင်းရင်းနှင့် ပြတ်သားသော အတည်ပြုချက်များ"
+    },
+    "instructions": {
+      "id": "Pola bahasa formal untuk menegaskan alasan tunggal tak terbantahkan dan konsekuensi mutlak.\n\nPatterns: 〜にほかならない · 〜ざるを得ない · 〜を余儀なくされる · 〜以上（は）",
+      "en": "Formal patterns for emphasizing undeniable single causes and definitive consequences.\n\nPatterns: 〜にほかならない · 〜ざるを得ない · 〜を余儀なくされる · 〜以上（は）",
+      "my": "ငြင်းဆို၍မရသော တစ်ခုတည်းသော အကြောင်းရင်းနှင့် မဖြစ်မနေ ရလဒ်များကို အလေးပေးဖော်ပြသည့် ပုံစံများ။\n\nPatterns: 〜にほかならない · 〜ざるを得ない · 〜を余儀なくされる · 〜以上（は）"
+    },
+    "timeLimitSeconds": 240,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "今回のプロジェクトが成功したのは、チーム全員の献身的な努力の結果____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜にほかならない\n\nBahasa formal untuk menegaskan secara mutlak bahwa tidak ada sebab lain selain faktor tersebut.\n\nConnection: Kata Benda + にほかならない\n\nDistractor notes: Digunakan untuk kesimpulan penting atau apresiasi mendalam.\n\nComplete sentence: 今回のプロジェクトが成功したのは、チーム全員の献身的な努力の結果にほかならない。\n\nTranslation: Keberhasilan proyek kali ini tidak lain adalah buah dari kerja keras dan pengorbanan seluruh anggota tim.",
+          "en": "Pattern 〜にほかならない\n\nFormal register asserting absolutely that there is no other reason besides this decisive factor.\n\nConnection: Noun + にほかならない\n\nDistractor notes: Used for momentous conclusions or deep heartfelt appreciation.\n\nComplete sentence: 今回のプロジェクトが成功したのは、チーム全員の献身的な努力の結果にほかならない。\n\nTranslation: The success of this project is nothing other than the result of the dedicated hard work of all team members.",
+          "my": "〜にほかならない ပုံစံ\n\nဤအကြောင်းရင်းမှတစ်ပါး အခြားအကြောင်းရင်း မရှိကြောင်း ပြတ်သားစွာ အတည်ပြုပြောဆိုသော တရားဝင် စကားအသုံးအနှုန်း ဖြစ်သည်။\n\nConnection: နာမ် + にほかならない\n\nDistractor notes: အရေးကြီးသော ကောက်ချက်ချမှုများ သို့မဟုတ် လေးနက်သော ကျေးဇူးတင်စကားများတွင် သုံးသည်။\n\nComplete sentence: 今回のプロジェクトが成功したのは、チーム全員の献身的な努力の結果にほかならない。\n\nTranslation: ယခုတစ်ကြိမ် စီမံကိန်း အောင်မြင်မှုသည် အဖွဲ့ဝင်အားလုံး၏ ကိုယ်ကျိုးစွန့် အားထုတ်ကြိုးပမ်းမှု ရလဒ်ကြောင့်သာ ဖြစ်သည်မှာ မလွဲပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "にほかならない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "にすぎない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "わけではない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "に相違ない"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "これほど明確な証拠を突きつけられては、自分の過ちを認め____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜ざるを得ない\n\nSituasi yang memaksa seseorang melakukan hal yang bertentangan dengan keinginannya.\n\nConnection: Kata Kerja bentuk-ない (tanpa ない) + ざるを得ない\n\nDistractor notes: Khusus kata kerja する berubah menjadi せざるを得ない.\n\nComplete sentence: これほど明確な証拠を突きつけられては、自分の過ちを認めざるを得ない。\n\nTranslation: Disodorkan bukti sejelas ini, saya terpaksa tidak punya pilihan lain selain mengakui kesalahan sendiri.",
+          "en": "Pattern 〜ざるを得ない\n\nA situation that forces one to perform an action against their internal wishes.\n\nConnection: Verb nai-form (without ない) + ざるを得ない\n\nDistractor notes: Irregular verb: する becomes せざるを得ない.\n\nComplete sentence: これほど明確な証拠を突きつけられては、自分の過ちを認めざるを得ない。\n\nTranslation: Confronted with such clear evidence, I am compelled to admit my own mistake.",
+          "my": "〜ざるを得ない ပုံစံ\n\nမိမိဆန္ဒနှင့် ဆန့်ကျင်သော်လည်း အခြေအနေအရ မဖြစ်မနေ လုပ်ဆောင်ရသည့် အခြေအနေကို ဖော်ပြသည်။\n\nConnection: ကြိယာ nai-ပုံစံ (nai မပါ) + ざるを得ない\n\nDistractor notes: အထူးပြောင်းလဲမှု- する သည် せざるを得ない ဖြစ်လာသည်။\n\nComplete sentence: これほど明確な証拠を突きつけられては、自分の過ちを認めざるを得ない。\n\nTranslation: ဤမျှ ရှင်းလင်းသော သက်သေအထောက်အထားကို ပြသခံရသည့်အခါ မိမိ၏ အမှားကို ဝန်မခံဘဲ မနေနိုင်တော့ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "ざるを得ない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "かねない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "っこない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "ずにはおかない"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "台風の直撃を受け、週末の屋外イベントは中止____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜を余儀なくされる\n\nSubjek dipaksa oleh keadaan eksternal atau bencana yang di luar kendali.\n\nConnection: Kata Benda + を余儀なくされる\n\nDistractor notes: Berbeda dengan bentuk aktif 「〜を余儀なくさせる」.\n\nComplete sentence: 台風の直撃を受け、週末の屋外イベントは中止を余儀なくされた。\n\nTranslation: Diterjang angin topan secara langsung, acara luar ruangan akhir pekan terpaksa dibatalkan.",
+          "en": "Pattern 〜を余儀なくされる\n\nThe subject is forced into an outcome by external circumstances beyond their control.\n\nConnection: Noun + を余儀なくされる\n\nDistractor notes: Distinguish carefully from the active form 「〜を余儀なくさせる」.\n\nComplete sentence: 台風の直撃を受け、週末の屋外イベントは中止を余儀なくされた。\n\nTranslation: Directly hit by the typhoon, the weekend outdoor event was forced to be canceled.",
+          "my": "〜を余儀なくされる ပုံစံ\n\nထိန်းချုပ်၍မရသော ပြင်ပအခြေအနေ သို့မဟုတ် သဘာဝဘေးအန္တရာယ်ကြောင့် မလိုလားအပ်သော အခြေအနေသို့ ရောက်ရှိသွားခြင်းကို ဖော်ပြသည်။\n\nConnection: နာမ် + を余儀なくされる\n\nDistractor notes: ကြိယာပြောင်းလဲမှု- 「〜を余儀なくさせる」 (စေခိုင်းခြင်း) နှင့် မမှားစေရန် သတိပြုပါ။\n\nComplete sentence: 台風の直撃を受け、週末の屋外イベントは中止を余儀なくされた。\n\nTranslation: တိုင်ဖွန်းမုန်တိုင်း တိုက်ရိုက်ဝင်ရောက်မှုကြောင့် သီတင်းပတ်ကုန် ပြင်ပအခမ်းအနားကို မလွှဲမရှောင်သာ ဖျက်သိမ်းခဲ့ရသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "を余儀なくされた"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "にほかならなかった"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "を契機にした"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "に基づいていた"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "一度引き受けた____、最後まで責任を持ってやり遂げなければならない。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜以上（は）\n\nKarena suatu fakta atau komitmen sudah dimulai, maka ada konsekuensi moral atau tekad yang wajib dijalankan.\n\nConnection: Bentuk Biasa / Kata Kerja Ta-form + 以上（は）\n\nDistractor notes: Klausa belakang biasanya menyatakan keharusan: 〜べきだ, 〜なければならない.\n\nComplete sentence: 一度引き受けた以上は、最後まで責任を持ってやり遂げなければならない。\n\nTranslation: Karena sudah bersedia menerima tugas ini, saya harus menyelesaikannya dengan penuh tanggung jawab sampai tuntas.",
+          "en": "Pattern 〜以上（は）\n\nSince a factual commitment has been established, a moral obligation or natural resolution must naturally follow.\n\nConnection: Plain form / Verb Ta-form + 以上（は）\n\nDistractor notes: The following clause almost always conveys strong obligation: 〜べきだ, 〜なければならない.\n\nComplete sentence: 一度引き受けた以上は、最後まで責任を持ってやり遂げなければならない。\n\nTranslation: Now that I have accepted this responsibility, I must see it through with full accountability until the end.",
+          "my": "〜以上（は） ပုံစံ\n\nကတိကဝတ် သို့မဟုတ် အခြေအနေတစ်ခု စတင်ပြီးဖြစ်သဖြင့် မလွဲမသွေ လိုက်နာဆောင်ရွက်ရမည့် ကျင့်ဝတ်တာဝန်ကို ဖော်ပြသည်။\n\nConnection: ရိုးရိုးပုံစံ / ကြိယာ Ta-ပုံစံ + 以上（は）\n\nDistractor notes: နောက်ဝါကျတွင် မဖြစ်မနေ လိုက်နာရမည့် 〜べきだ၊ 〜なければならない စသည်တို့ လိုက်ရသည်။\n\nComplete sentence: 一度引き受けた以上は、最後まで責任を持ってやり遂げなければならない。\n\nTranslation: တာဝန်ကို တစ်ကြိမ် လက်ခံလိုက်ပြီဖြစ်သဖြင့် အဆုံးတိုင် တာဝန်သိစိတ် အပြည့်ဖြင့် ပြီးမြောက်အောင် ဆောင်ရွက်ရမည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "以上は"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "反面"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "わりに"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "一方"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

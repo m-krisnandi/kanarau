@@ -1,0 +1,178 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-choukai-point",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N1: ポイント理解 N1 (Analisis Keputusan Organisasi)",
+      "en": "N1: Point Understanding N1 (Organizational Decision Analysis)",
+      "my": "N1: ポイント理解 N1 (အဖွဲ့အစည်း ဆုံးဖြတ်ချက် သုံးသပ်ချက်)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_n1_3",
+          "locale": "ja",
+          "script": "男：今回発表されたA社の組織改編は、単なるコスト削減にとどまらない深い戦略が込められています。これまで縦割り構造だった各開発部門をフラットに統合し、意思決定のスピードを劇的に高めることが狙いです。市場の変化が著しい現代において、現場の意見が経営陣へ届くまでのタイムラグは致命傷になりかねません。部門間の壁を取り払うことで、迅速なイノベーション創出を狙っていると考えられます。"
+        },
+        {
+          "stimulusKey": "choukai_n1_5",
+          "locale": "ja",
+          "script": "男性：従来の耐震設計思想は、巨大な地震エネルギーに対して構造体をどこまでも頑丈に固め、力でねじ伏せようとする「剛」の思想が主流でした。しかし、想定を超える規模の直下型地震に直面した際、硬すぎる構造体は限界を超えた瞬間に脆く破断してしまう危険性を孕んでいます。\nそこで現代の先駆的な免震・制振技術が目指しているのは、五重塔の心柱に見られるような、揺れを受け流しエネルギーを分散吸収する「柔」の思想です。建物を強固に固定するのではなく、むしろしなやかに変形を許容することで致命的な倒壊を防ぐ。固執を捨てて自然の巨大な力と共生することこそが、私たちが到達した真の耐震思想なのです。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_n1_3",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Point Rikai N1: Evaluasi Restrukturisasi Perusahaan\n\nDi program berita ekonomi, seorang analis menjelaskan restrukturisasi organisasi sebuah perusahaan besar.",
+          "en": "Point Rikai N1: Corporate Restructuring Evaluation\n\nOn an economic news program, an analyst explains the organizational restructuring of a major corporation.",
+          "my": "Point Rikai N1 - ကုမ္ပဏီ ပြန်လည်ဖွဲ့စည်းမှု သုံးသပ်ချက်\n\nစီးပွားရေးသတင်း အစီအစဉ်တစ်ခုတွင် သုံးသပ်သူတစ်ဦးက ကုမ္ပဏီကြီးတစ်ခု၏ ဖွဲ့စည်းပုံ ပြင်ဆင်ပြောင်းလဲမှုအကြောင်း ရှင်းပြနေသည်။"
+        },
+        "assets": []
+      },
+      {
+        "clientKey": "choukai_n1_5",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Point Rikai N1: Konsep Fleksibilitas Struktur Tahan Gempa\n\nDi simposium teknik sipil, pakar arsitektur memaparkan filosofi konstruksi tahan gempa.",
+          "en": "Point Rikai N1: Flexibility Paradigm in Earthquake Engineering\n\nAt a civil engineering symposium, an architectural expert explains earthquake design philosophies.",
+          "my": "Point Rikai N1 - ငလျင်ဒဏ်ခံ အဆောက်အအုံများတွင် လိုက်လျောညီထွေရှိမှု သဘောတရား\n\nမြို့ပြအင်ဂျင်နီယာ နှီးနှောဖလှယ်ပွဲတွင် ဗိသုကာပညာရှင်က ငလျင်ဒဏ်ခံ အဆောက်အအုံ ဒီဇိုင်းအတွေးအခေါ်ကို ရှင်းလင်းတင်ပြသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_n1_3",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "アナリストによると、今回の組織改編で最も大きな狙いとされているのは何ですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Analis menyatakan tujuan restrukturisasi adalah meruntuhkan struktur kaku demi mempercepat pengambilan keputusan dan melahirkan inovasi (pilihan 3).\n\nKata kunci: 「意思決定のスピード (kecepatan keputusan)」, 「イノベーション創出 (kelahiran inovasi)」.\n\nDialogue translation:\nPria (Analis): Restrukturisasi organisasi Perusahaan A yang diumumkan kali ini mengandung strategi mendalam yang tidak sekadar pemotongan biaya. Tujuannya adalah mengintegrasikan departemen riset yang sebelumnya kaku terpisah menjadi struktur datar, guna meningkatkan kecepatan pengambilan keputusan secara dramatis. Di era modern dengan perubahan pasar yang pesat, kelambatan sampainya pendapat lapangan ke jajaran direksi bisa berakibat fatal. Dengan meruntuhkan dinding antardepartemen, mereka menargetkan lahirnya inovasi secara cepat.",
+          "en": "The analyst states that restructuring aims to flatten siloed departments to dramatically accelerate decision-making and foster innovation (Option 3).\n\nKey phrases: 「意思決定のスピード (decision speed)」, 「イノベーション創出 (innovation creation)」.\n\nDialogue translation:\nMan (Analyst): The corporate restructuring announced by Company A embodies deep strategic ambitions going far beyond simple cost reduction. The true objective is to integrate formerly siloed development divisions into a flat organization, drastically accelerating decision-making speed. In today's volatile markets, any time lag between frontline feedback and executive action can become fatal. By removing departmental silos, Company A aims to ignite rapid innovation.",
+          "my": "သုံးသပ်သူက ဖွဲ့စည်းပုံပြင်ဆင်ခြင်း၏ ရည်ရွယ်ချက်မှာ ဆုံးဖြတ်ချက်မြန်ဆန်စေရန်နှင့် တီထွင်ဆန်းသစ်မှု ဖော်ဆောင်ရန် အကန့်အသတ်များကို ဖြိုဖျက်ခြင်းဖြစ်သည်ဟု ဆိုသည် (ရွေးချယ်မှု ၃)။\n\nအဓိက စကားလုံး - 「意思決定のスピード (ဆုံးဖြတ်ချက် အရှိန်)」၊ 「イノベーション創出 (တီထွင်ဆန်းသစ်မှု ဖန်တီးခြင်း)」။\n\nDialogue translation:\nအမျိုးသား (သုတေသနပညာရှင်)- ယခုတစ်ကြိမ် ကြေညာလိုက်သော A ကုမ္ပဏီ၏ ဖွဲ့စည်းပုံပြင်ဆင်ပြောင်းလဲမှုသည် သာမန် ကုန်ကျစရိတ်လျှော့ချရုံမျှမက နက်နဲသော မဟာဗျူဟာ ပါဝင်နေပါသည်။ ယခင်က သီးခြားခွဲထားသော ဖွံ့ဖြိုးရေးဌာနများကို အဆင့်အတန်းတူ ပေါင်းစည်းကာ ဆုံးဖြတ်ချက်ချမှတ်နိုင်သည့် အရှိန်အဟုန်ကို သိသာစွာ မြှင့်တင်ရန် ရည်ရွယ်ခြင်း ဖြစ်ပါသည်။ ဈေးကွက်ပြောင်းလဲမှု အလွန်မြန်ဆန်သော ခေတ်ကာလတွင် လုပ်ငန်းခွင်မှ ထင်မြင်ချက်များသည် စီမံခန့်ခွဲမှုအဖွဲ့ထံ ရောက်ရှိရန် အချိန်ကြန့်ကြာပါက သေစေနိုင်လောက်သော ဆုံးရှုံးမှု ဖြစ်လာနိုင်ပါသည်။ ဌာနများအကြား နံရံများကို ဖယ်ရှားခြင်းဖြင့် လျင်မြန်သော တီထွင်ဆန်းသစ်မှုများ ပေါ်ထွက်လာစေရန် ဦးတည်ထားခြင်း ဖြစ်ပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "人件費とオフィス維持費を大幅に圧縮すること。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "各開発部門の権限をさらに細分化し管理を強化すること。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "縦割り構造を解消し、迅速な意思決定とイノベーションを可能にすること。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "現場の意見を介さず、経営陣のみで全ての事業方針を決定すること。"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "stimulusKey": "choukai_n1_5",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "設計者が強調する「真の耐震性」とはどのようなものですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Desainer menekankan bahwa ketahanan gempa sejati terletak pada fleksibilitas menyerap energi goyangan secara lentur (pilihan 3).\n\nPergeseran konsep kekakuan mutlak (剛) menuju kelenturan adaptif (柔).\nKata kunci: 「揺れを受け流しエネルギーを分散吸収する」.\n\nDialogue translation:\nPria (Perancang Struktur): Pemikiran desain tahan gempa konvensional arus utama adalah konsep 'Kekakuan' (Rigiditas), yang berupaya mengeraskan struktur sekuat mungkin demi menaklukkan energi gempa raksasa dengan kekerasan material. Akan tetapi, saat berhadapan dengan gempa darat dangkal yang skalanya melampaui estimasi, struktur yang terlalu kaku menyimpan bahaya retak getas seketika saat melampaui ambang batasnya.\nOleh karena itu, yang dibidik oleh teknologi isolasi dan peredam gempa mutakhir modern adalah konsep 'Kelenturan'—seperti halnya pilar tengah (Shinbashira) pada Pagoda Lima Tingkat tradisional yang mengalirkan goyangan serta menyerap dan menyebarkan energi gempa. Bukannya mengunci bangunan secara kaku, melainkan mengizinkan deformasi lentur demi mencegah keruntuhan fatal. Menanggalkan kekakuan dan berdampingan secara fleksibel dengan kekuatan dahsyat alam adalah hakikat pemikiran tahan gempa sejati yang berhasil kita capai.",
+          "en": "The structural engineer stresses that true resilience lies in flexible deformation dissipating seismic kinetic energy (Option 3).\n\nShift from rigid resistance to adaptive dissipation.\nCore expression: 「揺れを受け流しエネルギーを分散吸収する」.\n\nDialogue translation:\nMan (Structural Engineer): Traditional earthquake-resistant design philosophies centered on \"Rigidity\"—reinforcing structures to be as rock-solid as possible to withstand massive seismic forces by sheer strength. However, when confronting inland epicentral earthquakes of unforeseen magnitude, overly rigid structures carry the perilous risk of sudden brittle fracture the moment they exceed their yield limit.\nConsequently, what contemporary cutting-edge seismic isolation and damping technologies aim for is \"Flexibility\"—embodied by the central pillar (Shinbashira) of traditional five-story pagodas, which channels sway and dissipates vibration energy. Rather than immobilizing buildings rigidly, granting ductile flexibility prevents catastrophic collapse. Abandoning stubborn rigidity to coexist harmoniously with colossal natural forces constitutes the true paradigm of seismic resilience.",
+          "my": "ဗိသုကာပညာရှင်က စစ်မှန်သော ငလျင်ဒဏ်ခံနိုင်စွမ်းမှာ ငလျင်လှုပ်ခါမှု စွမ်းအင်ကို လိုက်လျောညီထွေ လျှော့ချစုပ်ယူနိုင်ခြင်းတွင် တည်ရှိသည်ဟု အလေးပေးပြောကြားခဲ့သည် (ရွေးချယ်မှု ၃)။\n\nတင်းကျပ်သော ခုခံမှုမှ လိုက်လျောညီထွေ စုပ်ယူမှုသဘောတရားသို့ ကူးပြောင်းခြင်း။\nအဓိက စကားစု - 「揺れを受け流しエネルギーを分散吸収する」။\n\nDialogue translation:\nအမျိုးသား (ဖွဲ့စည်းပုံအင်ဂျင်နီယာ)- ယခင် ငလျင်ဒဏ်ခံ ဒီဇိုင်းအတွေးအခေါ်မှာ ကြီးမားသော ငလျင်စွမ်းအင်ကို အဆောက်အအုံအား တောင့်တင်းခိုင်မာစွာ တည်ဆောက်ပြီး အင်အားသုံးခုခံသော \"တောင့်တင်းမှု (Rigidity)\" အတွေးအခေါ်သာ ဖြစ်ခဲ့ပါသည်။ သို့ရာတွင် မျှော်မှန်းထားသည်ထက် ကျော်လွန်သော ကုန်းတွင်းငလျင်ကြီးများနှင့် ရင်ဆိုင်ရချိန်တွင် အလွန်မာကျောသော အဆောက်အအုံများသည် ခံနိုင်ရည်ကန့်သတ်ချက်ကို ကျော်လွန်သည်နှင့် တပြိုင်နက် ရုတ်တရက် ကျိုးပဲ့ပြိုကျသွားနိုင်သည့် အန္တရာယ် ရှိပါသည်။\nထို့ကြောင့် ခေတ်သစ် အဆင့်မြင့် ငလျင်လှုပ်ခတ်မှုလျှော့ချရေး နည်းပညာများက ဦးတည်ထားသည်မှာ ရှေးဟောင်း ငါးထပ်စေတီတော်ကြီးများ၏ အလယ်တိုင်မကြီးကဲ့သို့ တုန်ခါမှုကို လိုက်လျောညီထွေခံယူကာ စွမ်းအင်ကို ဖြန့်ကြက်စုပ်ယူပေးသော \"ပျော့ပြောင်းမှု (Flexibility)\" အတွေးအခေါ် ဖြစ်ပါသည်။ အဆောက်အအုံကို တင်းကျပ်စွာ ချည်နှောင်ထားခြင်းထက် ပျော့ပြောင်းစွာ လိုက်လျောညီထွေ လှုပ်ရှားခွင့်ပြုခြင်းဖြင့် ဆိုးရွားသော ပြိုကျပျက်စီးမှုကို ကာကွယ်နိုင်ပါသည်။ တင်းမာမှုကို စွန့်လွှတ်ကာ သဘာဝတရား၏ ကြီးမားသော စွမ်းအားနှင့် လိုက်လျောညီထွေ ယှဉ်တွဲရှင်သန်ခြင်းသည်သာ ကျွန်ုပ်တို့ ရရှိခဲ့သော စစ်မှန်သည့် ငလျင်ဒဏ်ခံ အတွေးအခေါ် ဖြစ်ပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "想定外の地震にも耐えうるよう、コンクリートと鉄骨を極限まで硬く固定すること。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "建物の変形を一切許さず、すべての地震エネルギーを力で跳ね返すこと。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "硬さによる対抗を避け、揺れをしなやかに受け流してエネルギーを分散吸収させること。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "伝統的な木造建築を完全に取りやめ、最新の免震ゴムのみに依存すること。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

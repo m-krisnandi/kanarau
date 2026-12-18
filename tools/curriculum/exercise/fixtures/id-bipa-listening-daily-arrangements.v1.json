@@ -1,0 +1,108 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "id-bipa-listening-daily-arrangements",
+  "trackCode": "ID",
+  "examFamily": "BIPA",
+  "levelCode": "DASAR_2",
+  "skill": "LISTENING",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Menyimak pengaturan kegiatan sehari-hari (Draft)",
+      "en": "Listening to everyday arrangements (Draft)"
+    },
+    "instructions": {
+      "id": "Dengarkan setiap dialog, lalu pilih jawaban yang paling sesuai. Draf ini belum mempunyai audio final.",
+      "en": "Listen to each dialogue and choose the best answer. This draft does not yet have final audio."
+    },
+    "timeLimitSeconds": 300,
+    "origin": "ORIGINAL",
+    "originalityDeclaration": "Dialog, pertanyaan, dan opsi disusun khusus untuk Kanarau tanpa menyalin materi BIPA atau UKBI berlisensi.",
+    "provenance": {
+      "authorship": "Draf awal berbantuan AI untuk Kanarau; belum direview pengajar BIPA atau penutur ahli bahasa Indonesia.",
+      "formatReferences": [
+        "Cakupan umum keterampilan menyimak BIPA untuk memahami informasi dalam percakapan sehari-hari; bukan klaim kesetaraan dengan tingkat atau tes resmi tertentu."
+      ],
+      "contentSources": [
+        {
+          "name": "Naskah dialog orisinal Kanarau",
+          "type": "ORIGINAL",
+          "license": "Hak publikasi dan rekaman belum dikonfirmasi"
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Reviewer perlu memeriksa kewajaran dialog, kesesuaian tingkat, ejaan, dan kunci. Audio HUMAN/STUDIO dan timing wajib sebelum publikasi listening.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "kelas-malam",
+          "locale": "id",
+          "script": "Raka: Mengapa kamu memilih kelas bahasa Indonesia pada malam hari, Sari? Sari: Saya bekerja dari pukul delapan pagi sampai pukul lima sore. Kelas malam membuat saya masih bisa belajar setelah bekerja."
+        },
+        {
+          "stimulusKey": "kegiatan-kampus",
+          "locale": "id",
+          "script": "Dina: Kegiatan pengenalan kampus diadakan di aula besok pagi. Bimo: Apa yang perlu saya bawa? Dina: Bawalah kartu identitas dan buku catatan. Makan siang sudah disediakan panitia."
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "kelas-malam",
+        "type": "DIALOGUE",
+        "body": null,
+        "supportingText": { "id": "Dialog 1", "en": "Dialogue 1" },
+        "assets": []
+      },
+      {
+        "clientKey": "kegiatan-kampus",
+        "type": "DIALOGUE",
+        "body": null,
+        "supportingText": { "id": "Dialog 2", "en": "Dialogue 2" },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "kelas-malam",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "id": "Mengapa Sari memilih kelas malam?",
+          "en": "Why does Sari choose an evening class?"
+        },
+        "answerKey": { "correct": ["B"] },
+        "explanation": {
+          "id": "Sari bekerja sampai pukul lima sore sehingga ia dapat belajar setelah bekerja jika mengikuti kelas malam.",
+          "en": "Sari works until five in the afternoon, so an evening class allows her to study after work."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": { "id": "Karena kelas pagi dibatalkan", "en": "Because the morning class was cancelled" }, "position": 1 },
+          { "key": "B", "text": { "id": "Karena ia bekerja pada siang hari", "en": "Because they work during the day" }, "position": 2 },
+          { "key": "C", "text": { "id": "Karena ia tinggal di kampus", "en": "Because they live on campus" }, "position": 3 }
+        ]
+      },
+      {
+        "stimulusKey": "kegiatan-kampus",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "id": "Apa yang harus dibawa Bimo?",
+          "en": "What does Bimo need to bring?"
+        },
+        "answerKey": { "correct": ["C"] },
+        "explanation": {
+          "id": "Dina meminta Bimo membawa kartu identitas dan buku catatan. Makan siang disediakan panitia sehingga tidak perlu dibawa.",
+          "en": "Dina asks Bimo to bring identification and a notebook. Lunch is provided, so it does not need to be brought."
+        },
+        "points": 1,
+        "options": [
+          { "key": "A", "text": { "id": "Makan siang dan minuman", "en": "Lunch and drinks" }, "position": 1 },
+          { "key": "B", "text": { "id": "Buku pelajaran dan kamus", "en": "A textbook and a dictionary" }, "position": 2 },
+          { "key": "C", "text": { "id": "Kartu identitas dan buku catatan", "en": "Identification and a notebook" }, "position": 3 }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

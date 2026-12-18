@@ -1,0 +1,93 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n5-bunpo-unit-n5-1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N5",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 1: Predikat Dasar & Partikel Inti Kalimat",
+      "en": "Unit 1: Basic Predicates & Core Sentence Particles",
+      "my": "ယူနစ် ၁ - အခြေခံကြိယာနှင့် ဝါကျအဓိက ဝိဘတ်များ"
+    },
+    "instructions": {
+      "id": "Fondasi utama bahasa Jepang: penggunaan partikel wa, mo, no, ni, de, dan wo yang tepat.\n\nPatterns: 〜は〜です · 〜も · 〜の · 〜に／へ／で · 〜を",
+      "en": "Core Japanese foundations: accurate usage of particles wa, mo, no, ni, de, and wo.\n\nPatterns: 〜は〜です · 〜も · 〜の · 〜に／へ／で · 〜を",
+      "my": "ဂျပန်ဘာသာစကား၏ အဓိကအခြေခံ - wa, mo, no, ni, de, wo ဝိဘတ်များကို တိကျစွာအသုံးပြုခြင်း။\n\nPatterns: 〜は〜です · 〜も · 〜の · 〜に／へ／で · 〜を"
+    },
+    "timeLimitSeconds": 60,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "私は毎日バス____学校へ通っています。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Partikel で (Sarana / Alat)\n\nPartikel 「で」 menunjukkan alat, sarana, atau metode yang digunakan untuk berpindah.\n\nConnection: Kata Benda (Alat Transportasi) + で\n\nDistractor notes: Partikel 「に」 salah karena 「に」 untuk tujuan/waktu, bukan sarana.\n\nComplete sentence: 私は毎日バスで学校へ通っています。\n\nTranslation: Saya setiap hari pergi pulang sekolah naik bus (dengan bus).",
+          "en": "Particle で (Means / Transport)\n\nParticle 「で」 indicates the tool, vehicle, or means used to travel.\n\nConnection: Noun (Transportation means) + で\n\nDistractor notes: Particle 「に」 is incorrect here because 「に」 marks destination or time, not means.\n\nComplete sentence: 私は毎日バスで学校へ通っています。\n\nTranslation: I commute to school by bus every day.",
+          "my": "ဝိဘတ် で (နည်းလမ်း / သယ်ယူပို့ဆောင်ရေး)\n\nဝိဘတ် 「で」 သည် သွားလာလှုပ်ရှားရာတွင် အသုံးပြုသော နည်းလမ်း သို့မဟုတ် ယာဉ်ကို ညွှန်ပြသည်။\n\nConnection: နာမ် (သယ်ယူပို့ဆောင်ရေး ယာဉ်) + で\n\nDistractor notes: 「に」 သည် ဦးတည်ရာ သို့မဟုတ် အချိန်အတွက်ဖြစ်သဖြင့် နည်းလမ်းအတွက် မှားယွင်းပါသည်။\n\nComplete sentence: 私は毎日バスで学校へ通っています。\n\nTranslation: ကျွန်ုပ်သည် နေ့စဉ် ဘတ်စ်ကားဖြင့် ကျောင်းတက်နေပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "で"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "に"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "を"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "へ"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

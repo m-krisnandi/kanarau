@@ -1,0 +1,189 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-bunpo-unit-n1-3",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 3 N1: Sikap Batin, Kritik & Ketetapan Hati",
+      "en": "Unit 3 N1: Inner Stance, Critique & Determination",
+      "my": "ယူနစ် ၃ N1 - စိတ်သဘောထား၊ ဝေဖန်မှုနှင့် ပြတ်သားသော ဆုံးဖြတ်ချက်"
+    },
+    "instructions": {
+      "id": "Pola mengekspresikan kritik sosial, tekad bulat tanpa kompromi, dan pertimbangan batin penulis.\n\nPatterns: 〜たるもの · 〜まじき · 〜といえども · 〜であれ…であれ · 〜ならでは",
+      "en": "Patterns expressing social critique, uncompromising resolve, and authorial reflections.\n\nPatterns: 〜たるもの · 〜まじき · 〜といえども · 〜であれ…であれ · 〜ならでは",
+      "my": "လူမှုရေး ဝေဖန်ချက်၊ မယိမ်းယိုင်သော သန္နိဋ္ဌာန်နှင့် စာရေးသူ၏ အတွင်းစိတ် သဘောထားများကို ဖော်ပြသည့် ပုံစံများ။\n\nPatterns: 〜たるもの · 〜まじき · 〜といえども · 〜であれ…であれ · 〜ならでは"
+    },
+    "timeLimitSeconds": 180,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "国を導く指導者____、私利私欲を捨てて国民のために尽くすべきだ。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜たるもの\n\nMenuntut kewajiban moral, sikap luhur, dan integritas tinggi yang wajib dipenuhi oleh seseorang yang memangku jabatan atau profesi terhormat.\n\nConnection: Kata Benda Status / Profesi + たるもの\n\nDistractor notes: Selalu diikuti kewajiban ideal: 「〜べきだ」 atau 「〜なければならない」.\n\nComplete sentence: 国を導く指導者たるもの、私利私欲を捨てて国民のために尽くすべきだ。\n\nTranslation: Sebagai seorang pemimpin yang memandu bangsa, semestinya membuang kepentingan pribadi dan berbakti demi rakyat.",
+          "en": "Pattern 〜たるもの\n\nDemands the high moral duty, noble attitude, and integrity expected naturally of someone occupying an esteemed position.\n\nConnection: Noun of Status / Profession + たるもの\n\nDistractor notes: Almost always followed by ideal obligations: 「〜べきだ」 or 「〜なければならない」.\n\nComplete sentence: 国を導く指導者たるもの、私利私欲を捨てて国民のために尽くすべきだ。\n\nTranslation: One who is a leader guiding a nation ought to cast aside personal self-interest and devote themselves to the people.",
+          "my": "〜たるもの ပုံစံ\n\nဂုဏ်သိက္ခာရှိသော ရာထူး သို့မဟုတ် အဆင့်အတန်းတစ်ခုတွင် ရှိနေသူတစ်ဦး မဖြစ်မနေ ပြည့်စုံရမည့် မြင့်မြတ်သော ကိုယ်ကျင့်တရားနှင့် တာဝန်ကို တောင်းဆိုရာတွင် သုံးသည်။\n\nConnection: ရာထူး / အဆင့်အတန်း / အသက်မွေးဝမ်းကျောင်းပြနာမ် + たるもの\n\nDistractor notes: နောက်တွင် စံပြုလိုက်နာရမည့် တာဝန်ပြ 「〜べきだ」 သို့မဟုတ် 「〜なければならない」 အမြဲလိုက်သည်။\n\nComplete sentence: 国を導く指導者たるもの、私利私欲を捨てて国民のために尽くすべきだ。\n\nTranslation: နိုင်ငံကို ဦးဆောင်လမ်းပြသော ခေါင်းဆောင်တစ်ဦးအနေဖြင့် ကိုယ်ကျိုးစီးပွားကို စွန့်လွှတ်ကာ ပြည်သူအတွက် အနစ်နာခံ ဆောင်ရွက်သင့်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "たるもの"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "まじき"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "といえども"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "であれ"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "患者の個人情報を第三者に漏らすなど、医師にある____重大な背信行為だ。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜まじき\n\nKecaman etika keras bahwa tindakan tersebut pantang dan haram hukumnya dilakukan oleh orang dengan profesi/kedudukan tersebut.\n\nConnection: Kata Kerja bentuk Kamus + まじき + Kata Benda (Khusus: あるまじき / するまじき)\n\nDistractor notes: Sering dipakai dalam bentuk: 「プロにあるまじきミス」(kesalahan yang tabu bagi profesional).\n\nComplete sentence: 患者の個人情報を第三者に漏らすなど、医師にあるまじき重大な背信行為だ。\n\nTranslation: Membocorkan data pribadi pasien ke pihak ketiga merupakan tindakan pengkhianatan berat yang sama sekali tidak pantas dilakukan oleh seorang dokter.",
+          "en": "Pattern 〜まじき\n\nSevere ethical condemnation asserting that such an action is absolutely unacceptable and impermissible for that profession or status.\n\nConnection: Verb Dictionary form + まじき + Noun (Special: あるまじき / するまじき)\n\nDistractor notes: Frequently used as: 「プロにあるまじきミス」(a blunder unacceptable for a professional).\n\nComplete sentence: 患者の個人情報を第三者に漏らすなど、医師にあるまじき重大な背信行為だ。\n\nTranslation: Leaking patients' personal data to third parties is a grave betrayal utterly impermissible for a medical doctor.",
+          "my": "〜まじき ပုံစံ\n\nထိုရာထူး သို့မဟုတ် အသက်မွေးဝမ်းကျောင်းတွင် ရှိသူတစ်ဦးအနေဖြင့် ကျင့်ဝတ်အရ လုံးဝမပြုလုပ်သင့်၊ ခွင့်မလွှတ်နိုင်သော လုပ်ရပ်ဖြစ်ကြောင်း ပြင်းထန်စွာ ပြစ်တင်ရှုတ်ချရာတွင် သုံးသည်။\n\nConnection: ကြိယာ အဘိဓာန်ပုံစံ + まじき + နာမ် (အထူး- あるまじき / するまじき)\n\nDistractor notes: အသုံးများသော ပုံစံ- 「プロにあるまじきミス」(ပရော်ဖက်ရှင်နယ်တစ်ဦး မလုပ်သင့်သော အမှား)။\n\nComplete sentence: 患者の個人情報を第三者に漏らすなど、医師にあるまじき重大な背信行為だ。\n\nTranslation: လူနာ၏ ကိုယ်ရေးအချက်အလက်များကို ပြင်ပတတိယလူထံ ပေါက်ကြားစေခြင်းသည် ဆရာဝန်တစ်ဦးအနေဖြင့် လုံးဝမပြုလုပ်သင့်သော ကြီးလေးသည့် သစ္စာဖောက်မှု ဖြစ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "まじき"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "たるもの"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "に足る"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "極まりない"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "熟練の職人____、油断すれば思わぬ失敗を犯すことがある。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜といえども\n\nKonsesi formal: Bahkan bagi orang atau kondisi yang terhebat sekalipun, ada perkecualian di mana aturan umum tetap berlaku.\n\nConnection: Kata Benda / Bentuk Biasa + といえども\n\nDistractor notes: Pola kalimat sering diikuti: 「〜こともある」(bisa saja terjadi) atau 「〜わけではない」(bukan berarti kebal).\n\nComplete sentence: 熟練の職人といえども、油断すれば思わぬ失敗を犯すことがある。\n\nTranslation: Sekalipun seorang pengrajin kawakan yang berpengalaman, jika lengah bisa saja melakukan kekeliruan yang tak disangka-sangka.",
+          "en": "Pattern 〜といえども\n\nFormal concession: Even for the most exceptional person or condition, general limitations still apply.\n\nConnection: Noun / Plain form + といえども\n\nDistractor notes: Often followed by: 「〜こともある」(can happen) or 「〜わけではない」(doesn't mean exempt).\n\nComplete sentence: 熟練の職人といえども、油断すれば思わぬ失敗を犯すことがある。\n\nTranslation: Even granted that one is a seasoned master artisan, if they let their guard down they can make unexpected blunders.",
+          "my": "〜といえども ပုံစံ\n\nတရားဝင် လျှော့ပေါ့ဖော်ပြချက်- အထူးချွန်ဆုံး ပုဂ္ဂိုလ် သို့မဟုတ် အခြေအနေဖြစ်စေကာမူ သာမန်ကန့်သတ်ချက်များ သက်ရောက်နိုင်သေးကြောင်း ဖော်ပြသည်။\n\nConnection: နာမ် / ရိုးရိုးပုံစံ + といえども\n\nDistractor notes: ဝါကျအဆုံးတွင် 「〜こともある」(ဖြစ်နိုင်သည်) သို့မဟုတ် 「〜わけではない」(ကင်းလွတ်သည်မဟုတ်) လိုက်လေ့ရှိသည်။\n\nComplete sentence: 熟練の職人といえども、油断すれば思わぬ失敗を犯すことがある。\n\nTranslation: အတွေ့အကြုံရင့်ကျက်သော ပညာရှင်ကြီးတစ်ဦး ဖြစ်လင့်ကစား ပေါ့ဆသွားပါက မမျှော်လင့်သော အမှားကို ကျူးလွန်မိတတ်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "といえども"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "たるもの"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "まじき"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "を限りに"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-bunpo-unit-star-n2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Spesial: Bank Soal Susun Bintang (Mondai 8 N2)",
+      "en": "Special: Star Arrangement Question Bank (Mondai 8 N2)",
+      "my": "အထူး - ကြယ်ပွင့် အစီအစဉ် မေးခွန်းများ (Mondai 8 N2)"
+    },
+    "instructions": {
+      "id": "Strategi merangkai partikel, pola tata bahasa, dan posisi kata kunci untuk menaklukkan soal bintang.\n\nPatterns: ★ Susun Kalimat Terpadu N2",
+      "en": "Strategies for ordering particles, grammar patterns, and key words to ace star questions.\n\nPatterns: ★ Susun Kalimat Terpadu N2",
+      "my": "ကြယ်ပွင့်မေးခွန်းများကို အောင်မြင်စွာ ဖြေဆိုရန် ဝိဘတ်များ၊ သဒ္ဒါပုံစံများနှင့် စကားလုံး အထားအသို နည်းဗျူဟာများ။\n\nPatterns: ★ Susun Kalimat Terpadu N2"
+    },
+    "timeLimitSeconds": 300,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "ORDERING",
+        "prompt": {
+          "target": "今回のプロジェクトの失敗は、____ ____ __★__ ____ にほかならない。"
+        },
+        "answerKey": {
+          "correct": [
+            "B",
+            "A",
+            "C",
+            "D"
+          ],
+          "starPosition": 2
+        },
+        "explanation": {
+          "id": "★ Soal Bintang N2 (Pola 〜にほかならない)\n\nKunci urutan: 「我々の」 menerangkan 「情報共有」, lalu partikel 「不足が」 menjadi subjek bagi kata kerja pemanggil akibat 「招いた」.\n\nConnection: Menghubungkan kepemilikan: [我々の] -> [情報共有の] -> [不足が] -> predikat [招いたもの] -> にほかならない\n\nDistractor notes: Posisi bintang ★ ada di urutan ke-3 yaitu 「不足が」.\n\nComplete sentence: 今回のプロジェクトの失敗は、我々の情報共有の不足が招いたものにほかならない。\n\nTranslation: Kegagalan proyek kali ini tidak lain adalah akibat dari kurangnya berbagi informasi di antara kita.",
+          "en": "★ Star Question N2 (Pattern 〜にほかならない)\n\nOrdering key: 「我々の」 modifies 「情報共有」, and particle 「不足が」 serves as the subject for the verb 「招いた」.\n\nConnection: Connecting modifiers: [我々の] -> [情報共有の] -> [不足が] -> predicate [招いたもの] -> にほかならない\n\nDistractor notes: The star ★ position is in slot 3: 「不足が」.\n\nComplete sentence: 今回のプロジェクトの失敗は、我々の情報共有の不足が招いたものにほかならない。\n\nTranslation: The failure of this project is nothing other than the result of a lack of information sharing among us.",
+          "my": "★ N2 ကြယ်ပွင့် မေးခွန်း (〜にほかならない ပုံစံ)\n\nစီစဉ်မှုသော့ချက်- 「我々の」 သည် 「情報共有」 ကို အထူးပြုပြီး 「不足が」 က ဆိုးကျိုးဖြစ်စေသော ကြိယာ 「招いた」 ၏ ကတ္တားအဖြစ် ဆောင်ရွက်သည်။\n\nConnection: ဆက်စပ်မှု အစီအစဉ်- [我々の] -> [情報共有の] -> [不足が] -> ကြိယာ [招いたもの] -> にほかならない\n\nDistractor notes: ကြယ်ပွင့် ★ နေရာသည် အမှတ်စဉ် ၃ ဖြစ်သော 「不足が」 ဖြစ်သည်။\n\nComplete sentence: 今回のプロジェクトの失敗は、我々の情報共有の不足が招いたものにほかならない。\n\nTranslation: ယခုတစ်ကြိမ် စီမံကိန်း ကျရှုံးရခြင်းမှာ ကျွန်ုပ်တို့အကြား သတင်းအချက်အလက် မျှဝေမှု လိုအပ်ချက်ကြောင့်သာ ဖြစ်သည်မှာ သေချာပေသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "情報共有の"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "我々の"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "不足が"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "招いたもの"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "ORDERING",
+        "prompt": {
+          "target": "どんなに困難な状況であっても、最後まで諦めずに____ ____ __★__ ____ ざるを得ない。"
+        },
+        "answerKey": {
+          "correct": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "starPosition": 2
+        },
+        "explanation": {
+          "id": "★ Soal Bintang N2 (Pola 〜ざるを得ない)\n\nKombinasi V-masu + 続ける. 「模索し」 menyambung ke 「続け」, lalu 「続け」 (tanpa ない) + ざるを得ない.\n\nConnection: [進む道] (jalan maju) + [を模索し] (mencari) + [続け] (melanjutkan) + ざるを得ない\n\nDistractor notes: Posisi bintang ★ adalah slot ke-3 yaitu 「模索し」.\n\nComplete sentence: どんなに困難な状況であっても、最後まで諦めずに進む道を模索し続けざるを得ない。\n\nTranslation: Bagaimanapun sulitnya situasi, tanpa menyerah hingga akhir kita terpaksa harus terus mencari jalan untuk maju.",
+          "en": "★ Star Question N2 (Pattern 〜ざるを得ない)\n\nCombined V-masu + 続ける. 「模索し」 joins with 「続け」, then 「続け」 connects with ざるを得ない.\n\nConnection: [進む道] (path forward) + [を模索し] (seeking) + [続け] (continuing) + ざるを得ない\n\nDistractor notes: The star ★ position is slot 3: 「模索し」.\n\nComplete sentence: どんなに困難な状況であっても、最後まで諦めずに進む道を模索し続けざるを得ない。\n\nTranslation: No matter how difficult the situation, without giving up to the end we must continue seeking a path forward.",
+          "my": "★ N2 ကြယ်ပွင့် မေးခွန်း (〜ざるを得ない ပုံစံ)\n\nV-masu + 続ける ပေါင်းစပ်မှု။ 「模索し」 သည် 「続け」 နှင့် ဆက်စပ်ပြီး 「続け」 ကို ざるを得ない နှင့် ဆက်သွယ်သည်။\n\nConnection: [進む道] (ရှေ့ဆက်လမ်း) + [を模索し] (ရှာဖွေ) + [続け] (ဆက်လက်) + ざるを得ない\n\nDistractor notes: ကြယ်ပွင့် ★ နေရာသည် အမှတ်စဉ် ၃ ဖြစ်သော 「模索し」 ဖြစ်သည်။\n\nComplete sentence: どんなに困難な状況であっても、最後まで諦めずに進む道を模索し続けざるを得ない。\n\nTranslation: မည်မျှပင် ခက်ခဲသော အခြေအနေဖြစ်ပါစေ၊ အဆုံးတိုင် အရှုံးမပေးဘဲ ရှေ့ဆက်ရမည့်လမ်းကို မရပ်မနား ရှာဖွေရပေမည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "進む"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "道を"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "模索し"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "続け"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "ORDERING",
+        "prompt": {
+          "target": "彼がいくら熱心に頼んできたとしても、規則である以上、____ ____ __★__ ____ わけにはいかない。"
+        },
+        "answerKey": {
+          "correct": [
+            "B",
+            "C",
+            "A",
+            "D"
+          ],
+          "starPosition": 2
+        },
+        "explanation": {
+          "id": "★ Soal Bintang N2 (Pola 〜わけにはいかない)\n\nKata sifat-na 「特別な」 memodifikasi kata benda 「例外」. Objek 「例外を」 diikuti kata kerja transitif 「認める」.\n\nConnection: [今回だけ] -> [特別な例外を] -> [認める] + わけにはいかない\n\nDistractor notes: Posisi bintang ★ adalah slot ke-3 yaitu 「例外を」.\n\nComplete sentence: 彼がいくら熱心に頼んできたとしても、規則である以上、今回だけ特別な例外を認めるわけにはいかない。\n\nTranslation: Meskipun dia memohon dengan sangat sungguh-sungguh, karena sudah menjadi aturan resmi, kita tidak bisa memberikan pengecualian khusus hanya untuk kali ini.",
+          "en": "★ Star Question N2 (Pattern 〜わけにはいかない)\n\nNa-adj 「特別な」 modifies noun 「例外」. The object phrase 「例外を」 is followed by transitive verb 「認める」.\n\nConnection: [今回だけ] -> [特別な例外を] -> [認める] + わけにはいかない\n\nDistractor notes: The star ★ position is slot 3: 「例外を」.\n\nComplete sentence: 彼がいくら熱心に頼んできたとしても、規則である以上、今回だけ特別な例外を認めるわけにはいかない。\n\nTranslation: No matter how earnestly he pleaded, as long as it is an official rule, we cannot allow a special exception just for this time.",
+          "my": "★ N2 ကြယ်ပွင့် မေးခွန်း (〜わけにはいかない ပုံစံ)\n\nな-နာမဝိသေသန 「特別な」 က နာမ် 「例外」 ကို အထူးပြုပြီး ကံပုဒ် 「例外を」 ၏နောက်တွင် ကံလိုကြိယာ 「認める」 လိုက်သည်။\n\nConnection: [今回だけ] -> [特別な例外を] -> [認める] + わけにはいかない\n\nDistractor notes: ကြယ်ပွင့် ★ နေရာသည် အမှတ်စဉ် ၃ ဖြစ်သော 「例外を」 ဖြစ်သည်။\n\nComplete sentence: 彼がいくら熱心に頼んできたとしても、規則である以上、今回だけ特別な例外を認めるわけにはいかない。\n\nTranslation: သူသည် မည်မျှပင် အသည်းအသန် တောင်းဆိုခဲ့သော်လည်း စည်းကမ်းဖြစ်နေသရွေ့ ယခုတစ်ကြိမ်တည်းအတွက် အထူးကင်းလွတ်ခွင့် ပေး၍မဖြစ်နိုင်ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "例外を"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "今回だけ"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "特別な"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "認める"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "ORDERING",
+        "prompt": {
+          "target": "長時間のパソコン作業は、____ ____ __★__ ____ かねないため、定期的に休憩を取るべきだ。"
+        },
+        "answerKey": {
+          "correct": [
+            "B",
+            "C",
+            "A",
+            "D"
+          ],
+          "starPosition": 2
+        },
+        "explanation": {
+          "id": "★ Soal Bintang N2 (Pola 〜かねない)\n\n「深刻な」 adalah kata sifat menerangkan kata benda 「視力低下」. Frasa diakhiri kata kerja stem 「引き起こし」 + かねない.\n\nConnection: [健康に] -> [深刻な視力低下を] -> [引き起こし] + かねない\n\nDistractor notes: Posisi bintang ★ jatuh pada slot ke-3 yaitu 「視力低下を」.\n\nComplete sentence: 長時間のパソコン作業は、健康に深刻な視力低下を引き起こしかねないため、定期的に休憩を取るべきだ。\n\nTranslation: Bekerja di depan komputer dalam waktu lama dapat memicu penurunan daya penglihatan yang serius pada kesehatan, sehingga harus beristirahat secara berkala.",
+          "en": "★ Star Question N2 (Pattern 〜かねない)\n\n「深刻な」 is an adjective modifying the noun phrase 「視力低下」. The verbal phrase ends with stem 「引き起こし」 + かねない.\n\nConnection: [健康に] -> [深刻な視力低下を] -> [引き起こし] + かねない\n\nDistractor notes: The star ★ position is slot 3: 「視力低下を」.\n\nComplete sentence: 長時間のパソコン作業は、健康に深刻な視力低下を引き起こしかねないため、定期的に休憩を取るべきだ。\n\nTranslation: Working on a computer for long hours may cause serious vision deterioration to one's health, so one should take regular breaks.",
+          "my": "★ N2 ကြယ်ပွင့် မေးခွန်း (〜かねない ပုံစံ)\n\n「深刻な」 သည် နာမ် 「視力低下」 ကို အထူးပြုပြီး ကြိယာ stem 「引き起こし」 + かねない ဖြင့် ဝါကျအဆုံးသတ်သည်။\n\nConnection: [健康に] -> [深刻な視力低下を] -> [引き起こし] + かねない\n\nDistractor notes: ကြယ်ပွင့် ★ နေရာသည် အမှတ်စဉ် ၃ ဖြစ်သော 「視力低下を」 ဖြစ်သည်။\n\nComplete sentence: 長時間のパソコン作業は、健康に深刻な視力低下を引き起こしかねないため、定期的に休憩を取るべきだ。\n\nTranslation: ကွန်ပျူတာရှေ့တွင် အချိန်ကြာမြင့်စွာ အလုပ်လုပ်ခြင်းသည် ကျန်းမာရေးအတွက် ပြင်းထန်သော အမြင်အာရုံကျဆင်းမှုကို ဖြစ်စေနိုင်သဖြင့် ပုံမှန်အနားယူသင့်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "視力低下を"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "健康に"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "深刻な"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "引き起こし"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "interactionType": "ORDERING",
+        "prompt": {
+          "target": "この地域は、新幹線の開通を____ ____ __★__ ____ つつある。"
+        },
+        "answerKey": {
+          "correct": [
+            "B",
+            "D",
+            "A",
+            "C"
+          ],
+          "starPosition": 2
+        },
+        "explanation": {
+          "id": "★ Soal Bintang N2 (Pola 〜つつある)\n\nPola ganda: 「〜を契機に」 di awal kalimat, dipadukan dengan kata kerja perubahan bertahap 「発展しつつある」 di akhir kalimat.\n\nConnection: [開通を] + [契機に] -> [観光都市として] -> [急速に] -> [発展し] + つつある\n\nDistractor notes: Posisi bintang ★ jatuh pada slot ke-3 yaitu kata keterangan 「急速に」.\n\nComplete sentence: この地域は、新幹線の開通を契機に観光都市として急速に発展しつつある。\n\nTranslation: Wilayah ini, dengan momentum dibukanya jalur shinkansen baru, sedang berkembang pesat sebagai kota pariwisata.",
+          "en": "★ Star Question N2 (Pattern 〜つつある)\n\nDual pattern: 「〜を契機に」 at the front paired with progressive change verb 「発展しつつある」 at the end.\n\nConnection: [開通を] + [契機に] -> [観光都市として] -> [急速に] -> [発展し] + つつある\n\nDistractor notes: The star ★ position is slot 3: the adverb 「急速に」.\n\nComplete sentence: この地域は、新幹線の開通を契機に観光都市として急速に発展しつつある。\n\nTranslation: With the opening of the new Shinkansen as momentum, this region is rapidly developing into a tourist city.",
+          "my": "★ N2 ကြယ်ပွင့် မေးခွန်း (〜つつある ပုံစံ)\n\nနှစ်ဆင့်သဒ္ဒါပုံစံ- ရှေ့တွင် 「〜を契機に」 ပါရှိပြီး ဝါကျအဆုံးတွင် အပြောင်းအလဲပြ 「発展しつつある」 ဖြင့် တွဲစပ်ထားသည်။\n\nConnection: [開通を] + [契機に] -> [観光都市として] -> [急速に] -> [発展し] + つつある\n\nDistractor notes: ကြယ်ပွင့် ★ နေရာသည် အမှတ်စဉ် ၃ ဖြစ်သော ကြိယာဝိသေသန 「急速に」 ဖြစ်သည်။\n\nComplete sentence: この地域は、新幹線の開通を契機に観光都市として急速に発展しつつある。\n\nTranslation: ဤဒေသသည် ကျည်ဆန်ရထားလမ်းသစ် ဖွင့်လှစ်ခြင်းကို အခွင့်ကောင်းယူကာ ခရီးသွားမြို့တော်အဖြစ် လျင်မြန်စွာ ဖွံ့ဖြိုးတိုးတက်လာနေသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "急速に"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "契機に"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "発展し"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "観光都市として"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

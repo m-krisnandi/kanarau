@@ -23,6 +23,7 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import { formatCourseLevel } from '@/utils/courseLevel';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 
 interface TanyaAiModalProps {
   isOpen: boolean;
@@ -69,16 +70,10 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
     };
   }, []);
 
-  // Lock body scroll when modal is open to prevent background jumping or flashing
-  useEffect(() => {
-    if (isOpen) {
-      const original = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = original;
-      };
-    }
-  }, [isOpen]);
+  const dialogRef = useDialogFocus<HTMLDivElement>(isOpen, () => {
+    stopAudio();
+    onClose();
+  });
 
   // Initialize welcome message tailored to user level and learning track
   useEffect(() => {
@@ -355,6 +350,11 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
       className="fixed inset-0 z-50 overflow-hidden flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs transition-opacity"
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tanya-ai-title"
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className="bg-[#F5F0E7] dark:bg-[#1B1915] rounded-t-3xl sm:rounded-2xl max-w-lg w-full h-[88vh] flex flex-col overflow-hidden border border-[#E4DBCC] dark:border-[#2D2A23] shadow-2xl"
       >
@@ -366,7 +366,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h3 className="font-bold text-sm text-[#1E1B18] dark:text-slate-100 font-mincho">
+                <h3 id="tanya-ai-title" className="font-bold text-sm text-[#1E1B18] dark:text-slate-100 font-mincho">
                   {t.ai.title}
                 </h3>
                 <span className="text-xs font-semibold text-muted dark:text-[#A8A091]">
@@ -554,7 +554,7 @@ const TanyaAiModalComponent: React.FC<TanyaAiModalProps> = ({
           >
             <input
               type="text"
-              autoFocus
+              data-autofocus
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={
@@ -778,28 +778,28 @@ const EN_TUTOR_COPY: Record<'TOEIC' | 'IELTS', Record<'id' | 'en' | 'my', TutorC
   },
   IELTS: {
     id: {
-      welcome: (l) => `Halo! Saya tutor AI untuk ${l}. Tempel jawaban Writing atau Speaking Anda untuk perkiraan band per kriteria, atau minta latihan soal.`,
+      welcome: (l) => `Halo! Saya tutor AI untuk ${l}. Tempel jawaban Writing atau Speaking untuk umpan balik kualitatif per kriteria—bukan penilaian band—atau minta latihan soal.`,
       prompts: [
-        'Beri topik Speaking Part 2 dan contoh jawaban Band 7',
-        'Cek esai Task 2 saya dan beri perkiraan band per kriteria',
+        'Beri topik Speaking Part 2 dan contoh jawaban beserta penjelasannya',
+        'Cek esai Task 2 saya dan jelaskan kekuatan serta perbaikan per kriteria',
         'Cara menulis overview Task 1 untuk grafik garis',
         'Bedanya False dan Not Given di Reading, dengan contoh',
       ],
     },
     en: {
-      welcome: (l) => `Hi! I'm your AI tutor for ${l}. Paste a Writing or Speaking answer for an estimated band per criterion, or ask for practice.`,
+      welcome: (l) => `Hi! I'm your AI tutor for ${l}. Paste a Writing or Speaking answer for qualitative criterion-based feedback—not a band assessment—or ask for practice.`,
       prompts: [
-        'Give me a Speaking Part 2 topic and a Band 7 model answer',
-        'Check my Task 2 essay and estimate the band per criterion',
+        'Give me a Speaking Part 2 topic and a model answer with explanations',
+        'Check my Task 2 essay and explain strengths and improvements per criterion',
         'How to write a Task 1 overview for a line graph',
         'False vs Not Given in Reading, with examples',
       ],
     },
     my: {
-      welcome: (l) => `မင်္ဂလာပါ! ${l} အတွက် AI ဆရာ ဖြစ်ပါသည်။ Writing သို့မဟုတ် Speaking အဖြေကို ပို့ပါက စံနှုန်းအလိုက် ခန့်မှန်း band ပေးပါမည်။`,
+      welcome: (l) => `မင်္ဂလာပါ! ${l} အတွက် AI ဆရာ ဖြစ်ပါသည်။ Writing သို့မဟုတ် Speaking အဖြေကို ပို့ပါက band အဆင့်သတ်မှတ်ခြင်းမဟုတ်ဘဲ စံနှုန်းအလိုက် အရည်အသွေး တုံ့ပြန်ချက် ပေးပါမည်။`,
       prompts: [
-        'Speaking Part 2 ခေါင်းစဉ်နှင့် Band 7 နမူနာအဖြေ',
-        'ကျွန်ုပ်၏ Task 2 စာစီကို စစ်ပြီး band ခန့်မှန်းပေးပါ',
+        'Speaking Part 2 ခေါင်းစဉ်နှင့် ရှင်းလင်းချက်ပါဝင်သော နမူနာအဖြေ',
+        'ကျွန်ုပ်၏ Task 2 စာစီကို စစ်ပြီး စံနှုန်းအလိုက် အားသာချက်နှင့် ပြင်ဆင်ရမည့်အချက်များ ရှင်းပြပါ',
         'လိုင်းဂရပ်အတွက် Task 1 overview ရေးနည်း',
         'Reading တွင် False နှင့် Not Given ကွာခြားချက်',
       ],

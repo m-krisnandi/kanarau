@@ -1,0 +1,150 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n1-dokkai-dokkai-n1-2",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N1",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Estetika \"Ma\" (Jeda Ruang-Waktu) dalam Budaya Komunikasi Jepang",
+      "en": "The Aesthetics of \"Ma\" (Negative Space) in Japanese Communication",
+      "my": "ဂျပန်ဆက်ဆံရေး ယဉ်ကျေးမှုရှိ \"Ma\" (နေရာလွတ်/အချိန်ပိုင်း) အလှတရား"
+    },
+    "instructions": {
+      "id": "中文 (Filsafat Budaya & Semiotika)\n\nKajian Komparatif Budaya Timur-Barat",
+      "en": "Medium Passage (Cultural Semiotics)\n\nEast-West Cultural Comparative Study",
+      "my": "中文 (ယဉ်ကျေးမှု အတွေးအခေါ်နှင့် ဆက်ဆံရေးပညာ)\n\nအရှေ့-အနောက် ယဉ်ကျေးမှု နှိုင်းယှဉ်လေ့လာချက်"
+    },
+    "timeLimitSeconds": 360,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n1_2",
+        "type": "PASSAGE",
+        "body": "西洋的な言語観において、コミュニケーションとは主に論理的な言葉の明確なやり取りによって成立するものと捉えられる。言葉を発しない沈黙は、多くの場合、無知や合意の欠如、あるいは意思疎通の断絶とみなされがちである。\n\nそれに対して日本文化においては、言葉と言葉の狭間に存在する「間（ま）」や余白が、極めて高度な意味伝達の役割を果たしてきた。例えば伝統芸能である能や狂言において、演者が静止し一切の台詞を排する一瞬の「間」こそが、観客の想像力を喚起し、言葉以上の深い情念や緊張感を醸し出す。\n\nこの「間」の感覚は、日常の言語行動にも深く息づいている。あえてすべてを言葉にし尽くさず、相手が汲み取るべき余韻を残すことは、不親切なのではなく、相手の感受性を信頼し尊重する礼節の一形態なのである。文脈や場の空気を共有することで言葉を補完し合うこのコミュニケーション様式は、多文化共生の現代において「曖昧で非論理的」と批判されることもあるが、そこには他者への繊細な配慮と、言葉の限界を自覚した豊かな知恵が潜んでいると言えよう。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n1_2",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "日本の伝統芸能や日常会話における「間（ま）」について、筆者はどのように捉えていますか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf ke-2 dan ke-3 dijelaskan bahwa jeda (\"Ma\") bukan ketidakramahan atau kekurangan, melainkan bentuk etika yang mempercayai kepekaan lawan bicara dan mampu menyampaikan rasa yang lebih dalam melampaui kata-kata.\n\nPassage translation:\nDalam sudut pandang kebahasaan Barat, komunikasi umumnya dipahami sebagai proses pertukaran simbol vokal yang padat dan terstruktur. Keheningan kerap dinilai sebagai kekosongan atau kegagalan artikulasi.\n\nSebaliknya, dalam estetika tradisional Jepang, ruang kosong dan keheningan—dikenal sebagai \"Ma (間)\"—bukanlah ruang hampa, melainkan ruang bermakna yang sarat resonansi emosional. Dalam seni teater Noh, arsitektur taman Zen, hingga percakapan sehari-hari, \"Ma\" memberikan ruang bagi lawan bicara untuk mencerna, merasakan kehangatan yang tak terucapkan, dan membiarkan makna mekar tanpa perlu dibombardir kata-kata.\n\nMenghayati \"Ma\" adalah seni menghargai keheningan sebagai bagian utuh dari dialog manusiawi.\n\nVocabulary:\n余白 (よはく): ruang kosong / margin / celah\n喚起 (かんき): membangkitkan (minat/kesadaran/ingatan)\n醸し出す (かもしだす): menciptakan suasana / memancarkan aura\n汲み取る (くみとる): menangkap maksud tersirat / memahami perasaan orang",
+          "en": "Paragraphs 2 and 3 explain that the pause (\"Ma\") is neither coldness nor insufficiency, but a form of etiquette that trusts the conversational partner's sensitivity and conveys deeper sentiment beyond words.\n\nPassage translation:\nIn Western linguistic frameworks, communication is largely conceptualized as an uninterrupted exchange of structured verbal signifiers. Silence is frequently perceived as an awkward vacuum or a breakdown in articulation.\n\nConversely, in traditional Japanese aesthetics, intervals of silence and void—known as \"Ma (間)\"—are never empty absences, but fertile spaces pregnant with emotional resonance. Across Noh theater, Zen dry gardens, and everyday discourse, \"Ma\" affords listeners the space to digest, perceive unspoken warmth, and allow significance to blossom without relentless verbal bombardment.\n\nTo appreciate \"Ma\" is to honor silence not as the negation of speech, but as its profoundest, living counterpart.\n\nVocabulary:\n余白 (よはく): blank space / margin / breathing room\n喚起 (かんき): awakening (interest/awareness)\n醸し出す (かもしだす): creating an atmosphere / exuding\n汲み取る (くみとる): grasping implicit meaning / understanding feelings",
+          "my": "ဒုတိယနှင့် တတိယစာပိုဒ်များတွင် ရှင်းပြထားသည်- တိတ်ဆိတ်ရပ်နားမှု (\"Ma\") သည် မဖော်ရွေခြင်း သို့မဟုတ် ချို့ယွင်းချက်မဟုတ်ဘဲ စကားပြောဖော်၏ ခံစားသိရှိနိုင်စွမ်းကို ယုံကြည်လေးစားသည့် ယဉ်ကျေးမှုပုံစံတစ်ရပ်ဖြစ်ပြီး စကားလုံးများထက် ပိုမိုနက်နဲသောအဓိပ္ပာယ်ကို သယ်ဆောင်ပေးသည်\"။\n\nPassage translation:\nအနောက်တိုင်း ဘာသာဗေဒအမြင်တွင် ဆက်ဆံရေးကို စနစ်တကျဖွဲ့စည်းထားသော စကားလုံးများ အပြန်အလှန်ဖလှယ်ခြင်းအဖြစ် နားလည်ထားကြပါသည်။ တိတ်ဆိတ်မှုကို အဆင်မပြေသော ဟာလာဟင်းလင်းဖြစ်မှုအဖြစ် ရှုမြင်လေ့ရှိပါသည်။\n\nဆန့်ကျင်ဘက်အားဖြင့် ဂျပန်ရိုးရာ အလှတရားတွင် \"Ma (間)\" ဟုခေါ်သော တိတ်ဆိတ်မှုနှင့် နေရာလွတ်များသည် အနှစ်မဲ့ ဗလာနတ္ထိ မဟုတ်ဘဲ နက်နဲသော စိတ်ခံစားမှုများ ပြည့်နှက်နေသည့် နေရာတစ်ခု ဖြစ်ပါသည်။ နို (Noh) ဇာတ်သဘင်မှစ၍ နေ့စဉ်စကားပြောဆိုမှုများအထိ \"Ma\" သည် တစ်ဖက်လူအား တွေးတောဆင်ခြင်ရန်၊ စကားလုံးဖြင့် ဖော်မပြနိုင်သော နွေးထွေးမှုကို ခံစားရန်နှင့် အဓိပ္ပာယ်ကို ပေါ်လွင်စေရန် အခွင့်အရေးပေးပါသည်။\n\n\"Ma\" ကို နားလည်ခြင်းသည် တိတ်ဆိတ်မှုကို စကားလုံးများထက် ပိုမိုနက်ရှိုင်းသော ဆက်သွယ်ရေး၏ အစိတ်အပိုင်းတစ်ခုအဖြစ် တန်ဖိုးထားတတ်ခြင်း ဖြစ်ပါသည်။\n\nVocabulary:\n余白 (よはく): နေရာလွတ် / အနားသတ် / ခြားနားချက်\n喚起 (かんき): နှိုးဆွပေးခြင်း (စိတ်ဝင်စားမှု/သတိ)\n醸し出す (かもしだす): အငွေ့အသက် ဖန်တီးပေးခြင်း\n汲み取る (くみとる): မဖော်ပြသော ရည်ရွယ်ချက်ကို ရိပ်မိခြင်း"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "言いたいことを正確に伝えられないときに生じる、避けるべき沈黙である。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "言葉以上に豊かな感情や配慮を伝え、相手の想像力や感受性を信頼する重要な表現である。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "西洋の論理的な会話法に劣る、曖昧で非効率な古い慣習にすぎない。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "相手に対して発言を促し、会話の主導権を握るための心理的駆け引きである。"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "stimulusKey": "dokkai_n1_2",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "日本文化であえてすべてを言葉にし尽くさない理由として、本文の内容と合致するものはどれですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf ke-3 tertulis: 「相手の感受性を信頼し尊重する礼節の一形態なのである。文脈や場の空気を共有することで言葉を補完し合う」.\n\nPassage translation:\nDalam sudut pandang kebahasaan Barat, komunikasi umumnya dipahami sebagai proses pertukaran simbol vokal yang padat dan terstruktur. Keheningan kerap dinilai sebagai kekosongan atau kegagalan artikulasi.\n\nSebaliknya, dalam estetika tradisional Jepang, ruang kosong dan keheningan—dikenal sebagai \"Ma (間)\"—bukanlah ruang hampa, melainkan ruang bermakna yang sarat resonansi emosional. Dalam seni teater Noh, arsitektur taman Zen, hingga percakapan sehari-hari, \"Ma\" memberikan ruang bagi lawan bicara untuk mencerna, merasakan kehangatan yang tak terucapkan, dan membiarkan makna mekar tanpa perlu dibombardir kata-kata.\n\nMenghayati \"Ma\" adalah seni menghargai keheningan sebagai bagian utuh dari dialog manusiawi.\n\nVocabulary:\n余白 (よはく): ruang kosong / margin / celah\n喚起 (かんき): membangkitkan (minat/kesadaran/ingatan)\n醸し出す (かもしだす): menciptakan suasana / memancarkan aura\n汲み取る (くみとる): menangkap maksud tersirat / memahami perasaan orang",
+          "en": "Paragraph 3 states: \"It is a form of courtesy that trusts and respects the other party's sensitivity. By sharing context and situational atmosphere, words complement each other.\"\n\nPassage translation:\nIn Western linguistic frameworks, communication is largely conceptualized as an uninterrupted exchange of structured verbal signifiers. Silence is frequently perceived as an awkward vacuum or a breakdown in articulation.\n\nConversely, in traditional Japanese aesthetics, intervals of silence and void—known as \"Ma (間)\"—are never empty absences, but fertile spaces pregnant with emotional resonance. Across Noh theater, Zen dry gardens, and everyday discourse, \"Ma\" affords listeners the space to digest, perceive unspoken warmth, and allow significance to blossom without relentless verbal bombardment.\n\nTo appreciate \"Ma\" is to honor silence not as the negation of speech, but as its profoundest, living counterpart.\n\nVocabulary:\n余白 (よはく): blank space / margin / breathing room\n喚起 (かんき): awakening (interest/awareness)\n醸し出す (かもしだす): creating an atmosphere / exuding\n汲み取る (くみとる): grasping implicit meaning / understanding feelings",
+          "my": "တတိယစာပိုဒ်တွင် ဖော်ပြထားသည်- \"တစ်ဖက်သား၏ ခံစားသိရှိနိုင်စွမ်းကို ယုံကြည်လေးစားသော ယဉ်ကျေးမှုတစ်မျိုးဖြစ်ပြီး အခြေအနေနှင့် ပတ်ဝန်းကျင်ကို အတူတကွ မျှဝေနားလည်ခြင်းဖြင့် စကားလုံးများကို ဖြည့်ဆည်းပေးသည်\"။\n\nPassage translation:\nအနောက်တိုင်း ဘာသာဗေဒအမြင်တွင် ဆက်ဆံရေးကို စနစ်တကျဖွဲ့စည်းထားသော စကားလုံးများ အပြန်အလှန်ဖလှယ်ခြင်းအဖြစ် နားလည်ထားကြပါသည်။ တိတ်ဆိတ်မှုကို အဆင်မပြေသော ဟာလာဟင်းလင်းဖြစ်မှုအဖြစ် ရှုမြင်လေ့ရှိပါသည်။\n\nဆန့်ကျင်ဘက်အားဖြင့် ဂျပန်ရိုးရာ အလှတရားတွင် \"Ma (間)\" ဟုခေါ်သော တိတ်ဆိတ်မှုနှင့် နေရာလွတ်များသည် အနှစ်မဲ့ ဗလာနတ္ထိ မဟုတ်ဘဲ နက်နဲသော စိတ်ခံစားမှုများ ပြည့်နှက်နေသည့် နေရာတစ်ခု ဖြစ်ပါသည်။ နို (Noh) ဇာတ်သဘင်မှစ၍ နေ့စဉ်စကားပြောဆိုမှုများအထိ \"Ma\" သည် တစ်ဖက်လူအား တွေးတောဆင်ခြင်ရန်၊ စကားလုံးဖြင့် ဖော်မပြနိုင်သော နွေးထွေးမှုကို ခံစားရန်နှင့် အဓိပ္ပာယ်ကို ပေါ်လွင်စေရန် အခွင့်အရေးပေးပါသည်။\n\n\"Ma\" ကို နားလည်ခြင်းသည် တိတ်ဆိတ်မှုကို စကားလုံးများထက် ပိုမိုနက်ရှိုင်းသော ဆက်သွယ်ရေး၏ အစိတ်အပိုင်းတစ်ခုအဖြစ် တန်ဖိုးထားတတ်ခြင်း ဖြစ်ပါသည်။\n\nVocabulary:\n余白 (よはく): နေရာလွတ် / အနားသတ် / ခြားနားချက်\n喚起 (かんき): နှိုးဆွပေးခြင်း (စိတ်ဝင်စားမှု/သတိ)\n醸し出す (かもしだす): အငွေ့အသက် ဖန်တီးပေးခြင်း\n汲み取る (くみとる): မဖော်ပြသော ရည်ရွယ်ချက်ကို ရိပ်မိခြင်း"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "相手の感受性を尊重し、文脈を通じてお互いに気持ちを補完し合う配慮があるから。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "自分の本心を相手に悟られないよう、自己防衛を図るため。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "多文化共生社会において批判されるのを防ぐため。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "言葉数が多ければ多いほど、誤解を生みやすいことが科学的に証明されているから。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

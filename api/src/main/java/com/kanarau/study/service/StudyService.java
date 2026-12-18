@@ -1,8 +1,15 @@
 package com.kanarau.study.service;
 
+import com.kanarau.auth.entity.User;
 import com.kanarau.auth.repository.UserRepository;
+import com.kanarau.common.exception.ApiException;
 import com.kanarau.common.model.ReviewResponse;
 import com.kanarau.common.model.StudyDirection;
+import com.kanarau.common.text.MeaningText;
+import com.kanarau.course.entity.UserTrackStats;
+import com.kanarau.course.repository.UserTrackStatsRepository;
+import com.kanarau.kotoba.entity.Kotoba;
+import com.kanarau.kotoba.repository.KotobaRepository;
 import com.kanarau.review.entity.ReviewLog;
 import com.kanarau.review.entity.UserProgress;
 import com.kanarau.review.repository.ReviewLogRepository;
@@ -12,19 +19,18 @@ import com.kanarau.study.dto.QuizAnswerDto;
 import com.kanarau.study.dto.SubmitSessionRequest;
 import com.kanarau.study.entity.StudySession;
 import com.kanarau.study.repository.StudySessionRepository;
-import com.kanarau.course.entity.CourseDeckProgress;
-import com.kanarau.course.entity.UserTrackStats;
-import com.kanarau.course.repository.CourseDeckProgressRepository;
-import com.kanarau.course.repository.UserTrackStatsRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.text.Normalizer;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.util.Map;
+import java.util.*;
 
 @Service
 public class StudyService {
+    private static final long MAX_DURATION_MS = 7_200_000L;
 
     private final StudySessionRepository studySessionRepository;
     private final UserProgressRepository userProgressRepository;
@@ -32,78 +38,77 @@ public class StudyService {
     private final UserRepository userRepository;
     private final SrsAlgorithm srsAlgorithm;
     private final com.kanarau.progress.service.ProgressService progressService;
-    private final CourseDeckProgressRepository courseDeckProgressRepository;
     private final UserTrackStatsRepository userTrackStatsRepository;
+    private final KotobaRepository kotobaRepository;
 
-    public StudyService(
-            StudySessionRepository studySessionRepository,
-            UserProgressRepository userProgressRepository,
-            ReviewLogRepository reviewLogRepository,
-            UserRepository userRepository,
-            SrsAlgorithm srsAlgorithm,
-            com.kanarau.progress.service.ProgressService progressService,
-            CourseDeckProgressRepository courseDeckProgressRepository,
-            UserTrackStatsRepository userTrackStatsRepository
-    ) {
+    public StudyService(StudySessionRepository studySessionRepository,
+                        UserProgressRepository userProgressRepository,
+                        ReviewLogRepository reviewLogRepository,
+                        UserRepository userRepository,
+                        SrsAlgorithm srsAlgorithm,
+                        com.kanarau.progress.service.ProgressService progressService,
+                        UserTrackStatsRepository userTrackStatsRepository,
+                        KotobaRepository kotobaRepository) {
         this.studySessionRepository = studySessionRepository;
         this.userProgressRepository = userProgressRepository;
         this.reviewLogRepository = reviewLogRepository;
         this.userRepository = userRepository;
         this.srsAlgorithm = srsAlgorithm;
         this.progressService = progressService;
-        this.courseDeckProgressRepository = courseDeckProgressRepository;
         this.userTrackStatsRepository = userTrackStatsRepository;
+        this.kotobaRepository = kotobaRepository;
     }
 
     @Transactional
     public Map<String, Object> submitSession(Long userId, SubmitSessionRequest req) {
-        if (userId == null) {
-            return Map.of("xp_gained", 0);
+        if (userId == null) throw ApiException.unauthorized("Sesi login tidak valid");
+        String track = req.trackCode() == null || req.trackCode().isBlank()
+                ? "JA" : req.trackCode().trim().toUpperCase(Locale.ROOT);
+        if (!"JA".equals(track)) {
+            throw ApiException.badRequest("Gunakan exercise attempts untuk sesi non-Jepang");
+        }
+        if (req.answers() == null || req.answers().isEmpty()) {
+            throw ApiException.badRequest("Sesi harus memiliki jawaban");
+        }
+        User user = userRepository.findByIdForUpdate(userId)
+                .orElseThrow(() -> ApiException.unauthorized("Pengguna tidak ditemukan"));
+        Long deckId = req.deckId() != null ? req.deckId() : 1L;
+        Map<String, QuizAnswerDto> firstAnswers = new LinkedHashMap<>();
+        for (QuizAnswerDto answer : req.answers()) {
+            if (answer == null || answer.cardId() == null) throw ApiException.badRequest("Card ID wajib diisi");
+            firstAnswers.putIfAbsent(answer.cardId(), answer);
         }
 
-        String track = (req.trackCode() != null && !req.trackCode().isBlank())
-                ? req.trackCode().trim().toUpperCase()
-                : "JA";
-        // deck_id 0 marks a mixed review of a course level (no single deck to mark complete).
-        boolean isDeckSession = req.deckId() == null || req.deckId() > 0;
-        Long deckId = req.deckId() != null ? req.deckId() : 1L;
+        Map<QuizAnswerDto, Boolean> correctness = new LinkedHashMap<>();
+        int correctCount = 0;
+        int xpGained = 0;
+        for (QuizAnswerDto answer : firstAnswers.values()) {
+            boolean correct = isAnswerCorrect(answer);
+            correctness.put(answer, correct);
+            if (correct) correctCount++;
+            StudyDirection direction = direction(answer.cardId());
+            if (correct && userProgressRepository.findByUserIdAndKotobaIdAndDirection(
+                    userId, answer.kotobaId(), direction).isEmpty()) {
+                xpGained += 10;
+            }
+        }
+        xpGained = Math.min(1000, xpGained);
 
-        // 1. Record session with trackCode and realistic start time based on actual duration
         StudySession session = new StudySession(userId, deckId, track);
-        long durationMs = req.totalTimeMs() > 0 ? req.totalTimeMs() : (Math.max(1, req.totalCards()) * 15000L);
+        long fallbackDuration = firstAnswers.size() * 15_000L;
+        long durationMs = req.totalTimeMs() > 0 ? req.totalTimeMs() : fallbackDuration;
+        durationMs = Math.max(1000, Math.min(MAX_DURATION_MS, durationMs));
         session.setStartedAt(Instant.now().minusMillis(durationMs));
-        for (int i = 0; i < req.totalCards(); i++) session.incrementStudied();
-        for (int i = 0; i < req.correctCount(); i++) session.incrementCorrect();
+        for (int i = 0; i < firstAnswers.size(); i++) session.incrementStudied();
+        for (int i = 0; i < correctCount; i++) session.incrementCorrect();
         session.setFinishedAt(Instant.now());
         studySessionRepository.save(session);
 
-        // 2. Process each answer into SRS if kotoba. user_progress is keyed by Japanese kotoba id
-        //    only; course cards (ID/MY/EN) carry course_items ids, which overlap with kotoba ids and
-        //    would otherwise schedule unrelated Japanese words for review.
-        if (req.answers() != null && "JA".equals(track)) {
-            for (QuizAnswerDto a : req.answers()) {
-                try {
-                    recordSingleAnswer(userId, a);
-                } catch (Exception ignored) {}
-            }
-        }
+        correctness.forEach((answer, correct) -> recordAnswer(userId, answer, correct));
 
-        // 3. Persistent course deck progress (for non-JA or course decks >= 1000)
-        if (isDeckSession && (!"JA".equals(track) || deckId >= 1000)) {
-            try {
-                CourseDeckProgress cdp = courseDeckProgressRepository.findByUserIdAndDeckId(userId, deckId)
-                        .orElseGet(() -> new CourseDeckProgress(userId, track, deckId, 100, true));
-                cdp.setProgressPercent(100);
-                cdp.setCompleted(true);
-                cdp.setUpdatedAt(Instant.now());
-                courseDeckProgressRepository.save(cdp);
-            } catch (Exception ignored) {}
-        }
-
-        // 4. Update track-specific stats (isolated XP and streak per language track)
         UserTrackStats trackStats = userTrackStatsRepository.findByUserIdAndTrackCode(userId, track)
                 .orElseGet(() -> new UserTrackStats(userId, track));
-        trackStats.addXp(req.xpGained());
+        trackStats.addVerifiedXp(xpGained);
         int trackStreak = progressService.computeStreak(userId, track);
         trackStats.setStreak(trackStreak);
         trackStats.setLongestStreak(Math.max(trackStats.getLongestStreak(), trackStreak));
@@ -111,92 +116,90 @@ public class StudyService {
         trackStats.setUpdatedAt(Instant.now());
         userTrackStatsRepository.save(trackStats);
 
-        // 5. Update user table (sync Japanese XP & streak for backward compatibility)
-        userRepository.findById(userId).ifPresent(user -> {
-            if ("JA".equals(track)) {
-                user.addXp(req.xpGained());
-                long distinctKotobas = userProgressRepository.countDistinctKotobaByUser(userId);
-                int minXp = (int) (distinctKotobas * 10);
-                if (minXp > user.getTotalXp()) {
-                    user.setTotalXp(minXp);
-                }
-                user.setStreak(trackStreak);
-            }
-            userRepository.save(user);
-        });
+        user.addXp(xpGained);
+        user.setStreak(trackStreak);
+        userRepository.save(user);
 
         return Map.of(
-                "xp_gained", req.xpGained(),
+                "xp_gained", xpGained,
                 "streak", trackStreak,
                 "total_xp", trackStats.getTotalXp(),
-                "track_code", track
+                "verified_xp", trackStats.getVerifiedXp(),
+                "track_code", track,
+                "total_cards", firstAnswers.size(),
+                "correct_count", correctCount
         );
     }
 
-    @Transactional
     public Map<String, Object> awardModuleXp(Long userId, com.kanarau.study.dto.ModuleXpRequest req) {
-        if (userId == null || req == null || req.xpGained() <= 0) {
-            return Map.of("xp_gained", 0);
-        }
-
-        try {
-            StudySession session = new StudySession(userId, 1L);
-            long durationMs = req.durationSeconds() > 0 ? (req.durationSeconds() * 1000L) : 30000L;
-            session.setStartedAt(Instant.now().minusMillis(durationMs));
-            session.incrementStudied();
-            session.incrementCorrect();
-            session.setFinishedAt(Instant.now());
-            studySessionRepository.save(session);
-        } catch (Exception ignored) {
-            // Best-effort study session logging
-        }
-
-        int updatedStreak = progressService.computeStreak(userId);
-        java.util.concurrent.atomic.AtomicInteger currentTotalXp = new java.util.concurrent.atomic.AtomicInteger(0);
-        userRepository.findById(userId).ifPresent(user -> {
-            user.addXp(req.xpGained());
-            user.setStreak(updatedStreak);
-            userRepository.save(user);
-            currentTotalXp.set(user.getTotalXp());
-        });
-
-        return Map.of(
-                "xp_gained", req.xpGained(),
-                "total_xp", currentTotalXp.get(),
-                "streak", updatedStreak
-        );
+        throw new ApiException(HttpStatus.GONE, "Gunakan exercise attempts; XP dari client tidak lagi diterima");
     }
 
     @Transactional
-    public void recordSingleAnswer(Long userId, QuizAnswerDto a) {
-        if (userId == null || a.kotobaId() == null) return;
+    public Map<String, Object> recordSingleAnswer(Long userId, QuizAnswerDto answer) {
+        if (userId == null) throw ApiException.unauthorized("Sesi login tidak valid");
+        boolean correct = isAnswerCorrect(answer);
+        recordAnswer(userId, answer, correct);
+        return Map.of("is_correct", correct, "card_id", answer.cardId());
+    }
 
-        StudyDirection dir = StudyDirection.KANJI_TO_MEANING;
-        if (a.cardId() != null) {
-            if (a.cardId().contains("_kh")) dir = StudyDirection.KANJI_TO_HIRAGANA;
-            else if (a.cardId().contains("_mk")) dir = StudyDirection.MEANING_TO_KANJI;
-        }
-
-        final StudyDirection direction = dir;
-        final Long uid = userId;
-
+    private void recordAnswer(Long userId, QuizAnswerDto answer, boolean correct) {
+        StudyDirection direction = direction(answer.cardId());
         UserProgress progress = userProgressRepository
-                .findByUserIdAndKotobaIdAndDirection(uid, a.kotobaId(), direction)
-                .orElseGet(() -> new UserProgress(uid, a.kotobaId(), direction));
-
-        ReviewResponse response = srsAlgorithm.autoRate(a.isCorrect(), a.responseTimeMs());
+                .findByUserIdAndKotobaIdAndDirection(userId, answer.kotobaId(), direction)
+                .orElseGet(() -> new UserProgress(userId, answer.kotobaId(), direction));
+        long responseTime = Math.max(0, Math.min(MAX_DURATION_MS, answer.responseTimeMs()));
+        ReviewResponse response = srsAlgorithm.autoRate(correct, responseTime);
         SrsAlgorithm.CalculationResult calc = srsAlgorithm.calculateNext(progress, response);
-
         progress.setEaseFactor(calc.newEaseFactor());
         progress.setIntervalDays(calc.newIntervalDays());
         progress.setNextReview(calc.nextReview());
         progress.setStatus(calc.newStatus());
         progress.setReviewCount(progress.getReviewCount() + 1);
         progress.setLastReviewed(Instant.now());
-
         progress = userProgressRepository.save(progress);
+        reviewLogRepository.save(new ReviewLog(progress.getId(), response, responseTime));
+    }
 
-        ReviewLog log = new ReviewLog(progress.getId(), response, a.responseTimeMs());
-        reviewLogRepository.save(log);
+    private boolean isAnswerCorrect(QuizAnswerDto answer) {
+        if (answer.kotobaId() == null || answer.selectedAnswer() == null) {
+            throw ApiException.badRequest("Kotoba ID dan jawaban wajib diisi");
+        }
+        Kotoba kotoba = kotobaRepository.findById(answer.kotobaId())
+                .orElseThrow(() -> ApiException.badRequest("Kotoba tidak ditemukan"));
+        StudyDirection direction = direction(answer.cardId());
+        String expectedCard = "card_" + answer.kotobaId() + switch (direction) {
+            case KANJI_TO_HIRAGANA -> "_kh";
+            case MEANING_TO_KANJI -> "_mk";
+            default -> "_km";
+        };
+        if (!expectedCard.equals(answer.cardId())) throw ApiException.badRequest("Card ID tidak sesuai kotoba");
+        List<String> accepted = switch (direction) {
+            case KANJI_TO_HIRAGANA -> List.of(kotoba.getHiragana());
+            case MEANING_TO_KANJI -> List.of(kotoba.getKanji() == null || kotoba.getKanji().isBlank()
+                    ? kotoba.getHiragana() : kotoba.getKanji());
+            default -> {
+                List<String> meanings = new ArrayList<>();
+                meanings.add(MeaningText.dedupe(kotoba.getMeaningId()));
+                if (kotoba.getMeaningEn() != null) meanings.add(MeaningText.dedupe(kotoba.getMeaningEn()));
+                if (!"QUARANTINED".equals(kotoba.getMeaningMyReviewStatus()) && kotoba.getMeaningMy() != null) {
+                    meanings.add(MeaningText.dedupe(kotoba.getMeaningMy()));
+                }
+                yield meanings;
+            }
+        };
+        return accepted.stream().filter(Objects::nonNull)
+                .anyMatch(candidate -> normalize(candidate).equals(normalize(answer.selectedAnswer())));
+    }
+
+    private StudyDirection direction(String cardId) {
+        if (cardId != null && cardId.endsWith("_kh")) return StudyDirection.KANJI_TO_HIRAGANA;
+        if (cardId != null && cardId.endsWith("_mk")) return StudyDirection.MEANING_TO_KANJI;
+        return StudyDirection.KANJI_TO_MEANING;
+    }
+
+    private String normalize(String value) {
+        return Normalizer.normalize(value == null ? "" : value, Normalizer.Form.NFC)
+                .trim().toLowerCase(Locale.ROOT).replaceAll("\\s+", " ");
     }
 }

@@ -1,0 +1,150 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-dokkai-dokkai-n2-4",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Psikologi \"Menunda-nunda\" dan Manajemen Emosi",
+      "en": "Psychology of Procrastination and Emotion Management",
+      "my": "\"အချိန်ဆွဲခြင်း\" ၏ စိတ်ပညာနှင့် စိတ်ခံစားမှု စီမံခန့်ခွဲခြင်း"
+    },
+    "instructions": {
+      "id": "中文 (Psikologi & Pengembangan Diri)\n\nArtikel Populer Psikologi Kognitif",
+      "en": "Medium Passage (Psychology & Self-Development)\n\nPopular Cognitive Psychology Article",
+      "my": "中文 (စိတ်ပညာနှင့် ကိုယ်ပိုင်ဖွံ့ဖြိုးတိုးတက်ရေး)\n\nသိမြင်မှုစိတ်ပညာ ဆောင်းပါး"
+    },
+    "timeLimitSeconds": 360,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n2_4",
+        "type": "PASSAGE",
+        "body": "私たちは重要な課題や仕事に直面したとき、つい「明日やればいい」と後回しにしてしまうことがある。一般的に、この「先延ばし（プロクラスティネーション）」は、怠惰や時間管理能力の欠如が原因だと考えられがちである。\n\nしかし近年の認知心理学の研究によれば、先延ばしの本質は時間の問題ではなく、「ネガティブな感情の回避」にあるという。難易度の高い仕事や失敗が許されない課題を前にしたとき、人は無意識のうちに「うまくできなかったらどうしよう」という不安や恐怖、あるいは退屈さといったストレスを感じる。そして、その不快な感情から一時的に逃れるために、掃除を始めたりSNSを眺めたりといった、すぐに小さな達成感を得られる無関係な行動に逃避してしまうのである。\n\nしたがって、先延ばしを克服するために最も効果的なのは、単にスケジュール帳を細かく埋めることではない。まず自分が課題に対してどんな恐怖やプレッシャーを感じているのかを自覚し、課題を「最初の5分間だけ手をつける」といった極めて小さな行動単位に分解して、心理的抵抗を減らすことこそが重要なのだ。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n2_4",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "筆者によると、人が仕事を「先延ばし」にしてしまう本当の原因は何ですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf ke-2 dijelaskan: 「先延ばしの本質は時間の問題ではなく、ネガティブな感情の回避にある」.\n\nPassage translation:\nKetika kita dihadapkan pada tugas penting, kita sering kali tanpa sengaja menundanya dan berpikir \"bisa dikerjakan besok\". Secara umum, perilaku \"menunda-nunda\" (procrastination) kerap dianggap sebagai akibat dari kemalasan atau kurangnya manajemen waktu.\n\nNamun menurut penelitian psikologi kognitif modern, hakikat dari menunda-nunda sebenarnya bukan masalah waktu, melainkan \"penghindaran terhadap emosi negatif\". Ketika berhadapan dengan tugas yang berisiko tinggi atau rumit, alam bawah sadar merasakan kecemasan, ketakutan akan kegagalan, atau rasa bosan. Untuk melepaskan diri dari perasaan tidak nyaman itu, otak mengalihkan fokus ke aktivitas lain yang memberi rasa puas instan—seperti membersihkan meja atau melihat media sosial.\n\nOleh karena itu, kunci untuk mengatasi kebiasaan menunda bukanlah memaksakan disiplin yang keras, melainkan memecah tugas besar menjadi bagian-bagian sangat kecil agar kecemasan mereda dan langkah pertama terasa mudah.\n\nVocabulary:\n直面 (ちょくめん): berhadapan langsung (dengan masalah)\n怠惰 (たいだ): kemalasan / malas\n欠如 (けつじょ): ketiadaan / kurangnya suatu hal\n逃避 (とうひ): pelarian / kabur dari kenyataan\n克服 (こくふく): menaklukkan / mengatasi rintangan",
+          "en": "Paragraph 2 explains: \"The essence of procrastination is not a problem of time management, but rather the avoidance of negative emotions.\"\n\nPassage translation:\nWhen confronted with critical tasks, we often put them off, telling ourselves \"I can just do it tomorrow.\" Conventionally, procrastination is commonly diagnosed as laziness or poor time-management skills.\n\nHowever, cognitive psychology reveals that procrastination is not a deficit of time, but rather \"the avoidance of negative emotions.\" Facing high-stakes challenges, our subconscious experiences anxiety, fear of failure, or acute boredom. To temporarily escape those uncomfortable feelings, our brain shifts attention to unrelated activities offering instant micro-gratification—such as tidying up our desk or browsing social media.\n\nConsequently, overcoming procrastination requires breaking monumental tasks into minuscule steps so anxiety dissipates and starting feels effortless.\n\nVocabulary:\n直面 (ちょくめん): confronting directly (a problem)\n怠惰 (たいだ): laziness / sloth\n欠如 (けつじょ): lack / absence\n逃避 (とうひ): escape / reality avoidance\n克服 (こくふく): overcoming / conquering obstacles",
+          "my": "ဒုတိယစာပိုဒ်တွင် ရှင်းပြထားသည်- \"အလုပ်ရွှေ့ဆိုင်းခြင်း၏ အဓိကအရင်းအမြစ်မှာ အချိန်ပြဿနာမဟုတ်ဘဲ မနှစ်မြို့ဖွယ် စိတ်ခံစားချက်များကို ရှောင်လွှဲလိုခြင်းကြောင့် ဖြစ်သည်\"။\n\nPassage translation:\nကျွန်ုပ်တို့သည် အရေးကြီးသော တာဝန်များနှင့် ရင်ဆိုင်ရသည့်အခါ \"မနက်ဖြန်မှ လုပ်လိုက်မည်\" ဟု အချိန်ဆွဲမိတတ်ကြပါသည်။ အချိန်ဆွဲခြင်းသည် ပျင်းရိခြင်း သို့မဟုတ် အချိန်စီမံခန့်ခွဲမှု ညံ့ဖျင်းခြင်းကြောင့်ဟု ယူဆလေ့ရှိကြပါသည်။\n\nသို့သော် သိမြင်မှုစိတ်ပညာ သုတေသနများအရ အချိန်ဆွဲခြင်း၏ အဓိကဇစ်မြစ်သည် \"မနှစ်မြို့ဖွယ် စိတ်ခံစားချက်များကို ရှောင်လွှဲလိုခြင်း\" ဖြစ်သည်ဟု ဆိုပါသည်။ ခက်ခဲသော လုပ်ငန်းများနှင့် ရင်ဆိုင်ရသည့်အခါ စိုးရိမ်ပူပန်မှု၊ ပျင်းရိမှုစသည့် စိတ်ဖိစီးမှုများကို မသိစိတ်က ခံစားရပြီး ထိုမသက်မသာခံစားချက်မှ ထွက်ပြေးရန်အတွက် အခြားအလုပ်များသို့ ဦးနှောက်က လွှဲပြောင်းပေးလိုက်ခြင်း ဖြစ်ပါသည်။\n\nထို့ကြောင့် အချိန်ဆွဲခြင်းကို ကျော်လွှားရန်အတွက် ကြီးမားသော လုပ်ငန်းများကို အလွန်သေးငယ်သော အဆင့်များအဖြစ် ခွဲခြမ်းစိတ်ဖြာ၍ စတင်နိုင်ရန် ဆောင်ရွက်ခြင်းက အဓိကသော့ချက်ဖြစ်ပါသည်။\n\nVocabulary:\n直面 (ちょくめん): တိုက်ရိုက်ရင်ဆိုင်ရခြင်း (ပြဿနာနှင့်)\n怠惰 (たいだ): ပျင်းရိခြင်း\n欠如 (けつじょ): ကင်းမဲ့ချို့တဲ့ခြင်း\n逃避 (とうひ): လက်တွေ့ဘဝမှ ထွက်ပြေးတိမ်းရှောင်ခြင်း\n克服 (こくふく): အခက်အခဲများကို ကျော်လွှားအောင်မြင်ခြင်း"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "時間管理のスキルが根本的に不足していること。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "仕事に対する責任感や意欲が全く持てないこと。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "課題に取り組むことで生じる不安やストレスなどの不快な感情から逃れようとすること。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "掃除やSNSなど、他に優先してやるべき大切な用事が重なってしまうこと。"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "stimulusKey": "dokkai_n2_4",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "先延ばしを防ぐために、筆者が最も推奨しているアプローチはどれですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Di paragraf terakhir tertulis: 「課題を『最初の5分間だけ手をつける』といった極めて小さな行動単位に分解して、心理的抵抗を減らすことこそが重要なのだ」.\n\nPassage translation:\nKetika kita dihadapkan pada tugas penting, kita sering kali tanpa sengaja menundanya dan berpikir \"bisa dikerjakan besok\". Secara umum, perilaku \"menunda-nunda\" (procrastination) kerap dianggap sebagai akibat dari kemalasan atau kurangnya manajemen waktu.\n\nNamun menurut penelitian psikologi kognitif modern, hakikat dari menunda-nunda sebenarnya bukan masalah waktu, melainkan \"penghindaran terhadap emosi negatif\". Ketika berhadapan dengan tugas yang berisiko tinggi atau rumit, alam bawah sadar merasakan kecemasan, ketakutan akan kegagalan, atau rasa bosan. Untuk melepaskan diri dari perasaan tidak nyaman itu, otak mengalihkan fokus ke aktivitas lain yang memberi rasa puas instan—seperti membersihkan meja atau melihat media sosial.\n\nOleh karena itu, kunci untuk mengatasi kebiasaan menunda bukanlah memaksakan disiplin yang keras, melainkan memecah tugas besar menjadi bagian-bagian sangat kecil agar kecemasan mereda dan langkah pertama terasa mudah.\n\nVocabulary:\n直面 (ちょくめん): berhadapan langsung (dengan masalah)\n怠惰 (たいだ): kemalasan / malas\n欠如 (けつじょ): ketiadaan / kurangnya suatu hal\n逃避 (とうひ): pelarian / kabur dari kenyataan\n克服 (こくふく): menaklukkan / mengatasi rintangan",
+          "en": "The final paragraph states: \"Breaking the task down into an extremely small action unit such as 'working on it for just the first 5 minutes' to reduce psychological resistance is what matters most.\"\n\nPassage translation:\nWhen confronted with critical tasks, we often put them off, telling ourselves \"I can just do it tomorrow.\" Conventionally, procrastination is commonly diagnosed as laziness or poor time-management skills.\n\nHowever, cognitive psychology reveals that procrastination is not a deficit of time, but rather \"the avoidance of negative emotions.\" Facing high-stakes challenges, our subconscious experiences anxiety, fear of failure, or acute boredom. To temporarily escape those uncomfortable feelings, our brain shifts attention to unrelated activities offering instant micro-gratification—such as tidying up our desk or browsing social media.\n\nConsequently, overcoming procrastination requires breaking monumental tasks into minuscule steps so anxiety dissipates and starting feels effortless.\n\nVocabulary:\n直面 (ちょくめん): confronting directly (a problem)\n怠惰 (たいだ): laziness / sloth\n欠如 (けつじょ): lack / absence\n逃避 (とうひ): escape / reality avoidance\n克服 (こくふく): overcoming / conquering obstacles",
+          "my": "နောက်ဆုံးစာပိုဒ်တွင် ဖော်ပြထားသည်- \"စိတ်ပိုင်းဆိုင်ရာ တွန့်ဆုတ်မှုကို လျှော့ချရန်အတွက် အလုပ်တာဝန်ကို 'ပထမ ၅ မိနစ်ခန့်သာ စတင်လုပ်ဆောင်ကြည့်ခြင်း' ကဲ့သို့သော အလွန်သေးငယ်သည့် လုပ်ဆောင်မှုယူနစ်အဖြစ် ခွဲခြမ်းလိုက်ခြင်းသည် အလွန်အရေးကြီးသည်\"။\n\nPassage translation:\nကျွန်ုပ်တို့သည် အရေးကြီးသော တာဝန်များနှင့် ရင်ဆိုင်ရသည့်အခါ \"မနက်ဖြန်မှ လုပ်လိုက်မည်\" ဟု အချိန်ဆွဲမိတတ်ကြပါသည်။ အချိန်ဆွဲခြင်းသည် ပျင်းရိခြင်း သို့မဟုတ် အချိန်စီမံခန့်ခွဲမှု ညံ့ဖျင်းခြင်းကြောင့်ဟု ယူဆလေ့ရှိကြပါသည်။\n\nသို့သော် သိမြင်မှုစိတ်ပညာ သုတေသနများအရ အချိန်ဆွဲခြင်း၏ အဓိကဇစ်မြစ်သည် \"မနှစ်မြို့ဖွယ် စိတ်ခံစားချက်များကို ရှောင်လွှဲလိုခြင်း\" ဖြစ်သည်ဟု ဆိုပါသည်။ ခက်ခဲသော လုပ်ငန်းများနှင့် ရင်ဆိုင်ရသည့်အခါ စိုးရိမ်ပူပန်မှု၊ ပျင်းရိမှုစသည့် စိတ်ဖိစီးမှုများကို မသိစိတ်က ခံစားရပြီး ထိုမသက်မသာခံစားချက်မှ ထွက်ပြေးရန်အတွက် အခြားအလုပ်များသို့ ဦးနှောက်က လွှဲပြောင်းပေးလိုက်ခြင်း ဖြစ်ပါသည်။\n\nထို့ကြောင့် အချိန်ဆွဲခြင်းကို ကျော်လွှားရန်အတွက် ကြီးမားသော လုပ်ငန်းများကို အလွန်သေးငယ်သော အဆင့်များအဖြစ် ခွဲခြမ်းစိတ်ဖြာ၍ စတင်နိုင်ရန် ဆောင်ရွက်ခြင်းက အဓိကသော့ချက်ဖြစ်ပါသည်။\n\nVocabulary:\n直面 (ちょくめん): တိုက်ရိုက်ရင်ဆိုင်ရခြင်း (ပြဿနာနှင့်)\n怠惰 (たいだ): ပျင်းရိခြင်း\n欠如 (けつじょ): ကင်းမဲ့ချို့တဲ့ခြင်း\n逃避 (とうひ): လက်တွေ့ဘဝမှ ထွက်ပြေးတိမ်းရှောင်ခြင်း\n克服 (こくふく): အခက်အခဲများကို ကျော်လွှားအောင်မြင်ခြင်း"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "スケジュール帳に毎日の行動予定を分単位で厳密に書き込むこと。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "課題を非常に小さなステップに分け、心理的な負担を減らして着手すること。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "失敗したときの罰則をあらかじめ決めて、自分に強いプレッシャーをかけること。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "気分が完全に前向きになるまで、無理に課題に手をつけないこと。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

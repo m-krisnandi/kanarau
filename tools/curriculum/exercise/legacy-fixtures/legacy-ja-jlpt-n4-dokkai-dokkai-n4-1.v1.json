@@ -1,0 +1,101 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n4-dokkai-dokkai-n4-1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N4",
+  "skill": "READING",
+  "sectionCode": "DOKKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Aturan Pembuangan Sampah Apartemen",
+      "en": "Apartment Waste Disposal Rules",
+      "my": "တိုက်ခန်း အမှိုက်စွန့်ပစ်မှု စည်းမျဉ်းများ"
+    },
+    "instructions": {
+      "id": "情報検索 (Aturan Pemilahan Sampah Apartemen)\n\nLembar Pengumuman Apartemen",
+      "en": "Information Search (Apartment Waste Rules)\n\nApartment Notice Sheet",
+      "my": "情報検索 (တိုက်ခန်း အမှိုက်ခွဲခြားစွန့်ပစ်မှု စည်းကမ်း)\n\nတိုက်ခန်း အသိပေး ကြေညာချက်"
+    },
+    "timeLimitSeconds": 180,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Dokkai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/dokkaiData.ts + existing Dokkai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [
+      {
+        "clientKey": "dokkai_n4_1",
+        "type": "PASSAGE",
+        "body": "アパートの住人のみなさまへ\n\nごみを出すときは、以下の決まりを必ず守ってください。\n\n1. 燃えるごみ（生ごみ、紙くずなど）：\n　・収集日：毎週火曜日と金曜日の朝8:30まで\n　・指定の黄色い袋に入れて、口をしっかり結んで出してください。\n\n2. 燃えないごみ（ガラス、金属など）：\n　・収集日：第2・第4水曜日\n　・透明な袋に入れて出してください。\n\n3. ペットボトル・缶：\n　・中を水できれいに洗ってから、専用のかごに入れてください。\n\n※ 前の日の夜にごみを出すと、カラスや猫が散らかして近所の迷惑になります。必ず当日の朝8:30までに出してください。",
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "dokkai_n4_1",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "ペットボトルや缶を捨てるとき、最初に何をしなければなりませんか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Pada poin nomor 3 tertulis: 「中を水できれいに洗ってから、専用のかごに入れてください」. Tindakan pertama adalah mencucinya dengan air (pilihan 3).\n\nPassage translation:\nKepada Seluruh Penghuni Apartemen:\n\nSaat membuang sampah, harap selalu mematuhi aturan berikut dan buanglah ke tempat penampungan lantai 1 sebelum pukul 08:30 pagi pada hari yang ditentukan.\n\n1. Sampah Mudah Terbakar (sisa makanan, kertas): Selasa & Jumat ke dalam kantong sampah resmi transparan.\n2. Sampah Daur Ulang (kaleng, botol kaca, botol plastik): Rabu. Harap bilas dengan air dan pisahkan tutupnya.\n3. Sampah Tidak Mudah Terbakar (gelas, logam): Kamis minggu ke-1 & ke-3 setiap bulan.\n\nPerhatian: Jangan membuang sampah pada malam hari sebelumnya.\n\nVocabulary:\n住人 (じゅうにん): penghuni apartemen / warga\n燃えるごみ (もえるごみ): sampah mudah terbakar / organik\n透明 (とうめい): transparan / bening",
+          "en": "In Point 3 it states: \"Wash the inside cleanly with water, then place it in the designated basket.\" The first action is washing with water (Option 3).\n\nPassage translation:\nTo All Apartment Residents:\n\nWhen disposing of garbage, please strictly follow the rules below and take it to the 1st floor collection area before 8:30 AM on designated days.\n\n1. Burnable Garbage (food scraps, paper): Tuesdays & Fridays in designated transparent bags.\n2. Recyclable Garbage (cans, glass bottles, PET bottles): Wednesdays. Please rinse with water and remove caps.\n3. Non-Burnable Garbage (glass, metals): 1st & 3rd Thursdays of each month.\n\nNote: Never put garbage out on the previous night.\n\nVocabulary:\n住人 (じゅうにん): resident / tenant\n燃えるごみ (もえるごみ): burnable / combustible garbage\n透明 (とうめい): transparent / clear",
+          "my": "အချက် ၃ တွင် ဖော်ပြထားသည်- \"အတွင်းပိုင်းကို ရေဖြင့် သန့်စင်အောင် ဆေးကြောပြီးနောက် သတ်မှတ်ထားသော ခြင်းတောင်းထဲသို့ ထည့်ပါ\"။ ပထမဆုံး လုပ်ဆောင်ရမည့်အရာမှာ ရေဖြင့်ဆေးကြောခြင်းဖြစ်သည် (ရွေးချယ်မှု ၃)။\n\nPassage translation:\nတိုက်ခန်းနေထိုင်သူများ အားလုံးသို့-\n\nအမှိုက်စွန့်ပစ်ရာတွင် အောက်ပါစည်းမျဉ်းများကို လိုက်နာပြီး သတ်မှတ်ထားသောနေ့များတွင် နံနက် ၈:၃၀ မတိုင်မီ ၁ ထပ်ရှိ စုစည်းရာနေရာသို့ စွန့်ပစ်ပေးကြပါရန်။\n\n၁။ မီးရှို့နိုင်သော အမှိုက်- အင်္ဂါနှင့် သောကြာနေ့။\n၂။ ပြန်လည်အသုံးပြုနိုင်သော အမှိုက် (သံဗူး၊ ဖန်ပုလင်း၊ ပလတ်စတစ်ပုလင်း)- ဗုဒ္ဓဟူးနေ့။ ရေဆေးပြီး အဖုံးခွာ၍ ခွဲခြားထည့်ပါ။\n၃။ မီးမရှို့နိုင်သော အမှိုက်- လစဉ် ၁ နှင့် ၃ ပတ်မြောက် ကြာသပတေးနေ့။\n\nသတိပြုရန်- ယခင်ညကတည်းက ကြိုတင်စွန့်ပစ်ခြင်း လုံးဝမပြုရ။\n\nVocabulary:\n住人 (じゅうにん): နေထိုင်သူ / တိုက်ခန်းနေလူထု\n燃えるごみ (もえるごみ): မီးရှို့နိုင်သော အမှိုက်\n透明 (とうめい): ကြည်လင်သော / အလင်းပေါက်သော"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "黄色い指定のごみ袋に入れる。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "前の日の夜にアパートの前に置いておく。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "中を水できれいに洗う。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "火曜日か金曜日の朝に出す。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

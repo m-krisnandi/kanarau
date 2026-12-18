@@ -61,6 +61,12 @@ public class CourseItem {
     @Column(name = "sort_order", nullable = false)
     private int sortOrder = 0;
 
+    @Column(name = "is_active", nullable = false)
+    private boolean active = true;
+
+    @Column(name = "review_status", nullable = false, length = 30)
+    private String reviewStatus = "UNREVIEWED";
+
     protected CourseItem() {}
 
     public Long getId() { return id; }
@@ -81,6 +87,10 @@ public class CourseItem {
     public String getExampleMeaningEn() { return exampleMeaningEn; }
     public String getExampleMeaningMy() { return exampleMeaningMy; }
     public int getSortOrder() { return sortOrder; }
+    public boolean isActive() { return active; }
+    public String getReviewStatus() { return reviewStatus; }
+    public void setActive(boolean active) { this.active = active; }
+    public void setReviewStatus(String reviewStatus) { this.reviewStatus = reviewStatus; }
 
     public String getLocalizedMeaning(String lang) {
         if ("my".equalsIgnoreCase(lang)) return meaningMy;

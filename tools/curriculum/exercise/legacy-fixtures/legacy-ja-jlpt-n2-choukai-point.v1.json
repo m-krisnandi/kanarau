@@ -1,0 +1,243 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-choukai-point",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "LISTENING",
+  "sectionCode": "CHOUKAI",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "N2: ポイント理解 (Alasan Utama Pembicara)",
+      "en": "N2: Point Understanding (Speaker's Main Reason)",
+      "my": "N2: ポイント理解 (ပြောသူ၏ အဓိက အကြောင်းရင်း)"
+    },
+    "instructions": {
+      "id": "Dengarkan audio, lalu pilih jawaban terbaik. Transkrip dan penjelasan hanya muncul setelah jawaban dikumpulkan. Audio sintetis legacy bukan audio setara ujian.",
+      "en": "Listen to the audio, then choose the best answer. Transcripts and explanations appear only after submission. Legacy synthetic audio is not exam-grade.",
+      "my": "အသံကို နားထောင်ပြီး အသင့်တော်ဆုံးအဖြေကို ရွေးချယ်ပါ။ စာတန်းထိုးများနှင့် ရှင်းလင်းချက်များကို အဖြေတင်ပြီးနောက်တွင် သာပြပါမည်။ Legacy synthetic အသံသည် စာမေးပွဲအဆင့် မဟုတ်ပါ။"
+    },
+    "timeLimitSeconds": null,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Choukai practice; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/choukaiData.ts + existing Choukai localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction.",
+      "draftAudioScripts": [
+        {
+          "stimulusKey": "choukai_2",
+          "locale": "ja",
+          "script": "女：すみません、仕事用のノートパソコンを探しているんですが。\n店員：いらっしゃいませ。こちらの黒いモデルは最新のCPUを搭載していて、動画編集もサクサク動きますよ。\n女：うーん、性能は魅力的なんですが、毎日営業で持ち歩くので、重いのはちょっと困るんです。\n店員：それでしたら、こちらの白いモデルはいかがでしょうか。画面は少し小さめですが、重さがわずか800グラムで、バッテリーも15時間持ちます。\n女：あ、すごく軽いですね！これなら肩への負担も少なそうです。デザインもすっきりしていて気に入りました。これにします。"
+        },
+        {
+          "stimulusKey": "choukai_4",
+          "locale": "ja",
+          "script": "男：在宅勤務が定着するにつれ、集中が途切れるという悩みをよく耳にします。オフィスと違って周囲の目がないため、ついつい気が散ってしまうんですね。解決策として、高価なオフィスチェアを揃えたり、部屋の模様替えをする人もいますが、実は最も効果的なのは「時間で仕事と私生活を明確に区切ること」なのです。例えば、始業前には必ず着替える、昼休みはパソコンを完全に閉じる、そして終業時刻が来たら作業環境から離れる。こうした小さな時間的メリハリこそが、脳の集中スイッチを切り替える決定打となります。"
+        },
+        {
+          "stimulusKey": "choukai_n2_7",
+          "locale": "ja",
+          "script": "男性：最近、駅ナカなどを中心に無人決済店舗が急速に増えています。当初は人件費削減という店舗側のメリットばかりが注目されていましたが、実際に利用客へのアンケートを行うと、全く別の理由が浮かび上がってきました。\nもちろん商品の珍しさやハイテク技術への好奇心もありますが、リピーターが最も評価しているのは、朝の通勤ラッシュ時でも一切レジに並ぶことなく、商品を手に取ってそのまま店を出られるという圧倒的な時間短縮です。セルフレジでのバーコード読み取りすら不要なスムーズな体験が、忙しい現代人のライフスタイルに合致したと言えます。"
+        }
+      ]
+    },
+    "stimuli": [
+      {
+        "clientKey": "choukai_2",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Point Rikai 2: Memilih Laptop Kerja\n\nDi toko elektronik, seorang pelanggan wanita dan staf toko sedang membicarakan laptop.",
+          "en": "Point Rikai 2: Choosing a Work Laptop\n\nAt an electronics store, a female customer and a store clerk are discussing laptop computers.",
+          "my": "Point Rikai 2 - အလုပ်သုံး လက်ပ်တော့ပ် ရွေးချယ်ခြင်း\n\nလျှပ်စစ်ပစ္စည်းအရောင်းဆိုင်တွင် အမျိုးသမီးဖောက်သည်နှင့် အရောင်းဝန်ထမ်းတို့ လက်ပ်တော့ပ်အကြောင်း ဆွေးနွေးနေကြသည်။"
+        },
+        "assets": []
+      },
+      {
+        "clientKey": "choukai_4",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Point Rikai 4: Kebiasaan Bekerja Jarak Jauh (Telework)\n\nDi program TV, seorang pakar berbicara tentang menjaga konsentrasi saat kerja jarak jauh (WFH).",
+          "en": "Point Rikai 4: Teleworking Habits & Focus\n\nOn a TV program, an expert talks about maintaining concentration during telework.",
+          "my": "Point Rikai 4 - အိမ်မှအလုပ်လုပ်ခြင်း အလေ့အကျင့်နှင့် အာရုံစိုက်မှု\n\nတီဗွီအစီအစဉ်တွင် ကျွမ်းကျင်သူတစ်ဦးက အိမ်မှအလုပ်လုပ်စဉ် အာရုံစူးစိုက်မှုထိန်းသိမ်းခြင်းအကြောင်း ဆွေးနွေးနေသည်။"
+        },
+        "assets": []
+      },
+      {
+        "clientKey": "choukai_n2_7",
+        "type": "AUDIO",
+        "body": null,
+        "supportingText": {
+          "id": "Point Rikai N2: Keberhasilan Toko Cerdas Tanpa Kasir\n\nDi radio, konsultan manajemen membicarakan penyebaran toko pembayaran tanpa kasir.",
+          "en": "Point Rikai N2: Success of Cashierless Smart Stores\n\nOn the radio, a management consultant discusses the spread of cashierless automated stores.",
+          "my": "Point Rikai N2 - ငွေကိုင်မပါသော စမတ်အရောင်းဆိုင်များ အောင်မြင်ရသည့် အကြောင်းရင်း\n\nရေဒီယိုတွင် စီမံခန့်ခွဲမှု အကြံပေးပုဂ္ဂိုလ်က ငွေကိုင်မပါသော အရောင်းဆိုင်များ ခေတ်စားလာခြင်းအကြောင်း ဆွေးနွေးနေသည်။"
+        },
+        "assets": []
+      }
+    ],
+    "questions": [
+      {
+        "stimulusKey": "choukai_2",
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "女の人は、どうして最終的にこの白いパソコンを選びましたか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Pelanggan wanita menekankan: 「毎日営業で持ち歩くので、重いのは困る」(karena dibawa sales harian, keberatan jika berat) dan begitu ditawari laptop 800g dia berkata: 「あ、すごく軽いですね！これにします」. Alasan utamanya adalah bobot yang sangat ringan untuk mobilitas kerja.\n\nJebakan CPU tinggi adalah milik laptop hitam, bukan laptop putih yang akhirnya dibeli.\nFokus pertanyaan adalah \"alasan memilih laptop putih\".\n\nDialogue translation:\nWanita (Pelanggan): Permisi, saya sedang mencari laptop untuk keperluan kerja.\nPegawai Toko: Selamat datang. Model warna hitam ini dilengkapi CPU terbaru dan sangat lancar untuk editing video.\nWanita: Hmm, performanya memang menarik, tapi karena saya harus membawanya setiap hari untuk urusan penjualan (sales), saya keberatan jika terlalu berat.\nPegawai Toko: Kalau begitu, bagaimana dengan model warna putih ini? Layarnya memang sedikit lebih kecil, tapi bobotnya hanya 800 gram dan baterainya tahan 15 jam.\nWanita: Wah, ringan sekali! Kalau begini beban pundak saya tidak akan berat. Desainnya juga bersih dan saya suka. Saya ambil yang ini.",
+          "en": "The female customer emphasizes: 「毎日営業で持ち歩くので、重いのは困る」(since I carry it for sales daily, heavy is problematic) and upon being offered the 800g laptop she says: 「あ、すごく軽いですね！これにします」. The primary reason is its lightweight portability.\n\nThe high CPU trap refers to the black laptop, not the white one she ultimately purchased.\nQuestion focus is \"reason for choosing the white laptop\".\n\nDialogue translation:\nWoman (Customer): Excuse me, I am looking for a laptop for business work.\nStore Clerk: Welcome. This black model features the latest CPU and runs video editing extremely smoothly.\nWoman: Hmm, the performance is appealing, but since I carry it around every day on sales visits, it would be troublesome if it's heavy.\nStore Clerk: In that case, how about this white model? The screen is slightly smaller, but it weighs only 800 grams and the battery lasts 15 hours.\nWoman: Wow, that's amazingly light! This won't strain my shoulders at all. The design is clean and sleek too. I'll take this one.",
+          "my": "အမျိုးသမီးဖောက်သည်က 「毎日営業で持ち歩くので、重いのは困る」(နေ့စဉ် အရောင်းအလုပ်အတွက် သယ်ယူရသဖြင့် လေးလံပါက အဆင်မပြေပါ) ဟု ပြောပြီး ၈၀၀ ဂရမ်ရှိသော လက်ပ်တော့ပ်ကို ညွှန်းသောအခါ 「あ、すごく軽いですね！これにします」ဟု ပြောသည်။ အဓိက အကြောင်းရင်းမှာ သယ်ယူရလွယ်ကူသော အလွန်ပေါ့ပါးသည့် အလေးချိန်ကြောင့် ဖြစ်သည်။\n\nမြင့်မားသော CPU စွမ်းဆောင်ရည်သည် အနက်ရောင်လက်ပ်တော့ပ်၏ အချက်ဖြစ်ပြီး သူမဝယ်ယူသည့် အဖြူရောင်လက်ပ်တော့ပ် မဟုတ်ပါ။\nမေးခွန်း၏ အဓိကအချက်မှာ \"အဖြူရောင်လက်ပ်တော့ပ်ကို ရွေးချယ်ရသည့် အကြောင်းရင်း\" ဖြစ်သည်။\n\nDialogue translation:\nအမျိုးသမီး (ဖောက်သည်)- အားနာပါတယ်ရှင်၊ ရုံးလုပ်ငန်းသုံး လက်ပ်တော့တစ်လုံး ရှာနေလို့ပါ။\nအရောင်းဝန်ထမ်း- မင်္ဂလာပါရှင်။ ဒီအနက်ရောင်မော်ဒယ်က နောက်ဆုံးပေါ် CPU တပ်ဆင်ထားပြီး ဗီဒီယိုတည်းဖြတ်တာတွေ အလွန်ချောမွေ့ပါတယ်ရှင်။\nအမျိုးသမီး- အင်း၊ စွမ်းဆောင်ရည်က သဘောကျစရာပေမယ့် နေ့တိုင်း အရောင်းကွင်းဆင်းရင်း သယ်သွားရမှာမို့ လေးလံရင် အခက်အခဲရှိလို့ပါ။\nအရောင်းဝန်ထမ်း- ဒါဆိုရင် ဒီအဖြူရောင်မော်ဒယ်လေး ဘယ်လိုလဲရှင်။ မျက်နှာပြင် အနည်းငယ် သေးပေမယ့် အလေးချိန် ၈၀၀ ဂရမ်သာရှိပြီး ဘက်ထရီကလည်း ၁၅ နာရီ ခံပါတယ်ရှင်။\nအမျိုးသမီး- ဟာ၊ အရမ်းပေါ့ပါးတာပဲနော်! ဒီလိုဆိုရင် ပခုံးလည်း မညောင်းတော့ဘူးပေါ့။ ဒီဇိုင်းကလည်း သပ်ရပ်ပြီး သဘောကျတယ်။ ဒါပဲ ယူပါ့မယ်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "動画編集ができるほどCPUの処理性能が非常に高いから。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "画面サイズがとても大きくて文字が見やすいから。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "800グラムと非常に軽量で、毎日の持ち運びに負担が少ないから。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "値段が他のモデルに比べて圧倒的に安かったから。"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "stimulusKey": "choukai_4",
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "専門家は、在宅勤務で集中力を保つために、何が一番大切だと言っていますか。"
+        },
+        "answerKey": {
+          "correct": [
+            "C"
+          ]
+        },
+        "explanation": {
+          "id": "Pakar mengatakan hal paling efektif adalah membagi batasan waktu secara tegas antara kerja dan kehidupan pribadi (pilihan 3).\n\nPola pembicara: menyebut alternatif lalu menegaskan yang paling efektif.\nKata kunci: 「時間的メリハリ (ritme ketegasan waktu)」.\n\nDialogue translation:\nPria (Pakar): Seiring berjalannya kerja jarak jauh (WFH), kita sering mendengar keluhan susahnya menjaga fokus. Karena tidak ada pandangan orang lain seperti di kantor, pikiran mudah buyar. Sebagai solusi, ada yang membeli kursi kantor mahal atau merombak tata ruang kamar, namun yang sebenarnya paling efektif adalah \"membagi batasan waktu secara tegas antara kerja dan kehidupan pribadi\". Contohnya, selalu berganti pakaian sebelum mulai kerja, menutup total laptop saat jam makan siang, dan segera menjauhi area kerja begitu jam selesai tiba. Ritme waktu yang jelas seperti inilah yang menjadi kunci menyalakan sakelar fokus otak.",
+          "en": "The expert states the most effective measure is setting a clear temporal boundary between work and private life (Option 3).\n\nSpeaker pattern: mention alternatives then emphasize the most effective method.\nKey term: 「時間的メリハリ (temporal distinction)」.\n\nDialogue translation:\nMan (Expert): As telecommuting becomes established, we frequently hear complaints about losing concentration. Unlike at an office where peers are watching, it is easy to become distracted. As remedies, some purchase pricey ergonomic chairs or rearrange their rooms; however, what is actually most effective is \"clearly delineating work and private life by time\". For instance, changing into work clothes before starting, completely closing laptops during lunch breaks, and walking away from the workspace the moment work finishes. Cultivating such crisp time boundaries is the decisive catalyst that toggles the brain's focus switch.",
+          "my": "ကျွမ်းကျင်သူက အထိရောက်ဆုံးအရာမှာ အလုပ်ချိန်နှင့် ကိုယ်ပိုင်ဘဝကို အချိန်အားဖြင့် တိကျစွာ ခွဲခြားသတ်မှတ်ခြင်းဖြစ်သည်ဟု ဆိုသည် (ရွေးချယ်မှု ၃)။\n\nပြောသူ၏ပုံစံ - အခြားနည်းလမ်းများကို ဖော်ပြပြီးနောက် အထိရောက်ဆုံးအချက်ကို အလေးပေးဖော်ပြသည်။\nအဓိကဝေါဟာရ - 「時間的メリハリ (အချိန်တိကျစွာ ပိုင်းခြားမှု)」။\n\nDialogue translation:\nအမျိုးသား (ပညာရှင်)- အိမ်မှအလုပ်လုပ်ခြင်း (Telework) တွင်ကျယ်လာသည်နှင့်အမျှ အာရုံစူးစိုက်မှု ပြတ်တောက်သွားရသည်ဟူသော ညည်းတွားချက်များကို မကြာခဏ ကြားရတတ်ပါသည်။ ရုံးကဲ့သို့ ပတ်ဝန်းကျင်မှ စောင့်ကြည့်သူ မရှိသောကြောင့် စိတ်လေလွင့်လွယ်ခြင်း ဖြစ်ပါသည်။ ဖြေရှင်းနည်းအဖြစ် ဈေးကြီးသော ရုံးသုံးကုလားထိုင်များ ဝယ်ယူခြင်း သို့မဟုတ် အခန်းအပြင်အဆင် ပြောင်းလဲခြင်းများ ပြုလုပ်ကြသော်လည်း အမှန်တကယ် အထိရောက်ဆုံးမှာ \"အချိန်ဖြင့် အလုပ်နှင့် ကိုယ်ရေးကိုယ်တာဘဝကို တိကျစွာ ခွဲခြားသတ်မှတ်ခြင်း\" ပင် ဖြစ်ပါသည်။ ဥပမာအားဖြင့် အလုပ်မစတင်မီ အဝတ်အစား လဲလှယ်ခြင်း၊ နေ့လယ်စာစားချိန်တွင် ကွန်ပျူတာကို လုံးဝပိတ်ထားခြင်းနှင့် အလုပ်ချိန်ပြီးဆုံးသည်နှင့် အလုပ်ခွင်မှ ချက်ချင်းထွက်ခွာခြင်းတို့ ဖြစ်ပါသည်။ ဤကဲ့သို့ တိကျပြတ်သားသော အချိန်ပိုင်းခြားမှုသည်သာ ဦးနှောက်၏ အာရုံစူးစိုက်မှုခလုတ်ကို ဖွင့်ပေးနိုင်သည့် အဓိကသော့ချက် ဖြစ်ပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "高性能なオフィスチェアやデスクなどの家具を揃えること。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "部屋のインテリアや模様替えを定期的に行うこと。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "時間によって仕事と私生活のメリハリを明確につけること。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "同僚と常にオンライン通話を繋ぎながら作業すること。"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "stimulusKey": "choukai_n2_7",
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "無人決済店舗が消費者に最も支持されている要因は何ですか。"
+        },
+        "answerKey": {
+          "correct": [
+            "B"
+          ]
+        },
+        "explanation": {
+          "id": "Faktor paling diapresiasi oleh pembeli tetap adalah pemangkasan waktu luar biasa tanpa perlu antre di kasir (pilihan 2).\n\nMembedakan asumsi penghematan biaya toko dengan nilai riil waktu konsumen.\nFrasa kunci: 「リピーターが最も評価しているのは…圧倒的な時間短縮です」.\n\nDialogue translation:\nPria (Konsultan Manajemen): Belakangan ini toko pembayaran otomatis tanpa kasir bertambah pesat terutama di stasiun. Awalnya perhatian hanya tertuju pada keuntungan pihak toko dalam memangkas biaya tenaga kerja, tetapi saat survei riil dilakukan terhadap para pengunjung, terungkap alasan yang sama sekali berbeda.\nTentu ada rasa penasaran pada keunikan produk atau teknologi tinggi, tetapi faktor yang paling dinilai tinggi oleh para pelanggan tetap adalah pemangkasan waktu luar biasa—di mana saat jam sibuk pagi hari sekalipun, mereka sama sekali tidak perlu antre di kasir dan bisa langsung keluar setelah mengambil barang. Pengalaman mulus tanpa perlu memindai kode batang di kasir mandiri terbukti sangat cocok dengan gaya hidup masyarakat modern yang sibuk.",
+          "en": "The factor most valued by repeat customers is immense time savings with zero checkout queuing (Option 2).\n\nDistinguish vendor cost-saving from real consumer value proposition.\nCore phrase: 「リピーターが最も評価しているのは…圧倒的な時間短縮です」.\n\nDialogue translation:\nMan (Management Consultant): Recently, cashierless automated stores have been multiplying rapidly, especially inside train stations. Initially, focus was drawn almost exclusively to store-side cost savings from reducing labor expenses; however, when actual customer surveys were conducted, an entirely different motive emerged.\nOf course there is novelty and curiosity toward high technology, but what repeat customers appreciate most is the overwhelming time reduction—even during peak morning commuter rush, they can grab their items and exit immediately without standing in checkout lines whatsoever. The frictionless experience with zero barcode scanning at self-checkouts perfectly matches the lifestyle of busy modern consumers.",
+          "my": "ပုံမှန်ဖောက်သည်များ အနှစ်သက်ဆုံး အချက်မှာ ငွေရှင်းကောင်တာတွင် တန်းစီစောင့်ဆိုင်းရန်မလိုဘဲ အချိန်ကုန် အလွန်သက်သာခြင်း ဖြစ်သည် (ရွေးချယ်မှု ၂)။\n\nဆိုင်ဘက်မှ ကုန်ကျစရိတ် လျှော့ချမှုနှင့် စားသုံးသူများ၏ အမှန်တကယ် လိုအပ်ချက်ကို ခွဲခြားနားလည်ခြင်း။\nအဓိက စကားစု - 「リピーターが最も評価しているのは…圧倒的な時間短縮です」။\n\nDialogue translation:\nအမျိုးသား (စီမံခန့်ခွဲမှု အကြံပေးပုဂ္ဂိုလ်)- လတ်တလောတွင် ဘူတာရုံများအတွင်း၌ ငွေကိုင်မပါသော စမတ်အရောင်းဆိုင်များ လျင်မြန်စွာ တိုးပွားလာနေပါသည်။ အစပိုင်းတွင် လုပ်သားစရိတ်လျှော့ချရေးဟူသော အရောင်းဆိုင်ဘက်မှ အကျိုးအမြတ်ကိုသာ အာရုံစိုက်ခဲ့ကြသော်လည်း ဖောက်သည်များအား စစ်တမ်းကောက်ယူကြည့်သည့်အခါ လုံးဝခြားနားသော အကြောင်းရင်းတစ်ခု ထွက်ပေါ်လာခဲ့ပါသည်။\nကုန်ပစ္စည်းများ၏ ထူးခြားဆန်းသစ်မှုနှင့် နည်းပညာအပေါ် စိတ်ဝင်စားမှုလည်း ရှိသော်လည်း ပုံမှန်ဖောက်သည်များ အနှစ်သက်ဆုံး အချက်မှာ မနက်ပိုင်း အလုပ်သွားချိန် လူကြပ်နေသည့်တိုင် ငွေရှင်းကောင်တာတွင် တန်းစီစောင့်ဆိုင်းရန် မလိုဘဲ ပစ္စည်းယူကာ ဆိုင်ထဲမှ တိုက်ရိုက်ထွက်သွားနိုင်သည့် အချိန်ကုန် သက်သာစေမှုပင် ဖြစ်ပါသည်။ ကိုယ်တိုင်ငွေရှင်းကောင်တာတွင် ဘားကုဒ်ဖတ်ရန်ပင် မလိုသော ချောမွေ့သည့် အတွေ့အကြုံသည် အလုပ်များသော ခေတ်သစ်လူသားများ၏ လူနေမှုပုံစံနှင့် အလွန်ကိုက်ညီသည်ဟု ဆိုနိုင်ပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "店舗側の大幅な人件費削減によって商品の販売価格が安くなったこと。"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "レジ待ちの列に並ぶ必要がなく、圧倒的な時間短縮ができること。"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "他店では手に入らない珍しいハイテク家電が販売されていること。"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "店員と会話を楽しみながらゆっくり買い物ができること。"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

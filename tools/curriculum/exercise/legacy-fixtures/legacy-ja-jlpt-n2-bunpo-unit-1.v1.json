@@ -1,0 +1,333 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n2-bunpo-unit-1",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N2",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Unit 1: Keharusan, Etika & Batasan Sosial",
+      "en": "Unit 1: Necessity, Ethics & Social Norms",
+      "my": "ယူနစ် ၁ - မဖြစ်မနေ လုပ်ဆောင်ရမှု၊ ကျင့်ဝတ်နှင့် လူမှုစည်းကမ်းများ"
+    },
+    "instructions": {
+      "id": "Pola yang paling sering keluar untuk menguji apakah tindakan terpaksa dilakukan atau melanggar norma sosial.\n\nPatterns: 〜ざるを得ない · 〜わけにはいかない · 〜かねる · 〜かねない · 〜ずにはいられない · 〜っこない",
+      "en": "Grammar patterns testing whether an action is compulsory or contrary to social norms.\n\nPatterns: 〜ざるを得ない · 〜わけにはいかない · 〜かねる · 〜かねない · 〜ずにはいられない · 〜っこない",
+      "my": "လုပ်ရပ်တစ်ခုကို မလွှဲမရှောင်သာ လုပ်ဆောင်ရခြင်း သို့မဟုတ် လူမှုကျင့်ဝတ်နှင့် ဆန့်ကျင်ခြင်း ရှိမရှိ စစ်ဆေးသည့် သဒ္ဒါပုံစံများ။\n\nPatterns: 〜ざるを得ない · 〜わけにはいかない · 〜かねる · 〜かねない · 〜ずにはいられない · 〜っこない"
+    },
+    "timeLimitSeconds": 360,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "これだけ証拠が揃っている以上、彼の主張の誤りを____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜ざるを得ない\n\nDigunakan ketika pembicara sebenarnya enggan/berat hati, tetapi karena situasi atau fakta yang mendesak, tidak ada pilihan lain selain melakukan hal tersebut.\n\nConnection: Kata Kerja bentuk-ない (tanpa ない) + ざるを得ない (Khusus する → せざるを得ない)\n\nDistractor notes: 「〜わけにはいかない」 artinya secara etika tidak boleh mengakui (kontradiktif dengan bukti lengkap).\n\nComplete sentence: これだけ証拠が揃っている以上、彼の主張の誤りを認めざるを得ない。\n\nTranslation: Karena bukti sudah selengkap ini, kita terpaksa harus mengakui kesalahan dari klaimnya.",
+          "en": "Pattern 〜ざるを得ない\n\nUsed when the speaker is actually reluctant or unwilling, but due to compelling facts or unavoidable circumstances, there is no choice but to do so.\n\nConnection: Verb nai-form (without ない) + ざるを得ない (Special: する → せざるを得ない)\n\nDistractor notes: 「〜わけにはいかない」 means ethically one cannot admit (contradicts the overwhelming evidence).\n\nComplete sentence: これだけ証拠が揃っている以上、彼の主張の誤りを認めざるを得ない。\n\nTranslation: Since the evidence is this complete, we cannot help but admit the error of his claim.",
+          "my": "〜ざるを得ない ပုံစံ\n\nပြောဆိုသူသည် အမှန်တကယ်တွင် ဝန်လေးသော်လည်း အခြေအနေ သို့မဟုတ် ခိုင်လုံသောအချက်အလက်များကြောင့် မလွှဲမရှောင်သာ ထိုသို့ပြုလုပ်ရသည့်အခါ အသုံးပြုသည်။\n\nConnection: ကြိယာ nai-ပုံစံ (nai မပါ) + ざるを得ない (အထူး- する → せざるを得ない)\n\nDistractor notes: 「〜わけにはいかない」 သည် ကိုယ်ကျင့်တရားအရ ဝန်ခံ၍မဖြစ်နိုင်ဟု အဓိပ္ပာယ်ရသဖြင့် ခိုင်လုံသောသက်သေနှင့် ဆန့်ကျင်နေပါသည်။\n\nComplete sentence: これだけ証拠が揃っている以上、彼の主張の誤りを認めざるを得ない。\n\nTranslation: သက်သေအထောက်အထားများ ဤမျှပြည့်စုံနေသဖြင့် သူ၏တောင်းဆိုချက်မှားယွင်းမှုကို ဝန်မခံဘဲ မနေနိုင်ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "認めざるを得ない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "認めるわけにはいかない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "認めるっこない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "認めかねる"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "明日は会社にとって最も重要な商談があるため、風邪気味だからといって休む____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜わけにはいかない\n\nBukan ketidakmampuan fisik, melainkan hambatan psikologis, tanggung jawab, moral, atau kewajiban sosial yang membuat seseorang tidak pantas melakukannya.\n\nConnection: Kata Kerja bentuk Kamus (Kamus / Nai) + わけにはいかない\n\nDistractor notes: Beda dengan 「〜ことができない」 yang murni fisik/kemampuan, 「〜わけにはいかない」 menyangkut rasa tanggung jawab sosial.\n\nComplete sentence: 明日は会社にとって最も重要な商談があるため、風邪気味だからといって休むわけにはいかない。\n\nTranslation: Besok ada negosiasi bisnis terpenting bagi perusahaan, jadi meski merasa agak masuk angin, saya tidak bisa begitu saja libur.",
+          "en": "Pattern 〜わけにはいかない\n\nNot a physical impossibility, but psychological, moral, or social duty constraints that prevent one from doing something.\n\nConnection: Verb Dictionary / Nai form + わけにはいかない\n\nDistractor notes: Unlike 「〜ことができない」 which is purely physical capability, 「〜わけにはいかない」 involves social duty or conscience.\n\nComplete sentence: 明日は会社にとって最も重要な商談があるため、風邪気味だからといって休むわけにはいかない。\n\nTranslation: Tomorrow is the most important business negotiation for the company, so even with a slight cold, I cannot simply take the day off.",
+          "my": "〜わけにはいかない ပုံစံ\n\nကာယပိုင်းဆိုင်ရာ မစွမ်းဆောင်နိုင်ခြင်း မဟုတ်ဘဲ လူမှုရေးတာဝန်၊ ကျင့်ဝတ် သို့မဟုတ် စိတ်ပိုင်းဆိုင်ရာ တာဝန်သိမှုတို့ကြောင့် ထိုသို့မပြုလုပ်နိုင်ခြင်းကို ဖော်ပြသည်။\n\nConnection: ကြိယာ အဘိဓာန်ပုံစံ / Nai-ပုံစံ + わけにはいかない\n\nDistractor notes: စွမ်းရည်သက်သက်ဖြစ်သော 「〜ことができない」 နှင့်မတူဘဲ 「〜わけにはいかない」 သည် လူမှုရေးတာဝန်သိစိတ်နှင့် သက်ဆိုင်ပါသည်။\n\nComplete sentence: 明日は会社にとって最も重要な商談があるため、風邪気味だからといって休むわけにはいかない。\n\nTranslation: မနက်ဖြန်သည် ကုမ္ပဏီအတွက် အရေးအကြီးဆုံး စီးပွားရေးဆွေးနွေးပွဲရှိသောကြောင့် အအေးမိချင်သလိုဖြစ်နေရုံဖြင့် အလုပ်နား၍ မဖြစ်နိုင်ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "わけにはいかない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "ざるを得ない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "かねない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "にほかならない"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "申し訳ございませんが、個人情報保護の観点から、お客様の問い合わせにはお答え____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜かねる (Penolakan Sopan)\n\nUngkapan formal/halus dalam bahasa bisnis untuk menolak permintaan karena alasan aturan, prinsip, atau ketidakmampuan.\n\nConnection: Kata Kerja bentuk Masu (tanpa ます) + かねる\n\nDistractor notes: JANGAN tertukar! 「〜かねる」 = TIDAK BISA (menolak sopan). Sedangkan 「〜かねない」 = BISA BERBAHAYA/BERISIKO buruk.\n\nComplete sentence: 申し訳ございませんが、個人情報保護の観点から、お客様の問い合わせにはお答えいたしかねます。\n\nTranslation: Mohon maaf yang sebesar-besarnya, dari sudut pandang perlindungan data pribadi, kami tidak dapat menjawab pertanyaan Anda.",
+          "en": "Pattern 〜かねる (Polite Refusal)\n\nA formal, polite business expression used to decline a request due to rules, principles, or institutional limitations.\n\nConnection: Verb Masu-stem (without ます) + かねる\n\nDistractor notes: Do not confuse! 「〜かねる」 = cannot do (polite decline). Meanwhile 「〜かねない」 = might cause a negative risk.\n\nComplete sentence: 申し訳ございませんが、個人情報保護の観点から、お客様の問い合わせにはお答えいたしかねます。\n\nTranslation: We sincerely apologize, but from the viewpoint of personal data protection, we cannot answer your inquiry.",
+          "my": "〜かねる ပုံစံ (ယဉ်ကျေးစွာ ငြင်းပယ်ခြင်း)\n\nစည်းမျဉ်း၊ မူဝါဒ သို့မဟုတ် အခြေအနေအရ တောင်းဆိုချက်ကို မလိုက်လျောနိုင်ကြောင်း စီးပွားရေးလုပ်ငန်းသုံး ယဉ်ကျေးသောစကားဖြင့် ငြင်းပယ်ရာတွင် သုံးသည်။\n\nConnection: ကြိယာ Masu-stem (ます မပါ) + かねる\n\nDistractor notes: မမှားပါစေနှင့်! 「〜かねる」 သည် မလုပ်နိုင်ပါ (ယဉ်ကျေးစွာ ငြင်းဆိုခြင်း) ဖြစ်ပြီး 「〜かねない」 မှာ ဆိုးကျိုးဖြစ်နိုင်ခြေရှိသည်ဟု အဓိပ္ပာယ်ရသည်။\n\nComplete sentence: 申し訳ございませんが、個人情報保護の観点から、お客様の問い合わせにはお答えいたしかねます。\n\nTranslation: အထူးပင် တောင်းပန်အပ်ပါသည်၊ ကိုယ်ရေးအချက်အလက် ကာကွယ်ရေးရှုထောင့်အရ လူကြီးမင်း၏ မေးမြန်းစုံစမ်းမှုကို ဖြေကြားပေးရန် ခက်ခဲပါသည် (မဖြေကြားနိုင်ပါ)။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "いたしかねます"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "いたしかねません"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "するっこありません"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "せざるを得ません"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "過度のストレスを放置すると、心身のバランスを____ので注意が必要だ。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜かねない\n\nMenyatakan bahwa ada potensi atau kemungkinan besar terjadi hasil yang BURUK / NEGATIF (kecelakaan, penyakit, salah paham).\n\nConnection: Kata Kerja bentuk Masu (tanpa ます) + かねない\n\nDistractor notes: Selalu berkonotasi negatif. Tidak bisa digunakan untuk hal positif.\n\nComplete sentence: 過度のストレスを放置すると、心身のバランスを崩しかねないので注意が必要だ。\n\nTranslation: Jika stres berlebihan dibiarkan, ada risiko besar merusak keseimbangan fisik dan mental, sehingga perlu berhati-hati.",
+          "en": "Pattern 〜かねない\n\nIndicates that there is a considerable risk or likelihood of a negative or dangerous outcome occurring.\n\nConnection: Verb Masu-stem (without ます) + かねない\n\nDistractor notes: Always carries a negative connotation. Cannot be used for positive outcomes.\n\nComplete sentence: 過度のストレスを放置すると、心身のバランスを崩しかねないので注意が必要だ。\n\nTranslation: If excessive stress is left unaddressed, there is a serious risk of disrupting mental and physical balance, so caution is needed.",
+          "my": "〜かねない ပုံစံ\n\nမတော်တဆမှု၊ နာမကျန်းမှု သို့မဟုတ် အမှားအယွင်းကဲ့သို့သော ဆိုးကျိုးတစ်ခု ဖြစ်ပေါ်လာနိုင်သည့် အန္တရာယ်ရှိကြောင်း ဖော်ပြသည်။\n\nConnection: ကြိယာ Masu-stem (ます မပါ) + かねない\n\nDistractor notes: ဆိုးကျိုးသက်ရောက်မှုများအတွက်သာ အမြဲသုံးပြီး ကောင်းသောရလဒ်များအတွက် အသုံးမပြုနိုင်ပါ။\n\nComplete sentence: 過度のストレスを放置すると、心身のバランスを崩しかねないので注意が必要だ。\n\nTranslation: အလွန်အကျွံ စိတ်ဖိစီးမှုကို လျစ်လျူရှုထားပါက ရုပ်ပိုင်းဆိုင်ရာနှင့် စိတ်ပိုင်းဆိုင်ရာ မျှတမှုကို ပျက်ပြားစေနိုင်သော အန္တရာယ်ရှိသဖြင့် သတိထားရန် လိုအပ်ပါသည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "崩しかねない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "崩しかねる"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "崩す一方だ"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "崩す反面だ"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "映画の結末があまりに切なく、涙を____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜ずにはいられない\n\nEmosi, tawa, atau air mata yang meluap spontan dari dalam hati sehingga pembicara tidak mampu mengendalikan atau menahannya.\n\nConnection: Kata Kerja bentuk-ない (tanpa ない) + ずにはいられない (する → せずにはいられない)\n\nDistractor notes: Menandakan dorongan emosi batin yang tak terbendung.\n\nComplete sentence: 映画の結末があまりに切なく、涙を流さずにはいられなかった。\n\nTranslation: Ending filmnya begitu memilukan hati, hingga saya tak kuasa menahan air mata.",
+          "en": "Pattern 〜ずにはいられない\n\nAn involuntary emotion, laughter, or tears swelling up inside that the speaker simply cannot restrain.\n\nConnection: Verb nai-form (without ない) + ずにはいられない (Special: する → せずにはいられない)\n\nDistractor notes: Signifies an overwhelming, uncontrollable inner emotional impulse.\n\nComplete sentence: 映画の結末があまりに切なく、涙を流さずにはいられなかった。\n\nTranslation: The ending of the movie was so heartbreaking that I could not hold back my tears.",
+          "my": "〜ずにはいられない ပုံစံ\n\nအတွင်းစိတ်မှ ထိန်းမရသိမ်းမရ ဖြစ်ပေါ်လာသော စိတ်ခံစားမှု၊ ရယ်မောခြင်း သို့မဟုတ် မျက်ရည်များကို မထိန်းချုပ်နိုင်ဘဲ ပေါက်ကွဲထွက်လာသည့်အခါ သုံးသည်။\n\nConnection: ကြိယာ nai-ပုံစံ (nai မပါ) + ずにはいられない (အထူး- する → せずにはいられない)\n\nDistractor notes: မထိန်းချုပ်နိုင်သော အတွင်းစိတ်ခံစားချက် တွန်းအားကို ဖော်ပြသည်။\n\nComplete sentence: 映画の結末があまりに切なく、涙を流さずにはいられなかった。\n\nTranslation: ရုပ်ရှင်၏ ဇာတ်သိမ်းပိုင်းသည် အလွန်ရင်နင့်ဖွယ်ကောင်းလွန်းသဖြင့် မျက်ရည်မကျဘဲ မနေနိုင်ခဲ့ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "流さずにはいられなかった"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "流すわけにはいかなかった"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "流しかねなかった"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "流すどころではなかった"
+            },
+            "position": 4
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "interactionType": "SINGLE_CHOICE",
+        "prompt": {
+          "target": "こんなに膨大な資料を、たった一晩で全て暗記できる____。"
+        },
+        "answerKey": {
+          "correct": [
+            "A"
+          ]
+        },
+        "explanation": {
+          "id": "Pola 〜っこない\n\nUngkapan tegas lisan yang menyatakan keyakinan penuh bahwa hal tersebut 100% mustahil terwujud.\n\nConnection: Kata Kerja bentuk Masu (tanpa ます) + っこない\n\nDistractor notes: Sering dipasangkan dengan kata penguat seperti 「できるっこない」 atau 「勝てるっこない」.\n\nComplete sentence: こんなに膨大な資料を、たった一晩で全て暗記できるっこない。\n\nTranslation: Dokumen sebanyak ini mustahil bisa dihafal seluruhnya hanya dalam satu malam.",
+          "en": "Pattern 〜っこない\n\nAn emphatic spoken expression showing absolute conviction that something is 100% impossible to achieve.\n\nConnection: Verb Masu-stem (without ます) + っこない\n\nDistractor notes: Frequently paired with potential verbs like 「できるっこない」 (can never do) or 「勝てるっこない」 (can never win).\n\nComplete sentence: こんなに膨大な資料を、たった一晩で全て暗記できるっこない。\n\nTranslation: It is completely impossible to memorize all of these massive documents in just one night.",
+          "my": "〜っこない ပုံစံ\n\nထိုအရာသည် လုံးဝ (၁၀၀%) ဖြစ်မြောက်ရန် မဖြစ်နိုင်ကြောင်း အခိုင်အမာ ပြောဆိုရာတွင် သုံးသော စကားပြောပုံစံဖြစ်သည်။\n\nConnection: ကြိယာ Masu-stem (ます မပါ) + っこない\n\nDistractor notes: 「できるっこない」 (လုံးဝမလုပ်နိုင်) သို့မဟုတ် 「勝てるっこない」 (လုံးဝမနိုင်နိုင်) ကဲ့သို့ စွမ်းရည်ပြကြိယာများနှင့် အများဆုံးတွဲသုံးသည်။\n\nComplete sentence: こんなに膨大な資料を、たった一晩で全て暗記できるっこない。\n\nTranslation: ဤမျှများပြားသော စာရွက်စာတမ်းများကို တစ်ညတည်းဖြင့် အကုန်အလွတ်ကျက်မှတ်နိုင်ရန် လုံးဝမဖြစ်နိုင်ပေ။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "っこない"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "かねない"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "ざるを得ない"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "わけにはいかない"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

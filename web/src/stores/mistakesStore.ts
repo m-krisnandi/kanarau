@@ -33,53 +33,7 @@ interface MistakesState {
 export const useMistakesStore = create<MistakesState>()(
   persist(
     (set, get) => ({
-      mistakes: [
-        // Seed default initial weak kanji based on user's recent study
-        {
-          id: 'm_seed_1',
-          kanji: '煮込む',
-          hiragana: 'にこむ',
-          meaning: 'merebus lama hingga meresap',
-          level: 'N2',
-          wrongAnswer: 'しみこむ',
-          correctAnswer: 'にこむ',
-          timestamp: Date.now() - 3600000,
-          count: 2,
-        },
-        {
-          id: 'm_seed_2',
-          kanji: '区別',
-          hiragana: 'くべつ',
-          meaning: 'pembedaan ; pemisahan',
-          level: 'N2',
-          wrongAnswer: 'ていせい',
-          correctAnswer: 'くべつ',
-          timestamp: Date.now() - 7200000,
-          count: 1,
-        },
-        {
-          id: 'm_seed_3',
-          kanji: '圧倒',
-          hiragana: 'あっとう',
-          meaning: 'kewalahan, menguasai secara mutlak',
-          level: 'N1',
-          wrongAnswer: 'りょうが',
-          correctAnswer: 'あっとう',
-          timestamp: Date.now() - 10000000,
-          count: 2,
-        },
-        {
-          id: 'm_seed_4',
-          kanji: '促す',
-          hiragana: 'うながす',
-          meaning: 'mendesak, mendorong untuk bertindak',
-          level: 'N1',
-          wrongAnswer: 'おかす',
-          correctAnswer: 'うながす',
-          timestamp: Date.now() - 14000000,
-          count: 2,
-        },
-      ],
+      mistakes: [],
 
       recordMistake: (data) => {
         const { mistakes } = get();
@@ -140,6 +94,15 @@ export const useMistakesStore = create<MistakesState>()(
     }),
     {
       name: 'kanarau-mistakes',
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as Partial<MistakesState>;
+        return {
+          ...currentState,
+          ...persisted,
+          mistakes: (Array.isArray(persisted.mistakes) ? persisted.mistakes : [])
+            .filter((mistake) => !mistake.id.startsWith('m_seed_')),
+        };
+      },
     }
   )
 );

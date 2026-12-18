@@ -1,0 +1,170 @@
+{
+  "generatedBy": "kanarau-legacy-exercise-exporter",
+  "formatVersion": "kanarau.exercise.v1",
+  "modules": 56,
+  "audioAssetsRequiringUpload": 22,
+  "sourceWarnings": [
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_star_n2",
+      "declaredQuestions": 8,
+      "actualQuestions": 5
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_n1_2",
+      "declaredQuestions": 4,
+      "actualQuestions": 2
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_n1_3",
+      "declaredQuestions": 5,
+      "actualQuestions": 3
+    },
+    {
+      "code": "EMPTY_UNIT_NOT_EXPORTED",
+      "sourceId": "unit_n1_4",
+      "declaredQuestions": 5,
+      "actualQuestions": 0
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_star_n1",
+      "declaredQuestions": 5,
+      "actualQuestions": 2
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_n3_1",
+      "declaredQuestions": 4,
+      "actualQuestions": 2
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_n3_2",
+      "declaredQuestions": 4,
+      "actualQuestions": 1
+    },
+    {
+      "code": "EMPTY_UNIT_NOT_EXPORTED",
+      "sourceId": "unit_n3_3",
+      "declaredQuestions": 4,
+      "actualQuestions": 0
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_star_n3",
+      "declaredQuestions": 2,
+      "actualQuestions": 1
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_n4_1",
+      "declaredQuestions": 4,
+      "actualQuestions": 1
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_n4_2",
+      "declaredQuestions": 4,
+      "actualQuestions": 1
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_n4_3",
+      "declaredQuestions": 4,
+      "actualQuestions": 1
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_star_n4",
+      "declaredQuestions": 2,
+      "actualQuestions": 1
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_n5_1",
+      "declaredQuestions": 4,
+      "actualQuestions": 1
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_n5_2",
+      "declaredQuestions": 4,
+      "actualQuestions": 1
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_n5_3",
+      "declaredQuestions": 4,
+      "actualQuestions": 1
+    },
+    {
+      "code": "QUESTION_COUNT_MISMATCH",
+      "sourceId": "unit_star_n5",
+      "declaredQuestions": 2,
+      "actualQuestions": 1
+    }
+  ],
+  "files": [
+    "audio-manifest.json",
+    "export-manifest.json",
+    "legacy-ja-jlpt-n1-bunpo-unit-n1-1.v1.json",
+    "legacy-ja-jlpt-n1-bunpo-unit-n1-2.v1.json",
+    "legacy-ja-jlpt-n1-bunpo-unit-n1-3.v1.json",
+    "legacy-ja-jlpt-n1-bunpo-unit-n1-6.v1.json",
+    "legacy-ja-jlpt-n1-bunpo-unit-n1-7.v1.json",
+    "legacy-ja-jlpt-n1-bunpo-unit-n1-8.v1.json",
+    "legacy-ja-jlpt-n1-bunpo-unit-star-n1.v1.json",
+    "legacy-ja-jlpt-n1-choukai-kadai.v1.json",
+    "legacy-ja-jlpt-n1-choukai-point.v1.json",
+    "legacy-ja-jlpt-n1-choukai-sokuji.v1.json",
+    "legacy-ja-jlpt-n1-dokkai-dokkai-n1-1.v1.json",
+    "legacy-ja-jlpt-n1-dokkai-dokkai-n1-2.v1.json",
+    "legacy-ja-jlpt-n1-dokkai-dokkai-n1-3.v1.json",
+    "legacy-ja-jlpt-n1-dokkai-dokkai-n1-4.v1.json",
+    "legacy-ja-jlpt-n2-bunpo-unit-1.v1.json",
+    "legacy-ja-jlpt-n2-bunpo-unit-2.v1.json",
+    "legacy-ja-jlpt-n2-bunpo-unit-3.v1.json",
+    "legacy-ja-jlpt-n2-bunpo-unit-4.v1.json",
+    "legacy-ja-jlpt-n2-bunpo-unit-n2-6.v1.json",
+    "legacy-ja-jlpt-n2-bunpo-unit-n2-7.v1.json",
+    "legacy-ja-jlpt-n2-bunpo-unit-n2-8.v1.json",
+    "legacy-ja-jlpt-n2-bunpo-unit-star-n2.v1.json",
+    "legacy-ja-jlpt-n2-choukai-kadai.v1.json",
+    "legacy-ja-jlpt-n2-choukai-point.v1.json",
+    "legacy-ja-jlpt-n2-choukai-sokuji.v1.json",
+    "legacy-ja-jlpt-n2-dokkai-dokkai-n2-1.v1.json",
+    "legacy-ja-jlpt-n2-dokkai-dokkai-n2-2.v1.json",
+    "legacy-ja-jlpt-n2-dokkai-dokkai-n2-3.v1.json",
+    "legacy-ja-jlpt-n2-dokkai-dokkai-n2-4.v1.json",
+    "legacy-ja-jlpt-n2-dokkai-dokkai-n2-5.v1.json",
+    "legacy-ja-jlpt-n2-dokkai-dokkai-n2-6.v1.json",
+    "legacy-ja-jlpt-n2-dokkai-dokkai-n2-7.v1.json",
+    "legacy-ja-jlpt-n2-dokkai-dokkai-n2-8.v1.json",
+    "legacy-ja-jlpt-n3-bunpo-unit-n3-1.v1.json",
+    "legacy-ja-jlpt-n3-bunpo-unit-n3-2.v1.json",
+    "legacy-ja-jlpt-n3-bunpo-unit-star-n3.v1.json",
+    "legacy-ja-jlpt-n3-choukai-kadai.v1.json",
+    "legacy-ja-jlpt-n3-choukai-point.v1.json",
+    "legacy-ja-jlpt-n3-dokkai-dokkai-n3-1.v1.json",
+    "legacy-ja-jlpt-n3-dokkai-dokkai-n3-2.v1.json",
+    "legacy-ja-jlpt-n4-bunpo-unit-n4-1.v1.json",
+    "legacy-ja-jlpt-n4-bunpo-unit-n4-2.v1.json",
+    "legacy-ja-jlpt-n4-bunpo-unit-n4-3.v1.json",
+    "legacy-ja-jlpt-n4-bunpo-unit-star-n4.v1.json",
+    "legacy-ja-jlpt-n4-choukai-kadai.v1.json",
+    "legacy-ja-jlpt-n4-choukai-point.v1.json",
+    "legacy-ja-jlpt-n4-dokkai-dokkai-n4-1.v1.json",
+    "legacy-ja-jlpt-n4-dokkai-dokkai-n4-2.v1.json",
+    "legacy-ja-jlpt-n5-bunpo-unit-n5-1.v1.json",
+    "legacy-ja-jlpt-n5-bunpo-unit-n5-2.v1.json",
+    "legacy-ja-jlpt-n5-bunpo-unit-n5-3.v1.json",
+    "legacy-ja-jlpt-n5-bunpo-unit-star-n5.v1.json",
+    "legacy-ja-jlpt-n5-choukai-kadai.v1.json",
+    "legacy-ja-jlpt-n5-choukai-point.v1.json",
+    "legacy-ja-jlpt-n5-dokkai-dokkai-n5-1.v1.json",
+    "legacy-ja-jlpt-n5-dokkai-dokkai-n5-2.v1.json"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "formatVersion": "kanarau.exercise.v1",
+  "moduleKey": "legacy-ja-jlpt-n3-bunpo-unit-star-n3",
+  "trackCode": "JA",
+  "examFamily": "JLPT",
+  "levelCode": "N3",
+  "skill": "GRAMMAR",
+  "sectionCode": "BUNPO",
+  "kind": "PRACTICE",
+  "content": {
+    "title": {
+      "id": "Spesial: Bank Soal Susun Bintang (Mondai 8 N3)",
+      "en": "Special: Star Arrangement Question Bank (Mondai 8 N3)",
+      "my": "အထူး - ကြယ်ပွင့် အစီအစဉ် မေးခွန်းများ (Mondai 8 N3)"
+    },
+    "instructions": {
+      "id": "Latihan intensif menyusun susunan kata bintang Mondai 8 standar ujian JLPT N3.\n\nPatterns: ★ Susun Kalimat Terpadu N3",
+      "en": "Intensive practice for ordering sentence structures and particles in JLPT N3 Mondai 8.\n\nPatterns: ★ Susun Kalimat Terpadu N3",
+      "my": "JLPT N3 စံနှုန်းမီ Mondai 8 ကြယ်ပွင့် ဝါကျတည်ဆောက်ပုံ အစီအစဉ် လေ့ကျင့်ခန်းများ။\n\nPatterns: ★ Susun Kalimat Terpadu N3"
+    },
+    "timeLimitSeconds": 60,
+    "origin": "LEGACY",
+    "originalityDeclaration": "Mechanical conversion of existing legacy material; no new originality or review claim.",
+    "provenance": {
+      "authorship": "Existing Kanarau static legacy content; authorship and review history were not verified by this mechanical export.",
+      "formatReferences": [
+        "Existing Kanarau JLPT-style Bunpo practice, including star-position-only scoring; not an official JLPT mock."
+      ],
+      "contentSources": [
+        {
+          "name": "web/src/data/bunpoData.ts + existing Bunpo localization helpers",
+          "type": "LEGACY",
+          "license": "UNVERIFIED",
+          "notes": "Mechanical conversion preserves legacy material without a new authorship, rights, or expert/native-review claim."
+        }
+      ],
+      "publicationRights": "PENDING",
+      "notes": "Import as LEGACY/UNREVIEWED draft only. Raw practice points are not an official JLPT score or pass prediction."
+    },
+    "stimuli": [],
+    "questions": [
+      {
+        "position": 1,
+        "interactionType": "ORDERING",
+        "prompt": {
+          "target": "環境問題____ ____ __★__ ____ べきである。"
+        },
+        "answerKey": {
+          "correct": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "starPosition": 2
+        },
+        "explanation": {
+          "id": "★ Soal Bintang N3 (Pola 〜に対して / 〜べきだ)\n\nFrasa 「〜に対して」 berpasangan dengan kata benda masalah. Adverbia 「真剣に」 menerangkan kata kerja 「向き合う」.\n\nConnection: [環境問題] + [に対して] -> [一人ひとりが] -> [真剣に] -> [向き合う] + べきである\n\nDistractor notes: Posisi bintang ★ ada di slot ke-3 yaitu 「真剣に」.\n\nComplete sentence: 環境問題に対して一人ひとりが真剣に向き合うべきである。\n\nTranslation: Terhadap masalah lingkungan, setiap individu seyogianya menghadapinya secara bersungguh-sungguh.",
+          "en": "★ Star Question N3 (Pattern 〜に対して / 〜べきだ)\n\nThe phrase 「〜に対して」 pairs with the issue noun. The adverb 「真剣に」 modifies the verb 「向き合う」.\n\nConnection: [環境問題] + [に対して] -> [一人ひとりが] -> [真剣に] -> [向き合う] + べきである\n\nDistractor notes: The star ★ position is in slot 3: 「真剣に」.\n\nComplete sentence: 環境問題に対して一人ひとりが真剣に向き合うべきである。\n\nTranslation: Toward environmental issues, every single individual ought to confront them with genuine seriousness.",
+          "my": "★ N3 ကြယ်ပွင့် မေးခွန်း (〜に対して / 〜べきだ ပုံစံ)\n\n「〜に対して」 သည် ပြဿနာပြနာမ်နှင့် တွဲစပ်ပြီး ကြိယာဝိသေသန 「真剣に」 က ကြိယာ 「向き合う」 ကို အထူးပြုသည်။\n\nConnection: [環境問題] + [に対して] -> [一人ひとりが] -> [真剣に] -> [向き合う] + べきである\n\nDistractor notes: ကြယ်ပွင့် ★ နေရာသည် အမှတ်စဉ် ၃ ဖြစ်သော 「真剣に」 ဖြစ်သည်။\n\nComplete sentence: 環境問題に対して一人ひとりが真剣に向き合うべきである。\n\nTranslation: သဘာဝပတ်ဝန်းကျင် ပြဿနာများနှင့် ပတ်သက်၍ လူတစ်ဦးချင်းစီသည် အလေးအနက်ထား ရင်ဆိုင်ဖြေရှင်းသင့်သည်။"
+        },
+        "points": 1,
+        "options": [
+          {
+            "key": "A",
+            "text": {
+              "target": "に対して"
+            },
+            "position": 1
+          },
+          {
+            "key": "B",
+            "text": {
+              "target": "一人ひとりが"
+            },
+            "position": 2
+          },
+          {
+            "key": "C",
+            "text": {
+              "target": "真剣に"
+            },
+            "position": 3
+          },
+          {
+            "key": "D",
+            "text": {
+              "target": "向き合う"
+            },
+            "position": 4
+          }
+        ]
+      }
+    ],
+    "childRevisionIds": []
+  }
+}

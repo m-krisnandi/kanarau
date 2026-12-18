@@ -33,7 +33,8 @@ public class SecurityConfig {
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/jisho/**").permitAll()
                         .requestMatchers("/decks/**").permitAll()
-                        .anyRequest().permitAll() // Allow development flexibility; controllers can check auth
+                        .requestMatchers("/exercises/**", "/attempts/**", "/assets/**", "/admin/**").authenticated()
+                        .anyRequest().permitAll()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
