@@ -1,6 +1,16 @@
-import { describe, expect, it } from 'vitest';
-import { revisionToContent } from './AdminContentPage';
+import React from 'react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AdminContentPage, revisionToContent } from './AdminContentPage';
+import { adminContentApi } from '@/services/exerciseApi';
+import { useAuthStore } from '@/stores/authStore';
 import type { AdminRevision } from '@/types/exercise';
+
+vi.mock('@/services/exerciseApi', () => ({
+  adminContentApi: { list: vi.fn(), get: vi.fn(), publish: vi.fn() },
+}));
 
 const revision: AdminRevision = {
   id: 101, moduleId: 10, moduleKey: 'ja-n5-test', trackCode: 'JA', examFamily: 'JLPT', levelCode: 'N5',
@@ -50,5 +60,39 @@ describe('revisionToContent', () => {
   it('does not serialize server-only review events into editable content', () => {
     expect(JSON.stringify(revisionToContent(revision))).not.toContain('reviewEvents');
     expect(JSON.stringify(revisionToContent(revision))).not.toContain('contentUrl');
+  });
+});
+
+describe('AdminContentPage', () => {
+  beforeEach(() => {
+    vi.mocked(adminContentApi.list).mockResolvedValue([{ ...revision, updatedAt: '2026-12-18T08:00:00Z' }]);
+    vi.mocked(adminContentApi.get).mockResolvedValue(revision);
+    vi.mocked(adminContentApi.publish).mockResolvedValue({ ...revision, publicationStatus: 'PUBLISHED' });
+    useAuthStore.setState({
+      token: 'admin-token',
+      user: {
+        id: 8, email: 'admin@example.test', name: 'Admin', current_level: 'N5', role: 'ADMIN',
+        streak: 0, total_xp: 0, created_at: '2026-12-18T08:00:00Z',
+      },
+    });
+  });
+
+  it('publishes an unreviewed draft without reviewer controls or approval', async () => {
+    const user = userEvent.setup();
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    render(React.createElement(MemoryRouter, null, React.createElement(AdminContentPage)));
+
+    await user.click(await screen.findByRole('button', { name: /Title/ }));
+    const publish = await screen.findByRole('button', { name: 'Publikasikan' });
+    expect(screen.getByRole('button', { name: 'Simpan draft' })).toBeInTheDocument();
+    expect(screen.queryByText('Checklist reviewer')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Kirim untuk review' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Reviewer' })).not.toBeInTheDocument();
+
+    await user.click(publish);
+
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining('UNREVIEWED'));
+    await waitFor(() => expect(adminContentApi.publish).toHaveBeenCalledWith(101));
+    expect(await screen.findByText('Revisi dipublikasikan tanpa mengubah status review.')).toBeInTheDocument();
   });
 });

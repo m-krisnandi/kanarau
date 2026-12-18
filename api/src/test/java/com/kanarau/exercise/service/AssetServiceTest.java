@@ -38,13 +38,13 @@ class AssetServiceTest {
         assertThrows(ApiException.class, () -> service.upload(audio(), "CONTENT", "HUMAN", null,
                 "en", null, null, null, 1.0));
 
-        verify(accessService, never()).requireContentReviewer(anyString());
+        verify(accessService, never()).requireAdmin();
         verify(assetRepository, never()).save(any());
     }
 
     @Test
-    void contentUploadRequiresScopedReviewerAuthorization() {
-        when(accessService.requireContentReviewer("EN")).thenThrow(ApiException.forbidden("Wrong track"));
+    void contentUploadRequiresAdminAuthorization() {
+        when(accessService.requireAdmin()).thenThrow(ApiException.forbidden("Admin required"));
 
         assertThrows(ApiException.class, () -> service.upload(audio(), "CONTENT", "HUMAN", "EN",
                 "en", null, null, null, 1.0));
@@ -52,10 +52,10 @@ class AssetServiceTest {
     }
 
     @Test
-    void scopedContentAudioCanBeStoredAsHumanSource() {
+    void adminContentAudioCanBeStoredAsHumanSource() {
         service.upload(audio(), "CONTENT", "HUMAN", "EN", "en", null, null, null, 1.0);
 
-        verify(accessService).requireContentReviewer("EN");
+        verify(accessService).requireAdmin();
         verify(assetRepository).save(argThat(asset -> "HUMAN".equals(asset.getSource())
                 && "CONTENT".equals(asset.getVisibility()) && "audio/ogg".equals(asset.getMimeType())));
     }

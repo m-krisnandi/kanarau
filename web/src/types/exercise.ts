@@ -256,18 +256,6 @@ export interface CreateModulePayload {
   content: RevisionContentPayload;
 }
 
-export interface ReviewDecisionPayload {
-  decision: 'APPROVE' | 'REQUEST_CHANGES';
-  comments?: string;
-  checklist?: Record<string, boolean>;
-}
-
-export interface ReviewerScope {
-  id: number;
-  userId: number;
-  trackCode: string;
-}
-
 export interface LegacyMigrationPreview {
   decks: number;
   nonEmptyDecks: number;

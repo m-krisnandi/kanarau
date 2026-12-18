@@ -30,20 +30,17 @@ public class ExerciseValidationService {
     private final StimulusRepository stimulusRepository;
     private final StimulusAssetRepository stimulusAssetRepository;
     private final MediaAssetRepository mediaAssetRepository;
-    private final ReviewerScopeRepository reviewerScopeRepository;
 
     public ExerciseValidationService(QuestionRepository questionRepository,
                                      QuestionOptionRepository optionRepository,
                                      StimulusRepository stimulusRepository,
                                      StimulusAssetRepository stimulusAssetRepository,
-                                     MediaAssetRepository mediaAssetRepository,
-                                     ReviewerScopeRepository reviewerScopeRepository) {
+                                     MediaAssetRepository mediaAssetRepository) {
         this.questionRepository = questionRepository;
         this.optionRepository = optionRepository;
         this.stimulusRepository = stimulusRepository;
         this.stimulusAssetRepository = stimulusAssetRepository;
         this.mediaAssetRepository = mediaAssetRepository;
-        this.reviewerScopeRepository = reviewerScopeRepository;
     }
 
     public void validate(ExerciseModule module, ExerciseRevision revision) {
@@ -115,14 +112,9 @@ public class ExerciseValidationService {
                 boolean rightsDeclared = rights != null && rights.isObject()
                         && rights.path("license").isTextual() && !rights.path("license").asText().isBlank()
                         && rights.path("source").isTextual() && !rights.path("source").asText().isBlank();
-                boolean independentlyReviewed = asset.getReviewerId() != null
-                        && !asset.getReviewerId().equals(asset.getOwnerId())
-                        && reviewerScopeRepository.existsByUserIdAndTrackCodeIgnoreCase(
-                                asset.getReviewerId(), module.getTrackCode());
-                if (!finalSource || !"APPROVED".equals(asset.getReviewStatus()) || !independentlyReviewed
-                        || asset.getTranscript() == null || asset.getTranscript().isBlank()
+                if (!finalSource || asset.getTranscript() == null || asset.getTranscript().isBlank()
                         || asset.getTimingCues() == null || asset.getTimingCues().isNull() || !rightsDeclared) {
-                    throw ApiException.badRequest("Audio harus final, direview reviewer track lain, dan memiliki transkrip, cues, serta lisensi/sumber");
+                    throw ApiException.badRequest("Audio harus final dan memiliki transkrip, cues, serta lisensi/sumber");
                 }
             }
         }

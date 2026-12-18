@@ -62,9 +62,8 @@ public class ContentImportService {
             throw ApiException.badRequest("Format curriculum tidak didukung; gunakan kanarau.exercise.v1");
         }
         String track = request.trackCode().trim().toUpperCase(Locale.ROOT);
-        Long actorId = accessService.requireContentReviewer(track).getId();
+        Long actorId = accessService.requireAdmin().getId();
         String origin = request.content().origin() == null ? "ORIGINAL" : request.content().origin().toUpperCase(Locale.ROOT);
-        if ("LEGACY".equals(origin)) accessService.requireAdmin();
         if (!Set.of("ORIGINAL", "LEGACY").contains(origin)) throw ApiException.badRequest("Origin tidak valid");
         if (!Set.of("PRACTICE", "SECTION", "FULL_MOCK").contains(request.kind())) {
             throw ApiException.badRequest("Jenis modul tidak valid");
@@ -110,18 +109,9 @@ public class ContentImportService {
     private AdminRevision replaceContent(Long revisionId, RevisionContent content, boolean importing) {
         ExerciseRevision revision = catalogService.requireRevision(revisionId);
         ExerciseModule module = catalogService.requireModule(revision.getModuleId());
-        Long actorId = accessService.requireContentReviewer(module.getTrackCode()).getId();
-        if (!"LEGACY".equals(revision.getOrigin()) || !accessService.isAdmin(accessService.currentUser())) {
-            if ("LEGACY".equals(revision.getOrigin())) throw ApiException.forbidden("Hanya admin yang dapat mengubah konten legacy");
-        }
+        accessService.requireAdmin();
         if (!importing && !"DRAFT".equals(revision.getPublicationStatus())) {
             throw ApiException.conflict("Revisi terkunci; buat draft versi baru");
-        }
-        if (!importing && !Set.of("UNREVIEWED", "CHANGES_REQUESTED").contains(revision.getReviewStatus())) {
-            throw ApiException.conflict("Revisi sedang/sudah direview dan tidak dapat diedit");
-        }
-        if (!Objects.equals(revision.getAuthorId(), actorId) && !accessService.isAdmin(accessService.currentUser())) {
-            throw ApiException.forbidden("Hanya penulis atau admin yang dapat mengubah draft");
         }
 
         List<Question> oldQuestions = questionRepository.findByRevisionIdOrderByPositionAsc(revisionId);
@@ -137,6 +127,10 @@ public class ContentImportService {
         revision.setOriginalityDeclaration(content.originalityDeclaration());
         revision.setProvenance(content.provenance());
         revision.setScoringPolicy(objectMapper.createObjectNode().put("type", "RAW_POINTS"));
+        revision.setReviewStatus("UNREVIEWED");
+        revision.setApproverId(null);
+        revision.setApprovedAt(null);
+        revision.setSubmittedAt(null);
         revisionRepository.save(revision);
 
         Map<String, Long> stimulusIds = new HashMap<>();

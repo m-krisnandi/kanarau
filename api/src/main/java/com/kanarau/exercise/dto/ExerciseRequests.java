@@ -70,8 +70,5 @@ public final class ExerciseRequests {
     public record OptionInput(@NotBlank String key, @NotNull JsonNode text,
                               Integer position, Long mediaAssetId) {}
 
-    public record ReviewDecision(@NotBlank String decision, String comments, JsonNode checklist) {}
     public record ProductionSubmissionRequest(String writingText, Long recordingAssetId) {}
-    public record ReviewerScopeRequest(@NotBlank String trackCode) {}
-    public record AssetReviewRequest(@NotBlank String decision) {}
 }

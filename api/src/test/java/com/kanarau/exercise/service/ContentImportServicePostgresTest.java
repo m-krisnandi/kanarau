@@ -10,10 +10,8 @@ import com.kanarau.exercise.dto.ExerciseDtos.AssetMetadata;
 import com.kanarau.exercise.dto.ExerciseRequests.CreateModule;
 import com.kanarau.exercise.entity.ExerciseModule;
 import com.kanarau.exercise.entity.ExerciseRevision;
-import com.kanarau.exercise.entity.ReviewerScope;
 import com.kanarau.exercise.repository.ExerciseModuleRepository;
 import com.kanarau.exercise.repository.ExerciseRevisionRepository;
-import com.kanarau.exercise.repository.ReviewerScopeRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +28,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -65,7 +64,6 @@ class ContentImportServicePostgresTest {
     @Autowired AssetService assetService;
     @Autowired ExerciseCatalogService catalogService;
     @Autowired UserRepository userRepository;
-    @Autowired ReviewerScopeRepository scopeRepository;
     @Autowired ExerciseModuleRepository moduleRepository;
     @Autowired ExerciseRevisionRepository revisionRepository;
 
@@ -82,12 +80,12 @@ class ContentImportServicePostgresTest {
             fixtures = paths.filter(path -> path.getFileName().toString().endsWith(".v1.json")).sorted().toList();
         }
         assertThat(fixtures).hasSize(6);
-        Map<String, User> authors = new HashMap<>();
+        Map<String, User> admins = new HashMap<>();
 
         for (Path fixture : fixtures) {
             CreateModule request = objectMapper.readValue(Files.readString(fixture), CreateModule.class);
-            User author = authors.computeIfAbsent(request.trackCode(), this::createReviewer);
-            asUser(author.getId());
+            User admin = admins.computeIfAbsent(request.trackCode(), this::createAdmin);
+            asUser(admin.getId());
 
             AdminRevision first = importService.importModule(request);
             AdminRevision repeated = importService.importModule(request);
@@ -105,7 +103,7 @@ class ContentImportServicePostgresTest {
             assertThatThrownBy(() -> catalogService.getPublished(module.getId()))
                     .isInstanceOfSatisfying(ApiException.class,
                             exception -> assertThat(exception.getStatus()).isEqualTo(HttpStatus.NOT_FOUND));
-            assertThatThrownBy(() -> publicationService.submitForReview(first.id()))
+            assertThatThrownBy(() -> publicationService.publish(first.id()))
                     .isInstanceOfSatisfying(ApiException.class,
                             exception -> assertThat(exception.getStatus()).isEqualTo(HttpStatus.CONFLICT));
             ExerciseRevision unchanged = revisionRepository.findById(first.id()).orElseThrow();
@@ -116,6 +114,51 @@ class ContentImportServicePostgresTest {
                 assertThat(first.provenance().path("draftAudioScripts")).isNotEmpty();
             }
         }
+    }
+
+    @Test
+    void learnerCannotImportCurriculum() throws Exception {
+        Path fixture = Path.of("..", "tools", "curriculum", "exercise", "fixtures",
+                "ja-jlpt-n5-particle-context.v1.json");
+        CreateModule request = objectMapper.readValue(Files.readString(fixture), CreateModule.class);
+        User learner = userRepository.saveAndFlush(new User(
+                "import-learner-" + UUID.randomUUID() + "@example.test", "not-used", "Learner"));
+        asUser(learner.getId());
+
+        assertThatThrownBy(() -> importService.importModule(request))
+                .isInstanceOfSatisfying(ApiException.class,
+                        exception -> assertThat(exception.getStatus()).isEqualTo(HttpStatus.FORBIDDEN));
+    }
+
+    @Test
+    void adminCanEditPreviouslyApprovedDraftAndClearsHistoricalApproval() throws Exception {
+        Path fixture = Path.of("..", "tools", "curriculum", "exercise", "fixtures",
+                "ja-jlpt-n5-particle-context.v1.json");
+        ObjectNode requestNode = (ObjectNode) objectMapper.readTree(Files.readString(fixture));
+        requestNode.put("moduleKey", "ja-edit-approved-" + UUID.randomUUID());
+        CreateModule request = objectMapper.treeToValue(requestNode, CreateModule.class);
+        User admin = createAdmin("JA");
+        asUser(admin.getId());
+        AdminRevision draft = importService.importModule(request);
+
+        ExerciseRevision entity = revisionRepository.findById(draft.id()).orElseThrow();
+        entity.setReviewStatus("APPROVED");
+        entity.setApproverId(admin.getId());
+        entity.setSubmittedAt(Instant.now().minusSeconds(120));
+        entity.setApprovedAt(Instant.now().minusSeconds(60));
+        revisionRepository.saveAndFlush(entity);
+
+        ObjectNode contentNode = objectMapper.valueToTree(request.content());
+        ((ObjectNode) contentNode.get("title")).put("en", "Edited particle practice");
+        AdminRevision updated = importService.replaceContent(draft.id(), objectMapper.treeToValue(contentNode,
+                com.kanarau.exercise.dto.ExerciseRequests.RevisionContent.class));
+
+        assertThat(updated.title().path("en").asText()).isEqualTo("Edited particle practice");
+        assertThat(updated.reviewStatus()).isEqualTo("UNREVIEWED");
+        assertThat(updated.approverId()).isNull();
+        ExerciseRevision saved = revisionRepository.findById(draft.id()).orElseThrow();
+        assertThat(saved.getSubmittedAt()).isNull();
+        assertThat(saved.getApprovedAt()).isNull();
     }
 
     @Test
@@ -177,13 +220,11 @@ class ContentImportServicePostgresTest {
         assertThat(assetService.loadAuthorized(audio.id()).resource().exists()).isTrue();
     }
 
-    private User createReviewer(String track) {
+    private User createAdmin(String track) {
         String suffix = UUID.randomUUID().toString();
-        User reviewer = new User("fixture-" + track.toLowerCase() + "-" + suffix + "@example.test", "not-used", "Fixture Reviewer");
-        reviewer.setRole("REVIEWER");
-        reviewer = userRepository.saveAndFlush(reviewer);
-        scopeRepository.saveAndFlush(new ReviewerScope(reviewer.getId(), track));
-        return reviewer;
+        User admin = new User("fixture-" + track.toLowerCase() + "-" + suffix + "@example.test", "not-used", "Fixture Admin");
+        admin.setRole("ADMIN");
+        return userRepository.saveAndFlush(admin);
     }
 
     private void asUser(Long userId) {

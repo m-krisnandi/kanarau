@@ -11,8 +11,6 @@ import type {
   LegacyMigrationResult,
   ModuleSummary,
   ProductionSubmission,
-  ReviewDecisionPayload,
-  ReviewerScope,
   RevisionContentPayload,
 } from '@/types/exercise';
 
@@ -111,40 +109,12 @@ export const adminContentApi = {
     });
   },
 
-  submitReview(revisionId: number) {
-    return request<AdminRevision>(`/admin/content/revisions/${revisionId}/submit-review`, { method: 'POST' });
-  },
-
-  review(revisionId: number, payload: ReviewDecisionPayload) {
-    return request<AdminRevision>(`/admin/content/revisions/${revisionId}/review`, {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    });
-  },
-
   publish(revisionId: number) {
     return request<AdminRevision>(`/admin/content/revisions/${revisionId}/publish`, { method: 'POST' });
   },
 
   unpublish(revisionId: number) {
     return request<string>(`/admin/content/revisions/${revisionId}/unpublish`, { method: 'POST' });
-  },
-
-  listScopes() {
-    return request<ReviewerScope[]>('/admin/content/reviewers/scopes');
-  },
-
-  grantScope(userId: number, trackCode: string) {
-    return request<{ role: string; track: string }>(`/admin/content/reviewers/${userId}/scope`, {
-      method: 'PUT',
-      body: JSON.stringify({ trackCode }),
-    });
-  },
-
-  revokeScope(userId: number, trackCode: string) {
-    return request<string>(`/admin/content/reviewers/${userId}/scope/${encodeURIComponent(trackCode)}`, {
-      method: 'DELETE',
-    });
   },
 
   previewLegacyMigration() {

@@ -5,7 +5,6 @@ import {
   Archive,
   ArrowLeft,
   BookOpen,
-  Check,
   CheckCircle2,
   ChevronRight,
   ClipboardCheck,
@@ -13,20 +12,14 @@ import {
   FileJson,
   History,
   LoaderCircle,
-  LockKeyhole,
   RefreshCw,
   Save,
-  Send,
   ShieldCheck,
   Upload,
-  UserCog,
-  XCircle,
 } from 'lucide-react';
-import { adminApi } from '@/services/api';
 import { adminContentApi } from '@/services/exerciseApi';
 import { useAuthStore } from '@/stores/authStore';
 import { useTranslation } from '@/stores/languageStore';
-import type { AdminUserStats } from '@/types';
 import type {
   AdminRevision,
   AdminRevisionSummary,
@@ -34,11 +27,10 @@ import type {
   LegacyMigrationPreview,
   LegacyMigrationResult,
   LocalizedText,
-  ReviewerScope,
   RevisionContentPayload,
 } from '@/types/exercise';
 
-type WorkspaceView = 'revisions' | 'import' | 'reviewers' | 'migration';
+type WorkspaceView = 'revisions' | 'import' | 'migration';
 
 const EMPTY_CONTENT: RevisionContentPayload = {
   title: { id: '', en: '', my: '' },
@@ -54,15 +46,6 @@ const EMPTY_CONTENT: RevisionContentPayload = {
   stimuli: [],
   questions: [],
   childRevisionIds: [],
-};
-
-const CHECKLIST_LABELS: Record<string, string> = {
-  originality: 'Materi original dan sumber/lisensi telah diperiksa',
-  languageQuality: 'Bahasa target dan terjemahan telah diperiksa',
-  answerKey: 'Kunci jawaban, distraktor, dan pembahasan telah diperiksa',
-  prohibitedClaims: 'Tidak ada janji lulus, prediksi skor resmi, atau klaim menyesatkan',
-  rubric: 'Rubrik writing/speaking sesuai dan dapat digunakan',
-  audio: 'Audio final, transkrip, timing cues, dan hak penggunaan telah diperiksa',
 };
 
 export function revisionToContent(revision: AdminRevision): RevisionContentPayload {
@@ -151,8 +134,6 @@ export const AdminContentPage: React.FC = () => {
   const [search, setSearch] = useState('');
   const [trackFilter, setTrackFilter] = useState('ALL');
   const [reviewFilter, setReviewFilter] = useState('ALL');
-  const [comments, setComments] = useState('');
-  const [checklist, setChecklist] = useState<Record<string, boolean>>({});
   const selectionRef = useRef<number | null>(null);
   const selectedRevisionRef = useRef<number | null>(null);
 
@@ -161,12 +142,6 @@ export const AdminContentPage: React.FC = () => {
     skill: 'VOCABULARY', sectionCode: '', kind: 'PRACTICE' as CreateModulePayload['kind'],
   });
   const [importContent, setImportContent] = useState(JSON.stringify(EMPTY_CONTENT, null, 2));
-
-  const [users, setUsers] = useState<AdminUserStats[]>([]);
-  const [scopes, setScopes] = useState<ReviewerScope[]>([]);
-  const [scopeUserId, setScopeUserId] = useState('');
-  const [scopeTrack, setScopeTrack] = useState('JA');
-  const [scopesLoading, setScopesLoading] = useState(false);
 
   const [migrationPreview, setMigrationPreview] = useState<LegacyMigrationPreview | null>(null);
   const [migrationResult, setMigrationResult] = useState<LegacyMigrationResult | null>(null);
@@ -177,8 +152,6 @@ export const AdminContentPage: React.FC = () => {
     setSelectedId(revision.id);
     setDetail(revision);
     setContentText(JSON.stringify(revisionToContent(revision), null, 2));
-    setComments('');
-    setChecklist({});
     setRevisions((current) => {
       const exists = current.some((item) => item.id === revision.id);
       const summary: AdminRevisionSummary = { ...revision, updatedAt: new Date().toISOString() };
@@ -224,25 +197,6 @@ export const AdminContentPage: React.FC = () => {
   }, [applyRevision]);
 
   useEffect(() => { void loadRevisions(); }, [loadRevisions]);
-
-  const loadReviewerData = useCallback(async () => {
-    if (!isAdmin) return;
-    setScopesLoading(true);
-    setError(null);
-    try {
-      const [userResponse, scopeItems] = await Promise.all([adminApi.getUsers(), adminContentApi.listScopes()]);
-      setUsers(userResponse.data);
-      setScopes(scopeItems);
-    } catch (loadError) {
-      setError(errorText(loadError));
-    } finally {
-      setScopesLoading(false);
-    }
-  }, [isAdmin]);
-
-  useEffect(() => {
-    if (view === 'reviewers') void loadReviewerData();
-  }, [view, loadReviewerData]);
 
   useEffect(() => {
     if (!isAdmin || view !== 'migration') return;
@@ -301,36 +255,13 @@ export const AdminContentPage: React.FC = () => {
     await mutateRevision('save', () => adminContentApi.update(detail.id, payload), 'Draft tersimpan dan divalidasi server.');
   };
 
-  const requiredChecklist = useMemo(() => {
-    if (!detail) return [];
-    const required = ['originality', 'languageQuality', 'answerKey', 'prohibitedClaims'];
-    if (['WRITING', 'SPEAKING'].includes(detail.skill)) required.push('rubric');
-    if (detail.skill === 'LISTENING') required.push('audio');
-    return required;
-  }, [detail]);
-
-  const submitDecision = async (decision: 'APPROVE' | 'REQUEST_CHANGES') => {
-    if (!detail) return;
-    if (decision === 'APPROVE' && requiredChecklist.some((key) => !checklist[key])) {
-      setError('Lengkapi seluruh checklist sebelum menyetujui revisi.');
-      return;
-    }
-    if (decision === 'REQUEST_CHANGES' && !comments.trim()) {
-      setError('Catatan perubahan wajib diisi.');
-      return;
-    }
-    await mutateRevision(
-      decision,
-      () => adminContentApi.review(detail.id, { decision, comments: comments.trim() || undefined, checklist }),
-      decision === 'APPROVE' ? 'Revisi disetujui. Publikasi tetap memerlukan admin.' : 'Permintaan perubahan dikirim ke penulis.',
-    );
-  };
-
   const publish = async () => {
     if (!detail) return;
-    const approvedCopy = detail.origin === 'ORIGINAL' ? ` Approver tercatat: user #${detail.approverId ?? '—'}.` : ' Materi akan tetap dilabeli LEGACY/UNREVIEWED.';
-    if (!window.confirm(`Publikasikan ${detail.moduleKey} versi ${detail.version}?${approvedCopy}`)) return;
-    await mutateRevision('publish', () => adminContentApi.publish(detail.id), 'Revisi dipublikasikan.');
+    const reviewCopy = detail.reviewStatus === 'UNREVIEWED'
+      ? ' Materi tetap berlabel UNREVIEWED dan tidak diklaim telah diperiksa manusia.'
+      : ' Status review lama dipertahankan sebagai histori, bukan syarat publikasi.';
+    if (!window.confirm(`Publikasikan ${detail.moduleKey} versi ${detail.version}? Materi akan langsung tampil kepada learner.${reviewCopy}`)) return;
+    await mutateRevision('publish', () => adminContentApi.publish(detail.id), 'Revisi dipublikasikan tanpa mengubah status review.');
   };
 
   const unpublish = async () => {
@@ -373,39 +304,6 @@ export const AdminContentPage: React.FC = () => {
     if (revision) setView('revisions');
   };
 
-  const grantScope = async (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!scopeUserId) return;
-    const selectedUser = users.find((item) => item.id === Number(scopeUserId));
-    if (!window.confirm(`Berikan scope ${scopeTrack} kepada ${selectedUser?.displayName ?? `user #${scopeUserId}`}? Akun non-admin akan memperoleh role REVIEWER.`)) return;
-    setBusy('grant-scope');
-    setError(null);
-    try {
-      await adminContentApi.grantScope(Number(scopeUserId), scopeTrack);
-      await loadReviewerData();
-      setNotice(`Scope ${scopeTrack} diberikan.`);
-    } catch (actionError) {
-      setError(errorText(actionError));
-    } finally {
-      setBusy(null);
-    }
-  };
-
-  const revokeScope = async (scope: ReviewerScope) => {
-    if (!window.confirm(`Cabut scope ${scope.trackCode} dari user #${scope.userId}? Persetujuan lama tidak dapat dipublikasikan jika scope sudah tidak aktif.`)) return;
-    setBusy(`revoke-${scope.id}`);
-    setError(null);
-    try {
-      await adminContentApi.revokeScope(scope.userId, scope.trackCode);
-      setScopes((current) => current.filter((item) => item.id !== scope.id));
-      setNotice('Scope reviewer dicabut. Role akun tidak diubah otomatis.');
-    } catch (actionError) {
-      setError(errorText(actionError));
-    } finally {
-      setBusy(null);
-    }
-  };
-
   const runMigration = async () => {
     if (migrationConfirmation !== 'MIGRASI LEGACY') return;
     if (!window.confirm('Migrasi akan membuat revisi legacy dan mempublikasikannya dengan label UNREVIEWED. Lanjutkan?')) return;
@@ -417,7 +315,7 @@ export const AdminContentPage: React.FC = () => {
       setMigrationResult(result);
       setMigrationConfirmation('');
       await loadRevisions();
-      setNotice(`${result.modules} modul legacy selesai diproses. Tidak ada materi yang berubah menjadi expert-reviewed.`);
+      setNotice(`${result.modules} modul legacy selesai diproses. Status UNREVIEWED tidak diubah.`);
     } catch (actionError) {
       setError(errorText(actionError));
     } finally {
@@ -425,14 +323,8 @@ export const AdminContentPage: React.FC = () => {
     }
   };
 
-  const isSelfOriginal = detail?.origin === 'ORIGINAL' && String(detail.authorId) === String(user?.id);
-  const canEdit = Boolean(detail && detail.publicationStatus === 'DRAFT'
-    && ['UNREVIEWED', 'CHANGES_REQUESTED'].includes(detail.reviewStatus)
-    && (isAdmin || String(detail.authorId) === String(user?.id)));
-  const canReview = Boolean(detail && detail.reviewStatus === 'IN_REVIEW' && !isSelfOriginal);
-  const canApprove = canReview && (!isAdmin || detail?.origin === 'LEGACY');
-  const canPublish = Boolean(isAdmin && detail?.publicationStatus === 'DRAFT'
-    && (detail.origin === 'LEGACY' || detail.reviewStatus === 'APPROVED'));
+  const canEdit = Boolean(isAdmin && detail?.publicationStatus === 'DRAFT');
+  const canPublish = canEdit;
 
   const switchView = (next: WorkspaceView) => {
     setView(next);
@@ -457,7 +349,7 @@ export const AdminContentPage: React.FC = () => {
               <BookOpen className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
               <h1 className="font-display text-2xl font-semibold text-ink dark:text-[#F1ECE2]">Ruang Kurikulum</h1>
             </div>
-            <p className="mt-1 text-sm text-muted dark:text-[#A8A091]">Authoring, empat-mata, dan publikasi materi latihan.</p>
+            <p className="mt-1 text-sm text-muted dark:text-[#A8A091]">Impor, validasi, dan publikasi materi latihan oleh admin.</p>
           </div>
         </div>
         <button
@@ -472,14 +364,14 @@ export const AdminContentPage: React.FC = () => {
 
       <div className="mb-4 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300" />
-        <p><strong>ORIGINAL tidak otomatis berarti terverifikasi.</strong> Persetujuan memerlukan reviewer track yang berbeda dari penulis. Skor latihan tetap raw points, bukan prediksi kelulusan atau skor resmi.</p>
+        <p><strong>Publikasi bukan klaim pemeriksaan manusia.</strong> Materi yang belum diperiksa tetap berlabel UNREVIEWED. Koreksi setelah rilis dapat masuk melalui feedback pengguna; skor latihan tetap raw points, bukan prediksi kelulusan atau skor resmi.</p>
       </div>
 
       <nav className="mb-4 flex gap-2 overflow-x-auto pb-1" aria-label="Workspace kurikulum">
         {([
           ['revisions', 'Revisi', ClipboardCheck],
           ['import', 'Impor JSON', FileJson],
-          ...(isAdmin ? [['reviewers', 'Reviewer', UserCog], ['migration', 'Migrasi legacy', Database]] : []),
+          ...(isAdmin ? [['migration', 'Migrasi legacy', Database]] : []),
         ] as Array<[WorkspaceView, string, React.ComponentType<{ className?: string }>]>).map(([id, label, Icon]) => (
           <button
             key={id}
@@ -545,7 +437,7 @@ export const AdminContentPage: React.FC = () => {
 
           <section className="min-w-0 rounded-2xl border border-line bg-surface dark:border-[#2D2A23] dark:bg-[#1B1915]">
             {detailLoading ? <div className="flex min-h-[500px] items-center justify-center"><LoaderCircle className="h-7 w-7 animate-spin text-indigo-600" /></div>
-              : !detail ? <div className="flex min-h-[500px] flex-col items-center justify-center p-8 text-center"><ClipboardCheck className="mb-3 h-10 w-10 text-stone-300 dark:text-stone-600" /><h2 className="font-display text-xl font-semibold text-ink dark:text-[#F1ECE2]">Pilih revisi untuk diperiksa</h2><p className="mt-2 max-w-md text-sm text-muted dark:text-[#A8A091]">Detail, kunci jawaban, checklist, dan riwayat hanya tersedia bagi staf dengan akses track.</p></div>
+              : !detail ? <div className="flex min-h-[500px] flex-col items-center justify-center p-8 text-center"><ClipboardCheck className="mb-3 h-10 w-10 text-stone-300 dark:text-stone-600" /><h2 className="font-display text-xl font-semibold text-ink dark:text-[#F1ECE2]">Pilih revisi untuk pratinjau</h2><p className="mt-2 max-w-md text-sm text-muted dark:text-[#A8A091]">Detail, kunci jawaban, payload, dan riwayat audit hanya tersedia bagi admin.</p></div>
                 : (
                   <div>
                     <div className="border-b border-line p-4 dark:border-[#2D2A23] sm:p-5">
@@ -564,48 +456,23 @@ export const AdminContentPage: React.FC = () => {
                         <div><dt className="text-xs text-muted dark:text-[#A8A091]">Level / skill</dt><dd className="mt-1 font-semibold text-ink dark:text-[#F1ECE2]">{detail.levelCode} · {detail.skill}</dd></div>
                         <div><dt className="text-xs text-muted dark:text-[#A8A091]">Jenis</dt><dd className="mt-1 font-semibold text-ink dark:text-[#F1ECE2]">{detail.kind}</dd></div>
                         <div><dt className="text-xs text-muted dark:text-[#A8A091]">Penulis</dt><dd className="mt-1 font-semibold text-ink dark:text-[#F1ECE2]">User #{detail.authorId}</dd></div>
-                        <div><dt className="text-xs text-muted dark:text-[#A8A091]">Approver</dt><dd className="mt-1 font-semibold text-ink dark:text-[#F1ECE2]">{detail.approverId ? `User #${detail.approverId}` : 'Belum ada'}</dd></div>
+                        <div><dt className="text-xs text-muted dark:text-[#A8A091]">Approver historis</dt><dd className="mt-1 font-semibold text-ink dark:text-[#F1ECE2]">{detail.approverId ? `User #${detail.approverId}` : 'Tidak ada'}</dd></div>
                       </dl>
                     </div>
 
-                    {canReview && (
-                      <div className="border-b border-line bg-amber-50/60 p-4 dark:border-[#2D2A23] dark:bg-amber-950/10 sm:p-5">
-                        <h3 className="flex items-center gap-2 text-base font-semibold text-ink dark:text-[#F1ECE2]"><ClipboardCheck className="h-5 w-5 text-amber-700 dark:text-amber-300" />Checklist reviewer</h3>
-                        {isAdmin && detail.origin === 'ORIGINAL' && <p className="mt-2 text-sm text-amber-900 dark:text-amber-100">Admin dapat meminta perubahan, tetapi approval ORIGINAL harus diberikan oleh akun REVIEWER dengan scope track aktif.</p>}
-                        <div className="mt-3 grid gap-2 md:grid-cols-2">
-                          {requiredChecklist.map((key) => (
-                            <label key={key} className="flex cursor-pointer items-start gap-2 rounded-xl border border-amber-200/70 bg-surface p-3 text-sm text-ink dark:border-amber-900/50 dark:bg-[#1B1915] dark:text-[#F1ECE2]">
-                              <input type="checkbox" checked={Boolean(checklist[key])} disabled={!canApprove} onChange={(event) => setChecklist((current) => ({ ...current, [key]: event.target.checked }))} className="mt-1 h-4 w-4 accent-indigo-600" />
-                              <span>{CHECKLIST_LABELS[key] ?? key}</span>
-                            </label>
-                          ))}
-                        </div>
-                        <label className="mt-3 block text-sm font-semibold text-ink dark:text-[#F1ECE2]">Catatan review
-                          <textarea value={comments} onChange={(event) => setComments(event.target.value)} rows={3} placeholder="Tuliskan bukti pemeriksaan atau perubahan spesifik yang diperlukan" className="mt-1 w-full rounded-xl border border-amber-200 bg-surface p-3 text-sm font-normal text-ink outline-none focus:border-indigo-500 dark:border-amber-900/60 dark:bg-[#12110E] dark:text-[#F1ECE2]" />
-                        </label>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {canApprove && <button type="button" disabled={busy !== null} onClick={() => void submitDecision('APPROVE')} className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white disabled:opacity-50"><Check className="h-4 w-4" />Setujui</button>}
-                          <button type="button" disabled={busy !== null} onClick={() => void submitDecision('REQUEST_CHANGES')} className="inline-flex h-10 items-center gap-2 rounded-xl border border-rose-200 bg-surface px-4 text-sm font-semibold text-rose-700 dark:border-rose-900 dark:bg-[#1B1915] dark:text-rose-300 disabled:opacity-50"><XCircle className="h-4 w-4" />Minta perubahan</button>
-                        </div>
-                      </div>
-                    )}
-
-                    {isSelfOriginal && detail.reviewStatus === 'IN_REVIEW' && <div className="border-b border-line p-4 text-sm text-muted dark:border-[#2D2A23] dark:text-[#A8A091]"><LockKeyhole className="mr-2 inline h-4 w-4" />Penulis tidak dapat mereview revisi originalnya sendiri. Menunggu reviewer track lain.</div>}
-
                     <div className="p-4 sm:p-5">
                       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                        <div><h3 className="text-base font-semibold text-ink dark:text-[#F1ECE2]">Payload materi</h3><p className="text-xs text-muted dark:text-[#A8A091]">{canEdit ? 'JSON divalidasi kembali oleh server saat disimpan.' : 'Read-only: status publikasi/review atau kepemilikan draft mengunci editor.'}</p></div>
+                        <div><h3 className="text-base font-semibold text-ink dark:text-[#F1ECE2]">Payload materi</h3><p className="text-xs text-muted dark:text-[#A8A091]">{canEdit ? 'JSON divalidasi kembali oleh server saat disimpan. Perubahan menghapus metadata approval lama.' : 'Read-only: hanya revisi DRAFT yang dapat diedit admin.'}</p></div>
                         <div className="flex flex-wrap gap-2">
                           {canEdit && <button type="button" disabled={busy !== null} onClick={() => void saveDraft()} className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-surface px-3 text-sm font-semibold text-ink dark:border-[#3A352D] dark:bg-[#12110E] dark:text-[#F1ECE2] disabled:opacity-50"><Save className="h-4 w-4" />{busy === 'save' ? 'Menyimpan…' : 'Simpan draft'}</button>}
-                          {canEdit && <button type="button" disabled={busy !== null} onClick={() => void mutateRevision('submit', () => adminContentApi.submitReview(detail.id), 'Revisi masuk antrean review dan editor dikunci.')} className="inline-flex h-10 items-center gap-2 rounded-xl bg-indigo-600 px-3 text-sm font-semibold text-white disabled:opacity-50"><Send className="h-4 w-4" />Kirim untuk review</button>}
                         </div>
                       </div>
                       <textarea aria-label="JSON payload materi" spellCheck={false} readOnly={!canEdit} value={contentText} onChange={(event) => setContentText(event.target.value)} className="min-h-[520px] w-full resize-y rounded-xl border border-line bg-[#FAF8F3] p-4 font-mono text-xs leading-6 text-ink outline-none focus:border-indigo-500 read-only:bg-stone-100 read-only:text-stone-600 dark:border-[#3A352D] dark:bg-[#12110E] dark:text-[#E8E1D5] dark:read-only:bg-[#191713] dark:read-only:text-[#A8A091]" />
                     </div>
 
                     <div className="border-t border-line p-4 dark:border-[#2D2A23] sm:p-5">
-                      <h3 className="flex items-center gap-2 text-base font-semibold text-ink dark:text-[#F1ECE2]"><History className="h-5 w-5" />Riwayat review</h3>
-                      {detail.reviewEvents.length === 0 ? <p className="mt-3 text-sm text-muted dark:text-[#A8A091]">Belum ada aktivitas review.</p> : (
+                      <h3 className="flex items-center gap-2 text-base font-semibold text-ink dark:text-[#F1ECE2]"><History className="h-5 w-5" />Riwayat audit</h3>
+                      {detail.reviewEvents.length === 0 ? <p className="mt-3 text-sm text-muted dark:text-[#A8A091]">Belum ada aktivitas publikasi atau review historis.</p> : (
                         <ol className="mt-4 space-y-4 border-l border-line pl-4 dark:border-[#3A352D]">
                           {[...detail.reviewEvents].reverse().map((event) => (
                             <li key={event.id} className="relative"><span className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full bg-indigo-500 ring-4 ring-surface dark:ring-[#1B1915]" /><div className="flex flex-wrap items-center gap-2"><Badge tone={event.action === 'APPROVE' || event.action === 'PUBLISHED' ? 'green' : event.action === 'REQUEST_CHANGES' ? 'red' : 'blue'}>{event.action}</Badge><span className="text-xs text-muted dark:text-[#A8A091]">User #{event.actorId} · {formatDate(event.createdAt)}</span></div>{event.comments && <p className="mt-2 whitespace-pre-wrap text-sm text-ink dark:text-[#E8E1D5]">{event.comments}</p>}{event.checklist && <details className="mt-2 text-xs text-muted dark:text-[#A8A091]"><summary className="cursor-pointer font-semibold">Checklist tercatat</summary><pre className="mt-2 overflow-x-auto rounded-lg bg-stone-100 p-2 dark:bg-[#12110E]">{JSON.stringify(event.checklist, null, 2)}</pre></details>}</li>
@@ -646,27 +513,10 @@ export const AdminContentPage: React.FC = () => {
         </form>
       )}
 
-      {view === 'reviewers' && isAdmin && (
-        <div className="grid gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
-          <form onSubmit={grantScope} className="h-fit space-y-4 rounded-2xl border border-line bg-surface p-5 dark:border-[#2D2A23] dark:bg-[#1B1915]">
-            <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-ink dark:text-[#F1ECE2]"><UserCog className="h-5 w-5" />Tugaskan reviewer</h2>
-            <p className="text-sm text-muted dark:text-[#A8A091]">Gunakan identitas reviewer yang nyata. Akun ADMIN tetap tidak memenuhi syarat approval ORIGINAL; gunakan akun REVIEWER terpisah.</p>
-            <label className="block text-sm font-semibold text-ink dark:text-[#F1ECE2]">Pengguna<select required value={scopeUserId} onChange={(event) => setScopeUserId(event.target.value)} className="mt-1 h-11 w-full rounded-xl border border-line bg-white px-3 text-sm font-normal dark:border-[#3A352D] dark:bg-[#12110E] dark:text-[#F1ECE2]"><option value="">Pilih pengguna</option>{users.map((item) => <option key={item.id} value={item.id}>{item.displayName} · {item.email} · {item.role}</option>)}</select></label>
-            <label className="block text-sm font-semibold text-ink dark:text-[#F1ECE2]">Track<select value={scopeTrack} onChange={(event) => setScopeTrack(event.target.value)} className="mt-1 h-11 w-full rounded-xl border border-line bg-white px-3 text-sm font-normal dark:border-[#3A352D] dark:bg-[#12110E] dark:text-[#F1ECE2]"><option>JA</option><option>EN</option><option>ID</option><option>MY</option></select></label>
-            <button type="submit" disabled={busy !== null || !scopeUserId} className="inline-flex h-11 items-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white disabled:opacity-50"><ShieldCheck className="h-4 w-4" />Berikan scope</button>
-          </form>
-          <section className="rounded-2xl border border-line bg-surface p-5 dark:border-[#2D2A23] dark:bg-[#1B1915]">
-            <h2 className="font-display text-xl font-semibold text-ink dark:text-[#F1ECE2]">Scope aktif</h2>
-            <p className="mt-1 text-sm text-muted dark:text-[#A8A091]">Mencabut scope tidak menurunkan role akun secara otomatis.</p>
-            {scopesLoading ? <LoaderCircle className="mx-auto my-10 h-6 w-6 animate-spin text-indigo-600" /> : scopes.length === 0 ? <p className="py-10 text-center text-sm text-muted dark:text-[#A8A091]">Belum ada scope reviewer.</p> : <div className="mt-4 space-y-2">{[...scopes].sort((a, b) => a.userId - b.userId || a.trackCode.localeCompare(b.trackCode)).map((scope) => { const reviewer = users.find((item) => item.id === scope.userId); return <div key={scope.id} className="flex flex-col gap-3 rounded-xl border border-line p-3 dark:border-[#3A352D] sm:flex-row sm:items-center sm:justify-between"><div><p className="text-sm font-semibold text-ink dark:text-[#F1ECE2]">{reviewer?.displayName ?? `User #${scope.userId}`} <Badge tone="blue">{scope.trackCode}</Badge></p><p className="mt-1 text-xs text-muted dark:text-[#A8A091]">{reviewer?.email ?? 'Identitas tidak ditemukan'} · {reviewer?.role ?? 'role tidak diketahui'}</p></div><button type="button" disabled={busy !== null} onClick={() => void revokeScope(scope)} className="self-start rounded-lg border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700 dark:border-rose-900 dark:text-rose-300 sm:self-auto">Cabut scope</button></div>; })}</div>}
-          </section>
-        </div>
-      )}
-
       {view === 'migration' && isAdmin && (
         <section className="max-w-3xl rounded-2xl border border-line bg-surface p-5 dark:border-[#2D2A23] dark:bg-[#1B1915] sm:p-6">
           <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-ink dark:text-[#F1ECE2]"><Database className="h-5 w-5" />Migrasi course legacy</h2>
-          <p className="mt-2 text-sm leading-6 text-muted dark:text-[#A8A091]">Pratinjau tidak mengubah data. Migrasi mengonversi deck ke exercise attempts, lalu mempublikasikan revisi LEGACY dengan label UNREVIEWED agar materi lama tetap dapat digunakan tanpa klaim expert review.</p>
+          <p className="mt-2 text-sm leading-6 text-muted dark:text-[#A8A091]">Pratinjau tidak mengubah data. Migrasi mengonversi deck ke exercise attempts, lalu mempublikasikan revisi LEGACY dengan label UNREVIEWED agar materi lama tetap dapat digunakan tanpa mengubah status UNREVIEWED.</p>
           {migrationPreview ? <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">{[['Deck', migrationPreview.decks], ['Deck berisi', migrationPreview.nonEmptyDecks], ['Deck kosong', migrationPreview.emptyDecks], ['Item sumber', migrationPreview.sourceItems]].map(([label, value]) => <div key={label} className="rounded-xl bg-stone-50 p-3 dark:bg-[#12110E]"><dt className="text-xs text-muted dark:text-[#A8A091]">{label}</dt><dd className="mt-1 text-xl font-semibold tabular-nums text-ink dark:text-[#F1ECE2]">{value}</dd></div>)}</dl> : <div className="my-6 flex items-center gap-2 text-sm text-muted dark:text-[#A8A091]"><LoaderCircle className="h-4 w-4 animate-spin" />Memuat pratinjau…</div>}
           <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"><strong>Jalankan hanya pada environment yang disetujui.</strong> Migrasi production adalah operasi data terpisah dan tidak dilakukan oleh perubahan UI ini.</div>
           <label className="mt-5 block text-sm font-semibold text-ink dark:text-[#F1ECE2]">Ketik MIGRASI LEGACY untuk mengaktifkan tombol<input value={migrationConfirmation} onChange={(event) => setMigrationConfirmation(event.target.value)} autoComplete="off" className="mt-1 h-11 w-full rounded-xl border border-line bg-white px-3 font-mono text-sm font-normal dark:border-[#3A352D] dark:bg-[#12110E] dark:text-[#F1ECE2]" /></label>

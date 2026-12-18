@@ -69,16 +69,6 @@ const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <>{children}</>;
 };
 
-const StaffRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { token, user } = useAuthStore();
-  if (!token) return <Navigate to="/login" replace />;
-  if (!user) return <div className="min-h-[60vh] flex items-center justify-center text-sm text-stone-500">Memuat akses staf...</div>;
-  if (!['ADMIN', 'REVIEWER'].includes(user.role?.toUpperCase() ?? '')) {
-    return <Navigate to="/" replace />;
-  }
-  return <>{children}</>;
-};
-
 export const App: React.FC = () => {
   const { fetchUser, token } = useAuthStore();
   const activeTrack = useCourseStore((state) => state.activeTrack);
@@ -131,7 +121,7 @@ export const App: React.FC = () => {
               <Route path="/attempts/:attemptId/result" element={<ProtectedRoute><AttemptResultPage /></ProtectedRoute>} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/admin" element={<AdminRoute><AdminDashboardPage /></AdminRoute>} />
-              <Route path="/admin/content" element={<StaffRoute><AdminContentPage /></StaffRoute>} />
+              <Route path="/admin/content" element={<AdminRoute><AdminContentPage /></AdminRoute>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

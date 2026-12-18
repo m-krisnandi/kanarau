@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.kanarau.common.dto.ApiResponse;
 import com.kanarau.common.exception.ApiException;
 import com.kanarau.exercise.dto.ExerciseDtos.AssetMetadata;
-import com.kanarau.exercise.dto.ExerciseRequests.AssetReviewRequest;
 import com.kanarau.exercise.service.AssetService;
 import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
@@ -55,12 +54,6 @@ public class AssetController {
     public ResponseEntity<ApiResponse<String>> deleteRecording(@PathVariable Long assetId) {
         assetService.deleteRecording(assetId);
         return ResponseEntity.ok(ApiResponse.ok("Recording deleted"));
-    }
-
-    @PostMapping("/{assetId}/review")
-    public ResponseEntity<ApiResponse<AssetMetadata>> review(@PathVariable Long assetId,
-                                                              @RequestBody AssetReviewRequest request) {
-        return ResponseEntity.ok(ApiResponse.ok(assetService.review(assetId, request.decision())));
     }
 
     private JsonNode json(String value) {

@@ -1,7 +1,6 @@
 package com.kanarau.exercise.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.kanarau.auth.entity.User;
 import com.kanarau.common.exception.ApiException;
 import com.kanarau.exercise.dto.ExerciseDtos.AssetMetadata;
 import com.kanarau.exercise.entity.*;
@@ -18,7 +17,6 @@ import java.io.InputStream;
 import java.nio.file.*;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.time.Instant;
 import java.util.HexFormat;
 import java.util.Locale;
 import java.util.UUID;
@@ -66,7 +64,7 @@ public class AssetService {
             if (trackCode == null || trackCode.isBlank()) {
                 throw ApiException.badRequest("trackCode wajib untuk upload aset konten");
             }
-            accessService.requireContentReviewer(trackCode);
+            accessService.requireAdmin();
         }
         String normalizedSource = source == null ? "UPLOAD" : source.toUpperCase(Locale.ROOT);
         if ("PRIVATE_RECORDING".equals(normalizedVisibility)) {
@@ -139,33 +137,6 @@ public class AssetService {
         assetRepository.flush();
         try { Files.deleteIfExists(resolve(asset.getStorageKey())); }
         catch (IOException e) { throw new IllegalStateException("File rekaman tidak dapat dihapus", e); }
-    }
-
-    @Transactional
-    public AssetMetadata review(Long assetId, String decision) {
-        MediaAsset asset = assetRepository.findById(assetId)
-                .orElseThrow(() -> ApiException.notFound("Media asset", assetId));
-        if (!"CONTENT".equals(asset.getVisibility())) throw ApiException.badRequest("Rekaman learner bukan aset kurikulum");
-        java.util.List<String> tracks = stimulusAssetRepository.findTrackCodesForAsset(assetId);
-        User reviewer;
-        if (tracks.isEmpty()) {
-            reviewer = accessService.requireAdmin();
-        } else {
-            reviewer = null;
-            for (String track : tracks) reviewer = accessService.requireContentReviewer(track);
-        }
-        if (asset.getOwnerId().equals(reviewer.getId())) {
-            throw ApiException.forbidden("Pengunggah tidak dapat menyetujui asetnya sendiri");
-        }
-        String status = switch (decision.toUpperCase(Locale.ROOT)) {
-            case "APPROVE" -> "APPROVED";
-            case "REQUEST_CHANGES" -> "CHANGES_REQUESTED";
-            default -> throw ApiException.badRequest("Keputusan review aset tidak valid");
-        };
-        asset.setReviewStatus(status);
-        asset.setReviewerId(reviewer.getId());
-        asset.setReviewedAt(Instant.now());
-        return metadata(assetRepository.save(asset));
     }
 
     public MediaAsset requireOwnedRecording(Long assetId, Long userId) {
