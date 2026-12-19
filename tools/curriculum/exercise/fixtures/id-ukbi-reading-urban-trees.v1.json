@@ -3,7 +3,7 @@
   "moduleKey": "id-ukbi-reading-urban-trees",
   "trackCode": "ID",
   "examFamily": "UKBI",
-  "levelCode": "MADYA",
+  "levelCode": "BIPA-4",
   "skill": "READING",
   "kind": "PRACTICE",
   "content": {
@@ -32,7 +32,7 @@
         }
       ],
       "publicationRights": "CONFIRMED",
-      "notes": "Diterbitkan oleh admin tanpa review penutur ahli atau pengajar bahasa Indonesia. Level MADYA adalah label kurikulum internal Kanarau, bukan prediksi predikat UKBI. Koreksi menunggu feedback learner."
+      "notes": "Diterbitkan oleh admin tanpa review penutur ahli atau pengajar bahasa Indonesia. Label level BIPA-4 (Madya) adalah level internal Kanarau, bukan prediksi predikat UKBI. Koreksi menunggu feedback learner."
     },
     "stimuli": [
       {
