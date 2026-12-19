@@ -8,9 +8,9 @@
   "kind": "PRACTICE",
   "content": {
     "title": {
-      "target": "ပင်မအဓိပ္ပာယ်ဖတ်ရှုခြင်း (မူကြမ်း)",
-      "id": "Membaca pemahaman dasar (Draft)",
-      "en": "Basic reading comprehension (Draft)"
+      "target": "ပင်မအဓိပ္ပာယ်ဖတ်ရှုခြင်း",
+      "id": "Membaca pemahaman dasar",
+      "en": "Basic reading comprehension"
     },
     "instructions": {
       "target": "စာပိုဒ်ကိုဖတ်ပြီး အဖြေမှန်ကိုရွေးချယ်ပါ။",
@@ -29,11 +29,11 @@
         {
           "name": "Wacana dan pertanyaan orisinal Kanarau",
           "type": "ORIGINAL",
-          "license": "Hak publikasi belum dikonfirmasi"
+          "license": "Konten orisinal Kanarau; hak publikasi dikonfirmasi pemilik konten"
         }
       ],
-      "publicationRights": "PENDING",
-      "notes": "Seluruh teks Myanmar, terjemahan, tingkat kesulitan, dan kunci wajib diperiksa reviewer ahli sebelum pengajuan publikasi. Tidak ada estimasi skor resmi."
+      "publicationRights": "CONFIRMED",
+      "notes": "Diterbitkan oleh admin tanpa review penutur ahli bahasa Myanmar. Tidak ada estimasi skor resmi. Koreksi menunggu feedback learner."
     },
     "stimuli": [
       {

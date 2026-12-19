@@ -9,8 +9,8 @@
   "kind": "PRACTICE",
   "content": {
     "title": {
-      "en": "Reading: community seed libraries (Draft)",
-      "id": "Reading: perpustakaan benih komunitas (Draft)"
+      "en": "Reading: community seed libraries",
+      "id": "Reading: perpustakaan benih komunitas"
     },
     "instructions": {
       "en": "Match each statement to paragraph A, B, or C. This is an original short practice set, not a complete IELTS Reading section.",
@@ -28,12 +28,12 @@
         {
           "name": "Wacana dan pertanyaan orisinal Kanarau",
           "type": "ORIGINAL",
-          "license": "Hak publikasi belum dikonfirmasi",
+          "license": "Konten orisinal Kanarau; hak publikasi dikonfirmasi pemilik konten",
           "notes": "Perpustakaan benih dalam teks bersifat umum dan tidak mengutip penelitian atau lembaga tertentu."
         }
       ],
-      "publicationRights": "PENDING",
-      "notes": "Skor latihan hanya poin mentah. Tidak ada konversi atau estimasi band IELTS. Reviewer perlu memeriksa kualitas wacana, kunci, dan kemiripan tingkat kesulitan."
+      "publicationRights": "CONFIRMED",
+      "notes": "Diterbitkan oleh admin tanpa review pengajar IELTS atau editor akademik. Skor latihan hanya poin mentah, tanpa konversi atau estimasi band. Koreksi menunggu feedback learner."
     },
     "stimuli": [
       {

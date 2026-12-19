@@ -8,8 +8,8 @@
   "kind": "PRACTICE",
   "content": {
     "title": {
-      "id": "Membaca wacana: pohon di kawasan kota (Draft)",
-      "en": "Reading: trees in urban areas (Draft)"
+      "id": "Membaca wacana: pohon di kawasan kota",
+      "en": "Reading: trees in urban areas"
     },
     "instructions": {
       "id": "Baca wacana lalu pilih jawaban yang paling tepat. Ini latihan singkat orisinal, bukan paket lengkap atau prediksi hasil UKBI.",
@@ -27,12 +27,12 @@
         {
           "name": "Wacana orisinal Kanarau tentang pengelolaan pohon kota",
           "type": "ORIGINAL",
-          "license": "Hak publikasi belum dikonfirmasi",
+          "license": "Konten orisinal Kanarau; hak publikasi dikonfirmasi pemilik konten",
           "notes": "Pernyataan dalam wacana bersifat umum dan tidak diklaim berasal dari penelitian tertentu."
         }
       ],
-      "publicationRights": "PENDING",
-      "notes": "Level MADYA adalah label kurikulum internal sementara dan harus divalidasi reviewer; bukan prediksi predikat UKBI."
+      "publicationRights": "CONFIRMED",
+      "notes": "Diterbitkan oleh admin tanpa review penutur ahli atau pengajar bahasa Indonesia. Level MADYA adalah label kurikulum internal Kanarau, bukan prediksi predikat UKBI. Koreksi menunggu feedback learner."
     },
     "stimuli": [
       {
